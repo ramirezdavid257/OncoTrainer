@@ -62,6 +62,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
           setIsLoading(false);
         });
       } else {
+        if (import.meta.env.DEV) {
+          const devAuthStr = sessionStorage.getItem('ot_dev_auth');
+          if (devAuthStr) {
+            try {
+              const devData = JSON.parse(devAuthStr);
+              setUser(devData.user);
+              setProfile(devData.profile);
+              setIsLoading(false);
+              return;
+            } catch {
+              // ignore
+            }
+          }
+        }
         setIsLoading(false);
       }
     });
@@ -104,6 +118,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
 
   const signOut = async () => {
     try {
+      if (import.meta.env.DEV) {
+        sessionStorage.removeItem('ot_dev_auth');
+      }
       const { error } = await supabase.auth.signOut();
       setUser(null);
       setSession(null);
@@ -117,6 +134,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
   const updateProfile = async (updates: Partial<Profile>) => {
     if (!user) return { error: new Error('Usuario no autenticado') };
     try {
+      if (import.meta.env.DEV && user.id === 'dev-user') {
+        const updated = { ...(profile || {}), ...updates } as Profile;
+        setProfile(updated);
+        sessionStorage.setItem('ot_dev_auth', JSON.stringify({ user, profile: updated }));
+        return { error: null };
+      }
+
       const { error } = await supabase
         .from('profiles')
         .update(updates)
