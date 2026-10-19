@@ -57,7 +57,7 @@
   font-size: 28px;
   line-height: 1.25;
   font-weight: 600;
-  letterSpacing: -0.025em;
+  letter-spacing: -0.025em;
 }
 
 .ot-type-h2 {
@@ -116,7 +116,7 @@
   font-size: 11px;
   line-height: 1.4;
   font-weight: 600;
-  letterSpacing: 0.04em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 
@@ -125,7 +125,7 @@
   font-size: 10px;
   line-height: 1.4;
   font-weight: 500;
-  letterSpacing: 0.04em;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 

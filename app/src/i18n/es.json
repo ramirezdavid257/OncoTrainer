@@ -1,38 +1,68 @@
 {
   "app": {
-    "title": "OncoTrainer",
-    "subtitle": "Plataforma de formación clínica en oncología médica"
+    "name": "OncoTrainer",
+    "tagline": "Formación de élite en oncología médica basada en evidencia",
+    "subtitle": "Aprende cada escenario clínico desde cero y domina las conductas terapéuticas según los recursos reales de tu hospital."
   },
-  "nav": {
+  "auth": {
+    "welcome": "Bienvenido a OncoTrainer",
+    "signInWithGoogle": "Continuar con Google",
+    "signOut": "Cerrar Sesión",
+    "disclaimer": "Acceso exclusivo para residentes y especialistas de oncología médica.",
+    "academicNote": "Evidencia trazable · ESMO & NCCN · Tiers de recursos hospitalarios"
+  },
+  "onboarding": {
+    "title": "Configuración de Perfil Clínico",
+    "step1Title": "1. Rol y Formación Médica",
+    "step1Description": "Define tu nivel formativo y especialidad para calibrar los casos clínicos.",
+    "step2Title": "2. Bloques de Interés",
+    "step2Description": "Selecciona las áreas de oncología que deseas priorizar en tu plan.",
+    "step3Title": "3. Recursos del Hospital",
+    "step3Description": "Los algoritmos se adaptan al nivel de acceso a fármacos de tu centro.",
+    "step4Title": "4. Diagnóstico Inicial",
+    "step4Description": "Evaluación diagnóstica de 10 preguntas para trazar tu punto de partida.",
+    "roleResident": "Médico Residente",
+    "roleSpecialist": "Médico Especialista",
+    "residencyYear": "Año de residencia",
+    "specialty": "Especialidad",
+    "institution": "Hospital o Institución",
+    "country": "País",
+    "yearsExperience": "Años de experiencia",
+    "tier1Title": "Tier 1 — Óptimo",
+    "tier1Desc": "Disponibilidad completa: terapias diana, doble bloqueo, inmuno-oncología y NGS.",
+    "tier2Title": "Tier 2 — Intermedio",
+    "tier2Desc": "Recursos limitados: acceso a biológicos esenciales y esquemas alternativos costo-efectivos.",
+    "tier3Title": "Tier 3 — Restringido",
+    "tier3Desc": "Recursos básicos: quimioterapia estándar según Lista de Medicamentos Esenciales de la OMS.",
+    "diagDisabled": "Disponible cuando haya casos publicados",
+    "diagNotice": "La prueba diagnóstica inicial se habilitará cuando el Comité Editorial publique los primeros casos validados.",
+    "next": "Continuar",
+    "back": "Atrás",
+    "finish": "Finalizar y Comenzar"
+  },
+  "tabs": {
     "inicio": "Inicio",
     "aprender": "Aprender",
     "practicar": "Practicar",
     "farmacos": "Fármacos",
-    "perfil": "Perfil",
-    "admin": "Mesa de revisión"
+    "perfil": "Perfil"
   },
-  "tiers": {
-    "tier1": "Tier 1: Óptimo",
-    "tier2": "Tier 2: Intermedio",
-    "tier3": "Tier 3: Restringido"
+  "emptyStates": {
+    "inicioTitle": "Tu panel clínico está listo",
+    "inicioBody": "Aquí verás tu avance, repasos diarios de flashcards y casos sugeridos una vez comiences tu estudio.",
+    "aprenderTitle": "Ruta clínica en preparación",
+    "aprenderBody": "El catálogo de patologías estará disponible cuando el Comité Editorial publique los primeros módulos.",
+    "practicarTitle": "Sin casos clínicos publicados",
+    "practicarBody": "La biblioteca de casos y flashcards se habilitará próximamente.",
+    "farmacosTitle": "Vademécum en construcción",
+    "farmacosBody": "Las monografías de fármacos oncológicos y toxicidades estarán disponibles en breve.",
+    "perfilTitle": "Tu Perfil Profesional",
+    "adminTitle": "Cola de revisión vacía",
+    "adminBody": "No hay piezas de contenido clínico pendientes de validación editorial en este momento."
   },
-  "status": {
-    "aprobado": "Aprobado",
-    "revision": "En revisión",
-    "disputa": "En disputa"
-  },
-  "actions": {
-    "confirm": "Confirmar respuesta",
-    "continue": "Continuar",
-    "back": "Volver",
-    "retry": "Reintentar",
-    "flip": "Tocar para voltear tarjeta ↺",
-    "report": "Reportar errata"
-  },
-  "sm2": {
-    "again": "Otra vez",
-    "hard": "Difícil",
-    "good": "Bien",
-    "easy": "Fácil"
+  "admin": {
+    "badge": "Mesa de Revisión",
+    "title": "Mesa de Revisión Editorial",
+    "unauthorized": "Acceso restringido a editores y validadores del Comité Editorial."
   }
 }

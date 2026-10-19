@@ -125,7 +125,7 @@ export function generateTokensCss(tokens: TokensData): string {
         lines.push(`  line-height: ${style.lineHeight};`);
         lines.push(`  font-weight: ${style.fontWeight};`);
         if (style.letterSpacing) {
-          lines.push(`  letterSpacing: ${style.letterSpacing};`);
+          lines.push(`  letter-spacing: ${style.letterSpacing};`);
         }
         if (style.name === 'data') {
           lines.push('  font-variant-numeric: tabular-nums;');
