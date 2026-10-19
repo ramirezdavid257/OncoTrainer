@@ -12,9 +12,11 @@
     "typecheck": "npm run typecheck --workspace=app",
     "test": "npm run test:tokens && npm run test --workspace=app",
     "test:tokens": "vitest run scripts/build-tokens.test.ts",
-    "build:tokens": "tsx scripts/build-tokens.ts"
+    "build:tokens": "tsx scripts/build-tokens.ts",
+    "capture:screenshots": "node scripts/capture-screenshots.mjs"
   },
   "devDependencies": {
+    "playwright": "^1.64.1",
     "prettier": "^3.4.2",
     "tsx": "^4.19.2",
     "vitest": "^3.0.5"
