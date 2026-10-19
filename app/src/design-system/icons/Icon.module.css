@@ -1,0 +1,17 @@
+.ico {
+  width: var(--space-4);
+  height: var(--space-4);
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+.sm {
+  width: var(--space-3);
+  height: var(--space-3);
+}
+
+.md {
+  width: 20px;
+  height: 20px;
+}

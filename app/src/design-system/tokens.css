@@ -1,0 +1,140 @@
+/* Generado desde design/tokens.json — no editar */
+
+:root {
+  /* Colores */
+  --brand: #1F4E79;
+  --brand-dark: #163857;
+  --brand-light: #EAF1F7;
+  --ink-primary: #1A1F24;
+  --ink-secondary: #5B6670;
+  --ink-muted: #808D99;
+  --surface-white: #FFFFFF;
+  --surface-subtle: #F5F7F9;
+  --surface-border: #D9DEE3;
+  --tier-1: #2E7D32;
+  --tier-1-tint: #E8F3E9;
+  --tier-2: #B26A00;
+  --tier-2-tint: #FEF3E2;
+  --tier-3: #B3261E;
+  --tier-3-tint: #FBE9E7;
+  --accent-amber: #C98A00;
+  --accent-amber-tint: #FFF8E1;
+  --brand-line: #1F4E794D;
+  --brand-edge: #1F4E7966;
+  --tier-1-line: #2E7D324D;
+  --tier-1-edge: #2E7D3266;
+  --tier-2-line: #B26A004D;
+  --tier-2-edge: #B26A0066;
+  --tier-3-line: #B3261E4D;
+  --tier-3-edge: #B3261E66;
+  --accent-amber-edge: #C98A0066;
+  --scrim: #1A1F2466;
+
+  /* Familias tipográficas */
+  --font-sans: Inter, "IBM Plex Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-data: "IBM Plex Sans", Inter, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Espaciado */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-10: 40px;
+
+  /* Radios */
+  --radius-micro: 2px;
+  --radius-none: 0px;
+
+  /* Sombras */
+  --shadow-modal: 0 4px 12px rgba(26, 31, 36, 0.08);
+}
+
+/* Clases tipográficas utilitarias */
+.ot-type-h1 {
+  font-family: var(--font-sans);
+  font-size: 28px;
+  line-height: 1.25;
+  font-weight: 600;
+  letterSpacing: -0.025em;
+}
+
+.ot-type-h2 {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  line-height: 1.25;
+  font-weight: 600;
+}
+
+.ot-type-h3 {
+  font-family: var(--font-sans);
+  font-size: 19px;
+  line-height: 1.375;
+  font-weight: 600;
+}
+
+.ot-type-body {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.ot-type-option {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.375;
+  font-weight: 400;
+}
+
+.ot-type-small {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.ot-type-caption {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.ot-type-data {
+  font-family: var(--font-data);
+  font-size: 13px;
+  line-height: 1.5;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ot-type-label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 600;
+  letterSpacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.ot-type-micro {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  line-height: 1.4;
+  font-weight: 500;
+  letterSpacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Utilidades clínicas estándar */
+.ot-tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+.ot-mono {
+  font-family: var(--font-mono);
+}

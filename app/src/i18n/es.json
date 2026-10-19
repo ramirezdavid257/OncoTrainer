@@ -1,0 +1,38 @@
+{
+  "app": {
+    "title": "OncoTrainer",
+    "subtitle": "Plataforma de formación clínica en oncología médica"
+  },
+  "nav": {
+    "inicio": "Inicio",
+    "aprender": "Aprender",
+    "practicar": "Practicar",
+    "farmacos": "Fármacos",
+    "perfil": "Perfil",
+    "admin": "Mesa de revisión"
+  },
+  "tiers": {
+    "tier1": "Tier 1: Óptimo",
+    "tier2": "Tier 2: Intermedio",
+    "tier3": "Tier 3: Restringido"
+  },
+  "status": {
+    "aprobado": "Aprobado",
+    "revision": "En revisión",
+    "disputa": "En disputa"
+  },
+  "actions": {
+    "confirm": "Confirmar respuesta",
+    "continue": "Continuar",
+    "back": "Volver",
+    "retry": "Reintentar",
+    "flip": "Tocar para voltear tarjeta ↺",
+    "report": "Reportar errata"
+  },
+  "sm2": {
+    "again": "Otra vez",
+    "hard": "Difícil",
+    "good": "Bien",
+    "easy": "Fácil"
+  }
+}

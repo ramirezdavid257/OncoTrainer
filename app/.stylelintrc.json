@@ -1,0 +1,11 @@
+{
+  "plugins": ["./stylelint-plugins/color-no-hex.js"],
+  "rules": {
+    "clinical/color-no-hex": true,
+    "color-named": "never",
+    "function-disallowed-list": ["rgb", "rgba", "hsl", "hsla", "hwb", "lab", "lch", "oklab", "oklch"],
+    "declaration-property-value-disallowed-list": {
+      "/(color|background|border|fill|stroke|outline)/": ["/#/", "/rgba?\\(/", "/hsla?\\(/"]
+    }
+  }
+}
