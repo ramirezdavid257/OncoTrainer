@@ -31,6 +31,14 @@ import {
   Skeleton,
   ErrorState
 } from '../../design-system';
+import {
+  FIXTURE_CLEOPATRA,
+  FIXTURE_CASE_OPTIONS,
+  FIXTURE_FEEDBACK,
+  FIXTURE_XP_VALUES,
+  FIXTURE_FLASHCARD,
+  FIXTURE_DRUG_MONOGRAPH
+} from '../fixtures/clinicalFixtures';
 
 export default function DevKitPage(): React.ReactElement {
   // Viewport toggle
@@ -110,6 +118,11 @@ export default function DevKitPage(): React.ReactElement {
         className={`${styles.mainFrame} ${isNarrowViewport ? styles.frameNarrow : styles.frameWide}`}
         data-testid="devkit-main-frame"
       >
+        {/* Banner de datos de prueba */}
+        <div className={styles.fixtureBanner} role="status">
+          DATOS DE EJEMPLO (FIXTURE): no son contenido clínico validado
+        </div>
+
         {/* Directriz Visual */}
         <section className={styles.introBox}>
           <p className={styles.introText}>
@@ -330,17 +343,36 @@ export default function DevKitPage(): React.ReactElement {
             <span className={styles.sectionTag}>TrialCard</span>
           </div>
 
-          <TrialCard
-            name="CLEOPATRA"
-            year="2015"
-            title="Docetaxel + Trastuzumab + Pertuzumab en Cáncer de Mama Metastásico HER2+"
-            design="Ensayo Clínico Fase III Aleatorizado, Doble Ciego"
-            endpoint="Supervivencia Global (SG)"
-            hr="0.68"
-            ci="0.56-0.84"
-            citation="Swain SM et al. N Engl J Med 2015; 372:724-734"
-            doi="10.1056/NEJMoa1413513"
-          />
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
+            <TrialCard
+              name={FIXTURE_CLEOPATRA.name}
+              year={FIXTURE_CLEOPATRA.year}
+              title={FIXTURE_CLEOPATRA.title}
+              design={FIXTURE_CLEOPATRA.design}
+              endpoint={FIXTURE_CLEOPATRA.endpoint}
+              hr={FIXTURE_CLEOPATRA.hr}
+              ci={FIXTURE_CLEOPATRA.ci}
+              citation={FIXTURE_CLEOPATRA.citation}
+              doi={FIXTURE_CLEOPATRA.doi}
+            />
+
+            <div>
+              <span className={styles.demoNote} style={{ display: 'block', marginBottom: '6px' }}>
+                Prueba visual con etiqueta de diseño extensa (envoltura a 390 px):
+              </span>
+              <TrialCard
+                name={FIXTURE_CLEOPATRA.name}
+                year={FIXTURE_CLEOPATRA.year}
+                title={FIXTURE_CLEOPATRA.title}
+                design={FIXTURE_CLEOPATRA.longDesign}
+                endpoint={FIXTURE_CLEOPATRA.endpoint}
+                hr={FIXTURE_CLEOPATRA.hr}
+                ci={FIXTURE_CLEOPATRA.ci}
+                citation={FIXTURE_CLEOPATRA.citation}
+                doi={FIXTURE_CLEOPATRA.doi}
+              />
+            </div>
+          </div>
         </section>
 
         {/* 6. Opciones de Pregunta Clínica */}
@@ -355,34 +387,22 @@ export default function DevKitPage(): React.ReactElement {
               Haz clic para probar la selección interactiva:
             </span>
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
-              <AnswerOption
-                letter="A"
-                state={selectedAnswer === 'A' ? 'selected' : 'default'}
-                onClick={() => setSelectedAnswer('A')}
-              >
-                Trastuzumab + Emtansina (T-DM1) en monoterapia
-              </AnswerOption>
-              <AnswerOption
-                letter="B"
-                state={selectedAnswer === 'B' ? 'correct' : 'default'}
-                onClick={() => setSelectedAnswer('B')}
-              >
-                Docetaxel + Trastuzumab + Pertuzumab (Esquema CLEOPATRA)
-              </AnswerOption>
-              <AnswerOption
-                letter="C"
-                state={selectedAnswer === 'C' ? 'incorrect' : 'default'}
-                onClick={() => setSelectedAnswer('C')}
-              >
-                Paclitaxel semanal + Carboplatino sin terapia anti-HER2
-              </AnswerOption>
-              <AnswerOption
-                letter="D"
-                state="default"
-                onClick={() => setSelectedAnswer('D')}
-              >
-                Inhibidor de aromatasa en monoterapia
-              </AnswerOption>
+              {FIXTURE_CASE_OPTIONS.map((opt) => {
+                let state: 'default' | 'selected' | 'correct' | 'incorrect' = 'default';
+                if (selectedAnswer === opt.letter) {
+                  state = opt.isCorrect ? 'correct' : 'selected';
+                }
+                return (
+                  <AnswerOption
+                    key={opt.letter}
+                    letter={opt.letter}
+                    state={state}
+                    onClick={() => setSelectedAnswer(opt.letter)}
+                  >
+                    {opt.text}
+                  </AnswerOption>
+                );
+              })}
             </div>
           </div>
         </section>
@@ -407,18 +427,18 @@ export default function DevKitPage(): React.ReactElement {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
               <FeedbackPanel
                 correct={true}
-                verdict="Conducta Correcta"
-                xp={50}
-                guideline="NCCN Cáncer de Mama v2.2024 (Categoría 1) / ESMO MCBS 4"
-                rationale="El régimen de triplete con Docetaxel, Trastuzumab y Pertuzumab demostró una prolongación estadísticamente significativa de la supervivencia global (mediana de 56.5 vs 40.8 meses) en pacientes con carcinoma mamario metastásico HER2 positivo no tratado previamente."
-                evidence={[{ label: 'CLEOPATRA (NEJM 2015)', href: 'https://doi.org/10.1056/NEJMoa1413513' }]}
+                verdict={FIXTURE_FEEDBACK.correct.verdict}
+                xp={FIXTURE_FEEDBACK.correct.xp}
+                guideline={FIXTURE_FEEDBACK.correct.guideline}
+                rationale={FIXTURE_FEEDBACK.correct.rationale}
+                evidence={FIXTURE_FEEDBACK.correct.evidence}
               />
 
               <FeedbackPanel
                 correct={false}
-                verdict="Conducta Subóptima"
-                guideline="ESMO Clinical Practice Guidelines"
-                rationale="Omitir el bloqueo dual anti-HER2 en primera línea compromete el beneficio de sobrevida global demostrado en CLEOPATRA, salvo contraindicación formal por fracción de eyección del ventrículo izquierdo (FEVI) menor a 50%."
+                verdict={FIXTURE_FEEDBACK.suboptimal.verdict}
+                guideline={FIXTURE_FEEDBACK.suboptimal.guideline}
+                rationale={FIXTURE_FEEDBACK.suboptimal.rationale}
               />
             </div>
           )}
@@ -433,12 +453,12 @@ export default function DevKitPage(): React.ReactElement {
 
           <span className={styles.demoNote}>Haz clic en la tarjeta para voltearla:</span>
           <Flashcard
-            category="Mama HER2+ • Toxicidad"
-            cardId="FC-102"
-            question="¿Cuál es el criterio clínico para suspender temporalmente el tratamiento con Trastuzumab por toxicidad cardíaca?"
-            answer="Se suspende si la FEVI cae ≥ 16% respecto al basal, o cae por debajo del límite institucional Y ≥ 10% respecto al basal."
-            detail="Reevaluar con ecocardiograma a las 4 semanas. Suspender definitivamente si no hay recuperación en 8 semanas."
-            intervals={{ again: '10m', hard: '1d', good: '3d', easy: '7d' }}
+            category={FIXTURE_FLASHCARD.category}
+            cardId={FIXTURE_FLASHCARD.cardId}
+            question={FIXTURE_FLASHCARD.question}
+            answer={FIXTURE_FLASHCARD.answer}
+            detail={FIXTURE_FLASHCARD.detail}
+            intervals={FIXTURE_FLASHCARD.intervals}
           />
         </section>
 
@@ -503,7 +523,9 @@ export default function DevKitPage(): React.ReactElement {
           </div>
 
           <div className={styles.componentRow}>
-            <span className={styles.demoNote}>Insignias de Racha y XP:</span>
+            <span className={styles.demoNote}>
+              Insignias de Racha y XP (Caso: +{FIXTURE_XP_VALUES.caseCorrect} XP · Capítulo: +{FIXTURE_XP_VALUES.chapterComplete} XP · Flashcard: +{FIXTURE_XP_VALUES.flashcardReview} XP):
+            </span>
             <div className={styles.componentGroup}>
               <StreakPill days={7} />
               <XpPill points={1450} />
@@ -670,23 +692,23 @@ export default function DevKitPage(): React.ReactElement {
             <Sheet
               isOpen={isSheetOpen}
               onClose={() => setIsSheetOpen(false)}
-              title="Ficha Farmacológica: Trastuzumab"
+              title={`Ficha Farmacológica: ${FIXTURE_DRUG_MONOGRAPH.name}`}
               triggerRef={sheetTriggerRef}
             >
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                  <TierBadge tier={1}>Tier 1 Óptimo</TierBadge>
-                  <DrugChip name="Trastuzumab" family="Anticuerpo anti-HER2" emphasis />
+                  <TierBadge tier={FIXTURE_DRUG_MONOGRAPH.tier}>Tier 1 Óptimo</TierBadge>
+                  <DrugChip name={FIXTURE_DRUG_MONOGRAPH.name} family={FIXTURE_DRUG_MONOGRAPH.family} emphasis />
                 </div>
                 <p className="ot-type-body-sm" style={{ margin: 0, color: 'var(--ink-secondary)' }}>
-                  Anticuerpo monoclonal humanizado IgG1 dirigido contra el dominio extracelular IV del receptor HER2 (ERBB2). Inhibe la señalización proliferativa MAPK y PI3K/Akt y promueve citotoxicidad mediada por células dependiente de anticuerpos (ADCC).
+                  {FIXTURE_DRUG_MONOGRAPH.mechanism}
                 </p>
                 <div style={{ borderTop: '1px solid var(--surface-border)', paddingTop: '8px' }}>
                   <strong className="ot-type-caption" style={{ color: 'var(--ink-primary)', display: 'block', marginBottom: '4px' }}>
                     DOSIS ESTÁNDAR
                   </strong>
                   <span className="ot-type-mono" style={{ color: 'var(--ink-primary)' }}>
-                    Carga: 8 mg/kg IV en 90 min. Mantenimiento: 6 mg/kg cada 3 semanas en 30 min.
+                    {FIXTURE_DRUG_MONOGRAPH.standardDose}
                   </span>
                 </div>
                 <Button variant="primary" onClick={() => setIsSheetOpen(false)}>

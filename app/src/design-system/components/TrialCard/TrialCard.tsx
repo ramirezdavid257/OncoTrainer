@@ -46,14 +46,14 @@ export function TrialCard({
   return (
     <article className={classes}>
       <div className={styles.head}>
-        <div>
+        <div className={styles.headTop}>
           <div className={styles.nameRow}>
             <span className={styles.name}>{name}</span>
             {year ? <span className={`${styles.tag} ot-tnum`}>{year}</span> : null}
           </div>
-          {title ? <p className={styles.title}>{title}</p> : null}
+          {design ? <span className={`${styles.designTag} ot-tnum`}>{design}</span> : null}
         </div>
-        {design ? <span className={`${styles.tag} ot-tnum`}>{design}</span> : null}
+        {title ? <p className={styles.title}>{title}</p> : null}
       </div>
 
       {arms.length > 0 ? (
