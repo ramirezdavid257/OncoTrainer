@@ -1,0 +1,23 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-1) 10px;
+  border-radius: var(--radius-micro);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid;
+  font-family: var(--font-sans);
+  box-sizing: border-box;
+}
+
+.streak {
+  background-color: var(--accent-amber-tint);
+  border-color: var(--accent-amber-edge);
+  color: var(--accent-amber);
+}
+
+.text {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}

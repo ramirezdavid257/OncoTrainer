@@ -1,0 +1,49 @@
+.tier {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-1) 10px;
+  border-radius: var(--radius-micro);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid;
+  box-sizing: border-box;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: var(--radius-micro);
+  flex-shrink: 0;
+}
+
+.tier1 {
+  background-color: var(--tier-1-tint);
+  color: var(--tier-1);
+  border-color: var(--tier-1-line);
+}
+
+.tier1 .dot {
+  background-color: var(--tier-1);
+}
+
+.tier2 {
+  background-color: var(--tier-2-tint);
+  color: var(--tier-2);
+  border-color: var(--tier-2-line);
+}
+
+.tier2 .dot {
+  background-color: var(--tier-2);
+}
+
+.tier3 {
+  background-color: var(--tier-3-tint);
+  color: var(--tier-3);
+  border-color: var(--tier-3-line);
+}
+
+.tier3 .dot {
+  background-color: var(--tier-3);
+}

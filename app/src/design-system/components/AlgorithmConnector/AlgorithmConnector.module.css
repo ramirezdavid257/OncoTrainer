@@ -1,0 +1,12 @@
+.conn {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  color: var(--ink-secondary);
+}
+
+.line {
+  width: 1px;
+  height: 20px;
+  background-color: var(--surface-border);
+}

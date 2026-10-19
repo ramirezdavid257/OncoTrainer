@@ -1,0 +1,31 @@
+.iconbtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: var(--space-2);
+  border: 1px solid var(--surface-border);
+  background-color: var(--surface-white);
+  border-radius: var(--radius-micro);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+  box-sizing: border-box;
+}
+
+.iconbtn:hover {
+  background-color: var(--surface-subtle);
+}
+
+.iconbtn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.iconWrap {
+  color: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+}
