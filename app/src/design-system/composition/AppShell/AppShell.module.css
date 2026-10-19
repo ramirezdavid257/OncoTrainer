@@ -1,0 +1,67 @@
+.shell {
+  min-height: 100vh;
+  background-color: var(--surface-white);
+  color: var(--ink-primary);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  min-height: 100vh;
+  background-color: var(--surface-white);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  box-sizing: border-box;
+  border-left: 1px solid var(--surface-border);
+  border-right: 1px solid var(--surface-border);
+}
+
+.main {
+  flex: 1;
+  padding: var(--space-4);
+  padding-bottom: 80px;
+  box-sizing: border-box;
+}
+
+.hasBottomAction {
+  padding-bottom: 130px;
+}
+
+.bottomAction {
+  position: fixed;
+  bottom: 56px;
+  left: 0;
+  right: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+  padding: 0 var(--space-4) var(--space-2);
+}
+
+.bottomActionInner {
+  width: 100%;
+  max-width: 480px;
+  pointer-events: auto;
+}
+
+.tabBarWrap {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: 30;
+  display: flex;
+  justify-content: center;
+}
+
+.tabBarInner {
+  width: 100%;
+  max-width: 480px;
+}
