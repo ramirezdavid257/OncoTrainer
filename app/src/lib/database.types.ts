@@ -48,6 +48,10 @@ export interface Database {
           linkedin_url: string | null;
           x_handle: string | null;
           avatar_url: string | null;
+          declared_role: 'resident' | 'specialist';
+          interest_block_ids: string[];
+          specialist_verified_at: string | null;
+          specialist_verified_by: string | null;
           onboarding_done: boolean;
           created_at: string;
           updated_at: string;
@@ -57,6 +61,7 @@ export interface Database {
           full_name?: string | null;
           display_name?: string | null;
           role?: UserRole;
+          declared_role?: 'resident' | 'specialist';
           residency_year?: number | null;
           specialty?: string | null;
           institution?: string | null;
@@ -69,6 +74,9 @@ export interface Database {
           linkedin_url?: string | null;
           x_handle?: string | null;
           avatar_url?: string | null;
+          interest_block_ids?: string[];
+          specialist_verified_at?: string | null;
+          specialist_verified_by?: string | null;
           onboarding_done?: boolean;
           created_at?: string;
           updated_at?: string;
@@ -78,6 +86,7 @@ export interface Database {
           full_name?: string | null;
           display_name?: string | null;
           role?: UserRole;
+          declared_role?: 'resident' | 'specialist';
           residency_year?: number | null;
           specialty?: string | null;
           institution?: string | null;
@@ -90,27 +99,48 @@ export interface Database {
           linkedin_url?: string | null;
           x_handle?: string | null;
           avatar_url?: string | null;
+          interest_block_ids?: string[];
+          specialist_verified_at?: string | null;
+          specialist_verified_by?: string | null;
           onboarding_done?: boolean;
           created_at?: string;
           updated_at?: string;
         };
         Relationships: [];
       };
-      user_blocks_interest: {
+      blocks: {
         Row: {
-          user_id: string;
-          block_slug: string;
+          id: string;
+          slug: string;
+          name: string;
+          description: string | null;
+          sort: number;
+          status: ContentStatus;
+          origin: ContentOrigin;
           created_at: string;
+          updated_at: string;
         };
         Insert: {
-          user_id: string;
-          block_slug: string;
+          id?: string;
+          slug: string;
+          name: string;
+          description?: string | null;
+          sort?: number;
+          status?: ContentStatus;
+          origin?: ContentOrigin;
           created_at?: string;
+          updated_at?: string;
         };
         Update: {
-          user_id?: string;
-          block_slug?: string;
+          id?: string;
+          slug?: string;
+          name?: string;
+          description?: string | null;
+          sort?: number;
+          status?: ContentStatus;
+          origin?: ContentOrigin;
           created_at?: string;
+          updated_at?: string;
         };
         Relationships: [];
       };

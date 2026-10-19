@@ -6,9 +6,16 @@ import { t } from '../../i18n';
 import styles from './WelcomePage.module.css';
 
 export default function WelcomePage(): React.ReactElement {
-  const { user, profile, isLoading, signInWithGoogle } = useAuth();
+  const { user, profile, isLoading, signInWithGoogle, signInWithPassword } = useAuth();
   const [isSigningIn, setIsSigningIn] = React.useState(false);
   const [errorMessage, setErrorMessage] = React.useState<string | null>(null);
+
+  // Test credentials state for local dev & E2E
+  const [testEmail, setTestEmail] = React.useState('');
+  const [testPassword, setTestPassword] = React.useState('');
+
+  const isTestLoginEnabled =
+    import.meta.env.DEV && import.meta.env.VITE_ENABLE_TEST_LOGIN === 'true';
 
   if (!isLoading && user) {
     if (profile && !profile.onboarding_done) {
@@ -19,10 +26,25 @@ export default function WelcomePage(): React.ReactElement {
     }
   }
 
-  const handleSignIn = async () => {
+  const handleGoogleSignIn = async () => {
     setIsSigningIn(true);
     setErrorMessage(null);
     const { error } = await signInWithGoogle();
+    if (error) {
+      setErrorMessage(error.message);
+      setIsSigningIn(false);
+    }
+  };
+
+  const handleTestPasswordSignIn = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!testEmail || !testPassword) {
+      setErrorMessage('Ingresa correo y contraseña de prueba');
+      return;
+    }
+    setIsSigningIn(true);
+    setErrorMessage(null);
+    const { error } = await signInWithPassword(testEmail, testPassword);
     if (error) {
       setErrorMessage(error.message);
       setIsSigningIn(false);
@@ -63,7 +85,8 @@ export default function WelcomePage(): React.ReactElement {
                 border: '1px solid var(--tier-3)',
                 padding: '8px',
                 borderRadius: '2px',
-                backgroundColor: 'var(--tier-3-tint)'
+                backgroundColor: 'var(--tier-3-tint)',
+                textAlign: 'left'
               }}
               role="alert"
             >
@@ -76,11 +99,46 @@ export default function WelcomePage(): React.ReactElement {
               variant="primary"
               block
               disabled={isSigningIn || isLoading}
-              onClick={handleSignIn}
+              onClick={handleGoogleSignIn}
             >
               {isSigningIn ? 'Conectando...' : t('auth.signInWithGoogle')}
             </Button>
           </div>
+
+          {isTestLoginEnabled && (
+            <>
+              <div className={styles.testSeparator}>Entorno de Desarrollo</div>
+              <form onSubmit={handleTestPasswordSignIn} className={styles.testLoginForm}>
+                <span className={styles.testLoginTitle}>Acceso de Prueba (E2E)</span>
+                <input
+                  id="test-email-input"
+                  type="email"
+                  placeholder="Correo de prueba"
+                  className={styles.testInput}
+                  value={testEmail}
+                  onChange={(e) => setTestEmail(e.target.value)}
+                  disabled={isSigningIn || isLoading}
+                />
+                <input
+                  id="test-password-input"
+                  type="password"
+                  placeholder="Contraseña de prueba"
+                  className={styles.testInput}
+                  value={testPassword}
+                  onChange={(e) => setTestPassword(e.target.value)}
+                  disabled={isSigningIn || isLoading}
+                />
+                <Button
+                  type="submit"
+                  variant="secondary"
+                  block
+                  disabled={isSigningIn || isLoading}
+                >
+                  {isSigningIn ? 'Iniciando...' : 'Acceder (Prueba E2E)'}
+                </Button>
+              </form>
+            </>
+          )}
         </div>
       </div>
 

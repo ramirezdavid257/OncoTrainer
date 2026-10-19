@@ -106,6 +106,70 @@
   width: 100%;
 }
 
+.testSeparator {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  margin: var(--space-2) 0;
+  color: var(--ink-muted);
+  font-size: 11px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+}
+
+.testSeparator::before,
+.testSeparator::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.testSeparator:not(:empty)::before {
+  margin-right: var(--space-2);
+}
+
+.testSeparator:not(:empty)::after {
+  margin-left: var(--space-2);
+}
+
+.testLoginForm {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border: 1px dashed var(--surface-border);
+  border-radius: var(--radius-micro);
+  background-color: var(--surface-subtle);
+  text-align: left;
+}
+
+.testLoginTitle {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+}
+
+.testInput {
+  width: 100%;
+  height: 36px;
+  padding: 0 var(--space-2);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-micro);
+  background-color: var(--surface-white);
+  color: var(--ink-primary);
+  box-sizing: border-box;
+}
+
+.testInput:focus {
+  outline: none;
+  border-color: var(--brand);
+}
+
 .footer {
   width: 100%;
   max-width: 390px;
