@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OncoTrainer — Sistema de Diseño y Librería de Componentes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              DEFAULT: '#1F4E79',
+              dark: '#163857',
+              light: '#EAF1F7',
+            },
+            ink: {
+              primary: '#1A1F24',
+              secondary: '#5B6670',
+              muted: '#808D99',
+            },
+            surface: {
+              white: '#FFFFFF',
+              subtle: '#F5F7F9',
+              border: '#D9DEE3',
+            },
+            tier: {
+              1: '#2E7D32',
+              '1-tint': '#E8F3E9',
+              2: '#B26A00',
+              '2-tint': '#FEF3E2',
+              3: '#B3261E',
+              '3-tint': '#FBE9E7',
+            },
+            accent: {
+              amber: '#C98A00',
+              'amber-tint': '#FFF8E1',
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'IBM Plex Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          borderRadius: {
+            micro: '2px',
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #FFFFFF;
+      color: #1A1F24;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+    .tnum {
+      font-variant-numeric: tabular-nums;
+      font-feature-settings: "tnum" 1;
+    }
+    .border-clinical {
+      border: 1px solid #D9DEE3;
+    }
+    .radius-2 {
+      border-radius: 2px !important;
+    }
+    /* Clinical node diamond */
+    .diamond-box {
+      width: 140px;
+      height: 140px;
+      transform: rotate(45deg);
+      border: 1px solid #D9DEE3;
+      background: #FFFFFF;
+    }
+    .diamond-content {
+      transform: rotate(-45deg);
+    }
+  </style>
+</head>
+<body class="bg-white text-ink-primary min-h-screen pb-16 antialiased selection:bg-brand-light selection:text-brand">
+
+  <!-- Header Institucional / Académico -->
+  <header class="border-b border-surface-border bg-white sticky top-0 z-30 px-4 py-3">
+    <div class="flex items-center justify-between">
+      <div class="flex items-center gap-2">
+        <div class="w-6 h-6 border border-brand bg-brand flex items-center justify-center radius-2 text-white font-bold text-xs tracking-tight">
+          OT
+        </div>
+        <div>
+          <h1 class="text-xs font-semibold uppercase tracking-wider text-ink-primary font-mono leading-none">OncoTrainer UI System</h1>
+          <p class="text-[11px] text-ink-secondary mt-0.5">Módulo de Referencia de Componentes v1.4 • Especialidades Oncológicas</p>
+        </div>
+      </div>
+      <span class="text-[11px] font-mono text-ink-secondary bg-surface-subtle px-2 py-0.5 border border-surface-border radius-2">
+        ES / Móvil
+      </span>
+    </div>
+  </header>
+
+  <main class="max-w-md mx-auto px-4 py-6 space-y-10">
+
+    <!-- Introducción Estética -->
+    <section class="border border-surface-border bg-surface-subtle p-3.5 radius-2">
+      <p class="text-xs text-ink-secondary leading-relaxed">
+        <strong class="text-ink-primary font-semibold">Directriz visual:</strong> Estética clínica, académica y sobria (Medical Journal + Apple Health). Superficies en blanco puro separadas por líneas de 1px (<span class="font-mono text-[11px] text-ink-primary">#D9DEE3</span>), radios estrictos de 2px, sin gradientes ni sombras elevadas.
+      </p>
+    </section>
+
+    <!-- 1. COLOR PALETTE & TYPE SCALE -->
+    <section class="space-y-4">
+      <div class="border-b border-surface-border pb-1.5 flex justify-between items-baseline">
+        <h2 class="text-sm font-semibold tracking-wide uppercase text-ink-primary font-mono">1. Paleta de Color & Tipografía</h2>
+        <span class="text-[11px] font-mono text-ink-secondary">Tokens SCSS / CSS</span>
+      </div>
+
+      <!-- Color Swatches Grid -->
+      <div class="grid grid-cols-2 gap-2 text-xs">
+        <!-- Brand Primary -->
+        <div class="border border-surface-border p-2.5 bg-white radius-2 flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-[#1F4E79] radius-2 shrink-0 border border-black/10"></div>
+          <div>
+            <div class="font-medium text-ink-primary leading-tight">Primary (Petrol)</div>
+            <div class="font-mono text-[10px] text-ink-secondary">#1F4E79</div>
+            <div class="text-[10px] text-ink-muted">Botones, tabs, enlaces</div>
+          </div>
+        </div>
+
+        <!-- Text Primary -->
+        <div class="border border-surface-border p-2.5 bg-white radius-2 flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-[#1A1F24] radius-2 shrink-0 border border-black/10"></div>
+          <div>
+            <div class="font-medium text-ink-primary leading-tight">Text Primary</div>
+            <div class="font-mono text-[10px] text-ink-secondary">#1A1F24</div>
+            <div class="text-[10px] text-ink-muted">Titulares, cuerpos</div>
+          </div>
+        </div>
+
+        <!-- Text Secondary -->
+        <div class="border border-surface-border p-2.5 bg-white radius-2 flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-[#5B6670] radius-2 shrink-0 border border-black/10"></div>
+          <div>
+            <div class="font-medium text-ink-primary leading-tight">Text Secondary</div>
+            <div class="font-mono text-[10px] text-ink-secondary">#5B6670</div>
+            <div class="text-[10px] text-ink-muted">Metadatos, subtítulos</div>
+          </div>
+        </div>
+
+        <!-- Border Subtle -->
+        <div class="border border-surface-border p-2.5 bg-white radius-2 flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-[#D9DEE3] radius-2 shrink-0 border border-black/10"></div>
+          <div>
+            <div class="font-medium text-ink-primary leading-tight">Border Structural</div>
+            <div class="font-mono text-[10px] text-ink-secondary">#D9DEE3</div>
+            <div class="text-[10px] text-ink-muted">Líneas de 1px</div>
+          </div>
+        </div>
+
+        <!-- Surface Subtle -->
+        <div class="border border-surface-border p-2.5 bg-white radius-2 flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-[#F5F7F9] radius-2 shrink-0 border border-surface-border"></div>
+          <div>
+            <div class="font-medium text-ink-primary leading-tight">Surface Subtle</div>
+            <div class="font-mono text-[10px] text-ink-secondary">#F5F7F9</div>
+            <div class="text-[10px] text-ink-muted">Fondos secundarios</div>
+          </div>
+        </div>
+
+        <!-- Tier 1 / Correct -->
+        <div class="border border-surface-border p-2.5 bg-white radius-2 flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-[#2E7D32] radius-2 shrink-0 border border-black/10"></div>
+          <div>
+            <div class="font-medium text-ink-primary leading-tight">Tier 1 / Acierto</div>
+            <div class="font-mono text-[10px] text-ink-secondary">#2E7D32 <span class="text-ink-muted">| #E8F3E9</span></div>
+            <div class="text-[10px] text-ink-muted">Óptimo / Acierto</div>
+          </div>
+        </div>
+
+        <!-- Tier 2 / Warning -->
+        <div class="border border-surface-border p-2.5 bg-white radius-2 flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-[#B26A00] radius-2 shrink-0 border border-black/10"></div>
+          <div>
+            <div class="font-medium text-ink-primary leading-tight">Tier 2 / Alerta</div>
+            <div class="font-mono text-[10px] text-ink-secondary">#B26A00 <span class="text-ink-muted">| #FEF3E2</span></div>
+            <div class="text-[10px] text-ink-muted">Intermedio / Revisión</div>
+          </div>
+        </div>
+
+        <!-- Tier 3 / Error -->
+        <div class="border border-surface-border p-2.5 bg-white radius-2 flex items-center gap-2.5">
+          <div class="w-8 h-8 bg-[#B3261E] radius-2 shrink-0 border border-black/10"></div>
+          <div>
+            <div class="font-medium text-ink-primary leading-tight">Tier 3 / Error</div>
+            <div class="font-mono text-[10px] text-ink-secondary">#B3261E <span class="text-ink-muted">| #FBE9E7</span></div>
+            <div class="text-[10px] text-ink-muted">Restringido / Fallo</div>
+          </div>
+        </div>
+
+        <!-- Amber Accent Gamification -->
+        <div class="border border-surface-border p-2.5 bg-white radius-2 flex items-center gap-2.5 col-span-2">
+          <div class="w-8 h-8 bg-[#C98A00] radius-2 shrink-0 border border-black/10"></div>
+          <div>
+            <div class="font-medium text-ink-primary leading-tight">Gamification Accent (XP & Rachas)</div>
+            <div class="font-mono text-[10px] text-ink-secondary">#C98A00 <span class="text-ink-muted">| Fondo: #FFF8E1</span></div>
+            <div class="text-[10px] text-ink-muted">Único acento cálido para progresión académica y constancia clínica</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Type Scale Demonstration -->
+      <div class="border border-surface-border bg-white p-3 radius-2 space-y-3">
+        <div class="text-[11px] font-mono text-ink-muted uppercase border-b border-surface-border pb-1">Escala Tipográfica (Inter / IBM Plex Sans)</div>
+        
+        <div>
+          <div class="text-[11px] font-mono text-ink-muted">Heading 1 • 28px Semibold</div>
+          <p class="text-[28px] leading-tight font-semibold text-ink-primary tracking-tight">Carcinoma Mamario</p>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-mono text-ink-muted">Heading 2 • 22px Semibold</div>
+          <p class="text-[22px] leading-tight font-semibold text-ink-primary">Algoritmo Adyuvante HER2+</p>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-mono text-ink-muted">Heading 3 • 19px Semibold</div>
+          <p class="text-[19px] leading-snug font-semibold text-ink-primary">Farmacodinámica del Trastuzumab</p>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-mono text-ink-muted">Body Regular • 17px / Line-height 1.5</div>
+          <p class="text-[17px] leading-[1.5] text-ink-primary">
+            La biopsia de ganglio centinela confirmó macrometástasis en 2/3 nódulos linfáticos axilares. Se discute intensificación con T-DM1 tras no alcanzar respuesta patológica completa.
+          </p>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-mono text-ink-muted">Captions & Data • 13px / Tabular Numbers (tnum)</div>
+          <p class="text-[13px] text-ink-secondary tnum flex items-center gap-3">
+            <span>HR: <strong>0.50</strong> (IC 95%: 0.39–0.64)</span>
+            <span>p &lt; 0.001</span>
+            <span>Dosis: <strong>3.6 mg/kg</strong> q3w</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. BUTTONS -->
+    <section class="space-y-3">
+      <div class="border-b border-surface-border pb-1.5 flex justify-between items-baseline">
+        <h2 class="text-sm font-semibold tracking-wide uppercase text-ink-primary font-mono">2. Botones & Acciones</h2>
+        <span class="text-[11px] font-mono text-ink-secondary">Radius 2px</span>
+      </div>
+
+      <div class="space-y-2">
+        <!-- Primary Button -->
+        <button class="w-full bg-brand hover:bg-brand-dark text-white text-[15px] font-semibold py-2.5 px-4 radius-2 border border-brand transition-colors text-center">
+          Confirmar Respuesta Clínica
+        </button>
+
+        <!-- Secondary Outlined -->
+        <button class="w-full bg-white hover:bg-surface-subtle text-brand text-[15px] font-semibold py-2.5 px-4 radius-2 border border-brand transition-colors text-center">
+          Ver Ficha Técnica AEMPS
+        </button>
+
+        <!-- Text Button -->
+        <div class="flex items-center justify-between pt-1">
+          <button class="text-brand hover:text-brand-dark text-[14px] font-medium py-1.5 px-2 radius-2 transition-colors">
+            Posponer caso para revisión →
+          </button>
+          
+          <!-- Disabled Button -->
+          <button disabled class="bg-surface-subtle text-ink-muted text-[14px] font-medium py-2 px-3 radius-2 border border-surface-border cursor-not-allowed">
+            Siguiente módulo (Bloqueado)
+          </button>
+        </div>
+
+        <!-- Icon Buttons -->
+        <div class="pt-2 flex items-center gap-3">
+          <span class="text-xs text-ink-secondary">Botones con icono:</span>
+          
+          <button class="p-2 border border-surface-border bg-white hover:bg-surface-subtle radius-2 text-ink-primary flex items-center gap-1.5 text-xs font-medium" title="Marcar caso clínico">
+            <svg class="w-4 h-4 text-ink-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.8" d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z"/></svg>
+            <span>Guardar</span>
+          </button>
+
+          <button class="p-2 border border-surface-border bg-white hover:bg-surface-subtle radius-2 text-ink-primary flex items-center gap-1.5 text-xs font-medium" title="Compartir caso con residente">
+            <svg class="w-4 h-4 text-ink-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.8" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z"/></svg>
+            <span>Discutir</span>
+          </button>
+
+          <button class="p-2 border border-surface-border bg-white hover:bg-surface-subtle radius-2 text-ink-primary flex items-center justify-center" aria-label="Información metodológica">
+            <svg class="w-4 h-4 text-ink-secondary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="1.8"/><path stroke-width="1.8" d="M12 8v.01M12 11v5"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. TIER BADGES & STATUS CHIPS -->
+    <section class="space-y-3">
+      <div class="border-b border-surface-border pb-1.5 flex justify-between items-baseline">
+        <h2 class="text-sm font-semibold tracking-wide uppercase text-ink-primary font-mono">3. Badges de Recurso & Estados</h2>
+        <span class="text-[11px] font-mono text-ink-secondary">Evidencia & Guías</span>
+      </div>
+
+      <!-- Tier Badges -->
+      <div class="space-y-2">
+        <div class="text-[11px] font-mono text-ink-muted uppercase">Nivel de Recursos Oncológicos (Tiers ESMO / ASCO)</div>
+        <div class="flex flex-wrap gap-2">
+          <!-- Tier 1 -->
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#E8F3E9] text-[#2E7D32] border border-[#2E7D32]/30 radius-2 text-xs font-semibold">
+            <span class="w-1.5 h-1.5 bg-[#2E7D32] radius-2"></span>
+            Tier 1: Óptimo
+          </span>
+
+          <!-- Tier 2 -->
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FEF3E2] text-[#B26A00] border border-[#B26A00]/30 radius-2 text-xs font-semibold">
+            <span class="w-1.5 h-1.5 bg-[#B26A00] radius-2"></span>
+            Tier 2: Intermedio
+          </span>
+
+          <!-- Tier 3 -->
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#FBE9E7] text-[#B3261E] border border-[#B3261E]/30 radius-2 text-xs font-semibold">
+            <span class="w-1.5 h-1.5 bg-[#B3261E] radius-2"></span>
+            Tier 3: Restringido
+          </span>
+        </div>
+      </div>
+
+      <!-- Status Chips -->
+      <div class="space-y-2 pt-2">
+        <div class="text-[11px] font-mono text-ink-muted uppercase">Estado de Validación en Comité Clínico</div>
+        <div class="flex flex-wrap gap-2">
+          <!-- Aprobado -->
+          <span class="inline-flex items-center px-2 py-0.5 bg-surface-subtle text-ink-primary border border-surface-border radius-2 text-xs font-medium">
+            <svg class="w-3.5 h-3.5 mr-1 text-tier-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            Aprobado
+          </span>
+
+          <!-- En revisión -->
+          <span class="inline-flex items-center px-2 py-0.5 bg-surface-subtle text-ink-primary border border-surface-border radius-2 text-xs font-medium">
+            <svg class="w-3.5 h-3.5 mr-1 text-tier-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" stroke-width="2"/><path stroke-width="2" d="M12 7v5l3 3"/></svg>
+            En revisión
+          </span>
+
+          <!-- En disputa -->
+          <span class="inline-flex items-center px-2 py-0.5 bg-surface-subtle text-ink-primary border border-surface-border radius-2 text-xs font-medium">
+            <svg class="w-3.5 h-3.5 mr-1 text-tier-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            En disputa
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. DRUG CHIPS (TAPPABLE) -->
+    <section class="space-y-3">
+      <div class="border-b border-surface-border pb-1.5 flex justify-between items-baseline">
+        <h2 class="text-sm font-semibold tracking-wide uppercase text-ink-primary font-mono">4. Chips de Fármacos Oncológicos</h2>
+        <span class="text-[11px] font-mono text-ink-secondary">Interactivo</span>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <!-- Chip 1: Trastuzumab -->
+        <button class="inline-flex items-center gap-2 px-3 py-1.5 bg-white hover:bg-surface-subtle border border-surface-border radius-2 transition-colors text-left group">
+          <span class="text-[13px] font-semibold text-ink-primary group-hover:text-brand">Trastuzumab</span>
+          <span class="text-[10px] uppercase font-mono font-medium px-1.5 py-0.5 bg-brand-light text-brand radius-2">Anti-HER2</span>
+        </button>
+
+        <!-- Chip 2: Pembrolizumab -->
+        <button class="inline-flex items-center gap-2 px-3 py-1.5 bg-white hover:bg-surface-subtle border border-surface-border radius-2 transition-colors text-left group">
+          <span class="text-[13px] font-semibold text-ink-primary group-hover:text-brand">Pembrolizumab</span>
+          <span class="text-[10px] uppercase font-mono font-medium px-1.5 py-0.5 bg-surface-subtle border border-surface-border text-ink-secondary radius-2">Anti-PD-1</span>
+        </button>
+
+        <!-- Chip 3: Osimertinib -->
+        <button class="inline-flex items-center gap-2 px-3 py-1.5 bg-white hover:bg-surface-subtle border border-surface-border radius-2 transition-colors text-left group">
+          <span class="text-[13px] font-semibold text-ink-primary group-hover:text-brand">Osimertinib</span>
+          <span class="text-[10px] uppercase font-mono font-medium px-1.5 py-0.5 bg-surface-subtle border border-surface-border text-ink-secondary radius-2">iTKI EGFR</span>
+        </button>
+
+        <!-- Chip 4: Trastuzumab Emtansina (T-DM1) -->
+        <button class="inline-flex items-center gap-2 px-3 py-1.5 bg-white hover:bg-surface-subtle border border-surface-border radius-2 transition-colors text-left group">
+          <span class="text-[13px] font-semibold text-ink-primary group-hover:text-brand">T-DM1</span>
+          <span class="text-[10px] uppercase font-mono font-medium px-1.5 py-0.5 bg-purple-50 text-brand radius-2 border border-brand/20">ADC</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 5. CLINICAL TRIAL CARD -->
+    <section class="space-y-3">
+      <div class="border-b border-surface-border pb-1.5 flex justify-between items-baseline">
+        <h2 class="text-sm font-semibold tracking-wide uppercase text-ink-primary font-mono">5. Ficha de Ensayo Clínico</h2>
+        <span class="text-[11px] font-mono text-ink-secondary">Evidencia Nivel 1A</span>
+      </div>
+
+      <div class="border border-surface-border bg-white p-4 radius-2 space-y-3">
+        <!-- Trial Header -->
+        <div class="flex items-start justify-between border-b border-surface-border pb-2.5">
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="text-base font-bold font-mono tracking-tight text-brand">KATHERINE</span>
+              <span class="text-xs font-mono text-ink-secondary bg-surface-subtle px-1.5 py-0.5 border border-surface-border radius-2">2019</span>
+            </div>
+            <p class="text-xs text-ink-secondary mt-0.5">Trastuzumab Emtansine for Residual Invasive HER2-Positive Breast Cancer</p>
+          </div>
+          <span class="text-[11px] font-mono font-medium px-2 py-0.5 bg-surface-subtle border border-surface-border text-ink-primary radius-2 whitespace-nowrap">
+            Fase III • n = 1.486
+          </span>
+        </div>
+
+        <!-- Arms -->
+        <div class="grid grid-cols-2 gap-2 text-xs pt-1">
+          <div class="p-2 border border-surface-border bg-surface-subtle radius-2">
+            <span class="text-[10px] font-mono text-ink-muted uppercase block">Brazo Experimental</span>
+            <span class="font-medium text-ink-primary">T-DM1 3.6 mg/kg IV q3w (14 ciclos)</span>
+          </div>
+          <div class="p-2 border border-surface-border bg-surface-subtle radius-2">
+            <span class="text-[10px] font-mono text-ink-muted uppercase block">Brazo Control</span>
+            <span class="font-medium text-ink-primary">Trastuzumab 6 mg/kg IV q3w (14 ciclos)</span>
+          </div>
+        </div>
+
+        <!-- Primary Endpoint & Statistics -->
+        <div class="border border-surface-border p-2.5 bg-white radius-2 space-y-1">
+          <div class="flex items-center justify-between text-xs">
+            <span class="text-ink-secondary font-medium">Objetivo primario:</span>
+            <span class="font-semibold text-ink-primary">Supervivencia Libre de Enfermedad Invasiva (iDFS)</span>
+          </div>
+          <div class="flex items-baseline justify-between pt-1 border-t border-surface-border/60">
+            <span class="text-xs text-ink-secondary">Hazard Ratio (HR):</span>
+            <span class="text-sm font-bold font-mono text-tier-1 tnum">0.50 <span class="text-xs font-normal text-ink-secondary">(IC 95%: 0.39–0.64)</span></span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <span class="text-xs text-ink-secondary">Significación estadística:</span>
+            <span class="text-xs font-mono text-ink-primary tnum font-semibold">p &lt; 0.001</span>
+          </div>
+          <div class="flex items-baseline justify-between">
+            <span class="text-xs text-ink-secondary">Beneficio absoluto a 3 años:</span>
+            <span class="text-xs font-mono text-ink-primary tnum font-semibold">88.3% vs 77.0% (Δ 11.3%)</span>
+          </div>
+        </div>
+
+        <!-- Footer / DOI Link -->
+        <div class="flex items-center justify-between pt-1 text-[11px]">
+          <span class="text-ink-muted">N Engl J Med 2019; 380:617-628</span>
+          <a href="#" class="text-brand hover:underline font-mono inline-flex items-center gap-1">
+            <span>doi:10.1056/NEJMoa1814017</span>
+            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. MULTIPLE CHOICE ANSWER OPTION (4 STATES) -->
+    <section class="space-y-3">
+      <div class="border-b border-surface-border pb-1.5 flex justify-between items-baseline">
+        <h2 class="text-sm font-semibold tracking-wide uppercase text-ink-primary font-mono">6. Opciones de Pregunta Clínica (4 Estados)</h2>
+        <span class="text-[11px] font-mono text-ink-secondary">A–E Format</span>
+      </div>
+
+      <div class="space-y-2">
+        <!-- State 1: Default -->
+        <div class="p-3 border border-surface-border bg-white radius-2 flex items-start gap-3 hover:border-brand/40 cursor-pointer transition-colors">
+          <span class="w-6 h-6 border border-surface-border text-ink-secondary font-mono font-semibold text-xs flex items-center justify-center radius-2 shrink-0 bg-surface-subtle">
+            A
+          </span>
+          <div class="flex-1 text-[15px] text-ink-primary leading-snug">
+            Continuar con Trastuzumab + Pertuzumab adyuvante completando 1 año de terapia dirigida.
+          </div>
+          <span class="text-[10px] font-mono text-ink-muted uppercase border border-surface-border px-1 py-0.5 radius-2">Default</span>
+        </div>
+
+        <!-- State 2: Selected -->
+        <div class="p-3 border-2 border-brand bg-white radius-2 flex items-start gap-3 cursor-pointer">
+          <span class="w-6 h-6 border border-brand bg-brand text-white font-mono font-semibold text-xs flex items-center justify-center radius-2 shrink-0">
+            B
+          </span>
+          <div class="flex-1 text-[15px] font-medium text-ink-primary leading-snug">
+            Suspender terapia anti-HER2 e iniciar monoterapia con tamoxifeno o inhibidor de aromatasa.
+          </div>
+          <span class="text-[10px] font-mono text-brand font-semibold uppercase border border-brand px-1 py-0.5 radius-2">Seleccionada</span>
+        </div>
+
+        <!-- State 3: Correct -->
+        <div class="p-3 border-2 border-[#2E7D32] bg-[#E8F3E9] radius-2 flex items-start gap-3">
+          <span class="w-6 h-6 border border-[#2E7D32] bg-[#2E7D32] text-white font-mono font-semibold text-xs flex items-center justify-center radius-2 shrink-0">
+            C
+          </span>
+          <div class="flex-1 text-[15px] font-semibold text-[#1A1F24] leading-snug">
+            Cambiar a Trastuzumab Emtansina (T-DM1) 3.6 mg/kg cada 3 semanas durante 14 ciclos.
+          </div>
+          <span class="text-[10px] font-mono text-[#2E7D32] font-semibold uppercase border border-[#2E7D32] px-1 py-0.5 radius-2">Correcta</span>
+        </div>
+
+        <!-- State 4: Incorrect -->
+        <div class="p-3 border-2 border-[#B3261E] bg-[#FBE9E7] radius-2 flex items-start gap-3">
+          <span class="w-6 h-6 border border-[#B3261E] bg-[#B3261E] text-white font-mono font-semibold text-xs flex items-center justify-center radius-2 shrink-0">
+            D
+          </span>
+          <div class="flex-1 text-[15px] text-ink-primary leading-snug line-through opacity-85">
+            Iniciar quimioterapia de rescate con Doxorrubicina liposomal más Ciclofosfamida.
+          </div>
+          <span class="text-[10px] font-mono text-[#B3261E] font-semibold uppercase border border-[#B3261E] px-1 py-0.5 radius-2">Incorrecta</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FEEDBACK PANEL AFTER ANSWERING -->
+    <section class="space-y-3">
+      <div class="border-b border-surface-border pb-1.5 flex justify-between items-baseline">
+        <h2 class="text-sm font-semibold tracking-wide uppercase text-ink-primary font-mono">7. Panel de Retroalimentación Post-Respuesta</h2>
+        <span class="text-[11px] font-mono text-ink-secondary">Razonamiento & Guías</span>
+      </div>
+
+      <div class="border border-surface-border bg-white radius-2 overflow-hidden">
+        <!-- Verdict Banner -->
+        <div class="p-3 bg-[#E8F3E9] border-b border-[#2E7D32]/30 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <svg class="w-5 h-5 text-[#2E7D32]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2.2" d="M5 13l4 4L19 7"/></svg>
+            <span class="font-bold text-sm text-[#2E7D32]">Respuesta Correcta (+15 XP)</span>
+          </div>
+          <span class="text-[11px] font-mono font-semibold px-2 py-0.5 bg-white text-[#2E7D32] border border-[#2E7D32]/40 radius-2">
+            ESMO Guía 2023: Nivel I, A
+          </span>
+        </div>
+
+        <div class="p-4 space-y-3 text-xs leading-relaxed">
+          <!-- Rationale -->
+          <div>
+            <div class="font-mono text-[11px] uppercase text-ink-muted mb-1 font-semibold">Justificación Clínica</div>
+            <p class="text-[13px] text-ink-primary leading-normal">
+              En pacientes con cáncer de mama HER2+ temprano que presentan <strong>enfermedad residual invasiva en mama o ganglios</strong> tras terapia neoadyuvante con taxanos y trastuzumab, el cambio a T-DM1 reduce en un <strong>50% el riesgo de recurrencia o muerte</strong> (HR 0.50; IC 95% 0.39-0.64; p&lt;0.001) según los resultados del ensayo KATHERINE.
+            </p>
+          </div>
+
+          <!-- Why not the others -->
+          <div class="border-t border-surface-border pt-2.5 space-y-1.5">
+            <div class="font-mono text-[11px] uppercase text-ink-muted font-semibold">Por qué no las otras opciones:</div>
+            
+            <p class="text-ink-secondary">
+              <strong class="text-ink-primary font-mono">Opción A:</strong> Mantener Trastuzumab estándar en presencia de enfermedad residual es subóptimo frente al beneficio demostrado del conjugado anticuerpo-fármaco T-DM1.
+            </p>
+            <p class="text-ink-secondary">
+              <strong class="text-ink-primary font-mono">Opción B:</strong> La terapia endocrina es obligatoria si los receptores hormonales son positivos, pero debe coadministrarse tras o junto a la terapia anti-HER2, nunca en monoterapia de exclusión.
+            </p>
+            <p class="text-ink-secondary">
+              <strong class="text-ink-primary font-mono">Opción D:</strong> No existe evidencia de beneficio clínico para la reintroducción de antraciclinas en el contexto adyuvante tras neoadyuvancia completa.
+            </p>
+          </div>
+
+          <!-- Evidence links -->
+          <div class="border-t border-surface-border pt-2.5 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <span class="text-ink-muted">Evidencia:</span>
+              <a href="#" class="text-brand hover:underline font-mono text-[11px]">NEJM 2019 (KATHERINE)</a>
+              <span class="text-surface-border">|</span>
+              <a href="#" class="text-brand hover:underline font-mono text-[11px]">NCCN Breast v.2.2024</a>
+            </div>
+            <button class="text-ink-secondary hover:text-brand flex items-center gap-1 font-medium">
+              <span>Reportar errata</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. FLASHCARD (FRONT AND BACK) -->
+    <section class="space-y-3">
+      <div class="border-b border-surface-border pb-1.5 flex justify-between items-baseline">
+        <h2 class="text-sm font-semibold tracking-wide uppercase text-ink-primary font-mono">8. Flashcard (Anverso / Reverso)</h2>
+        <span class="text-[11px] font-mono text-ink-secondary">Repetición Espaciada</span>
+      </div>
+
+      <!-- Flashcard Front -->
+      <div class="border border-surface-border bg-white p-4 radius-2 space-y-3">
+        <div class="flex items-center justify-between text-[11px] border-b border-surface-border pb-2">
+          <span class="font-mono text-brand font-semibold">ANVERSO • Toxicidad & Farmacovigilancia</span>
+          <span class="text-ink-muted font-mono">Card #342</span>
+        </div>
+
+        <div class="py-2">
+          <span class="text-[11px] font-mono uppercase text-ink-secondary block mb-1">Pregunta de recuerdo activo:</span>
+          <p class="text-[16px] font-semibold text-ink-primary leading-snug">
+            ¿Cuál es el biomarcador obligado antes de iniciar tratamiento con 5-Fluorouracilo (5-FU) o Capecitabina para prevenir toxicidad letal temprana?
+          </p>
+        </div>
+
+        <div class="pt-1 flex items-center justify-center">
+          <span class="text-xs text-ink-secondary font-mono border border-surface-border px-3 py-1 radius-2 bg-surface-subtle">
+            Tocar para voltear tarjeta ↺
+          </span>
+        </div>
+      </div>
+
+      <!-- Flashcard Back with 4 Spaced Repetition Buttons -->
+      <div class="border-2 border-brand/30 bg-surface-subtle p-4 radius-2 space-y-3">
+        <div class="flex items-center justify-between text-[11px] border-b border-surface-border pb-2">
+          <span class="font-mono text-brand font-semibold">REVERSO • Respuesta Clínica</span>
+          <span class="text-[10px] bg-brand text-white px-1.5 py-0.5 radius-2 font-mono">Solución</span>
+        </div>
+
+        <div class="py-1 space-y-1.5 bg-white p-3 border border-surface-border radius-2">
+          <p class="text-[15px] font-bold text-ink-primary">
+            Déficit de Dihidropirimidina Deshidrogenasa (DPD / gen DPYD).
+          </p>
+          <p class="text-xs text-ink-secondary leading-normal">
+            Se deben testar las 4 variantes alélicas principales (*2A, *13, c.2846A&gt;T y c.1236G&gt;A/HapB3). En metabolizadores intermedios se recomienda reducción del 25-50% de dosis; en deficientes completos, contraindicación absoluta.
+          </p>
+        </div>
+
+        <!-- 4 Rating Buttons -->
+        <div class="space-y-1.5 pt-1">
+          <div class="text-[10px] font-mono text-ink-muted uppercase">Evaluar dificultad de recuerdo:</div>
+          <div class="grid grid-cols-4 gap-1.5">
+            <!-- Otra vez -->
+            <button class="bg-white hover:bg-[#FBE9E7] text-[#B3261E] border border-[#B3261E]/40 py-2 px-1 text-center radius-2 flex flex-col items-center">
+              <span class="text-xs font-bold leading-none">Otra vez</span>
+              <span class="text-[10px] font-mono text-ink-muted mt-1">&lt; 10 min</span>
+            </button>
+
+            <!-- Difícil -->
+            <button class="bg-white hover:bg-[#FEF3E2] text-[#B26A00] border border-[#B26A00]/40 py-2 px-1 text-center radius-2 flex flex-col items-center">
+              <span class="text-xs font-bold leading-none">Difícil</span>
+              <span class="text-[10px] font-mono text-ink-muted mt-1">2 días</span>
+            </button>
+
+            <!-- Bien -->
+            <button class="bg-white hover:bg-surface-subtle text-brand border border-brand/40 py-2 px-1 text-center radius-2 flex flex-col items-center">
+              <span class="text-xs font-bold leading-none">Bien</span>
+              <span class="text-[10px] font-mono text-ink-muted mt-1">5 días</span>
+            </button>
+
+            <!-- Fácil -->
+            <button class="bg-white hover:bg-[#E8F3E9] text-[#2E7D32] border border-[#2E7D32]/40 py-2 px-1 text-center radius-2 flex flex-col items-center">
+              <span class="text-xs font-bold leading-none">Fácil</span>
+              <span class="text-[10px] font-mono text-ink-muted mt-1">12 días</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. ALGORITHM NODE & DECISION NODE -->
+    <section class="space-y-3">
+      <div class="border-b border-surface-border pb-1.5 flex justify-between items-baseline">
+        <h2 class="text-sm font-semibold tracking-wide uppercase text-ink-primary font-mono">9. Nodos de Algoritmo Clínico</h2>
+        <span class="text-[11px] font-mono text-ink-secondary">Árbol de Decisión</span>
+      </div>
+
+      <div class="border border-surface-border bg-white p-5 radius-2 flex flex-col items-center space-y-4">
+        
+        <!-- Step 1: Rectangle Decision Condition -->
+        <div class="w-full border border-surface-border p-3 bg-white radius-2 text-center">
+          <span class="text-[10px] font-mono uppercase text-ink-muted block">Punto de Partida / Diagnóstico</span>
+          <span class="text-sm font-semibold text-ink-primary">Cáncer Pulmón Células No Pequeñas (CPCNP) Estadio IV</span>
+        </div>
+
+        <!-- Connector Arrow -->
+        <div class="flex flex-col items-center text-ink-secondary">
+          <div class="w-px h-5 bg-surface-border"></div>
+          <svg class="w-3.5 h-3.5 -mt-1 text-ink-secondary" fill="currentColor" viewBox="0 0 20 20"><path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"/></svg>
+        </div>
+
+        <!-- Step 2: Diamond Decision Node (Rendered as clinical diamond box) -->
+        <div class="relative py-4 flex items-center justify-center">
+          <div class="diamond-box flex items-center justify-center shadow-none">
+            <div class="diamond-content text-center p-2">
+              <span class="text-[9px] font-mono uppercase text-ink-muted block">Determinación</span>
+              <span class="text-xs font-semibold text-ink-primary leading-tight block">¿PD-L1 TPS ≥ 50%?</span>
+              <span class="text-[9px] font-mono text-ink-secondary block mt-0.5">EGFR/ALK nativo</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Branching Decision Arrows -->
+        <div class="w-full flex justify-between items-start pt-1 px-4 text-xs font-mono">
+          <div class="text-center w-36 flex flex-col items-center">
+            <span class="text-[#2E7D32] font-semibold bg-[#E8F3E9] px-2 py-0.5 radius-2 border border-[#2E7D32]/30 text-[11px]">SÍ (≥ 50%)</span>
+            <div class="w-px h-4 bg-surface-border my-1"></div>
+            <!-- Node Highlighted as NUEVO -->
+            <div class="border-2 border-brand bg-white p-2.5 radius-2 text-left relative w-full">
+              <span class="absolute -top-2.5 right-2 bg-brand text-white text-[9px] font-mono font-bold px-1.5 py-0.2 radius-2 uppercase">
+                NUEVO 2024
+              </span>
+              <div class="text-[11px] font-bold text-brand">Pembrolizumab</div>
+              <div class="text-[10px] text-ink-secondary">Monoterapia 200 mg q3w</div>
+              <div class="text-[9px] font-mono text-ink-muted mt-1">EMPOWER-Lung 1</div>
+            </div>
+          </div>
+
+          <div class="text-center w-36 flex flex-col items-center">
+            <span class="text-ink-secondary font-semibold bg-surface-subtle px-2 py-0.5 radius-2 border border-surface-border text-[11px]">NO (&lt; 50%)</span>
+            <div class="w-px h-4 bg-surface-border my-1"></div>
+            <div class="border border-surface-border bg-white p-2.5 radius-2 text-left w-full">
+              <div class="text-[11px] font-semibold text-ink-primary">Quimio-Inmunoterapia</div>
+              <div class="text-[10px] text-ink-secondary">Platino + Pemetrexed + Pembrolizumab</div>
+              <div class="text-[9px] font-mono text-ink-muted mt-1">KEYNOTE-189</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 10. PROGRESS BAR, CHAPTER STEPPER, GAMIFICATION TOKENS -->
+    <section class="space-y-3">
+      <div class="border-b border-surface-border pb-1.5 flex justify-between items-baseline">
+        <h2 class="text-sm font-semibold tracking-wide uppercase text-ink-primary font-mono">10. Progresión, Stepper & Gamificación</h2>
+        <span class="text-[11px] font-mono text-ink-secondary">Acento Ámbar #C98A00</span>
+      </div>
+
+      <div class="border border-surface-border bg-white p-4 radius-2 space-y-4">
+        
+        <!-- Chapter Stepper -->
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-ink-primary">Capítulo 3 de 6: Terapias Dirigidas</span>
+            <span class="font-mono text-ink-secondary tnum">50% completado</span>
+          </div>
+          <!-- Continuous 1px border progress bar -->
+          <div class="w-full h-2 bg-surface-subtle border border-surface-border radius-2 overflow-hidden">
+            <div class="h-full bg-brand radius-2" style="width: 50%;"></div>
+          </div>
+          <div class="flex justify-between text-[10px] font-mono text-ink-muted">
+            <span>1. Diagnóstico</span>
+            <span class="font-bold text-brand">3. Adyuvancia</span>
+            <span>6. Resistencia</span>
+          </div>
+        </div>
+
+        <!-- Stepper Dots -->
+        <div class="pt-2 border-t border-surface-border">
+          <div class="text-[11px] font-mono text-ink-muted mb-2 uppercase">Progreso modular por casos:</div>
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-1.5">
+              <div class="w-4 h-4 bg-brand text-white text-[9px] font-mono flex items-center justify-center radius-2">1</div>
+              <div class="w-5 h-0.5 bg-brand"></div>
+              <div class="w-4 h-4 bg-brand text-white text-[9px] font-mono flex items-center justify-center radius-2">2</div>
+              <div class="w-5 h-0.5 bg-brand"></div>
+              <div class="w-4 h-4 bg-brand text-white text-[9px] font-mono flex items-center justify-center radius-2">3</div>
+              <div class="w-5 h-0.5 bg-surface-border"></div>
+              <div class="w-4 h-4 bg-surface-subtle border border-surface-border text-ink-muted text-[9px] font-mono flex items-center justify-center radius-2">4</div>
+              <div class="w-5 h-0.5 bg-surface-border"></div>
+              <div class="w-4 h-4 bg-surface-subtle border border-surface-border text-ink-muted text-[9px] font-mono flex items-center justify-center radius-2">5</div>
+            </div>
+            <span class="text-xs font-mono text-ink-secondary">Caso activo: #3</span>
+          </div>
+        </div>
+
+        <!-- Gamification Pills (Streak, XP, Level) -->
+        <div class="pt-2 border-t border-surface-border flex flex-wrap items-center gap-2">
+          
+          <!-- Streak Counter -->
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-accent-amber-tint border border-accent-amber/40 radius-2 text-xs font-semibold text-accent-amber">
+            <svg class="w-3.5 h-3.5 text-accent-amber" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+            <span class="font-mono tnum">14 días de racha</span>
+          </div>
+
+          <!-- XP Pill -->
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-white border border-accent-amber/40 radius-2 text-xs font-semibold text-accent-amber">
+            <span class="font-mono text-[10px] bg-accent-amber text-white px-1 radius-2">XP</span>
+            <span class="font-mono tnum">1.450 pts</span>
+          </div>
+
+          <!-- Level Badge: Colaborador Clínico -->
+          <div class="inline-flex items-center gap-1 px-2.5 py-1 bg-surface-subtle border border-surface-border radius-2 text-xs font-semibold text-ink-primary">
+            <span class="text-brand font-mono text-[11px]">R3</span>
+            <span class="text-surface-border">|</span>
+            <span>Colaborador Clínico</span>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 11. BOTTOM TAB BAR WITH 5 TABS -->
+    <section class="space-y-3">
+      <div class="border-b border-surface-border pb-1.5 flex justify-between items-baseline">
+        <h2 class="text-sm font-semibold tracking-wide uppercase text-ink-primary font-mono">11. Barra de Navegación Inferior (5 Tabs)</h2>
+        <span class="text-[11px] font-mono text-ink-secondary">Iconos de Línea</span>
+      </div>
+
+      <div class="border border-surface-border bg-white radius-2 overflow-hidden">
+        <div class="p-2 bg-surface-subtle border-b border-surface-border text-[11px] font-mono text-ink-secondary">
+          Vista previa del Tab Bar fijado:
+        </div>
+        
+        <nav class="grid grid-cols-5 bg-white py-2 px-1 border-t border-surface-border">
+          
+          <!-- Tab 1: Inicio -->
+          <button class="flex flex-col items-center gap-1 text-ink-secondary hover:text-ink-primary py-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.8" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <span class="text-[11px] font-medium leading-none">Inicio</span>
+          </button>
+
+          <!-- Tab 2: Aprender (Active) -->
+          <button class="flex flex-col items-center gap-1 text-brand font-semibold py-1 relative">
+            <div class="absolute -top-2 w-8 h-0.5 bg-brand radius-2"></div>
+            <svg class="w-5 h-5 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+            <span class="text-[11px] font-semibold text-brand leading-none">Aprender</span>
+          </button>
+
+          <!-- Tab 3: Practicar -->
+          <button class="flex flex-col items-center gap-1 text-ink-secondary hover:text-ink-primary py-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.8" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
+            <span class="text-[11px] font-medium leading-none">Practicar</span>
+          </button>
+
+          <!-- Tab 4: Farmacología -->
+          <button class="flex flex-col items-center gap-1 text-ink-secondary hover:text-ink-primary py-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.8" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+            <span class="text-[11px] font-medium leading-none">Fármacos</span>
+          </button>
+
+          <!-- Tab 5: Perfil -->
+          <button class="flex flex-col items-center gap-1 text-ink-secondary hover:text-ink-primary py-1">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.8" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/></svg>
+            <span class="text-[11px] font-medium leading-none">Perfil</span>
+          </button>
+
+        </nav>
+      </div>
+    </section>
+
+    <!-- 12. INPUTS, FILTER CHIPS, TOGGLES, DROPDOWNS -->
+    <section class="space-y-3">
+      <div class="border-b border-surface-border pb-1.5 flex justify-between items-baseline">
+        <h2 class="text-sm font-semibold tracking-wide uppercase text-ink-primary font-mono">12. Entradas de Datos & Controles</h2>
+        <span class="text-[11px] font-mono text-ink-secondary">Búsqueda & Filtros</span>
+      </div>
+
+      <div class="border border-surface-border bg-white p-4 radius-2 space-y-4">
+        
+        <!-- Search Field -->
+        <div class="space-y-1">
+          <label class="text-xs font-semibold text-ink-primary">Búsqueda Rápida de Compuestos</label>
+          <div class="relative">
+            <div class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-ink-secondary">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+            </div>
+            <input type="text" placeholder="Buscar fármaco o familia (ej. Trastuzumab, ADC, CDK4/6)..." class="w-full pl-9 pr-3 py-2 text-xs bg-white border border-surface-border radius-2 text-ink-primary placeholder:text-ink-muted focus:outline-none focus:border-brand">
+          </div>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="space-y-1.5">
+          <span class="text-xs font-semibold text-ink-primary">Filtros por Órgano / Especialidad:</span>
+          <div class="flex flex-wrap gap-1.5">
+            <button class="px-2.5 py-1 text-xs font-semibold bg-brand text-white border border-brand radius-2">
+              Mama
+            </button>
+            <button class="px-2.5 py-1 text-xs font-medium bg-white hover:bg-surface-subtle text-ink-primary border border-surface-border radius-2">
+              Pulmón
+            </button>
+            <button class="px-2.5 py-1 text-xs font-medium bg-white hover:bg-surface-subtle text-ink-primary border border-surface-border radius-2">
+              Digestivo
+            </button>
+            <button class="px-2.5 py-1 text-xs font-medium bg-white hover:bg-surface-subtle text-ink-primary border border-surface-border radius-2">
+              Melanoma
+            </button>
+            <button class="px-2.5 py-1 text-xs font-medium bg-white hover:bg-surface-subtle text-ink-primary border border-surface-border radius-2">
+              Ginecológico
+            </button>
+          </div>
+        </div>
+
+        <!-- Toggle Switch & Dropdown Row -->
+        <div class="grid grid-cols-2 gap-3 pt-2 border-t border-surface-border">
+          
+          <!-- Toggle -->
+          <div class="space-y-1">
+            <label class="text-[11px] font-semibold text-ink-primary block">Modo Examen Cronometrado</label>
+            <div class="flex items-center gap-2 pt-1">
+              <button class="w-9 h-5 bg-brand radius-2 p-0.5 transition-colors relative flex items-center" aria-label="Toggle activado">
+                <div class="w-4 h-4 bg-white radius-2 translate-x-4 transition-transform"></div>
+              </button>
+              <span class="text-xs text-ink-secondary">60s / caso</span>
+            </div>
+          </div>
+
+          <!-- Dropdown -->
+          <div class="space-y-1">
+            <label class="text-[11px] font-semibold text-ink-primary block">Guía de Referencia</label>
+            <div class="relative">
+              <select class="w-full text-xs bg-white border border-surface-border py-1.5 px-2 radius-2 text-ink-primary focus:outline-none focus:border-brand appearance-none pr-6">
+                <option>ESMO Guidelines 2024</option>
+                <option>NCCN Guidelines v1.2024</option>
+                <option>SEOM Consenso Clínico</option>
+              </select>
+              <div class="absolute inset-y-0 right-0 pr-2 flex items-center pointer-events-none text-ink-secondary">
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+    <!-- 13. EMPTY STATE & TOAST MESSAGE -->
+    <section class="space-y-3">
+      <div class="border-b border-surface-border pb-1.5 flex justify-between items-baseline">
+        <h2 class="text-sm font-semibold tracking-wide uppercase text-ink-primary font-mono">13. Estado Vacío & Notificación Toast</h2>
+        <span class="text-[11px] font-mono text-ink-secondary">Feedback del Sistema</span>
+      </div>
+
+      <!-- Empty State -->
+      <div class="border border-surface-border bg-white p-6 radius-2 text-center space-y-2">
+        <div class="w-10 h-10 border border-surface-border bg-surface-subtle mx-auto radius-2 flex items-center justify-center text-ink-secondary">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="1.8" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        </div>
+        <h3 class="text-sm font-semibold text-ink-primary">No hay casos clínicos pendientes</h3>
+        <p class="text-xs text-ink-secondary max-w-xs mx-auto leading-normal">
+          Has completado todos los escenarios de patología mamaria asignados para tu rotación de este trimestre.
+        </p>
+        <div class="pt-2">
+          <button class="bg-white hover:bg-surface-subtle text-brand text-xs font-semibold py-1.5 px-3 border border-brand radius-2">
+            Explorar banco de tumores raros
+          </button>
+        </div>
+      </div>
+
+      <!-- Toast Messages (2 Examples: Success & Clinical Alert) -->
+      <div class="space-y-2 pt-1">
+        
+        <!-- Toast 1: Success / Progress Saved -->
+        <div class="border border-[#2E7D32]/40 bg-[#E8F3E9] p-3 radius-2 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#2E7D32] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+            <span class="text-xs font-medium text-[#1A1F24]">Caso guardado en el cuaderno de rotación clínica</span>
+          </div>
+          <button class="text-[11px] font-mono text-[#2E7D32] font-semibold hover:underline">Deshacer</button>
+        </div>
+
+        <!-- Toast 2: Clinical Alert / Contraindication Warning -->
+        <div class="border border-[#B3261E]/40 bg-[#FBE9E7] p-3 radius-2 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <svg class="w-4 h-4 text-[#B3261E] shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="square" stroke-linejoin="miter" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+            <span class="text-xs font-medium text-[#1A1F24]">Alerta de seguridad: Aclaramiento Cr &lt; 30 ml/min detectado</span>
+          </div>
+          <button class="text-[11px] font-mono text-[#B3261E] font-semibold hover:underline">Ver ajuste</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer de Documentación Técnica -->
+    <footer class="pt-6 border-t border-surface-border text-center text-[11px] text-ink-muted font-mono space-y-1">
+      <div>ONCOTRAINER COMPONENT SPECIFICATION • VERSIÓN CLÍNICA 1.4</div>
+      <div>Compatible con directrices de accesibilidad WCAG 2.1 AA • Tipografía tabular para variables cuantitativas</div>
+    </footer>
+
+  </main>
+
+</body>
+</html>

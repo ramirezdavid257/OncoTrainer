@@ -1,0 +1,353 @@
+-- Pruebas de comportamiento del esquema. Cada bloque falla con un mensaje claro si algo no cumple.
+\set ON_ERROR_STOP 1
+\set QUIET 1
+\pset tuples_only on
+
+-- Usuarios de prueba
+insert into auth.users (id, email, raw_user_meta_data) values
+  ('00000000-0000-0000-0000-0000000000e1', 'editor@test',  '{"full_name":"Editor"}'),
+  ('00000000-0000-0000-0000-0000000000a1', 'r1@test',      '{"full_name":"Residente Uno"}'),
+  ('00000000-0000-0000-0000-0000000000a2', 'r2@test',      '{"full_name":"Residente Dos"}'),
+  ('00000000-0000-0000-0000-0000000000b1', 's1@test',      '{"full_name":"Especialista"}'),
+  ('00000000-0000-0000-0000-0000000000c1', 'v1@test',      '{"full_name":"Validador Mama"}');
+update public.profiles set role = 'editor'     where id = '00000000-0000-0000-0000-0000000000e1';
+update public.profiles set role = 'specialist' where id = '00000000-0000-0000-0000-0000000000b1';
+update public.profiles set role = 'validator'  where id = '00000000-0000-0000-0000-0000000000c1';
+insert into public.validator_blocks select '00000000-0000-0000-0000-0000000000c1', id from public.blocks where slug = 'mama';
+select 'ok  perfiles creados por trigger: ' || count(*) from public.profiles;
+
+-- ---------------------------------------------------------------------------
+-- 1. Fábrica: ensayo no se publica sin DOI verificado; pregunta exige 5 opciones / 1 correcta
+-- ---------------------------------------------------------------------------
+update public.scenarios set status = 'published';
+update public.pathologies set status = 'published';
+
+insert into public.drug_families (id, slug, name, short_label, status) values
+  ('10000000-0000-0000-0000-000000000001', 'adc', 'Anticuerpos conjugados', 'ADC', 'published');
+insert into public.drugs (id, family_id, generic_name, abbreviation, brand_names, status) values
+  ('20000000-0000-0000-0000-000000000001', '10000000-0000-0000-0000-000000000001', 'Trastuzumab emtansina', 'T-DM1', '{Kadcyla}', 'draft_ai');
+insert into public.trials (id, acronym, title, year, doi, status) values
+  ('30000000-0000-0000-0000-000000000001', 'KATHERINE', 'Trastuzumab Emtansine for Residual Invasive HER2-Positive Breast Cancer', 2019, '10.1056/NEJMoa1814017', 'in_review');
+
+do $$ begin
+  begin
+    update public.trials set status = 'published' where acronym = 'KATHERINE';
+    raise exception 'FALLO: se publicó un ensayo sin DOI verificado';
+  exception when others then
+    if sqlerrm like 'FALLO%' then raise; end if;
+  end;
+end $$;
+update public.trials set doi_verified = true, status = 'published' where acronym = 'KATHERINE';
+select 'ok  ensayo publicado solo con DOI verificado';
+
+insert into public.questions (id, kind, scenario_id, tier, competency, title, vignette, stem, rationale, status)
+select '40000000-0000-0000-0000-000000000001', 'clinical_case', s.id, 2, 'treatment_selection',
+       'HER2+ con enfermedad residual', 'Mujer de 48 años, HER2+, enfermedad residual tras TCHP.',
+       '¿Cuál es la estrategia adyuvante recomendada?', 'KATHERINE: T-DM1 reduce 50 % el riesgo de recurrencia invasiva.', 'draft_ai'
+from public.scenarios s where s.slug = 'her2-temprano';
+
+insert into public.question_options (question_id, letter, body, is_correct, explanation) values
+  ('40000000-0000-0000-0000-000000000001', 'A', 'Continuar trastuzumab + pertuzumab', false, 'Subóptimo con enfermedad residual'),
+  ('40000000-0000-0000-0000-000000000001', 'B', 'Suspender anti-HER2', false, 'Omitir anti-HER2 empeora la supervivencia'),
+  ('40000000-0000-0000-0000-000000000001', 'C', 'Cambiar a T-DM1 × 14 ciclos', true, 'KATHERINE'),
+  ('40000000-0000-0000-0000-000000000001', 'D', 'Antraciclinas de rescate', false, 'Sin evidencia');
+
+do $$ begin
+  begin
+    update public.questions set status = 'published' where id = '40000000-0000-0000-0000-000000000001';
+    raise exception 'FALLO: se publicó una pregunta con 4 opciones';
+  exception when others then
+    if sqlerrm like 'FALLO%' then raise; end if;
+  end;
+end $$;
+
+do $$ begin
+  begin
+    insert into public.question_options (question_id, letter, body, is_correct, explanation)
+    values ('40000000-0000-0000-0000-000000000001', 'E', 'Otra correcta', true, 'x');
+    raise exception 'FALLO: se aceptaron dos opciones correctas';
+  exception when unique_violation then null;
+  end;
+end $$;
+
+insert into public.question_options (question_id, letter, body, is_correct, explanation) values
+  ('40000000-0000-0000-0000-000000000001', 'E', 'Neratinib sin T-DM1', false, 'ExteNET no sustituye a T-DM1');
+
+do $$ begin
+  begin
+    update public.questions set status = 'published' where id = '40000000-0000-0000-0000-000000000001';
+    raise exception 'FALLO: se publicó una pregunta sin ensayo';
+  exception when others then
+    if sqlerrm like 'FALLO%' then raise; end if;
+  end;
+end $$;
+
+insert into public.question_trials values ('40000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000001');
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000e1', false);
+update public.questions set status = 'published', review_note = 'Revisada' where id = '40000000-0000-0000-0000-000000000001';
+select set_config('request.jwt.claim.sub', '', false);
+
+do $$
+declare n int; snap jsonb; rb uuid;
+begin
+  select count(*) into n from public.review_events where entity_id = '40000000-0000-0000-0000-000000000001';
+  assert n = 2, 'FALLO: bitácora esperaba 2 eventos (creada, publicada), hay ' || n;
+  select reviewed_by into rb from public.questions where id = '40000000-0000-0000-0000-000000000001';
+  assert rb = '00000000-0000-0000-0000-0000000000e1', 'FALLO: reviewed_by no registró al editor';
+  select snapshot into snap from public.content_versions where entity_id = '40000000-0000-0000-0000-000000000001' and version = 1;
+  assert jsonb_array_length(snap -> 'options') = 5, 'FALLO: la foto publicada no incluye las 5 opciones';
+end $$;
+select 'ok  reglas de publicación, bitácora y foto versionada';
+
+-- ---------------------------------------------------------------------------
+-- 2. Estudiante: no ve la respuesta antes de responder
+-- ---------------------------------------------------------------------------
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a1', false);
+set role authenticated;
+
+do $$
+declare n int;
+begin
+  select count(*) into n from public.questions;
+  assert n = 0, 'FALLO: un residente lee la tabla questions';
+  select count(*) into n from public.question_options;
+  assert n = 0, 'FALLO: un residente lee is_correct';
+  select count(*) into n from public.questions_public;
+  assert n = 1, 'FALLO: questions_public debería mostrar 1';
+  select count(*) into n from public.question_options_public;
+  assert n = 5, 'FALLO: question_options_public debería mostrar 5';
+  select count(*) into n from public.drugs;
+  assert n = 0, 'FALLO: un residente ve un fármaco en borrador';
+  select count(*) into n from public.trials;
+  assert n = 1, 'FALLO: un residente no ve el ensayo publicado';
+  begin
+    perform public.get_question_feedback('40000000-0000-0000-0000-000000000001');
+    raise exception 'FALLO: feedback visible antes de responder';
+  exception when others then
+    if sqlerrm like 'FALLO%' then raise; end if;
+  end;
+end $$;
+select 'ok  el residente no ve la respuesta ni borradores';
+
+do $$
+declare r record; fb jsonb;
+begin
+  select * into r from public.answer_question('40000000-0000-0000-0000-000000000001', 'c', 'study');
+  assert r.is_correct and r.correct_letter = 'C' and r.xp_awarded = 15, 'FALLO: respuesta correcta mal calificada';
+  select * into r from public.answer_question('40000000-0000-0000-0000-000000000001', 'A', 'study');
+  assert not r.is_correct and r.xp_awarded = 0, 'FALLO: el segundo intento no debe sumar XP';
+  fb := public.get_question_feedback('40000000-0000-0000-0000-000000000001');
+  assert jsonb_array_length(fb -> 'options') = 5 and fb ->> 'rationale' is not null, 'FALLO: feedback incompleto';
+end $$;
+select 'ok  answer_question califica en el servidor y da XP solo al primer intento';
+
+do $$ begin
+  begin
+    insert into public.drugs (generic_name) values ('Inventado');
+    raise exception 'FALLO: un residente escribió contenido';
+  exception when insufficient_privilege then null;
+  end;
+  begin
+    update public.profiles set role = 'admin' where id = auth.uid();
+    raise exception 'FALLO: un residente se subió el rol';
+  exception when others then
+    if sqlerrm like 'FALLO%' then raise; end if;
+  end;
+  begin
+    perform public.award_xp(auth.uid(), 9999, 'trampa');
+    raise exception 'FALLO: un residente se dio XP';
+  exception when insufficient_privilege then null;
+  end;
+end $$;
+select 'ok  el residente no escribe contenido, no cambia su rol ni se da XP';
+reset role;
+
+-- ---------------------------------------------------------------------------
+-- 3. Flashcards SM-2
+-- ---------------------------------------------------------------------------
+insert into public.flashcards (id, block_id, deck, front, back, status)
+select '50000000-0000-0000-0000-000000000001', id, 'pharmacology', '¿Diana de T-DM1?', 'HER2 (conjugado con DM1)', 'published'
+from public.blocks where slug = 'mama';
+
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a1', false);
+set role authenticated;
+do $$
+declare r record;
+begin
+  select * into r from public.review_flashcard('50000000-0000-0000-0000-000000000001', 'good');
+  assert r.interval_days = 1, 'FALLO: primer Bien debería dar 1 día, dio ' || r.interval_days;
+  select * into r from public.review_flashcard('50000000-0000-0000-0000-000000000001', 'good');
+  assert r.interval_days = 6, 'FALLO: segundo Bien debería dar 6 días, dio ' || r.interval_days;
+  select * into r from public.review_flashcard('50000000-0000-0000-0000-000000000001', 'good');
+  assert r.interval_days >= 14, 'FALLO: tercer Bien debería crecer con la facilidad, dio ' || r.interval_days;
+  select * into r from public.review_flashcard('50000000-0000-0000-0000-000000000001', 'again');
+  assert r.interval_days = 0 and r.next_due < now() + interval '11 minutes', 'FALLO: Otra vez debería volver en 10 min';
+end $$;
+reset role;
+select 'ok  repetición espaciada: 1 → 6 → ×facilidad, Otra vez reinicia';
+
+-- ---------------------------------------------------------------------------
+-- 4. Apelaciones ponderadas: 1 + 1 + 2 + 3 = 7 ≥ 5 → en disputa
+-- ---------------------------------------------------------------------------
+-- los demás responden primero
+do $$
+declare u uuid;
+begin
+  foreach u in array array['00000000-0000-0000-0000-0000000000a2', '00000000-0000-0000-0000-0000000000b1', '00000000-0000-0000-0000-0000000000c1']::uuid[] loop
+    perform set_config('request.jwt.claim.sub', u::text, false);
+    perform public.answer_question('40000000-0000-0000-0000-000000000001', 'C');
+  end loop;
+end $$;
+
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a1', false);
+set role authenticated;
+select public.open_appeal('40000000-0000-0000-0000-000000000001',
+  'La hormonoterapia concurrente debe mencionarse en la justificación porque la paciente es RH+ y cambia la conducta.',
+  '10.1056/NEJMoa1814017', 'C') as appeal_id \gset
+reset role;
+
+do $$ begin
+  begin
+    insert into public.appeals (question_id, question_version, opened_by, argument, doi)
+    values ('40000000-0000-0000-0000-000000000001', 1, '00000000-0000-0000-0000-0000000000a2', repeat('x', 50), 'no-es-un-doi');
+    raise exception 'FALLO: se aceptó una apelación sin DOI válido';
+  exception when check_violation then null;
+  end;
+end $$;
+
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a2', false);
+set role authenticated; select public.support_appeal(:'appeal_id'); reset role;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000b1', false);
+set role authenticated; select public.support_appeal(:'appeal_id'); reset role;
+
+do $$
+declare a record;
+begin
+  select * into a from public.appeals limit 1;
+  assert a.weight = 4 and a.status = 'open', 'FALLO: con 4 puntos debe seguir abierta (' || a.weight || ', ' || a.status || ')';
+end $$;
+
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000c1', false);
+set role authenticated; select public.support_appeal(:'appeal_id'); reset role;
+
+do $$
+declare a record; d boolean; n int;
+begin
+  select * into a from public.appeals limit 1;
+  assert a.weight = 7 and a.status = 'under_dispute', 'FALLO: con 7 puntos debe pasar a disputa (' || a.weight || ', ' || a.status || ')';
+  select disputed into d from public.questions where id = '40000000-0000-0000-0000-000000000001';
+  assert d, 'FALLO: la pregunta no quedó marcada en disputa';
+  select count(*) into n from public.debates;
+  assert n = 1, 'FALLO: el dashboard de debates no muestra la pregunta';
+end $$;
+select 'ok  apelación ponderada pasa a disputa con 5 puntos y aparece en debates';
+
+-- un residente no puede resolver; el validador del bloque sí
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a2', false);
+set role authenticated;
+do $$ begin
+  begin
+    perform public.resolve_appeal((select id from public.appeals limit 1), true, 'x');
+    raise exception 'FALLO: un residente resolvió una apelación';
+  exception when others then
+    if sqlerrm like 'FALLO%' then raise; end if;
+  end;
+end $$;
+reset role;
+
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000c1', false);
+set role authenticated;
+select public.resolve_appeal(:'appeal_id', true, 'Se añade hormonoterapia concurrente al racional');
+reset role;
+
+do $$
+declare st public.content_status; s record;
+begin
+  select status into st from public.questions where id = '40000000-0000-0000-0000-000000000001';
+  assert st = 'in_review', 'FALLO: la pregunta debía volver a revisión, está en ' || st;
+  select * into s from public.user_stats where user_id = '00000000-0000-0000-0000-0000000000a1';
+  assert s.impact_score = 10, 'FALLO: el autor de la apelación debía sumar 10 de impacto';
+  assert exists (select 1 from public.user_achievements where user_id = s.user_id and code = 'impact_10'), 'FALLO: logro de primera contribución no otorgado';
+end $$;
+select 'ok  apelación aceptada: pregunta a revisión, +10 impacto, logro otorgado';
+
+-- ---------------------------------------------------------------------------
+-- 5. Editar una pregunta publicada crea versión 2
+-- ---------------------------------------------------------------------------
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000e1', false);
+update public.questions set rationale = rationale || ' Hormonoterapia concurrente si RH+.' where id = '40000000-0000-0000-0000-000000000001';
+update public.questions set status = 'published' where id = '40000000-0000-0000-0000-000000000001';
+update public.questions set stem = '¿Cuál es la estrategia adyuvante sistémica recomendada?' where id = '40000000-0000-0000-0000-000000000001';
+do $$
+declare v int; n int;
+begin
+  select version into v from public.questions where id = '40000000-0000-0000-0000-000000000001';
+  assert v = 2, 'FALLO: editar una pregunta publicada debía dar versión 2, dio ' || v;
+  select count(*) into n from public.content_versions where entity_id = '40000000-0000-0000-0000-000000000001';
+  assert n = 2, 'FALLO: debía haber 2 fotos publicadas, hay ' || n;
+end $$;
+select 'ok  versionado: edición publicada → versión 2 con foto';
+
+-- ---------------------------------------------------------------------------
+-- 6. Racha con Pase de Guardia
+-- ---------------------------------------------------------------------------
+update public.user_stats set current_streak = 6, last_active_date = public.study_date() - 1, guard_passes = 0
+ where user_id = '00000000-0000-0000-0000-0000000000a2';
+select public.touch_streak('00000000-0000-0000-0000-0000000000a2');
+update public.user_stats set last_active_date = public.study_date() - 2
+ where user_id = '00000000-0000-0000-0000-0000000000a2';
+select public.touch_streak('00000000-0000-0000-0000-0000000000a2');
+do $$
+declare s record;
+begin
+  select * into s from public.user_stats where user_id = '00000000-0000-0000-0000-0000000000a2';
+  assert s.current_streak = 8 and s.guard_passes = 0, 'FALLO: el pase ganado en el día 7 debía salvar la racha (racha ' || s.current_streak || ', pases ' || s.guard_passes || ')';
+end $$;
+update public.user_stats set last_active_date = public.study_date() - 3 where user_id = '00000000-0000-0000-0000-0000000000a2';
+select public.touch_streak('00000000-0000-0000-0000-0000000000a2');
+do $$ begin
+  assert (select current_streak from public.user_stats where user_id = '00000000-0000-0000-0000-0000000000a2') = 1, 'FALLO: dos días sin estudio y sin pase debían reiniciar la racha';
+end $$;
+select 'ok  racha: día 7 da Pase de Guardia, el pase cubre un día, sin pase se reinicia';
+
+-- ---------------------------------------------------------------------------
+-- 7. Sin sesión no se ve nada
+-- ---------------------------------------------------------------------------
+select set_config('request.jwt.claim.sub', '', false);
+set role anon;
+do $$
+declare n int;
+begin
+  begin
+    select count(*) into n from public.questions_public;
+    raise exception 'FALLO: anon lee preguntas';
+  exception when insufficient_privilege then null;
+  end;
+  select count(*) into n from public.blocks;
+  assert n = 0, 'FALLO: anon lee bloques';
+end $$;
+reset role;
+select 'ok  sin sesión no hay acceso';
+-- ---------------------------------------------------------------------------
+-- 8. Mesa de revisión
+-- ---------------------------------------------------------------------------
+update public.drugs set status = 'in_review' where generic_name = 'Trastuzumab emtansina';
+insert into public.verification_checks (entity_type, entity_id, version, check_name, passed, severity)
+values ('drugs', '20000000-0000-0000-0000-000000000001', 1, 'drugs_in_catalog', false, 'warn');
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000e1', false);
+set role authenticated;
+do $$
+declare r record;
+begin
+  select * into r from public.review_queue where entity_type = 'drugs';
+  assert r.label = 'Trastuzumab emtansina' and r.warnings = 1, 'FALLO: la cola no muestra el fármaco con su advertencia';
+end $$;
+reset role;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a1', false);
+set role authenticated;
+do $$ begin
+  assert (select count(*) from public.review_queue) = 0, 'FALLO: un residente ve la cola de revisión';
+end $$;
+reset role;
+select 'ok  mesa de revisión: el editor ve la cola con advertencias, el residente no';
+select 'TODAS LAS PRUEBAS PASARON';

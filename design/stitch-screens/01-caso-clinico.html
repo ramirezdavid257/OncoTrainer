@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html lang="es"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"/><meta content="mobile_stack" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=IBM+Plex+Sans:wght@500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{width:100vw;margin:0;padding:0;}body{overscroll-behavior:none;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-surface": "#171c21", "surface-container-high": "#e4e8ef", "secondary-container": "#d8e4f0", "secondary-fixed": "#d8e4f0", "surface-variant": "#dee3ea", "on-primary": "#ffffff", "on-background": "#171c21", "surface-container-highest": "#dee3ea", "on-primary-fixed-variant": "#184974", "surface-bright": "#f7f9ff", "error-container": "#ffdad6", "surface-container-low": "#f0f4fb", "tertiary-fixed": "#ffddaf", "error": "#ba1a1a", "on-secondary": "#ffffff", "primary-fixed": "#d1e4ff", "inverse-on-surface": "#edf1f8", "on-tertiary-fixed": "#281800", "outline": "#72777f", "on-tertiary-container": "#f4af33", "surface-dim": "#d6dae1", "surface": "#f7f9ff", "background": "#f7f9ff", "primary-container": "#1f4e79", "on-error": "#ffffff", "outline-variant": "#c2c7d0", "inverse-surface": "#2c3136", "surface-container": "#eaeef5", "on-secondary-fixed-variant": "#3d4851", "on-secondary-container": "#5b6670", "surface-container-lowest": "#ffffff", "on-secondary-fixed": "#121d25", "on-surface-variant": "#42474f", "on-primary-container": "#95bff1", "on-primary-fixed": "#001d35", "on-tertiary": "#ffffff", "tertiary-container": "#674500", "on-tertiary-fixed-variant": "#614000", "tertiary": "#4a3000", "surface-tint": "#35618d", "secondary-fixed-dim": "#bdc8d3", "on-error-container": "#93000a", "tertiary-fixed-dim": "#ffba42", "secondary": "#55606a", "primary": "#00375e", "inverse-primary": "#a0cafc", "primary-fixed-dim": "#a0cafc" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "space-lg": "1.5rem", "gutter": "1rem", "margin-desktop": "2rem", "gutter-mobile": "0.75rem", "margin": "1rem", "space-md": "1rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-xl": "2rem" }, "fontFamily": { "headline-lg-mobile": ["Inter"], "body-md": ["Inter"], "body-sm": ["Inter"], "headline-md": ["Inter"], "headline-sm": ["Inter"], "headline-lg": ["Inter"], "body-lg": ["Inter"], "label-md": ["IBM Plex Sans"], "label-sm": ["IBM Plex Sans"], "clinical-data": ["IBM Plex Sans"] }, "fontSize": { "headline-lg-mobile": ["1.375rem", { "lineHeight": "1.75rem", "letterSpacing": "-0.015em", "fontWeight": "700" }], "body-md": ["0.875rem", { "lineHeight": "1.3125rem", "fontWeight": "400" }], "body-sm": ["0.75rem", { "lineHeight": "1.125rem", "fontWeight": "400" }], "headline-md": ["1.25rem", { "lineHeight": "1.625rem", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-sm": ["1rem", { "lineHeight": "1.375rem", "letterSpacing": "-0.005em", "fontWeight": "600" }], "headline-lg": ["1.75rem", { "lineHeight": "2.125rem", "letterSpacing": "-0.02em", "fontWeight": "700" }], "body-lg": ["1rem", { "lineHeight": "1.5rem", "fontWeight": "400" }], "label-md": ["0.75rem", { "lineHeight": "1rem", "letterSpacing": "0.04em", "fontWeight": "600" }], "label-sm": ["0.6875rem", { "lineHeight": "0.875rem", "letterSpacing": "0.05em", "fontWeight": "600" }], "clinical-data": ["0.875rem", { "lineHeight": "1.25rem", "letterSpacing": "0.01em", "fontWeight": "500" }] } } } };</script><style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head><body class="bg-surface font-body-md text-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 pt-safe bg-surface/80 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="h-16 px-gutter flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-xs min-w-0"><button aria-label="Volver o cerrar" class="w-11 h-11 flex items-center justify-center text-on-surface hover:text-primary transition-colors flex-shrink-0 -ml-2" onclick="history.back()"><span class="material-symbols-outlined text-[20px]">arrow_back</span></button><div class="flex flex-col min-w-0"><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary truncate">Caso 3 de 8 · Mama</span><h1 class="font-headline-sm text-headline-sm text-on-surface font-semibold truncate leading-tight">Caso Clínico Interactivo</h1></div></div><div class="flex items-center gap-space-xs flex-shrink-0"><button aria-label="Guías de práctica clínica" class="w-11 h-11 flex items-center justify-center text-secondary hover:text-primary transition-colors"><span class="material-symbols-outlined text-[20px]">bookmark</span></button><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="flex flex-col relative w-full pt-16 bg-surface min-h-screen max-w-[480px] mx-auto"><div class="flex flex-col w-full pb-safe">
+<!-- Interactive Case Controller Container -->
+<div class="flex flex-col w-full px-gutter py-space-sm gap-space-md">
+<!-- Progress & Academic Hierarchy Header -->
+<div class="flex flex-col gap-space-xs bg-surface-container-lowest p-space-sm rounded">
+<div class="flex items-center justify-between text-secondary">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant font-semibold">Capítulo 3: Tratamiento Adyuvante</span>
+<span class="font-label-sm text-label-sm text-outline">·</span>
+<span class="font-label-sm text-label-sm text-secondary font-medium">Caso 3 de 8</span>
+</div>
+<div class="flex items-center gap-1 text-on-tertiary-container">
+<span class="material-symbols-outlined text-[14px]">timer</span>
+<span class="font-clinical-data text-label-sm font-semibold text-secondary" id="case-timer">01:24</span>
+</div>
+</div>
+<!-- Linear Micro Progress Indicator (8 segments) -->
+<div class="w-full flex gap-1 pt-1">
+<div class="h-1 flex-1 bg-primary-container rounded"></div>
+<div class="h-1 flex-1 bg-primary-container rounded"></div>
+<div class="h-1 flex-1 bg-primary-container rounded"></div>
+<div class="h-1 flex-1 bg-surface-container-high rounded"></div>
+<div class="h-1 flex-1 bg-surface-container-high rounded"></div>
+<div class="h-1 flex-1 bg-surface-container-high rounded"></div>
+<div class="h-1 flex-1 bg-surface-container-high rounded"></div>
+<div class="h-1 flex-1 bg-surface-container-high rounded"></div>
+</div>
+</div>
+<!-- Taxonomy & Clinical Metadata Chips -->
+<div class="flex flex-wrap items-center gap-1.5">
+<span class="h-[22px] px-1.5 rounded bg-surface-container-high text-on-surface font-label-sm text-label-sm uppercase font-semibold flex items-center">
+        Mama · HER2+ temprano
+      </span>
+<span class="h-[22px] px-1.5 rounded bg-tertiary-fixed text-tertiary font-label-sm text-label-sm uppercase font-semibold flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+        Tier 2: Intermedio
+      </span>
+<span class="h-[22px] px-1.5 rounded bg-surface-container-lowest text-secondary font-label-sm text-label-sm uppercase font-semibold flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px] text-primary">verified</span>
+        Validado por Comité
+      </span>
+<span class="h-[22px] px-1.5 rounded bg-surface-container-lowest text-on-surface-variant font-label-sm text-label-sm font-semibold flex items-center ml-auto">
+        ESMO 2024 / NCCN v2
+      </span>
+</div>
+<!-- Case Title & Clinical Panel -->
+<article class="flex flex-col bg-surface-container-lowest p-space-md rounded">
+<div class="flex items-center justify-between pb-space-xs text-on-surface-variant">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Viñeta Clínica Estructurada</span>
+<span class="font-label-sm text-label-sm text-secondary">ID: ONC-2024-BC83</span>
+</div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface font-semibold leading-tight pt-1">
+        Carcinoma de Mama HER2+ con Enfermedad Residual Post-Neoadyuvancia
+      </h2>
+<!-- Clinical Anamnesis Stem -->
+<div class="mt-space-sm pt-space-sm bg-surface-container-low p-space-sm rounded">
+<p class="font-body-md text-body-md text-on-surface leading-relaxed text-justify">
+          Mujer de 48 años, premenopáusica, diagnosticada inicialmente de carcinoma ductal infiltrante de mama izquierda cT2 cN1 M0 (receptores estrogénicos positivos 60%, receptores de progesterona positivos 20%, HER2 positivo 3+ por IHQ, Ki-67 35%). Completó quimioterapia neoadyuvante con esquema TCHP (Docetaxel + Carboplatino + Trastuzumab + Pertuzumab) durante 6 ciclos, seguido de cirugía conservadora y linfadenectomía axilar. La biopsia de la pieza quirúrgica confirma enfermedad residual invasiva de 12 mm en el lecho tumoral y macrometástasis en 2/9 ganglios linfáticos axilares (ypT1c ypN1a; estadio residual IIB). La fracción de eyección del ventrículo izquierdo (FEVI) postoperatoria es del 58%.
+        </p>
+<!-- Compact Key Laboratory / Pathology Chips -->
+<div class="mt-3 pt-2 grid grid-cols-2 gap-1.5 text-secondary">
+<div class="flex items-center justify-between bg-surface-container-lowest px-2 py-1 rounded">
+<span class="font-label-sm text-label-sm text-secondary uppercase">Estadio Post-Neoadyuvante</span>
+<span class="font-clinical-data text-clinical-data font-semibold text-on-surface">ypT1c ypN1a</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest px-2 py-1 rounded">
+<span class="font-label-sm text-label-sm text-secondary uppercase">FEVI Post-Qx</span>
+<span class="font-clinical-data text-clinical-data font-semibold text-on-surface">58% (Normofunción)</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest px-2 py-1 rounded">
+<span class="font-label-sm text-label-sm text-secondary uppercase">Subtipo Biológico</span>
+<span class="font-clinical-data text-clinical-data font-semibold text-primary">HER2+ / RE+ / RP+</span>
+</div>
+<div class="flex items-center justify-between bg-surface-container-lowest px-2 py-1 rounded">
+<span class="font-label-sm text-label-sm text-secondary uppercase">Respuesta Patológica</span>
+<span class="font-clinical-data text-clinical-data font-semibold text-error">No-pCR (Residual 12mm)</span>
+</div>
+</div>
+</div>
+<!-- Question Stem Prompt -->
+<div class="mt-space-md pt-space-xs">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-primary text-[18px] mt-0.5 shrink-0">help_center</span>
+<p class="font-body-lg text-body-lg font-semibold text-on-surface leading-snug">
+            ¿Cuál es la estrategia terapéutica adyuvante sistémica con mayor nivel de evidencia recomendada según las guías clínicas ESMO/NCCN vigentes?
+          </p>
+</div>
+</div>
+</article>
+<!-- Multiple Choice Options Group (A-E) -->
+<div aria-label="Opciones de Tratamiento Adyuvante" class="flex flex-col gap-space-xs" role="radiogroup">
+<!-- Option A -->
+<div aria-checked="false" class="mc-option cursor-pointer flex items-start gap-space-sm p-space-sm bg-surface-container-lowest rounded transition-colors" data-option-id="A" onclick="selectOption('A')" role="radio" tabindex="0">
+<div class="opt-indicator w-5 h-5 rounded flex items-center justify-center shrink-0 mt-0.5 bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-semibold">
+          A
+        </div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface leading-snug">
+            Continuar con Trastuzumab + Pertuzumab por vía intravenosa completando 1 año total de terapia dirigida anti-HER2.
+          </span>
+<span class="font-label-sm text-label-sm text-secondary mt-1">Estrategia estándar pre-KATHERINE (APHINITY extrapolado)</span>
+</div>
+</div>
+<!-- Option B -->
+<div aria-checked="false" class="mc-option cursor-pointer flex items-start gap-space-sm p-space-sm bg-surface-container-lowest rounded transition-colors" data-option-id="B" onclick="selectOption('B')" role="radio" tabindex="0">
+<div class="opt-indicator w-5 h-5 rounded flex items-center justify-center shrink-0 mt-0.5 bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-semibold">
+          B
+        </div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface leading-snug">
+            Suspender la terapia biológica anti-HER2 e iniciar de inmediato hormonoterapia con Tamoxifeno en monoterapia por 5 años.
+          </span>
+<span class="font-label-sm text-label-sm text-secondary mt-1">Opresión de terapia diana en enfermedad invasiva residual</span>
+</div>
+</div>
+<!-- Option C: Pre-Selected Resident State -->
+<div aria-checked="true" class="mc-option cursor-pointer flex items-start gap-space-sm p-space-sm bg-surface-container-low rounded transition-colors" data-option-id="C" onclick="selectOption('C')" role="radio" tabindex="0">
+<div class="opt-indicator w-5 h-5 rounded flex items-center justify-center shrink-0 mt-0.5 bg-primary text-on-primary font-label-md text-label-md font-semibold">
+          C
+        </div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center gap-1.5">
+<span class="font-body-md text-body-md text-on-surface font-semibold leading-snug">
+              Cambiar a Trastuzumab Emtansina (T-DM1) 3.6 mg/kg por vía intravenosa cada 3 semanas durante 14 ciclos.
+            </span>
+</div>
+<div class="flex items-center gap-2 mt-1.5">
+<span class="h-[18px] px-1 rounded bg-primary-container text-on-primary font-label-sm text-label-sm uppercase font-semibold">
+              Selección actual
+            </span>
+<span class="font-label-sm text-label-sm text-primary font-medium">Estudio Fase III KATHERINE · HR 0.50 (IDFS)</span>
+</div>
+</div>
+</div>
+<!-- Option D -->
+<div aria-checked="false" class="mc-option cursor-pointer flex items-start gap-space-sm p-space-sm bg-surface-container-lowest rounded transition-colors" data-option-id="D" onclick="selectOption('D')" role="radio" tabindex="0">
+<div class="opt-indicator w-5 h-5 rounded flex items-center justify-center shrink-0 mt-0.5 bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-semibold">
+          D
+        </div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface leading-snug">
+            Iniciar quimioterapia de rescate con Doxorrubicina liposomal más Ciclofosfamida seguida de radioterapia locorregional.
+          </span>
+<span class="font-label-sm text-label-sm text-secondary mt-1">Re-inducción con antraciclinas post-taxanos/platino</span>
+</div>
+</div>
+<!-- Option E -->
+<div aria-checked="false" class="mc-option cursor-pointer flex items-start gap-space-sm p-space-sm bg-surface-container-lowest rounded transition-colors" data-option-id="E" onclick="selectOption('E')" role="radio" tabindex="0">
+<div class="opt-indicator w-5 h-5 rounded flex items-center justify-center shrink-0 mt-0.5 bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-semibold">
+          E
+        </div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-md text-body-md text-on-surface leading-snug">
+            Añadir Neratinib durante 1 año al finalizar el mantenimiento con Trastuzumab estándar sin tratamiento hormonal concomitante.
+          </span>
+<span class="font-label-sm text-label-sm text-secondary mt-1">Esquema ExteNET secuencial extendido sin inhibición estrogénica</span>
+</div>
+</div>
+</div>
+<!-- Interactive Clinical Hint / Rationale Toggle (Folded State) -->
+<div class="flex items-center justify-between p-space-sm bg-surface-container rounded cursor-pointer" onclick="toggleClinicalAids()">
+<div class="flex items-center gap-space-xs text-secondary">
+<span class="material-symbols-outlined text-[18px]">menu_book</span>
+<span class="font-label-sm text-label-sm uppercase tracking-wider font-semibold">Criterios de Elección ESMO / Guía de Consulta Rápida</span>
+</div>
+<span class="material-symbols-outlined text-[18px] text-secondary transition-transform" id="aid-chevron">expand_more</span>
+</div>
+<!-- Hidden Aid Drawer -->
+<div class="hidden flex flex-col p-space-sm bg-surface-container-lowest rounded text-on-surface-variant font-body-sm text-body-sm" id="aid-content">
+<div class="flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5">info</span>
+<p>
+          En pacientes con cáncer de mama precoz HER2-positivo con enfermedad residual invasiva (no-pCR) tras neoadyuvancia basada en taxanos y terapia anti-HER2, el cambio a T-DM1 demostró una reducción relativa del 50% en el riesgo de recurrencia de enfermedad invasiva o muerte frente a continuar con Trastuzumab (estudio KATHERINE). La hormonoterapia concomitante se indicará tras o con T-DM1 al tratarse de receptores hormonales positivos.
+        </p>
+</div>
+</div>
+<!-- Bottom Spacing Margin for Sticky Action bar clearance -->
+<div class="h-20 w-full"></div>
+</div>
+<!-- Sticky Bottom Response Bar -->
+<div class="fixed bottom-0 left-0 right-0 z-40 bg-surface-container-lowest px-gutter py-space-sm shadow-[0_-2px_8px_rgba(0,0,0,0.06)]">
+<div class="max-w-[480px] mx-auto flex flex-col gap-1.5">
+<!-- Primary Action CTA -->
+<button class="w-full h-11 bg-primary text-on-primary font-body-md text-body-md font-semibold rounded flex items-center justify-center gap-2 active:bg-primary-container transition-colors" id="submit-case-btn" onclick="confirmClinicalDecision()">
+<span>Confirmar Respuesta Clínica</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</button>
+<!-- Subtext / Mode Indicator -->
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-1 text-secondary">
+<span class="material-symbols-outlined text-[14px]">school</span>
+<span class="font-label-sm text-label-sm uppercase">Simulación Oncología Médica · Modo Examen</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">IDFS Primario</span>
+</div>
+</div>
+</div>
+<!-- Interactive Logic for Case Selection State -->
+<script>
+    function selectOption(optionLetter) {
+      const options = document.querySelectorAll('.mc-option');
+      options.forEach(opt => {
+        const isTarget = opt.getAttribute('data-option-id') === optionLetter;
+        opt.setAttribute('aria-checked', isTarget ? 'true' : 'false');
+        
+        const indicator = opt.querySelector('.opt-indicator');
+        
+        if (isTarget) {
+          opt.className = 'mc-option cursor-pointer flex items-start gap-space-sm p-space-sm bg-surface-container-low rounded transition-colors';
+          if (indicator) {
+            indicator.className = 'opt-indicator w-5 h-5 rounded flex items-center justify-center shrink-0 mt-0.5 bg-primary text-on-primary font-label-md text-label-md font-semibold';
+          }
+        } else {
+          opt.className = 'mc-option cursor-pointer flex items-start gap-space-sm p-space-sm bg-surface-container-lowest rounded transition-colors';
+          if (indicator) {
+            indicator.className = 'opt-indicator w-5 h-5 rounded flex items-center justify-center shrink-0 mt-0.5 bg-surface-container-high text-on-surface-variant font-label-md text-label-md font-semibold';
+          }
+        }
+      });
+    }
+
+    function toggleClinicalAids() {
+      const content = document.getElementById('aid-content');
+      const chevron = document.getElementById('aid-chevron');
+      if (content.classList.contains('hidden')) {
+        content.classList.remove('hidden');
+        chevron.style.transform = 'rotate(180deg)';
+      } else {
+        content.classList.add('hidden');
+        chevron.style.transform = 'rotate(0deg)';
+      }
+    }
+
+    function confirmClinicalDecision() {
+      const currentSelection = document.querySelector('.mc-option[aria-checked="true"]');
+      const opt = currentSelection ? currentSelection.getAttribute('data-option-id') : null;
+      const btn = document.getElementById('submit-case-btn');
+      
+      btn.innerHTML = '<span class="material-symbols-outlined animate-spin text-[18px]">progress_activity</span><span>Validando con Guías Clínicas...</span>';
+      btn.classList.add('opacity-80', 'pointer-events-none');
+      
+      setTimeout(() => {
+        // Simulates next navigation step to screen 2 (resolution and rationale)
+        window.location.hash = '#screen-2-rationale';
+        btn.innerHTML = '<span>Respuesta Enviada</span>';
+      }, 600);
+    }
+
+    // Interactive Clinical Timer simulation
+    let seconds = 84;
+    setInterval(() => {
+      seconds++;
+      const mins = String(Math.floor(seconds / 60)).padStart(2, '0');
+      const secs = String(seconds % 60).padStart(2, '0');
+      const el = document.getElementById('case-timer');
+      if (el) el.textContent = `${mins}:${secs}`;
+    }, 1000);
+  </script>
+</div></main></body></html>
