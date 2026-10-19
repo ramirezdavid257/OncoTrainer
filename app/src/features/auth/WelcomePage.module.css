@@ -1,0 +1,122 @@
+.welcomeContainer {
+  min-height: 100vh;
+  background-color: var(--surface-white);
+  color: var(--ink-primary);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-6) var(--space-4);
+  box-sizing: border-box;
+}
+
+.contentWrap {
+  width: 100%;
+  max-width: 390px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto 0;
+  text-align: center;
+  gap: var(--space-6);
+}
+
+.brandHeader {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.logoBadge {
+  width: 48px;
+  height: 48px;
+  background-color: var(--brand);
+  color: var(--surface-white);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-micro);
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 20px;
+  letter-spacing: -0.02em;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: -0.01em;
+}
+
+.tagline {
+  margin: 0;
+  font-size: 14px;
+  color: var(--brand);
+  font-weight: 600;
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+}
+
+.featureList {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  border: 1px solid var(--surface-border);
+  background-color: var(--surface-subtle);
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-micro);
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.featureItem {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.featureBullet {
+  width: 6px;
+  height: 6px;
+  background-color: var(--brand);
+  border-radius: var(--radius-micro);
+  flex-shrink: 0;
+}
+
+.actionBox {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.googleBtnWrap {
+  width: 100%;
+}
+
+.footer {
+  width: 100%;
+  max-width: 390px;
+  text-align: center;
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--surface-border);
+}
+
+.disclaimer {
+  margin: 0;
+  font-size: 11px;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
