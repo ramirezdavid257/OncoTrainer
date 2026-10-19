@@ -20,6 +20,12 @@
   flex-direction: column;
   overflow: hidden;
   box-sizing: border-box;
+  outline: none;
+}
+
+.sheet:focus,
+.sheet:focus-visible {
+  outline: none;
 }
 
 .header {

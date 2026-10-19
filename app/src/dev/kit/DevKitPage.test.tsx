@@ -21,6 +21,8 @@ describe('DevKitPage', () => {
     expect(screen.getByText('12. Entradas de Datos & Controles')).toBeInTheDocument();
     expect(screen.getByText('13. Estado Vacío & Notificación Toast')).toBeInTheDocument();
     expect(screen.getByText('14. Componentes de Composición')).toBeInTheDocument();
+    expect(screen.getByText(/DATOS DE EJEMPLO \(FIXTURE\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/Prueba visual con etiqueta de diseño extensa/i)).toBeInTheDocument();
   });
 
   it('toggles viewport simulation width', () => {

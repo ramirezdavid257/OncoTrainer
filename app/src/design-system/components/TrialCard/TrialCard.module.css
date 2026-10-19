@@ -14,11 +14,19 @@
 
 .head {
   display: flex;
-  align-items: flex-start;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.headTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
   justify-content: space-between;
   gap: var(--space-2);
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--surface-border);
+  width: 100%;
 }
 
 .nameRow {
@@ -35,10 +43,28 @@
   color: var(--brand);
 }
 
+.designTag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  padding: 2px var(--space-2);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-micro);
+  color: var(--ink-primary);
+  max-width: 100%;
+  white-space: normal;
+  word-break: break-word;
+  box-sizing: border-box;
+}
+
 .title {
-  margin: 2px 0 0;
-  font-size: 12px;
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.4;
   color: var(--ink-secondary);
+  width: 100%;
 }
 
 .tag {

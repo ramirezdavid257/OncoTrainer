@@ -25,9 +25,16 @@ export function Sheet({
   useEffect(() => {
     if (isOpen) {
       previousActiveElement.current = (document.activeElement as HTMLElement) || null;
-      // Focus the sheet or first interactive element inside it
+      // Focus first interactive element inside sheet, or the sheet container without outline
       setTimeout(() => {
-        sheetRef.current?.focus();
+        const interactive = sheetRef.current?.querySelector<HTMLElement>(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (interactive) {
+          interactive.focus();
+        } else {
+          sheetRef.current?.focus();
+        }
       }, 0);
     } else {
       // Return focus when closed

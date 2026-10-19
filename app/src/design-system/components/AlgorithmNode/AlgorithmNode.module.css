@@ -5,6 +5,9 @@
   padding: var(--space-3);
   position: relative;
   box-sizing: border-box;
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
 }
 
 .nodeStart {
