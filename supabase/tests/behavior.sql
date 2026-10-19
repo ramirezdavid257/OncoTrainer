@@ -350,4 +350,43 @@ do $$ begin
 end $$;
 reset role;
 select 'ok  mesa de revisión: el editor ve la cola con advertencias, el residente no';
+-- ---------------------------------------------------------------------------
+-- 9. Onboarding: declarar especialista no da permisos
+-- ---------------------------------------------------------------------------
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a2', false);
+set role authenticated;
+update public.profiles
+   set declared_role = 'specialist', years_experience = 8, institution = 'Hospital X',
+       interest_block_ids = array(select id from public.blocks where slug in ('mama', 'pulmon')),
+       default_tier = 3, onboarding_done = true
+ where id = auth.uid();
+do $$ begin
+  assert (select role from public.profiles where id = auth.uid()) = 'resident', 'FALLO: declarar especialista cambió el rol';
+  assert public.appeal_weight(auth.uid(), '40000000-0000-0000-0000-000000000001') = 1, 'FALLO: declarar especialista dio peso 2';
+  begin
+    update public.profiles set specialist_verified_at = now() where id = auth.uid();
+    raise exception 'FALLO: un usuario se autoverificó como especialista';
+  exception when others then
+    if sqlerrm like 'FALLO%' then raise; end if;
+  end;
+  begin
+    update public.profiles set interest_block_ids = array['99999999-0000-0000-0000-000000000000'::uuid] where id = auth.uid();
+    raise exception 'FALLO: se aceptó un bloque de interés inexistente';
+  exception when others then
+    if sqlerrm like 'FALLO%' then raise; end if;
+  end;
+end $$;
+reset role;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000e1', false);
+set role authenticated;
+do $$ begin
+  assert (select count(*) from public.specialist_verification_queue) = 1, 'FALLO: la cola de verificación no muestra al especialista declarado';
+end $$;
+update public.profiles set role = 'specialist', specialist_verified_at = now(), specialist_verified_by = auth.uid()
+ where id = '00000000-0000-0000-0000-0000000000a2';
+reset role;
+do $$ begin
+  assert public.appeal_weight('00000000-0000-0000-0000-0000000000a2', '40000000-0000-0000-0000-000000000001') = 2, 'FALLO: especialista verificado debía pesar 2';
+end $$;
+select 'ok  onboarding: declarar especialista no da peso; el editor verifica';
 select 'TODAS LAS PRUEBAS PASARON';
