@@ -1,0 +1,41 @@
+.greetingHeader {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--surface-border);
+  margin-bottom: var(--space-4);
+}
+
+.greetingTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.greetingTitle {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.institutionSubtitle {
+  font-size: 13px;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.statsRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.contentBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
