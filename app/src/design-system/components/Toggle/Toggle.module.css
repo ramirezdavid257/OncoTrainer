@@ -1,0 +1,58 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  box-sizing: border-box;
+}
+
+.fieldLabel {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.toggle {
+  width: 36px;
+  height: 20px;
+  padding: 2px;
+  border: 0;
+  border-radius: var(--radius-micro);
+  background-color: var(--surface-border);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  transition: background-color 0.15s;
+  box-sizing: border-box;
+}
+
+.toggle:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.toggleKnob {
+  width: 16px;
+  height: 16px;
+  background-color: var(--surface-white);
+  border-radius: var(--radius-micro);
+  transition: transform 0.15s;
+}
+
+.toggleOn {
+  background-color: var(--brand);
+}
+
+.toggleOn .toggleKnob {
+  transform: translateX(16px);
+}
+
+.toggleHint {
+  font-size: 12px;
+  color: var(--ink-secondary);
+}

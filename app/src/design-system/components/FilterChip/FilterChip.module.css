@@ -1,0 +1,30 @@
+.filter {
+  padding: var(--space-1) 10px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  background-color: var(--surface-white);
+  color: var(--ink-primary);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-micro);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+  box-sizing: border-box;
+}
+
+.filter:hover {
+  background-color: var(--surface-subtle);
+}
+
+.filter:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.filterOn,
+.filterOn:hover {
+  background-color: var(--brand);
+  border-color: var(--brand);
+  color: var(--surface-white);
+  font-weight: 600;
+}

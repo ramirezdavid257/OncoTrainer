@@ -1,0 +1,24 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  padding: var(--space-1) 10px;
+  border-radius: var(--radius-micro);
+  font-size: 12px;
+  font-weight: 600;
+  border: 1px solid var(--surface-border);
+  background-color: var(--surface-subtle);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  box-sizing: border-box;
+}
+
+.code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--brand);
+}
+
+.sep {
+  color: var(--surface-border);
+}

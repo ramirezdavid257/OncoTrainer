@@ -1,0 +1,40 @@
+.steps {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-sizing: border-box;
+}
+
+.step {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  border-radius: var(--radius-micro);
+  font-variant-numeric: tabular-nums;
+  flex-shrink: 0;
+}
+
+.stepDone {
+  background-color: var(--brand);
+  color: var(--surface-white);
+}
+
+.stepTodo {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--surface-border);
+  color: var(--ink-muted);
+}
+
+.bar {
+  width: 20px;
+  height: 2px;
+  background-color: var(--surface-border);
+}
+
+.barDone {
+  background-color: var(--brand);
+}

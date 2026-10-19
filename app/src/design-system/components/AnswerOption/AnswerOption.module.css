@@ -1,0 +1,122 @@
+.opt {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--surface-white);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-micro);
+  cursor: pointer;
+  font-family: var(--font-sans);
+  text-align: left;
+  width: 100%;
+  box-sizing: border-box;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.opt:hover {
+  border-color: var(--brand-edge);
+}
+
+.opt:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.optLetter {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--surface-border);
+  background-color: var(--surface-subtle);
+  border-radius: var(--radius-micro);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+}
+
+.optText {
+  flex: 1;
+  font-size: 15px;
+  line-height: 1.375;
+  color: var(--ink-primary);
+}
+
+.optTag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px var(--space-1);
+  border: 1px solid;
+  border-radius: var(--radius-micro);
+  white-space: nowrap;
+}
+
+.selected {
+  border: 2px solid var(--brand);
+  padding: 11px;
+}
+
+.selected .optLetter {
+  background-color: var(--brand);
+  border-color: var(--brand);
+  color: var(--surface-white);
+}
+
+.selected .optText {
+  font-weight: 500;
+}
+
+.selected .optTag {
+  color: var(--brand);
+  border-color: var(--brand);
+}
+
+.correct {
+  border: 2px solid var(--tier-1);
+  background-color: var(--tier-1-tint);
+  padding: 11px;
+  cursor: default;
+}
+
+.correct .optLetter {
+  background-color: var(--tier-1);
+  border-color: var(--tier-1);
+  color: var(--surface-white);
+}
+
+.correct .optText {
+  font-weight: 600;
+}
+
+.correct .optTag {
+  color: var(--tier-1);
+  border-color: var(--tier-1);
+}
+
+.incorrect {
+  border: 2px solid var(--tier-3);
+  background-color: var(--tier-3-tint);
+  padding: 11px;
+  cursor: default;
+}
+
+.incorrect .optLetter {
+  background-color: var(--tier-3);
+  border-color: var(--tier-3);
+  color: var(--surface-white);
+}
+
+.incorrect .optText {
+  text-decoration: line-through;
+}
+
+.incorrect .optTag {
+  color: var(--tier-3);
+  border-color: var(--tier-3);
+}
