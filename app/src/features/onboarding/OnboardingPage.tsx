@@ -1,22 +1,15 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
-import { CaseStepper, Button, FilterChip, TierBadge, Select } from '../../design-system';
+import { supabase } from '../../lib/supabase';
+import { CaseStepper, Button, FilterChip, TierBadge, Select, Toast } from '../../design-system';
 import { t } from '../../i18n';
 import styles from './OnboardingPage.module.css';
 
-const INTEREST_BLOCKS = [
-  'Mama',
-  'Ginecológico',
-  'Genitourinario',
-  'Digestivo',
-  'Pulmón y tórax',
-  'Cabeza y cuello',
-  'Sarcomas y GIST',
-  'Melanoma y piel',
-  'Sistema nervioso central',
-  'Toxicidades y urgencias'
-];
+interface BlockItem {
+  id: string;
+  name: string;
+}
 
 const RESIDENCY_YEAR_OPTIONS = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6'];
 const SPECIALIST_EXP_OPTIONS = ['1-3 años', '4-7 años', '8-15 años', '> 15 años'];
@@ -29,30 +22,62 @@ const SPECIALTY_OPTIONS = [
 ];
 
 export default function OnboardingPage(): React.ReactElement {
-  const { user, profile, updateProfile } = useAuth();
+  const { profile, updateProfile } = useAuth();
   const navigate = useNavigate();
 
   const [currentStep, setCurrentStep] = useState<number>(1);
   const [isSubmitting, setIsSubmitting] = useState<boolean>(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
 
-  // Step 1: Role & Medical Info
-  const [role, setRole] = useState<'resident' | 'specialist'>('resident');
-  const [residencyYearStr, setResidencyYearStr] = useState<string>('R1');
+  // Step 1: Declared Role & Clinical Training
+  const [declaredRole, setDeclaredRole] = useState<'resident' | 'specialist'>(
+    (profile?.declared_role as 'resident' | 'specialist') || 'resident'
+  );
+  const [residencyYearStr, setResidencyYearStr] = useState<string>(
+    profile?.residency_year ? `R${profile.residency_year}` : 'R1'
+  );
   const [yearsExpStr, setYearsExpStr] = useState<string>('1-3 años');
-  const [specialty, setSpecialty] = useState<string>('Oncología médica');
+  const [specialty, setSpecialty] = useState<string>(profile?.specialty || 'Oncología médica');
   const [institution, setInstitution] = useState<string>(profile?.institution || '');
   const [country, setCountry] = useState<string>(profile?.country || 'Venezuela');
 
-  // Step 2: Interest Blocks
-  const [selectedBlocks, setSelectedBlocks] = useState<string[]>(['Mama']);
+  // Step 2: Dynamic Blocks from Supabase
+  const [availableBlocks, setAvailableBlocks] = useState<BlockItem[]>([]);
+  const [selectedBlockIds, setSelectedBlockIds] = useState<string[]>(
+    profile?.interest_block_ids || []
+  );
+  const [isLoadingBlocks, setIsLoadingBlocks] = useState<boolean>(true);
 
   // Step 3: Default Hospital Tier (1, 2, 3)
-  const [defaultTier, setDefaultTier] = useState<1 | 2 | 3>(2);
+  const [defaultTier, setDefaultTier] = useState<1 | 2 | 3>(
+    (profile?.default_tier as 1 | 2 | 3) || 2
+  );
 
-  const toggleBlock = (blockName: string) => {
-    setSelectedBlocks((prev) =>
-      prev.includes(blockName) ? prev.filter((b) => b !== blockName) : [...prev, blockName]
+  useEffect(() => {
+    let isMounted = true;
+    supabase
+      .from('blocks')
+      .select('id, name')
+      .eq('status', 'published')
+      .order('sort')
+      .then(({ data, error }) => {
+        if (!isMounted) return;
+        if (!error && data && data.length > 0) {
+          setAvailableBlocks(data);
+          // If no blocks were previously selected, select the first block by default
+          setSelectedBlockIds((prev) => (prev.length > 0 ? prev : [data[0].id]));
+        }
+        setIsLoadingBlocks(false);
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const toggleBlock = (blockId: string) => {
+    setSelectedBlockIds((prev) =>
+      prev.includes(blockId) ? prev.filter((id) => id !== blockId) : [...prev, blockId]
     );
   };
 
@@ -69,7 +94,7 @@ export default function OnboardingPage(): React.ReactElement {
       }
       setCurrentStep(2);
     } else if (currentStep === 2) {
-      if (selectedBlocks.length === 0) {
+      if (selectedBlockIds.length === 0) {
         setErrorMessage('Selecciona al menos un bloque de interés para calibrar tu plan de estudio.');
         return;
       }
@@ -90,9 +115,9 @@ export default function OnboardingPage(): React.ReactElement {
     setIsSubmitting(true);
     setErrorMessage(null);
 
-    const yearNum = role === 'resident' ? parseInt(residencyYearStr.replace('R', ''), 10) : null;
+    const yearNum = declaredRole === 'resident' ? parseInt(residencyYearStr.replace('R', ''), 10) : null;
     let expNum: number | null = null;
-    if (role === 'specialist') {
+    if (declaredRole === 'specialist') {
       if (yearsExpStr === '1-3 años') expNum = 2;
       else if (yearsExpStr === '4-7 años') expNum = 5;
       else if (yearsExpStr === '8-15 años') expNum = 10;
@@ -100,18 +125,15 @@ export default function OnboardingPage(): React.ReactElement {
     }
 
     try {
-      // Guardar bloques de interés en localStorage local para la experiencia personalizada
-      if (user) {
-        localStorage.setItem(`oncotrainer_interests_${user.id}`, JSON.stringify(selectedBlocks));
-      }
-
+      // Importante: NUNCA se envía 'role' en el update; solo declared_role.
       const { error } = await updateProfile({
-        role,
+        declared_role: declaredRole,
         residency_year: yearNum,
         years_experience: expNum,
         specialty,
         institution: institution.trim(),
         country: country.trim(),
+        interest_block_ids: selectedBlockIds,
         default_tier: defaultTier,
         onboarding_done: true
       });
@@ -143,8 +165,8 @@ export default function OnboardingPage(): React.ReactElement {
 
       <main className={styles.stepBody}>
         {errorMessage && (
-          <div className={styles.errorAlert} role="alert">
-            {errorMessage}
+          <div className={styles.toastWrap}>
+            <Toast tone="alert">{errorMessage}</Toast>
           </div>
         )}
 
@@ -157,26 +179,26 @@ export default function OnboardingPage(): React.ReactElement {
 
             <div className={styles.formGrid}>
               <div className={styles.fieldGroup}>
-                <span className={styles.fieldLabel}>Rol Clínico</span>
+                <span className={styles.fieldLabel}>Rol Clínico Declarado</span>
                 <div className={styles.roleToggleRow}>
                   <button
                     type="button"
-                    className={`${styles.roleOption} ${role === 'resident' ? styles.roleOptionSelected : ''}`}
-                    onClick={() => setRole('resident')}
+                    className={`${styles.roleOption} ${declaredRole === 'resident' ? styles.roleOptionSelected : ''}`}
+                    onClick={() => setDeclaredRole('resident')}
                   >
                     {t('onboarding.roleResident')}
                   </button>
                   <button
                     type="button"
-                    className={`${styles.roleOption} ${role === 'specialist' ? styles.roleOptionSelected : ''}`}
-                    onClick={() => setRole('specialist')}
+                    className={`${styles.roleOption} ${declaredRole === 'specialist' ? styles.roleOptionSelected : ''}`}
+                    onClick={() => setDeclaredRole('specialist')}
                   >
                     {t('onboarding.roleSpecialist')}
                   </button>
                 </div>
               </div>
 
-              {role === 'resident' ? (
+              {declaredRole === 'resident' ? (
                 <Select
                   id="residency-year-select"
                   label={t('onboarding.residencyYear')}
@@ -241,18 +263,24 @@ export default function OnboardingPage(): React.ReactElement {
             </div>
 
             <div className={styles.chipsContainer}>
-              {INTEREST_BLOCKS.map((blockName) => {
-                const isSelected = selectedBlocks.includes(blockName);
-                return (
-                  <FilterChip
-                    key={blockName}
-                    selected={isSelected}
-                    onClick={() => toggleBlock(blockName)}
-                  >
-                    {blockName}
-                  </FilterChip>
-                );
-              })}
+              {isLoadingBlocks ? (
+                <p style={{ fontSize: '13px', color: 'var(--ink-muted)' }}>Cargando bloques publicados...</p>
+              ) : availableBlocks.length > 0 ? (
+                availableBlocks.map((block) => {
+                  const isSelected = selectedBlockIds.includes(block.id);
+                  return (
+                    <FilterChip
+                      key={block.id}
+                      selected={isSelected}
+                      onClick={() => toggleBlock(block.id)}
+                    >
+                      {block.name}
+                    </FilterChip>
+                  );
+                })
+              ) : (
+                <p style={{ fontSize: '13px', color: 'var(--ink-muted)' }}>No hay bloques publicados disponibles.</p>
+              )}
             </div>
           </>
         )}
@@ -319,6 +347,12 @@ export default function OnboardingPage(): React.ReactElement {
               <span className={styles.disabledNotice}>{t('onboarding.diagDisabled')}</span>
               <p className={styles.disabledCardDesc}>{t('onboarding.diagNotice')}</p>
             </div>
+
+            {declaredRole === 'specialist' && (
+              <div className={styles.specialistNotice} role="note">
+                Tu perfil de especialista será verificado por el equipo editorial. Mientras tanto participas con perfil de residente.
+              </div>
+            )}
           </>
         )}
       </main>

@@ -226,13 +226,18 @@
   line-height: 1.4;
 }
 
-.errorAlert {
-  padding: var(--space-2) var(--space-3);
-  background-color: var(--tier-3-tint);
-  border: 1px solid var(--tier-3);
+.specialistNotice {
+  padding: var(--space-3);
+  border: 1px solid var(--tier-2);
+  background-color: var(--tier-2-tint);
   border-radius: var(--radius-micro);
-  color: var(--tier-3);
   font-size: 12px;
+  color: var(--ink-primary);
+  line-height: 1.4;
+}
+
+.toastWrap {
+  margin-bottom: var(--space-3);
 }
 
 .footerActions {

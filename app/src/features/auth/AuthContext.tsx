@@ -5,12 +5,13 @@ import type { Database } from '../../lib/database.types';
 
 export type Profile = Database['public']['Tables']['profiles']['Row'];
 
-export interface AuthContextValue {
+interface AuthContextValue {
   user: User | null;
   session: Session | null;
   profile: Profile | null;
   isLoading: boolean;
   signInWithGoogle: () => Promise<{ error: Error | null }>;
+  signInWithPassword: (email: string, password: string) => Promise<{ error: Error | null }>;
   signOut: () => Promise<{ error: Error | null }>;
   refreshProfile: () => Promise<void>;
   updateProfile: (updates: Partial<Profile>) => Promise<{ error: Error | null }>;
@@ -62,20 +63,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
           setIsLoading(false);
         });
       } else {
-        if (import.meta.env.DEV) {
-          const devAuthStr = sessionStorage.getItem('ot_dev_auth');
-          if (devAuthStr) {
-            try {
-              const devData = JSON.parse(devAuthStr);
-              setUser(devData.user);
-              setProfile(devData.profile);
-              setIsLoading(false);
-              return;
-            } catch {
-              // ignore
-            }
-          }
-        }
         setIsLoading(false);
       }
     });
@@ -116,11 +103,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
     }
   };
 
+  const signInWithPassword = async (email: string, password: string) => {
+    try {
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password
+      });
+      return { error: error ? new Error(error.message) : null };
+    } catch (err: unknown) {
+      return { error: err instanceof Error ? err : new Error(String(err)) };
+    }
+  };
+
   const signOut = async () => {
     try {
-      if (import.meta.env.DEV) {
-        sessionStorage.removeItem('ot_dev_auth');
-      }
       const { error } = await supabase.auth.signOut();
       setUser(null);
       setSession(null);
@@ -134,13 +130,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
   const updateProfile = async (updates: Partial<Profile>) => {
     if (!user) return { error: new Error('Usuario no autenticado') };
     try {
-      if (import.meta.env.DEV && user.id === 'dev-user') {
-        const updated = { ...(profile || {}), ...updates } as Profile;
-        setProfile(updated);
-        sessionStorage.setItem('ot_dev_auth', JSON.stringify({ user, profile: updated }));
-        return { error: null };
-      }
-
       const { error } = await supabase
         .from('profiles')
         .update(updates)
@@ -165,6 +154,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
         profile,
         isLoading,
         signInWithGoogle,
+        signInWithPassword,
         signOut,
         refreshProfile,
         updateProfile

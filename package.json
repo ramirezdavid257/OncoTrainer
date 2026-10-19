@@ -12,8 +12,10 @@
     "typecheck": "npm run typecheck --workspace=app",
     "test": "npm run test:tokens && npm run test --workspace=app",
     "test:tokens": "vitest run scripts/build-tokens.test.ts",
+    "test:e2e": "tsx scripts/run-e2e.ts",
     "build:tokens": "tsx scripts/build-tokens.ts",
-    "capture:screenshots": "node scripts/capture-screenshots.mjs"
+    "capture:screenshots": "node scripts/capture-screenshots.mjs",
+    "capture:f2": "node scripts/capture-f2-screenshots.mjs"
   },
   "devDependencies": {
     "playwright": "^1.64.1",
