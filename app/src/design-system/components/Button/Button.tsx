@@ -13,16 +13,19 @@ export interface ButtonProps {
   className?: string;
 }
 
-export function Button({
-  variant = 'primary',
-  block = false,
-  disabled = false,
-  icon,
-  type = 'button',
-  onClick,
-  children,
-  className = ''
-}: ButtonProps): React.ReactElement {
+export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function Button(
+  {
+    variant = 'primary',
+    block = false,
+    disabled = false,
+    icon,
+    type = 'button',
+    onClick,
+    children,
+    className = ''
+  },
+  ref
+): React.ReactElement {
   const variantClass = styles[variant] || styles.primary;
   const classes = [
     styles.btn,
@@ -36,6 +39,7 @@ export function Button({
 
   return (
     <button
+      ref={ref}
       type={type}
       className={classes}
       disabled={disabled}
@@ -45,6 +49,6 @@ export function Button({
       {children}
     </button>
   );
-}
+});
 
 export default Button;

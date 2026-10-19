@@ -65,6 +65,7 @@ export function Sheet({
       }}
       aria-modal="true"
       role="dialog"
+      aria-label={title}
     >
       <div
         ref={sheetRef}
