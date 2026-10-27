@@ -12,7 +12,7 @@ OncoTrainer enseña oncología médica como un buen seminario: cada tema se apre
 - Los bancos de preguntas evalúan pero no enseñan.
 
 **Rasgos que lo diferencian:**
-- Tres niveles de recursos en cada escenario: Tier 1 óptimo, Tier 2 intermedio, Tier 3 restringido.
+- Tres niveles de recursos en cada escenario: Tier 1 óptimo, Tier 2 intermedio, Tier 3 restringido (contexto económico y asistencial del paciente hipotético de cada caso, no preferencia del usuario).
 - Evidencia trazable: cada respuesta enlaza al ensayo y su DOI.
 - Comunidad que corrige: apelaciones con DOI obligatorio y peso por rol (residente 1, especialista 2, validador del bloque 3); con 5 puntos la pregunta entra en disputa.
 - Casos reales de la comunidad, anonimizados, con el desenlace real desbloqueable.
@@ -31,10 +31,9 @@ OncoTrainer enseña oncología médica como un buen seminario: cada tema se apre
 Ciclo de estudio: **Aprender → Practicar → Repasar.** Todo fármaco, ensayo o esquema que aparece en pantalla es un enlace que abre su ficha en un panel lateral sin perder el lugar.
 
 ### Primer ingreso
-1. Rol (residente y año, o especialista) y especialidad.
+1. Rol (residente y año, o especialista) y formación.
 2. Bloques de interés.
-3. Recursos del hospital → Tier por defecto.
-4. Diagnóstico inicial opcional de 10 preguntas → plan de estudio sugerido.
+3. Diagnóstico inicial opcional de 10 preguntas → plan de estudio sugerido (deshabilitado hasta que haya preguntas publicadas).
 
 ### Pestaña 1 · Inicio
 Continuar donde quedaste · repasos de hoy (flashcards pendientes) · tus debilidades con botón para reforzarlas · debates activos · racha, XP y nivel.
@@ -44,12 +43,12 @@ Bloque → patología → escenario → Ruta de aprendizaje.
 - **Mapa de la patología:** escenarios con su progreso.
 - **Ruta:** 4 a 8 capítulos por escenario, en orden cronológico.
 - **Pantalla de capítulo**, siempre en este orden: narrativa breve → tarjeta del ensayo → algoritmo parcial con el nodo nuevo resaltado → fármacos del capítulo → 2 o 3 preguntas de control.
-- **Cierre:** algoritmo completo con selector Tier 1/2/3; desbloquea los casos y las flashcards del escenario.
+- **Cierre:** algoritmo completo sobre fondo blanco con ramas anotadas por Tier (BranchLabel) y selector exploratorio de recursos; desbloquea los casos y las flashcards del escenario.
 - **Toxicidades:** bloque transversal (irAEs, TKIs, ADCs, urgencias) con grado CTCAE → conducta → rescate.
 - Referencia visual: `design/stitch-screens/03-capitulo-ruta.png`.
 
 ### Pestaña 3 · Practicar
-- **Casos clínicos** con filtros (bloque, escenario, Tier, competencia), modo estudio y modo examen cronometrado.
+- **Casos clínicos** con filtros (bloque, escenario, competencia; sin filtro por Tier para entrenar adaptabilidad en todos los contextos), modo estudio y modo examen cronometrado.
 - **Pantalla de caso:** escenario y Tier explícitos → viñeta → 5 opciones → feedback con justificación, por qué falla cada distractor, ensayos con DOI y nodo del algoritmo → comentarios y apelar. Referencias: `01-caso-clinico.png` y `02-feedback-caso.png`.
 - **Flashcards** por mazo (mama, ginecológico, próstata…, farmacología, toxicidades) con SM-2.
 - **OncoStage:** retos de estadificación TNM.
@@ -58,7 +57,7 @@ Bloque → patología → escenario → Ruta de aprendizaje.
 Buscador · navegación por familia · ficha del fármaco (familia, mecanismo con esquema visual, indicaciones enlazadas a escenarios, esquemas, dosis y ajustes renal/hepático, premedicación, interacciones, **efectos adversos que no pueden faltar** con conducta) · quiz por fármaco o familia. Referencia: `04-ficha-farmaco.png`.
 
 ### Pestaña 5 · Perfil y comunidad
-Progreso por bloque y mapa de calor por competencia · Academic Impact Score, nivel y certificado PDF · enlaces ORCID, ResearchGate, LinkedIn, X · mis apelaciones y debates · casos que compartí · ajustes (idioma, Tier por defecto, notificaciones).
+Progreso por bloque y mapa de calor por competencia · Academic Impact Score, nivel y certificado PDF · enlaces ORCID, ResearchGate, LinkedIn, X · mis apelaciones y debates · casos que compartí · ajustes (idioma, notificaciones).
 
 ### Mesa de revisión (`/admin`, solo editores y validadores)
 Cola filtrable por bloque, tipo y estado · pieza a la izquierda, fuente (abstract o fragmento de guía) a la derecha · **Aprobar / Editar / Regenerar con comentario / Rechazar** con atajos de teclado · aprobación en lote de flashcards · historial de cada pieza · editor de la tabla de Tiers · autorización de fuentes · resumen del pipeline.
