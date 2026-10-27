@@ -15,7 +15,7 @@ Lee `docs/PRODUCT.md` para el concepto completo y la estructura de la UX.
 - **Frontend:** React 18 + Vite + TypeScript estricto. React Router. TanStack Query para datos del servidor. Zustand solo si hace falta estado global de cliente.
 - **Estilos:** CSS con variables generadas desde `design/tokens.json` + CSS Modules o una hoja por componente. **No uses Tailwind, MUI, shadcn ni otra librería de UI.** Los componentes se portan desde `design/reference-components/`.
 - **Backend:** Supabase (PostgreSQL con RLS, Auth con Google OAuth, Storage, Edge Functions en Deno).
-- **Generación de contenido:** scripts en TypeScript (Node 22) en `pipeline/`, con la API de Anthropic y salidas estructuradas (JSON Schema). Modelo configurable por variable de entorno.
+- **Generación de contenido:** scripts en TypeScript (Node 22) en `pipeline/`, con un endpoint compatible con OpenAI (Gemini por defecto) y salidas estructuradas (JSON Schema). Modelo configurable por variable de entorno.
 - **Pruebas:** Vitest + Testing Library para la app; Playwright para flujos clave; las pruebas SQL de `supabase/tests/`.
 - **Calidad:** ESLint + Prettier + `tsc --noEmit` deben pasar sin errores antes de entregar.
 - **i18n:** español primero; textos en archivos de traducción (`src/i18n/es.json`) desde el día uno, aunque EN y PT lleguen después.

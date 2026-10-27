@@ -55,9 +55,9 @@ Orden general: F0 → F1 → F2 → F3 → F4 → (F10 empieza aquí en paralelo
 - Pantalla de bienvenida sobria con un solo botón. Sesión persistente. Rutas protegidas.
 - Aceptación: iniciar y cerrar sesión funciona; un usuario sin sesión solo ve la bienvenida.
 
-**F2.2 Onboarding en 4 pasos** (ver `docs/PRODUCT.md`)
-- Guarda rol declarado, año de residencia, bloques de interés y `default_tier` en `profiles`. El diagnóstico inicial queda como paso opcional deshabilitado hasta que haya preguntas publicadas.
-- Aceptación: no se puede saltar a la app sin completar los pasos 1–3; `onboarding_done = true` al terminar.
+**F2.2 Onboarding en 3 pasos** (ver `docs/PRODUCT.md`)
+- Guarda rol declarado, año de residencia y bloques de interés en `profiles` (sin `default_tier`). El diagnóstico inicial queda como paso 3 opcional deshabilitado hasta que haya preguntas publicadas.
+- Aceptación: no se puede saltar a la app sin completar los pasos 1–2; `onboarding_done = true` al terminar.
 
 **F2.3 Navegación de 5 pestañas**
 - Rutas: `/inicio`, `/aprender`, `/practicar`, `/farmacologia`, `/perfil`; `/admin` solo para editores y validadores (según `profiles.role`).
@@ -73,10 +73,11 @@ Especificación completa en `docs/CONTENT_PIPELINE.md`.
 - Un JSON Schema y una plantilla versionada por tipo: escenario, ensayo, fármaco, familia, esquema, toxicidad, nodo/arista de algoritmo, capítulo de Ruta, caso clínico, pregunta de control, flashcard.
 - Aceptación: cada esquema valida un ejemplo `FIXTURE` y rechaza uno inválido (pruebas).
 
-**F3.2 Generador**
-- CLI `pipeline gen <tipo> --scenario <slug> --count N --tier T` que crea un `generation_job`, llama a la API de Anthropic con salida estructurada, valida y escribe en Supabase en `draft_ai` con `service_role`.
-- Contexto obligatorio en cada llamada: fuentes autorizadas, tabla de Tiers, entidades ya publicadas del escenario (para no contradecirlas) y guía de estilo.
-- Aceptación: generar 3 preguntas FIXTURE contra la base local deja 3 filas en `draft_ai` con sus 5 opciones y el job en `done`; costo y tokens registrados.
+**F3.2 Importador y Generador**
+- **Importador (vía principal):** `pipeline import <archivo|carpeta> [--dry-run]` acepta JSON de cualquier origen (chat, Gemini web, etc.), valida con esquemas Ajv y validadores de `pipeline/src/validate/`, crea `generation_job` con origen `manual` y escribe en `draft_ai` con `service_role`. Idempotente por hash de contenido.
+- **Generador:** `pipeline gen <tipo> --scenario <slug> --count N --tier T [--dry-run]` que crea un `generation_job`, llama al endpoint compatible con OpenAI (Gemini) con salida estructurada, valida con reintentos guiados por error y escribe en Supabase en `draft_ai` con `service_role`.
+- Contexto obligatorio en cada llamada: fuentes autorizadas del escenario (`content_sources`), `docs/TIERS.md`, entidades ya publicadas del escenario (para no contradecirlas) y guía de estilo.
+- Aceptación: pruebas unitarias con cliente simulado; import con fixtures; integración remota con escenario y fuente FIXTURE autorizada escribiendo en `draft_ai` y limpieza con `pipeline purge`.
 
 **F3.3 Verificador automático**
 - CLI `pipeline verify` que recorre `draft_ai` y escribe `verification_checks`: DOI existe en Crossref y el título coincide; PMID y abstract desde PubMed guardados en `trials.abstract_snapshot`; cifras (HR, IC, p) presentes en el abstract; 1 correcta + 4 distractores; escenario y Tier en el enunciado; fármacos en catálogo; casi duplicados por similitud.
@@ -87,16 +88,19 @@ Especificación completa en `docs/CONTENT_PIPELINE.md`.
 - `pipeline regen <entity_type> <id>` usa `review_note` del revisor como instrucción adicional y crea la nueva versión.
 - Aceptación: el job queda enlazado con `regenerate_of`.
 
+**F3.5 Revisión automática en bucle con revisores ciegos y publicación ai_verified**
+- Detalle en una asignación posterior.
+
 ---
 
 ## F4 · Mesa de revisión (`/admin`)
 
 **F4.1 Cola y vista de pieza**
-- Lista de `review_queue` con filtros y conteo de `content_pipeline_summary`. Vista dividida: pieza renderizada como la verá el usuario a la izquierda; fuentes y verificaciones a la derecha.
+- Lista de `review_queue` con filtros y conteo de `content_pipeline_summary`. Muestra solo contenido estructural y excepciones. Vista dividida: pieza renderizada como la verá el usuario a la izquierda; fuentes y verificaciones a la derecha.
 - Aceptación: en escritorio la vista es de dos columnas; en móvil, pestañas.
 
 **F4.2 Acciones**
-- Aprobar y publicar, Editar en línea, Regenerar con comentario (dispara F3.4 mediante una Edge Function), Rechazar. Atajos: `A` aprobar, `E` editar, `R` regenerar, `X` rechazar, `J/K` siguiente/anterior.
+- Aprobar y publicar, Editar en línea, Regenerar con comentario (la regeneración se lanza con el CLI local), Rechazar. Atajos: `A` aprobar, `E` editar, `R` regenerar, `X` rechazar, `J/K` siguiente/anterior.
 - Aprobación en lote para flashcards.
 - Aceptación: cada acción deja su evento en `review_events`; los errores de las reglas de publicación de la base se muestran en lenguaje claro.
 
@@ -114,7 +118,7 @@ Especificación completa en `docs/CONTENT_PIPELINE.md`.
 **F5.1 Catálogo y mapa**: bloques → patologías → escenarios con progreso (`scenario_progress`).
 
 **F5.2 Renderizador de algoritmos**
-- Componente `Algorithm` que dibuja `algorithm_nodes` + `algorithm_edges` con `AlgorithmNode`, `BranchLabel` y `AlgorithmConnector`; diseño automático de arriba abajo (ELK o dagre); selector de Tier que oculta lo que no aplica y muestra `tier_note`; modo parcial (solo los nodos encendidos hasta el capítulo actual, el último resaltado).
+- Componente `Algorithm` que dibuja `algorithm_nodes` + `algorithm_edges` con `AlgorithmNode`, `BranchLabel` y `AlgorithmConnector`; diseño automático de arriba abajo (ELK o dagre). Algoritmo completo por defecto sobre fondo blanco con ramas anotadas por Tier (`BranchLabel`); selector solo de exploración para destacar conductas según recursos sin ocultar el árbol; modo parcial (solo los nodos encendidos hasta el capítulo actual, el último resaltado).
 - Aceptación: pruebas con un grafo FIXTURE de 8 nodos y ramas; legible a 360 px con desplazamiento horizontal si hace falta; exportable a PNG con fondo blanco.
 
 **F5.3 Pantalla de capítulo** (orden de `docs/PRODUCT.md`), con `complete_chapter()` al terminar las preguntas de control.
@@ -127,7 +131,7 @@ Especificación completa en `docs/CONTENT_PIPELINE.md`.
 
 ## F6 · Practicar
 
-**F6.1 Flujo de caso**: selección con filtros → caso → `answer_question()` → feedback desde `get_question_feedback()`; modo estudio y modo examen cronometrado; desenlace real cuando aplica.
+**F6.1 Flujo de caso**: selección con filtros (sin filtro por Tier; el Tier es contexto económico del caso) → caso → `answer_question()` → feedback desde `get_question_feedback()`; modo estudio y modo examen cronometrado; desenlace real cuando aplica.
 
 **F6.2 Flashcards**: mazos, sesión de repaso con `review_flashcard()`, contador de pendientes.
 
