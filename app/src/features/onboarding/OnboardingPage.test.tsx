@@ -18,7 +18,7 @@ vi.mock('../../lib/supabase', () => ({
   }
 }));
 
-describe('F2.2 - Onboarding en 4 pasos', () => {
+describe('fix/tier-contexto - Onboarding en 3 pasos (Tier es contexto del caso)', () => {
   const mockUser = { id: 'test-user-123', email: 'medico@oncotrainer.org' };
   const mockProfile = {
     id: 'test-user-123',
@@ -26,7 +26,6 @@ describe('F2.2 - Onboarding en 4 pasos', () => {
     declared_role: 'resident',
     full_name: 'Dr. Test',
     onboarding_done: false,
-    default_tier: 2,
     interest_block_ids: []
   };
 
@@ -75,7 +74,7 @@ describe('F2.2 - Onboarding en 4 pasos', () => {
 
     // Step 1 title
     expect(await screen.findByText(/1\. Rol y Formación Médica/i)).toBeInTheDocument();
-    expect(screen.getByText('Paso 1 de 4')).toBeInTheDocument();
+    expect(screen.getByText('Paso 1 de 3')).toBeInTheDocument();
 
     const continueBtn = screen.getByRole('button', { name: /continuar/i });
     fireEvent.click(continueBtn);
@@ -91,10 +90,10 @@ describe('F2.2 - Onboarding en 4 pasos', () => {
 
     // Successfully transitioned to Step 2
     expect(await screen.findByText(/2\. Bloques de Interés/i)).toBeInTheDocument();
-    expect(screen.getByText('Paso 2 de 4')).toBeInTheDocument();
+    expect(screen.getByText('Paso 2 de 3')).toBeInTheDocument();
   });
 
-  it('navigates through steps 2, 3 and 4 with dynamic blocks from Supabase', async () => {
+  it('navigates through steps 2 and 3 with dynamic blocks from Supabase', async () => {
     render(
       <MemoryRouter initialEntries={['/onboarding']}>
         <AuthProvider>
@@ -110,27 +109,21 @@ describe('F2.2 - Onboarding en 4 pasos', () => {
 
     // Step 2: Dynamic blocks loaded from Supabase
     expect(await screen.findByText(/2\. Bloques de Interés/i)).toBeInTheDocument();
+    expect(screen.getByText('Paso 2 de 3')).toBeInTheDocument();
     const lungChip = await screen.findByRole('button', { name: /pulmón y tórax/i });
     fireEvent.click(lungChip);
     expect(lungChip).toHaveAttribute('aria-pressed', 'true');
 
     fireEvent.click(screen.getByRole('button', { name: /continuar/i }));
 
-    // Step 3: Hospital Tiers
-    expect(await screen.findByText(/3\. Recursos del Hospital/i)).toBeInTheDocument();
-    expect(screen.getByText(/Tier 1 — Óptimo/i)).toBeInTheDocument();
-    expect(screen.getByText(/Tier 2 — Intermedio/i)).toBeInTheDocument();
-    expect(screen.getByText(/Tier 3 — Restringido/i)).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: /continuar/i }));
-
-    // Step 4: Diagnostic Test
-    expect(await screen.findByText(/4\. Diagnóstico Inicial/i)).toBeInTheDocument();
+    // Step 3: Diagnostic Test (hospital tier selection step removed)
+    expect(await screen.findByText(/3\. Diagnóstico Inicial/i)).toBeInTheDocument();
+    expect(screen.getByText('Paso 3 de 3')).toBeInTheDocument();
     expect(screen.getByText('Disponible cuando haya casos publicados')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /finalizar y comenzar/i })).toBeInTheDocument();
   });
 
-  it('shows editorial verification notice when user declares specialist and does not send role in update', async () => {
+  it('shows editorial verification notice when user declares specialist and does not send role or default_tier in update', async () => {
     const updateSpy = vi.fn().mockReturnValue({
       eq: vi.fn().mockResolvedValue({ error: null })
     });
@@ -174,12 +167,8 @@ describe('F2.2 - Onboarding en 4 pasos', () => {
     expect(await screen.findByText(/2\. Bloques de Interés/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /continuar/i }));
 
-    // Step 3: Tiers
-    expect(await screen.findByText(/3\. Recursos del Hospital/i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /continuar/i }));
-
-    // Step 4: Diagnostic + Specialist notice
-    expect(await screen.findByText(/4\. Diagnóstico Inicial/i)).toBeInTheDocument();
+    // Step 3: Diagnostic + Specialist notice
+    expect(await screen.findByText(/3\. Diagnóstico Inicial/i)).toBeInTheDocument();
     expect(
       screen.getByText(/Tu perfil de especialista será verificado por el equipo editorial/i)
     ).toBeInTheDocument();
@@ -195,15 +184,15 @@ describe('F2.2 - Onboarding en 4 pasos', () => {
           institution: 'Centro Médico Oncológico',
           country: 'Venezuela',
           interest_block_ids: expect.any(Array),
-          default_tier: 2,
           onboarding_done: true
         })
       );
     });
 
-    // CRITICAL: verify 'role' is NEVER sent in the update payload
+    // CRITICAL (ADENDA 3): verify 'role' and 'default_tier' are NEVER sent in the update payload
     const updateCallArg = updateSpy.mock.calls[0][0];
     expect(updateCallArg).not.toHaveProperty('role');
+    expect(updateCallArg).not.toHaveProperty('default_tier');
 
     await waitFor(() => {
       expect(screen.getByText('Panel de Inicio Destino')).toBeInTheDocument();
@@ -249,11 +238,7 @@ describe('F2.2 - Onboarding en 4 pasos', () => {
     fireEvent.click(screen.getByRole('button', { name: /continuar/i }));
 
     // Step 3
-    expect(await screen.findByText(/3\. Recursos del Hospital/i)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: /continuar/i }));
-
-    // Step 4
-    expect(await screen.findByText(/4\. Diagnóstico Inicial/i)).toBeInTheDocument();
+    expect(await screen.findByText(/3\. Diagnóstico Inicial/i)).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: /finalizar y comenzar/i }));
 
     // Toast with alert tone should display the error

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
 import { supabase } from '../../lib/supabase';
-import { CaseStepper, Button, FilterChip, TierBadge, Select, Toast } from '../../design-system';
+import { CaseStepper, Button, FilterChip, Select, Toast } from '../../design-system';
 import { t } from '../../i18n';
 import styles from './OnboardingPage.module.css';
 
@@ -47,11 +47,6 @@ export default function OnboardingPage(): React.ReactElement {
     profile?.interest_block_ids || []
   );
   const [isLoadingBlocks, setIsLoadingBlocks] = useState<boolean>(true);
-
-  // Step 3: Default Hospital Tier (1, 2, 3)
-  const [defaultTier, setDefaultTier] = useState<1 | 2 | 3>(
-    (profile?.default_tier as 1 | 2 | 3) || 2
-  );
 
   useEffect(() => {
     let isMounted = true;
@@ -99,8 +94,6 @@ export default function OnboardingPage(): React.ReactElement {
         return;
       }
       setCurrentStep(3);
-    } else if (currentStep === 3) {
-      setCurrentStep(4);
     }
   };
 
@@ -125,7 +118,7 @@ export default function OnboardingPage(): React.ReactElement {
     }
 
     try {
-      // Importante: NUNCA se envía 'role' en el update; solo declared_role.
+      // ADENDA 3: NUNCA se envía 'role' ni 'default_tier' en el update; solo declared_role y campos formativos.
       const { error } = await updateProfile({
         declared_role: declaredRole,
         residency_year: yearNum,
@@ -134,7 +127,6 @@ export default function OnboardingPage(): React.ReactElement {
         institution: institution.trim(),
         country: country.trim(),
         interest_block_ids: selectedBlockIds,
-        default_tier: defaultTier,
         onboarding_done: true
       });
 
@@ -156,10 +148,10 @@ export default function OnboardingPage(): React.ReactElement {
       <header className={styles.header}>
         <div className={styles.brandRow}>
           <h1 className={styles.brandTitle}>ONCOTRAINER</h1>
-          <span className={styles.stepCounter}>Paso {currentStep} de 4</span>
+          <span className={styles.stepCounter}>Paso {currentStep} de 3</span>
         </div>
         <div className={styles.stepperWrap}>
-          <CaseStepper total={4} current={currentStep} />
+          <CaseStepper total={3} current={currentStep} />
         </div>
       </header>
 
@@ -292,56 +284,6 @@ export default function OnboardingPage(): React.ReactElement {
               <p className={styles.stepSubtitle}>{t('onboarding.step3Description')}</p>
             </div>
 
-            <div className={styles.tierSelectionGrid}>
-              <div
-                className={`${styles.tierCard} ${defaultTier === 1 ? styles.tierCardSelected : ''}`}
-                onClick={() => setDefaultTier(1)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && setDefaultTier(1)}
-              >
-                <div className={styles.tierCardHead}>
-                  <TierBadge tier={1}>{t('onboarding.tier1Title')}</TierBadge>
-                </div>
-                <p className={styles.tierDesc}>{t('onboarding.tier1Desc')}</p>
-              </div>
-
-              <div
-                className={`${styles.tierCard} ${defaultTier === 2 ? styles.tierCardSelected : ''}`}
-                onClick={() => setDefaultTier(2)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && setDefaultTier(2)}
-              >
-                <div className={styles.tierCardHead}>
-                  <TierBadge tier={2}>{t('onboarding.tier2Title')}</TierBadge>
-                </div>
-                <p className={styles.tierDesc}>{t('onboarding.tier2Desc')}</p>
-              </div>
-
-              <div
-                className={`${styles.tierCard} ${defaultTier === 3 ? styles.tierCardSelected : ''}`}
-                onClick={() => setDefaultTier(3)}
-                role="button"
-                tabIndex={0}
-                onKeyDown={(e) => e.key === 'Enter' && setDefaultTier(3)}
-              >
-                <div className={styles.tierCardHead}>
-                  <TierBadge tier={3}>{t('onboarding.tier3Title')}</TierBadge>
-                </div>
-                <p className={styles.tierDesc}>{t('onboarding.tier3Desc')}</p>
-              </div>
-            </div>
-          </>
-        )}
-
-        {currentStep === 4 && (
-          <>
-            <div className={styles.stepTitleBlock}>
-              <h2 className={styles.stepHeading}>{t('onboarding.step4Title')}</h2>
-              <p className={styles.stepSubtitle}>{t('onboarding.step4Description')}</p>
-            </div>
-
             <div className={styles.disabledCard}>
               <h3 className={styles.disabledCardTitle}>Test Diagnóstico Basal (10 preguntas)</h3>
               <span className={styles.disabledNotice}>{t('onboarding.diagDisabled')}</span>
@@ -364,7 +306,7 @@ export default function OnboardingPage(): React.ReactElement {
           </Button>
         )}
 
-        {currentStep < 4 ? (
+        {currentStep < 3 ? (
           <Button variant="primary" onClick={handleNext}>
             {t('onboarding.next')}
           </Button>
