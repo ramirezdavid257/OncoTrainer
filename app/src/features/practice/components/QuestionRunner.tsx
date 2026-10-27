@@ -1,0 +1,310 @@
+import React, { useState, useEffect, useRef, useCallback, useMemo } from 'react';
+import {
+  Button,
+  TierBadge,
+  AnswerOption,
+  FeedbackPanel,
+  TrialCard,
+  ProgressBar
+} from '../../../design-system';
+import {
+  practiceService,
+  type QuestionWithPublicOptions,
+  type QuestionPublicRow,
+  type AnswerResult,
+  type QuestionFeedback
+} from '../services/practiceService';
+import styles from './QuestionRunner.module.css';
+
+export interface ExamSessionResult {
+  question: QuestionPublicRow;
+  selectedLetter: string;
+  answerResult: AnswerResult;
+  feedback?: QuestionFeedback;
+}
+
+interface QuestionRunnerProps {
+  questions: QuestionWithPublicOptions[];
+  mode: 'study' | 'exam';
+  onFinishSession: (results: ExamSessionResult[]) => void;
+  onExit: () => void;
+}
+
+export default function QuestionRunner({
+  questions,
+  mode,
+  onFinishSession,
+  onExit
+}: QuestionRunnerProps): React.ReactElement {
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [selectedLetter, setSelectedLetter] = useState<string | null>(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [currentResult, setCurrentResult] = useState<AnswerResult | null>(null);
+  const [currentFeedback, setCurrentFeedback] = useState<QuestionFeedback | null>(null);
+  const [sessionResults, setSessionResults] = useState<ExamSessionResult[]>([]);
+
+  // Temporizador para Modo Examen (90s por pregunta)
+  const [timeLeft, setTimeLeft] = useState(90);
+  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const startTimeRef = useRef<number>(Date.now());
+
+  const currentItem = questions[currentIndex];
+  const q = currentItem?.question;
+  const options = useMemo(() => currentItem?.options || [], [currentItem]);
+  const tierNum = (q?.tier as 1 | 2 | 3) || 1;
+
+  // Manejo de temporizador en modo examen
+  const handleSubmit = useCallback(async () => {
+    if (!selectedLetter || !q?.id || isSubmitting) return;
+
+    try {
+      setIsSubmitting(true);
+      const timeSpent = Date.now() - startTimeRef.current;
+
+      const res = await practiceService.submitAnswer(
+        q.id,
+        selectedLetter,
+        mode,
+        undefined,
+        timeSpent
+      );
+      setCurrentResult(res);
+
+      if (mode === 'study') {
+        // En modo estudio obtenemos feedback inmediato
+        const fb = await practiceService.fetchQuestionFeedback(q.id);
+        setCurrentFeedback(fb);
+      } else {
+        // En modo examen acumulamos resultado y pasamos a la siguiente
+        const updatedResults = [
+          ...sessionResults,
+          {
+            question: q,
+            selectedLetter,
+            answerResult: res
+          }
+        ];
+        setSessionResults(updatedResults);
+
+        if (currentIndex + 1 < questions.length) {
+          setCurrentIndex((prev) => prev + 1);
+          setSelectedLetter(null);
+          setCurrentResult(null);
+          setCurrentFeedback(null);
+          setTimeLeft(90);
+          startTimeRef.current = Date.now();
+        } else {
+          onFinishSession(updatedResults);
+        }
+      }
+    } catch (err: unknown) {
+      alert((err as Error).message);
+    } finally {
+      setIsSubmitting(false);
+    }
+  }, [selectedLetter, q, isSubmitting, mode, sessionResults, currentIndex, questions.length, onFinishSession]);
+
+  useEffect(() => {
+    if (mode === 'exam' && !currentResult) {
+      timerRef.current = setInterval(() => {
+        setTimeLeft((prev) => {
+          if (prev <= 1) {
+            clearInterval(timerRef.current!);
+            return 0;
+          }
+          return prev - 1;
+        });
+      }, 1000);
+
+      return () => {
+        if (timerRef.current) clearInterval(timerRef.current);
+      };
+    }
+  }, [mode, currentIndex, currentResult]);
+
+  // Si el tiempo se agota en modo examen
+  useEffect(() => {
+    if (mode === 'exam' && timeLeft === 0 && !currentResult) {
+      // Auto-seleccionar primera opción disponible o enviar actual
+      if (selectedLetter) {
+        handleSubmit();
+      } else if (options.length > 0) {
+        setSelectedLetter(options[0].letter || 'A');
+      }
+    }
+  }, [timeLeft, mode, currentResult, selectedLetter, options, handleSubmit]);
+
+  const handleNextInStudyMode = () => {
+    if (!q || !selectedLetter || !currentResult) return;
+
+    const updatedResults = [
+      ...sessionResults,
+      {
+        question: q,
+        selectedLetter,
+        answerResult: currentResult,
+        feedback: currentFeedback || undefined
+      }
+    ];
+    setSessionResults(updatedResults);
+
+    if (currentIndex + 1 < questions.length) {
+      setCurrentIndex((prev) => prev + 1);
+      setSelectedLetter(null);
+      setCurrentResult(null);
+      setCurrentFeedback(null);
+      startTimeRef.current = Date.now();
+    } else {
+      onFinishSession(updatedResults);
+    }
+  };
+
+  if (!currentItem) {
+    return <div className={styles.container}>No hay preguntas disponibles.</div>;
+  }
+
+  const progressPercent = Math.round(((currentIndex + (currentResult ? 1 : 0)) / questions.length) * 100);
+
+  return (
+    <div className={styles.container}>
+      {/* Barra superior de progreso y temporizador */}
+      <div className={styles.topBar}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', flex: 1 }}>
+          <Button variant="secondary" onClick={onExit}>
+            Abandonar
+          </Button>
+          <span className={styles.counter}>
+            Caso {currentIndex + 1} de {questions.length} ({mode === 'study' ? 'Modo Estudio' : 'Modo Examen'})
+          </span>
+          <div style={{ width: '140px' }}>
+            <ProgressBar value={progressPercent} />
+          </div>
+        </div>
+
+        {mode === 'exam' && (
+          <span className={`${styles.timer} ${timeLeft < 15 ? styles.timerWarning : ''}`}>
+            ⏱ {Math.floor(timeLeft / 60)}:{(timeLeft % 60).toString().padStart(2, '0')}
+          </span>
+        )}
+      </div>
+
+      {/* Tarjeta del caso clínico */}
+      <div className={styles.caseCard}>
+        <div className={styles.caseHeader}>
+          <div className={styles.caseMeta}>
+            <TierBadge tier={tierNum} />
+            <span className={styles.competencyTag}>{q.competency || 'Decisión Clínica'}</span>
+            <span style={{ fontSize: '12px', color: 'var(--ink-secondary)' }}>
+              Dificultad {q.difficulty || 2}/3
+            </span>
+          </div>
+
+          <span style={{ fontSize: '12px', color: 'var(--ink-secondary)' }}>
+            v{q.version || 1}
+          </span>
+        </div>
+
+        {/* Viñeta clínica */}
+        {q.vignette && (
+          <div className={styles.vignetteCard}>
+            <strong style={{ display: 'block', marginBottom: '4px' }}>Caso Clínico:</strong>
+            {q.vignette}
+          </div>
+        )}
+
+        {/* Enunciado con contexto explícito */}
+        <h3 className={styles.stem}>{q.stem}</h3>
+
+        {/* 5 opciones con AnswerOption */}
+        <div className={styles.optionsList}>
+          {options.map((opt) => {
+            const letter = opt.letter || '';
+            let optState: 'default' | 'selected' | 'correct' | 'incorrect' = 'default';
+
+            if (mode === 'study' && currentResult) {
+              if (letter === currentResult.correct_letter) {
+                optState = 'correct';
+              } else if (letter === selectedLetter) {
+                optState = 'incorrect';
+              }
+            } else if (selectedLetter === letter) {
+              optState = 'selected';
+            }
+
+            return (
+              <AnswerOption
+                key={letter}
+                letter={letter}
+                state={optState}
+                onClick={!currentResult ? () => setSelectedLetter(letter) : undefined}
+              >
+                {opt.body}
+              </AnswerOption>
+            );
+          })}
+        </div>
+
+        {/* Barra de acción antes de responder */}
+        {!currentResult && (
+          <div className={styles.actionsBar}>
+            <Button
+              variant="primary"
+              onClick={handleSubmit}
+              disabled={!selectedLetter || isSubmitting}
+            >
+              {isSubmitting
+                ? 'Comprobando...'
+                : mode === 'study'
+                ? 'Confirmar y ver justificación'
+                : 'Confirmar y siguiente'}
+            </Button>
+          </div>
+        )}
+
+        {/* Feedback inmediato en Modo Estudio */}
+        {mode === 'study' && currentResult && currentFeedback && (
+          <div className={styles.feedbackSection}>
+            <FeedbackPanel
+              correct={currentResult.is_correct}
+              verdict={currentResult.is_correct ? 'Conducta Correcta' : 'Conducta No Óptima'}
+              xp={currentResult.xp_awarded}
+              guideline={q.guideline_ref || currentFeedback.guideline_ref || undefined}
+              rationale={currentFeedback.rationale}
+              others={currentFeedback.options
+                .filter((o) => !o.is_correct)
+                .map((o) => ({ letter: o.letter, text: o.explanation }))}
+              evidence={currentFeedback.trials.map((t) => ({
+                label: `${t.acronym} (${t.year})`,
+                href: `https://doi.org/${t.doi}`
+              }))}
+            />
+
+            {/* Ensayos clínicos citados en tarjetas completas */}
+            {currentFeedback.trials.length > 0 && (
+              <div className={styles.trialsSection}>
+                <h4 className={styles.sectionTitle}>
+                  Ensayos Clínicos Citados como Respaldo ({currentFeedback.trials.length})
+                </h4>
+                {currentFeedback.trials.map((t) => (
+                  <TrialCard
+                    key={t.id}
+                    name={t.acronym}
+                    year={String(t.year)}
+                    citation={t.citation || undefined}
+                    doi={t.doi}
+                  />
+                ))}
+              </div>
+            )}
+
+            <div className={styles.actionsBar}>
+              <Button variant="primary" onClick={handleNextInStudyMode}>
+                {currentIndex + 1 < questions.length ? 'Siguiente caso clínico →' : 'Finalizar sesión y ver resumen'}
+              </Button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}

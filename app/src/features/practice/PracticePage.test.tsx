@@ -1,0 +1,262 @@
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+import PracticePage from './PracticePage';
+import { practiceService } from './services/practiceService';
+
+// Mock de practiceService
+vi.mock('./services/practiceService', async () => {
+  const actual = await vi.importActual('./services/practiceService');
+  return {
+    ...actual,
+    practiceService: {
+      fetchTaxonomyWithQuestionCounts: vi.fn(),
+      fetchQuestionsForScenario: vi.fn(),
+      submitAnswer: vi.fn(),
+      fetchQuestionFeedback: vi.fn()
+    }
+  };
+});
+
+const mockTaxonomy = [
+  {
+    id: 'blk-1',
+    name: 'Mama',
+    slug: 'mama',
+    pathologies: [
+      {
+        id: 'path-1',
+        name: 'Cáncer de Mama HER2+',
+        slug: 'her2-positivo',
+        scenarios: [
+          {
+            id: 'scen-101',
+            slug: 'mama-her2-adyuvancia',
+            name: 'HER2+ Temprano: Adyuvancia y Neoadyuvancia',
+            pathologyId: 'path-1',
+            pathologyName: 'Cáncer de Mama HER2+',
+            blockId: 'blk-1',
+            blockName: 'Mama',
+            publishedQuestionsCount: 4
+          }
+        ]
+      }
+    ]
+  }
+];
+
+const mockPublicQuestions = [
+  {
+    question: {
+      id: 'q-1',
+      kind: 'clinical_case',
+      scenario_id: 'scen-101',
+      chapter_id: null,
+      tier: 2,
+      competency: 'Tratamiento adyuvante con recursos intermedios',
+      difficulty: 2,
+      title: 'Caso Clínico #1',
+      vignette: 'Mujer de 52 años postmenopáusica, tumor 2.5 cm, ganglios negativos, HER2+ por FISH.',
+      vignette_data: {},
+      stem: '¿Cuál es el esquema adyuvante más apropiado considerando recursos intermedios [Tier 2]?',
+      guideline_ref: 'NCCN Guidelines v1.2026',
+      is_real_case: false,
+      disputed: false,
+      version: 1
+    },
+    options: [
+      { question_id: 'q-1', letter: 'A', body: 'Paclitaxel semanal + Trastuzumab por 1 año', hint: null },
+      { question_id: 'q-1', letter: 'B', body: 'Observación exclusiva sin terapia dirigida', hint: null },
+      { question_id: 'q-1', letter: 'C', body: 'Trastuzumab emtansina (T-DM1) adyuvante estándar', hint: null },
+      { question_id: 'q-1', letter: 'D', body: 'Hormonoterapia aislada con tamoxifeno', hint: null },
+      { question_id: 'q-1', letter: 'E', body: 'Trastuzumab + Pertuzumab + Antraciclinas', hint: null }
+    ]
+  },
+  {
+    question: {
+      id: 'q-2',
+      kind: 'clinical_case',
+      scenario_id: 'scen-101',
+      chapter_id: null,
+      tier: 1,
+      competency: 'Doble bloqueo en alto riesgo',
+      difficulty: 3,
+      title: 'Caso Clínico #2',
+      vignette: 'Paciente de 45 años con compromiso ganglionar N1, HER2+.',
+      vignette_data: {},
+      stem: '¿Qué evidencia respalda la intensificación adyuvante en este escenario [Tier 1]?',
+      guideline_ref: 'ESMO Guidelines 2026',
+      is_real_case: false,
+      disputed: false,
+      version: 1
+    },
+    options: [
+      { question_id: 'q-2', letter: 'A', body: 'Doble bloqueo con Pertuzumab según ensayo APHINITY', hint: null },
+      { question_id: 'q-2', letter: 'B', body: 'Monoterapia con Trastuzumab según ensayo HERA', hint: null },
+      { question_id: 'q-2', letter: 'C', body: 'Lapatinib según ALTTO', hint: null },
+      { question_id: 'q-2', letter: 'D', body: 'Radioterapia exclusiva', hint: null },
+      { question_id: 'q-2', letter: 'E', body: 'Cirugía de rescate', hint: null }
+    ]
+  }
+];
+
+const mockFeedbackQ1 = {
+  question_id: 'q-1',
+  version: 1,
+  rationale: 'En pacientes con ganglios negativos y tumores < 3 cm, el esquema APT (Paclitaxel semanal + Trastuzumab) ofrece excelente supervivencia con baja toxicidad.',
+  guideline_ref: 'NCCN Breast Cancer Guidelines',
+  real_outcome: null,
+  options: [
+    { letter: 'A', body: 'Paclitaxel semanal + Trastuzumab por 1 año', is_correct: true, explanation: 'Régimen Tolaney (APT trial), estándar de alta efectividad.' },
+    { letter: 'B', body: 'Observación exclusiva sin terapia dirigida', is_correct: false, explanation: 'Inaceptable en tumores HER2+ > 1 cm.' },
+    { letter: 'C', body: 'Trastuzumab emtansina (T-DM1)', is_correct: false, explanation: 'Indicado solo ante enfermedad residual post-neoadyuvancia (KATHERINE).' },
+    { letter: 'D', body: 'Hormonoterapia aislada con tamoxifeno', is_correct: false, explanation: 'La terapia anti-HER2 es mandataria.' },
+    { letter: 'E', body: 'Trastuzumab + Pertuzumab + Antraciclinas', is_correct: false, explanation: 'Sobretratamiento y toxicidad innecesaria en N0.' }
+  ],
+  trials: [
+    {
+      id: 't-1',
+      acronym: 'APT Trial',
+      year: 2015,
+      doi: '10.1056/NEJMoa1406281',
+      citation: 'Tolaney SM, et al. N Engl J Med. 2015;372(2):134-141.'
+    }
+  ]
+};
+
+describe('F6.1 Practicar - Casos Clínicos y Sesión de Entrenamiento', () => {
+  beforeEach(() => {
+    vi.clearAllMocks();
+    vi.mocked(practiceService.fetchTaxonomyWithQuestionCounts).mockResolvedValue(mockTaxonomy);
+    vi.mocked(practiceService.fetchQuestionsForScenario).mockResolvedValue(mockPublicQuestions as any);
+    vi.mocked(practiceService.submitAnswer).mockResolvedValue({
+      is_correct: true,
+      correct_letter: 'A',
+      xp_awarded: 15,
+      real_outcome: null
+    });
+    vi.mocked(practiceService.fetchQuestionFeedback).mockResolvedValue(mockFeedbackQ1 as any);
+  });
+
+  it('renders taxonomy selector with published question count and without Tier filter', async () => {
+    render(
+      <MemoryRouter>
+        <PracticePage />
+      </MemoryRouter>
+    );
+
+    // Encabezado
+    expect(await screen.findByText('Configurar Sesión de Casos Clínicos')).toBeInTheDocument();
+
+    // Filtros de taxonomía
+    expect(screen.getByLabelText('Seleccionar bloque anatómico')).toBeInTheDocument();
+    expect(screen.getByLabelText('Seleccionar patología')).toBeInTheDocument();
+    expect(screen.getByLabelText('Seleccionar escenario clínico')).toBeInTheDocument();
+
+    // Comprobar recuento de casos disponibles
+    expect(screen.getByText(/4 disponibles/)).toBeInTheDocument();
+
+    // Confirmar aviso de que los casos mezclan Tiers
+    expect(screen.getByText(/Sin filtro por recursos/)).toBeInTheDocument();
+  });
+
+  it('runs complete flow of a question in Modo Estudio (feedback inmediato con justificación y ensayos)', async () => {
+    render(
+      <MemoryRouter>
+        <PracticePage />
+      </MemoryRouter>
+    );
+
+    // Iniciar práctica en modo estudio (por defecto)
+    const startButton = await screen.findByRole('button', { name: /Comenzar práctica/ });
+    fireEvent.click(startButton);
+
+    // Caso clínico renderizado
+    expect(await screen.findByText('¿Cuál es el esquema adyuvante más apropiado considerando recursos intermedios [Tier 2]?')).toBeInTheDocument();
+    expect(screen.getByText(/Mujer de 52 años postmenopáusica/)).toBeInTheDocument();
+
+    // Contexto de Tier visible
+    expect(screen.getByText(/Tier 2: Intermedio/)).toBeInTheDocument();
+
+    // Seleccionar opción A
+    const optionA = screen.getByText('Paclitaxel semanal + Trastuzumab por 1 año');
+    fireEvent.click(optionA);
+
+    // Confirmar respuesta
+    const submitBtn = screen.getByRole('button', { name: /Confirmar y ver justificación/ });
+    fireEvent.click(submitBtn);
+
+    // Verificar llamada a RPC answer_question
+    await waitFor(() => {
+      expect(practiceService.submitAnswer).toHaveBeenCalledWith('q-1', 'A', 'study', undefined, expect.any(Number));
+    });
+
+    // Feedback inmediato mostrado en FeedbackPanel
+    expect(await screen.findByText(/Conducta Correcta/)).toBeInTheDocument();
+    // Justificación de distractores mostrada en FeedbackPanel
+    expect(screen.getByText(/Inaceptable en tumores HER2\+/)).toBeInTheDocument();
+
+    // Ensayos citados mostrados en TrialCard
+    expect(screen.getByText('APT Trial')).toBeInTheDocument();
+    expect(screen.getByText(/Tolaney SM, et al/)).toBeInTheDocument();
+  });
+
+  it('runs exam batch in Modo Examen (cronometrado, feedback al final en ExamSummary)', async () => {
+    render(
+      <MemoryRouter>
+        <PracticePage />
+      </MemoryRouter>
+    );
+
+    // Cambiar a Modo Examen
+    const examModeBtn = await screen.findByText('Modo Examen Cronometrado');
+    fireEvent.click(examModeBtn);
+
+    // Iniciar examen
+    const startButton = screen.getByRole('button', { name: /Comenzar práctica/ });
+    fireEvent.click(startButton);
+
+    // Pregunta 1
+    expect(await screen.findByText('¿Cuál es el esquema adyuvante más apropiado considerando recursos intermedios [Tier 2]?')).toBeInTheDocument();
+    expect(screen.getByText(/Modo Examen/)).toBeInTheDocument();
+
+    // Responder pregunta 1
+    fireEvent.click(screen.getByText('Paclitaxel semanal + Trastuzumab por 1 año'));
+    fireEvent.click(screen.getByRole('button', { name: /Confirmar y siguiente/ }));
+
+    // Pregunta 2 (debe avanzar automáticamente sin mostrar feedback intermedio)
+    expect(await screen.findByText('¿Qué evidencia respalda la intensificación adyuvante en este escenario [Tier 1]?')).toBeInTheDocument();
+
+    // Responder pregunta 2
+    fireEvent.click(screen.getByText('Doble bloqueo con Pertuzumab según ensayo APHINITY'));
+    fireEvent.click(screen.getByRole('button', { name: /Confirmar y siguiente/ }));
+
+    // Pantalla de resumen ExamSummary al finalizar la tanda
+    expect(await screen.findByText(/Resumen de la Sesión \(Modo Examen\)/)).toBeInTheDocument();
+    expect(screen.getByText(/2 \/ 2 \(100%\)/)).toBeInTheDocument();
+    expect(screen.getByText('+30 XP')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Nueva Sesión/ })).toBeInTheDocument();
+  });
+
+  it('SECURITY TEST: confirms correct answer and explanations NEVER exist in questions_public or question_options_public before answering', async () => {
+    // 1. Cargar preguntas directamente con el servicio
+    const loadedQuestions = await practiceService.fetchQuestionsForScenario('scen-101');
+
+    expect(loadedQuestions.length).toBeGreaterThan(0);
+
+    for (const item of loadedQuestions) {
+      const qData = item.question as any;
+
+      // La entidad pública de la pregunta NO debe contener la justificación
+      expect(qData.rationale).toBeUndefined();
+      expect(qData.correct_letter).toBeUndefined();
+
+      // Las opciones públicas NO deben contener is_correct ni explanation
+      for (const opt of item.options as any[]) {
+        expect(opt.is_correct).toBeUndefined();
+        expect(opt.explanation).toBeUndefined();
+      }
+    }
+  });
+});

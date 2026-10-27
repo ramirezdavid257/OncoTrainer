@@ -55,6 +55,7 @@ describe('F2.3 - Navegación de 5 pestañas y control de rol en /admin', () => {
     vi.mocked(supabase.from).mockReturnValue({
       select: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
+      order: vi.fn().mockResolvedValue({ data: [], error: null }),
       maybeSingle: vi.fn().mockResolvedValue({ data: residentProfile, error: null })
     } as never);
 
@@ -80,6 +81,7 @@ describe('F2.3 - Navegación de 5 pestañas y control de rol en /admin', () => {
     vi.mocked(supabase.from).mockReturnValue({
       select: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
+      order: vi.fn().mockResolvedValue({ data: [], error: null }),
       maybeSingle: vi.fn().mockResolvedValue({ data: residentProfile, error: null })
     } as never);
 
@@ -125,6 +127,7 @@ describe('F2.3 - Navegación de 5 pestañas y control de rol en /admin', () => {
     vi.mocked(supabase.from).mockReturnValue({
       select: vi.fn().mockReturnThis(),
       eq: vi.fn().mockReturnThis(),
+      order: vi.fn().mockResolvedValue({ data: [], error: null }),
       maybeSingle: vi.fn().mockResolvedValue({ data: residentProfile, error: null })
     } as never);
 
