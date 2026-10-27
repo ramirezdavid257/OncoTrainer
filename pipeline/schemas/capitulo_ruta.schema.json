@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Capítulo de la Ruta de Aprendizaje",
+  "description": "Texto narrativo estructurado sobre la evolución histórica del estándar de tratamiento.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "position": {
+      "type": "integer",
+      "description": "Número de orden secuencial del capítulo en la ruta del escenario (1, 2, 3...).",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "description": "Título formativo del capítulo (ej. 'La era de la resistencia y el tratamiento adyuvante guiado por respuesta')."
+    },
+    "era": {
+      "type": "string",
+      "description": "Periodo temporal o hito histórico que abarca (ej. '2018–presente')."
+    },
+    "narrative": {
+      "type": "string",
+      "description": "Cuerpo narrativo en formato Markdown (250 a 450 palabras, tono riguroso de seminario entre pares)."
+    },
+    "paradigm_shift": {
+      "type": "string",
+      "description": "Cambio de paradigma o mensaje clave resumido que concluye la lectura."
+    },
+    "reading_minutes": {
+      "type": "integer",
+      "description": "Tiempo estimado de lectura en minutos.",
+      "minimum": 1,
+      "maximum": 30
+    },
+    "trial_acronyms": {
+      "type": "array",
+      "description": "Acrónimos de ensayos clínicos presentados y analizados en el capítulo.",
+      "items": { "type": "string" }
+    },
+    "drug_names": {
+      "type": "array",
+      "description": "Nombres genéricos de los fármacos destacados en este capítulo.",
+      "items": { "type": "string" }
+    },
+    "node_titles": {
+      "type": "array",
+      "description": "Títulos de los nodos del algoritmo que este capítulo fundamenta o enciende.",
+      "items": { "type": "string" }
+    }
+  },
+  "required": [
+    "position",
+    "title",
+    "era",
+    "narrative",
+    "paradigm_shift",
+    "reading_minutes",
+    "trial_acronyms",
+    "drug_names",
+    "node_titles"
+  ]
+}

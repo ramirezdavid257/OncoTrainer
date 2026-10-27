@@ -1,0 +1,37 @@
+{
+  "slug": "trombocitopenia-por-t-dm1",
+  "name": "Trombocitopenia inducida por Trastuzumab Emtansina (T-DM1)",
+  "category": "ADC",
+  "ctcae_term": "Platelet count decreased",
+  "summary": "Toxicidad hematológica limitante de dosis atribuida a la captación mediada por FcγRIIa y la internalización de DM1 en megacariocitos, con inhibición de la proplaquetogénesis.",
+  "grades": [
+    {
+      "grade": 1,
+      "definition": "Plaquetas entre 75.000/μL y < LLN (150.000/μL). Asintomática.",
+      "management": "Mantener dosis planificada. Repetir recuento antes del siguiente ciclo.",
+      "rescue": "No requiere tratamiento específico ni transfusión.",
+      "resume_rule": "Continuar a dosis completa (3.6 mg/kg) si plaquetas >= 100.000/μL al inicio del ciclo."
+    },
+    {
+      "grade": 2,
+      "definition": "Plaquetas entre 50.000/μL y < 75.000/μL.",
+      "management": "Retrasar la infusión hasta recuperación a grado <= 1 (>= 75.000/μL).",
+      "rescue": "Evaluación de sangrado mucocutáneo activo.",
+      "resume_rule": "Si recupera en <= 42 días, reanudar a la misma dosis (3.6 mg/kg). Si demora más, reducir a 3.0 mg/kg."
+    },
+    {
+      "grade": 3,
+      "definition": "Plaquetas entre 25.000/μL y < 50.000/μL.",
+      "management": "Suspender ciclo temporalmente. Vigilar signos de diátesis hemorrágica.",
+      "rescue": "Transfusión plaquetaria si existe sangrado activo clínicamente significativo.",
+      "resume_rule": "Tras recuperación a >= 75.000/μL, reducir permanentemente un nivel de dosis a 3.0 mg/kg."
+    },
+    {
+      "grade": 4,
+      "definition": "Plaquetas < 25.000/μL con riesgo crítico de hemorragia grave.",
+      "management": "Ingreso hospitalario o monitorización intensiva. Suspender T-DM1 de inmediato.",
+      "rescue": "Transfusión profiláctica de concentrados de plaquetas según protocolos de hematología.",
+      "resume_rule": "Reducir dosis a 3.0 mg/kg o considerar desescalar a trastuzumab solo si el evento fue prolongado o recurrente."
+    }
+  ]
+}

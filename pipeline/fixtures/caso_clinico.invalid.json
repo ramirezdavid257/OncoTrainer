@@ -1,0 +1,30 @@
+{
+  "tier": 5,
+  "title": "Caso Clínico Inválido",
+  "competency": "treatment_selection",
+  "difficulty": 2,
+  "vignette": "Viñeta sin contexto",
+  "vignette_data": [],
+  "stem": "¿Pregunta?",
+  "options": [
+    {
+      "letter": "A",
+      "body": "Opción 1",
+      "hint": "",
+      "is_correct": false,
+      "explanation": "Exp 1"
+    },
+    {
+      "letter": "B",
+      "body": "Opción 2",
+      "hint": "",
+      "is_correct": false,
+      "explanation": "Exp 2"
+    }
+  ],
+  "rationale": "Justificación",
+  "guideline_ref": "ESMO",
+  "trial_dois": ["invalid-doi"],
+  "drug_names": [],
+  "notes_for_reviewer": ""
+}

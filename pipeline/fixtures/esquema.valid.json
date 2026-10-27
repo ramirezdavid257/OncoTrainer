@@ -1,0 +1,16 @@
+{
+  "name": "T-DM1 Monoterapia Adyuvante",
+  "description": "Régimen adyuvante con trastuzumab emtansina para pacientes con cáncer de mama HER2+ y enfermedad residual invasiva.",
+  "cycle_length_days": 21,
+  "cycles": "14 ciclos (aprox. 42 semanas)",
+  "emetogenic_risk": "low",
+  "drugs": [
+    {
+      "drug_name": "Trastuzumab emtansina",
+      "dose": "3.6 mg/kg",
+      "route": "IV",
+      "schedule": "D1 q21d"
+    }
+  ],
+  "tier_minimum": 1
+}

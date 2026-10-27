@@ -1,0 +1,106 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Pregunta de Control de Capítulo",
+  "description": "Evaluación formativa asociada a un capítulo de la Ruta, contextualizada por nivel de recursos hospitalarios.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "chapter_position": {
+      "type": "integer",
+      "description": "Número de orden del capítulo de la Ruta al que pertenece esta pregunta.",
+      "minimum": 1
+    },
+    "tier": {
+      "type": "integer",
+      "description": "Nivel de recursos hospitalarios del escenario evaluado (1: óptimo, 2: intermedio, 3: restringido). Obligatorio.",
+      "enum": [1, 2, 3]
+    },
+    "competency": {
+      "type": "string",
+      "description": "Competencia evaluada.",
+      "enum": [
+        "treatment_selection",
+        "staging",
+        "adverse_event_management",
+        "biomarker_interpretation",
+        "prognostication",
+        "pharmacology"
+      ]
+    },
+    "difficulty": {
+      "type": "integer",
+      "description": "Nivel de complejidad pedagógica.",
+      "enum": [1, 2, 3]
+    },
+    "stem": {
+      "type": "string",
+      "description": "Enunciado de la pregunta. Debe declarar explícitamente el escenario clínico y el contexto de recursos (ej. 'Contexto: recursos óptimos' o 'Contexto: recursos restringidos')."
+    },
+    "options": {
+      "type": "array",
+      "description": "Exactamente 5 opciones de respuesta de la A a la E con sus explicaciones clínicas.",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "letter": {
+            "type": "string",
+            "enum": ["A", "B", "C", "D", "E"]
+          },
+          "body": {
+            "type": "string",
+            "description": "Texto de la respuesta propuesta."
+          },
+          "hint": {
+            "type": "string",
+            "description": "Pista contextual breve."
+          },
+          "is_correct": {
+            "type": "boolean",
+            "description": "Indica si es la opción correcta para este escenario y nivel de recursos."
+          },
+          "explanation": {
+            "type": "string",
+            "description": "Justificación clínica detallada de por qué es la opción correcta o por qué falla."
+          }
+        },
+        "required": ["letter", "body", "hint", "is_correct", "explanation"]
+      }
+    },
+    "rationale": {
+      "type": "string",
+      "description": "Explicación médica integradora del concepto evaluado."
+    },
+    "guideline_ref": {
+      "type": "string",
+      "description": "Referencia a guía de práctica clínica o consenso internacional."
+    },
+    "trial_dois": {
+      "type": "array",
+      "description": "Lista de DOIs de los ensayos clínicos clave que respaldan la respuesta correcta.",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^10\\.\\d{4,9}/\\S+$"
+      }
+    },
+    "notes_for_reviewer": {
+      "type": "string",
+      "description": "Aclaraciones metodológicas para la Mesa de Revisión Editorial."
+    }
+  },
+  "required": [
+    "chapter_position",
+    "tier",
+    "competency",
+    "difficulty",
+    "stem",
+    "options",
+    "rationale",
+    "guideline_ref",
+    "trial_dois",
+    "notes_for_reviewer"
+  ]
+}

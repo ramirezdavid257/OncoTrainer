@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Toxicidad Oncológica",
+  "description": "Gradación y manejo estructurado de toxicidad según criterios CTCAE v5.0.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "slug": {
+      "type": "string",
+      "description": "Identificador único en kebab-case (ej. 'neumonitis-inmunomediada', 'trombocitopenia-t-dm1').",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "description": "Nombre de la toxicidad en español clínico."
+    },
+    "category": {
+      "type": "string",
+      "description": "Categoría clínica de la toxicidad.",
+      "enum": [
+        "irAE",
+        "TKI",
+        "ADC",
+        "chemotherapy",
+        "hormonal",
+        "oncologic_emergency",
+        "other"
+      ]
+    },
+    "ctcae_term": {
+      "type": "string",
+      "description": "Término oficial según la terminología común CTCAE v5.0."
+    },
+    "summary": {
+      "type": "string",
+      "description": "Fisiopatología, incidencia y consideraciones generales del cuadro adverso."
+    },
+    "grades": {
+      "type": "array",
+      "description": "Gradación clínica de gravedad de grado 1 a grado 5.",
+      "minItems": 1,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "grade": {
+            "type": "integer",
+            "enum": [1, 2, 3, 4, 5],
+            "description": "Grado CTCAE de 1 (leve) a 5 (muerte)."
+          },
+          "definition": {
+            "type": "string",
+            "description": "Criterios diagnósticos y clínicos que definen este grado."
+          },
+          "management": {
+            "type": "string",
+            "description": "Conducta terapéutica inmediata, soporte farmacológico y monitorización."
+          },
+          "rescue": {
+            "type": "string",
+            "description": "Medidas de rescate de segunda línea ante falta de respuesta."
+          },
+          "resume_rule": {
+            "type": "string",
+            "description": "Criterios de seguridad para suspensión definitiva o reinicio del fármaco con ajuste de dosis."
+          }
+        },
+        "required": ["grade", "definition", "management", "rescue", "resume_rule"]
+      }
+    }
+  },
+  "required": ["slug", "name", "category", "ctcae_term", "summary", "grades"]
+}

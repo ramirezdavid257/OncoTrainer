@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Escenario Clínico",
+  "description": "Esquema para la taxonomía de escenarios clínicos oncológicos (subtipo, estadio y línea).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "slug": {
+      "type": "string",
+      "description": "Identificador único en kebab-case (ej. 'her2-temprano-adyuvancia').",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "name": {
+      "type": "string",
+      "description": "Nombre completo del escenario clínico."
+    },
+    "subtype": {
+      "type": "string",
+      "description": "Subtipo molecular o histológico (ej. 'HER2+ / RH+')."
+    },
+    "stage": {
+      "type": "string",
+      "description": "Estadio clínico según TNM (ej. 'Estadios II–III')."
+    },
+    "setting": {
+      "type": "string",
+      "description": "Línea o contexto asistencial.",
+      "enum": [
+        "neoadjuvant",
+        "adjuvant",
+        "perioperative",
+        "first_line",
+        "second_line",
+        "later_line",
+        "maintenance",
+        "localized",
+        "other"
+      ]
+    },
+    "summary": {
+      "type": "string",
+      "description": "Resumen clínico y terapéutico conciso del escenario."
+    },
+    "sort": {
+      "type": "integer",
+      "description": "Orden ordinal dentro de la patología.",
+      "minimum": 0
+    }
+  },
+  "required": ["slug", "name", "subtype", "stage", "setting", "summary", "sort"]
+}

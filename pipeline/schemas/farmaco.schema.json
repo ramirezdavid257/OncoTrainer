@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fármaco Oncológico",
+  "description": "Monografía clínica de fármaco oncológico con disponibilidad por niveles de recursos hospitalarios (Tiers 1, 2 y 3).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "generic_name": {
+      "type": "string",
+      "description": "Nombre genérico internacional en español (DCI), ej. 'Trastuzumab emtansina'."
+    },
+    "abbreviation": {
+      "type": "string",
+      "description": "Acrónimo clínico estandarizado (ej. 'T-DM1')."
+    },
+    "brand_names": {
+      "type": "array",
+      "description": "Nombres comerciales de referencia.",
+      "items": { "type": "string" }
+    },
+    "target": {
+      "type": "string",
+      "description": "Diana molecular específica (ej. 'Dominio IV del receptor HER2')."
+    },
+    "mechanism": {
+      "type": "string",
+      "description": "Mecanismo de acción en 2 a 4 frases precisas."
+    },
+    "routes": {
+      "type": "array",
+      "description": "Vías de administración aceptadas (ej. 'IV', 'SC', 'Oral').",
+      "items": { "type": "string" }
+    },
+    "usual_dosing": {
+      "type": "string",
+      "description": "Pauta de dosificación habitual con dosis por superficie/peso y frecuencia."
+    },
+    "renal_adjustment": {
+      "type": "string",
+      "description": "Ajuste de dosis según función renal (FG/Aclaramiento)."
+    },
+    "hepatic_adjustment": {
+      "type": "string",
+      "description": "Ajuste de dosis según parámetros hepáticos (Child-Pugh, transaminasas, bilirrubina)."
+    },
+    "premedication": {
+      "type": "string",
+      "description": "Esquema profiláctico de soporte (antieméticos, corticoides, antihistamínicos)."
+    },
+    "interactions": {
+      "type": "string",
+      "description": "Interacciones farmacocinéticas y farmacodinámicas de relevancia crítica."
+    },
+    "monitoring": {
+      "type": "string",
+      "description": "Monitorización de seguridad periódica obligatoria (ej. 'FEVI cada 3 meses')."
+    },
+    "pearls": {
+      "type": "string",
+      "description": "Perlas clínicas prácticas para residentes y especialistas."
+    },
+    "tier_availability": {
+      "type": "array",
+      "description": "Disponibilidad del fármaco según niveles de recursos hospitalarios (Tiers 1, 2 y 3).",
+      "minItems": 3,
+      "maxItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "tier": {
+            "type": "integer",
+            "enum": [1, 2, 3],
+            "description": "1 (óptimo), 2 (intermedio), 3 (restringido)."
+          },
+          "available": {
+            "type": "boolean",
+            "description": "Si el fármaco está habitualmente accesible en este nivel hospitalario."
+          },
+          "notes": {
+            "type": "string",
+            "description": "Condicionantes clínicos o administrativos de acceso en este Tier (ej. 'Solo biosimilar')."
+          }
+        },
+        "required": ["tier", "available", "notes"]
+      }
+    }
+  },
+  "required": [
+    "generic_name",
+    "abbreviation",
+    "brand_names",
+    "target",
+    "mechanism",
+    "routes",
+    "usual_dosing",
+    "renal_adjustment",
+    "hepatic_adjustment",
+    "premedication",
+    "interactions",
+    "monitoring",
+    "pearls",
+    "tier_availability"
+  ]
+}

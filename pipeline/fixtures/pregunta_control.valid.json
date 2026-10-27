@@ -1,0 +1,48 @@
+{
+  "chapter_position": 3,
+  "tier": 1,
+  "competency": "treatment_selection",
+  "difficulty": 2,
+  "stem": "En una paciente con cáncer de mama HER2+ y enfermedad residual invasiva (no-pCR) tras neoadyuvancia, ¿cuál es el beneficio primario demostrado por T-DM1 frente a trastuzumab en el ensayo KATHERINE? (Contexto: recursos óptimos [Tier 1]).",
+  "options": [
+    {
+      "letter": "A",
+      "body": "Reducción del 50 % en el riesgo de recurrencia invasiva o muerte (HR 0.50, p < 0.001) a 3 años.",
+      "hint": "Cifra de supervivencia libre de enfermedad invasiva",
+      "is_correct": true,
+      "explanation": "Correcta. El objetivo primario del ensayo KATHERINE fue la supervivencia libre de enfermedad invasiva (iDFS), demostrando una reducción estadísticamente significativa del 50 % en el riesgo de evento (HR 0.50; IC 95%: 0.39–0.64; p < 0.001)."
+    },
+    {
+      "letter": "B",
+      "body": "Incremento de la tasa de respuesta patológica completa en un 25 %.",
+      "hint": "Objetivo previo a la intervención adyuvante",
+      "is_correct": false,
+      "explanation": "Incorrecta. La pCR se evalúa tras la neoadyuvancia; KATHERINE reclutó exclusivamente pacientes que NO alcanzaron pCR tras la cirugía."
+    },
+    {
+      "letter": "C",
+      "body": "Reducción de toxicidad cardíaca con caída de FEVI inferior al 1 %.",
+      "hint": "Perfil de seguridad comparativo",
+      "is_correct": false,
+      "explanation": "Incorrecta. Si bien la toxicidad cardíaca fue baja en ambos brazos (FEVI < 50 % con caída >= 10 % en 2.6 % con T-DM1 vs 3.0 % con trastuzumab), este no fue el objetivo primario de eficacia."
+    },
+    {
+      "letter": "D",
+      "body": "Aumento significativo de la supervivencia global a 1 año en más del 20 %.",
+      "hint": "Horizonte temporal y endpoint secundario",
+      "is_correct": false,
+      "explanation": "Incorrecta. El objetivo primario fue iDFS y el beneficio a 1 año no fue el parámetro de valoración del ensayo; la ganancia se evaluó a 3 años y posteriormente a 7 años."
+    },
+    {
+      "letter": "E",
+      "body": "Equivalencia terapéutica sin diferencias estadísticamente significativas en eventos.",
+      "hint": "Diseño de superioridad no de no-inferioridad",
+      "is_correct": false,
+      "explanation": "Incorrecta. KATHERINE fue un ensayo de superioridad altamente positivo que modificó las guías clínicas internacionales de manera unánime."
+    }
+  ],
+  "rationale": "El ensayo KATHERINE demostró una reducción relativa del 50 % en el riesgo de recurrencia invasiva o muerte para T-DM1 frente a trastuzumab adyuvante en pacientes con cáncer de mama temprano HER2+ y enfermedad residual.",
+  "guideline_ref": "ESMO Clinical Practice Guidelines for Early Breast Cancer 2024.",
+  "trial_dois": ["10.1056/NEJMoa1814017"],
+  "notes_for_reviewer": "Pregunta de control directa del capítulo 3 de la ruta de HER2+ temprano."
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Arista de Algoritmo Clínico",
+  "description": "Conector dirigido entre dos nodos de un algoritmo de decisión terapéutica.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "from_node_title": {
+      "type": "string",
+      "description": "Título del nodo de origen del cual parte la transición clínica."
+    },
+    "to_node_title": {
+      "type": "string",
+      "description": "Título del nodo de destino hacia el que se dirige la bifurcación."
+    },
+    "label": {
+      "type": "string",
+      "description": "Etiqueta visible de la rama (ej. 'SÍ · Residual invasivo' o 'NO · pCR alcanzada')."
+    },
+    "tone": {
+      "type": "string",
+      "description": "Tono semántico de la decisión.",
+      "enum": ["yes", "no", "neutral"]
+    },
+    "sort": {
+      "type": "integer",
+      "description": "Orden ordinal de dibujo de la arista.",
+      "minimum": 0
+    }
+  },
+  "required": ["from_node_title", "to_node_title", "label", "tone", "sort"]
+}

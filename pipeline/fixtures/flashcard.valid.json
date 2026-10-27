@@ -1,0 +1,8 @@
+{
+  "deck": "trials",
+  "front": "¿Cuál fue el resultado principal del ensayo KATHERINE en adyuvancia de cáncer de mama HER2+?",
+  "back": "T-DM1 (14 ciclos) redujo un 50 % el riesgo de recurrencia invasiva o muerte frente a trastuzumab (HR 0.50; IC 95%: 0.39–0.64; p < 0.001), con iDFS a 3 años de 88.3 % vs 77.0 % (+11.3 %).",
+  "detail": "Población: residuo invasivo (no-pCR) en mama o ganglios tras neoadyuvancia. Nueva indicación estándar en guías ESMO y NCCN.",
+  "entity_type": "trial",
+  "entity_identifier": "10.1056/NEJMoa1814017"
+}

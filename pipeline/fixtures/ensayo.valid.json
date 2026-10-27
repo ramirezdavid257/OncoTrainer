@@ -1,0 +1,31 @@
+{
+  "acronym": "KATHERINE",
+  "title": "Trastuzumab Emtansine for Residual Invasive HER2-Positive Breast Cancer",
+  "year": 2019,
+  "phase": "III",
+  "n": 1486,
+  "population": "Pacientes con cáncer de mama temprano HER2+ y enfermedad residual invasiva en mama o axila tras quimioterapia y trastuzumab neoadyuvante.",
+  "design": "Fase III, aleatorizado 1:1, abierto, multicéntrico internacional.",
+  "primary_endpoint": "iDFS",
+  "hr": 0.50,
+  "ci_low": 0.39,
+  "ci_high": 0.64,
+  "p_value": "< 0.001",
+  "key_results": "iDFS a 3 años de 88.3 % con T-DM1 vs 77.0 % con trastuzumab (diferencia absoluta de 11.3 puntos porcentuales).",
+  "practice_change": "T-DM1 durante 14 ciclos sustituye a trastuzumab como nuevo estándar adyuvante en pacientes sin pCR tras neoadyuvancia.",
+  "citation": "von Minckwitz G, Huang CS, Mano MS, et al. N Engl J Med 2019; 380:617-628.",
+  "doi": "10.1056/NEJMoa1814017",
+  "pmid": "30516102",
+  "arms": [
+    {
+      "label": "Brazo Experimental",
+      "description": "Trastuzumab emtansina (T-DM1) 3.6 mg/kg IV cada 3 semanas por 14 ciclos.",
+      "is_control": false
+    },
+    {
+      "label": "Brazo Control",
+      "description": "Trastuzumab 6 mg/kg IV cada 3 semanas hasta completar 1 año de tratamiento anti-HER2.",
+      "is_control": true
+    }
+  ]
+}
