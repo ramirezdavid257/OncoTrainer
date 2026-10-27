@@ -1,0 +1,168 @@
+{
+  "version": "1.0",
+  "resources": [
+    {
+      "name": "IHC: RE, RP, HER2, Ki-67",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": true,
+      "keywords": [
+        "ihc",
+        "inmunohistoquimica",
+        "receptores de estrogeno",
+        "receptores de progesterona",
+        "re",
+        "rp",
+        "ki-67",
+        "ki67"
+      ]
+    },
+    {
+      "name": "Quimioterapia convencional (antraciclinas, ciclofosfamida, taxanos, platinos, capecitabina, ifosfamida/mesna)",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": true,
+      "keywords": [
+        "quimioterapia",
+        "antraciclinas",
+        "doxorrubicina",
+        "epirrubicina",
+        "ciclofosfamida",
+        "taxanos",
+        "paclitaxel",
+        "docetaxel",
+        "platinos",
+        "carboplatino",
+        "cisplatino",
+        "capecitabina",
+        "ifosfamida",
+        "mesna"
+      ]
+    },
+    {
+      "name": "Hormonoterapia (tamoxifeno, inhibidores de aromatasa)",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": true,
+      "keywords": [
+        "hormonoterapia",
+        "tamoxifeno",
+        "inhibidores de aromatasa",
+        "anastrozol",
+        "letrozol",
+        "exemestano"
+      ]
+    },
+    {
+      "name": "Trastuzumab",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": true,
+      "keywords": [
+        "trastuzumab"
+      ]
+    },
+    {
+      "name": "FISH/ISH HER2, Oncotype DX y otras pruebas genómicas",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": false,
+      "keywords": [
+        "fish",
+        "ish",
+        "oncotype",
+        "oncotype dx",
+        "pruebas genomicas",
+        "plataforma genomica",
+        "mammaprint",
+        "prosigna",
+        "endopredict"
+      ]
+    },
+    {
+      "name": "Pembrolizumab",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": false,
+      "keywords": [
+        "pembrolizumab"
+      ]
+    },
+    {
+      "name": "Inhibidores de CDK4/6",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": false,
+      "keywords": [
+        "cdk4/6",
+        "cdk4",
+        "cdk6",
+        "palbociclib",
+        "ribociclib",
+        "abemaciclib",
+        "inhibidor de cdk"
+      ]
+    },
+    {
+      "name": "Terapias agnósticas",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": false,
+      "keywords": [
+        "terapias agnosticas",
+        "terapia agnostica",
+        "larotrectinib",
+        "entrectinib",
+        "dostarlimab"
+      ]
+    },
+    {
+      "name": "Pertuzumab",
+      "block": "mama",
+      "tier1": true,
+      "tier2": false,
+      "tier3": false,
+      "keywords": [
+        "pertuzumab"
+      ]
+    },
+    {
+      "name": "Anticuerpos conjugados (T-DM1, T-DXd, sacituzumab)",
+      "block": "mama",
+      "tier1": true,
+      "tier2": false,
+      "tier3": false,
+      "keywords": [
+        "anticuerpos conjugados",
+        "anticuerpo conjugado",
+        "adc",
+        "t-dm1",
+        "tdm1",
+        "t-dxd",
+        "tdxd",
+        "trastuzumab emtansina",
+        "trastuzumab deruxtecan",
+        "sacituzumab",
+        "sacituzumab govitecan"
+      ]
+    },
+    {
+      "name": "Abiraterona",
+      "block": "próstata",
+      "tier1": true,
+      "tier2": true,
+      "tier3": false,
+      "keywords": [
+        "abiraterona"
+      ]
+    }
+  ]
+}

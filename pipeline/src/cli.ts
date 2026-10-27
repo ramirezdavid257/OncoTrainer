@@ -1,6 +1,8 @@
 import { importFromPath } from './importer/importer';
 import { generateContent } from './generator/generator';
+import { regenerateEntity } from './generator/regenerator';
 import { purgeJob } from './purger/purger';
+import { verifyDraftAi } from './verify/verifier';
 
 function printHelp(): void {
   console.log(`
@@ -12,13 +14,22 @@ Uso del CLI de OncoTrainer Pipeline:
   pipeline gen <tipo> --scenario <slug> [--count N] [--tier T] [--dry-run] [--fixture]
     Genera contenido estructurado usando LLM compatible con OpenAI y contexto clínico.
 
+  pipeline verify [--job <id>] [--limit N]
+    Verifica piezas en draft_ai contra Crossref, PubMed, Tiers, estructura y duplicados.
+    Si fallan controles block, regenera hasta 2 veces; si pasa, mueve a auto_verified.
+
+  pipeline regen <entity_type> <id> [--note "<texto>"]
+    Regenera una pieza fallida creando un nuevo intento con críticas y notas editoriales.
+
   pipeline purge --job <id>
     Elimina registros de prueba en draft_ai asociados a un job marcado como FIXTURE.
 
 Ejemplos:
   pipeline import fixtures/caso_clinico.valid.json --dry-run
   pipeline gen pregunta_control --scenario her2-temprano --count 3 --tier 1 --fixture
-  pipeline purge --job 123e4567-e89b-12d3-a456-426614174000
+  pipeline verify --job 8b6969c8-06ab-43e7-af5a-4a452413ff0d
+  pipeline regen questions fdb80eaa-ac36-4a1d-9f6c-3710019d2f86 --note "Ajustar dosis"
+  pipeline purge --job 8b6969c8-06ab-43e7-af5a-4a452413ff0d
 `);
 }
 
@@ -136,6 +147,72 @@ async function main(): Promise<void> {
       }
 
       if (report.createdCount === 0 && !dryRun) {
+        process.exit(1);
+      }
+    } else if (command === 'verify') {
+      let jobId: string | undefined;
+      const jobIdx = args.indexOf('--job');
+      if (jobIdx !== -1 && args[jobIdx + 1]) {
+        jobId = args[jobIdx + 1];
+      }
+
+      let limit: number | undefined;
+      const limIdx = args.indexOf('--limit');
+      if (limIdx !== -1 && args[limIdx + 1]) {
+        limit = parseInt(args[limIdx + 1], 10);
+      }
+
+      console.log(`=== PIPELINE VERIFY: Verificando piezas en draft_ai (job: ${jobId || 'todos'}, limit: ${limit || 'sin límite'}) ===`);
+      const report = await verifyDraftAi({ jobId, limit });
+
+      console.log(`\nTotal procesadas:   ${report.totalProcessed}`);
+      console.log(`Pasan auto_verified: ${report.autoVerified}`);
+      console.log(`Requieren cambios:  ${report.changesRequested}`);
+      console.log(`Regeneradas:        ${report.regenerated}`);
+
+      for (const r of report.results) {
+        console.log(`\n* Pregunta ${r.questionId} -> ${r.finalStatus.toUpperCase()} (regeneraciones: ${r.regenerationsCount})`);
+        if (r.blockFailures.length > 0) {
+          console.log('  Fallos bloqueantes:');
+          r.blockFailures.forEach((f) => console.log(`   [BLOCK] ${f}`));
+        }
+        if (r.warnings.length > 0) {
+          console.log('  Advertencias:');
+          r.warnings.forEach((w) => console.log(`   [WARN]  ${w}`));
+        }
+      }
+    } else if (command === 'regen') {
+      const entityType = args[1] || 'questions';
+      const entityId = args[2];
+
+      if (!entityId || entityId.startsWith('--')) {
+        console.error('Error: Debes especificar el ID de la entidad a regenerar (ej. pipeline regen questions <id>).');
+        process.exit(1);
+      }
+
+      let note: string | undefined;
+      const noteIdx = args.indexOf('--note');
+      if (noteIdx !== -1 && args[noteIdx + 1]) {
+        note = args[noteIdx + 1];
+      }
+
+      console.log(`=== PIPELINE REGEN: Regenerando ${entityType} ${entityId} ===`);
+      const report = await regenerateEntity({
+        entityType,
+        id: entityId,
+        note
+      });
+
+      console.log(`\nResultado:        ${report.success ? 'ÉXITO' : 'FALLO'}`);
+      console.log(`ID anterior:      ${report.previousId}`);
+      if (report.newId) console.log(`ID nuevo:         ${report.newId}`);
+      if (report.jobId) console.log(`Job ID:           ${report.jobId}`);
+      console.log(`Modelo:           ${report.model}`);
+      console.log(`Tokens:           ${report.totalTokens}`);
+
+      if (!report.success) {
+        console.log('Errores:');
+        report.errors.forEach((e) => console.log(`  - ${e}`));
         process.exit(1);
       }
     } else if (command === 'purge') {

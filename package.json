@@ -15,6 +15,7 @@
     "test:tokens": "vitest run scripts/build-tokens.test.ts",
     "test:e2e": "tsx scripts/run-e2e.ts",
     "build:tokens": "tsx scripts/build-tokens.ts",
+    "build:tiers": "tsx scripts/build-tiers.ts",
     "capture:screenshots": "node scripts/capture-screenshots.mjs",
     "capture:f2": "node scripts/capture-f2-screenshots.mjs",
     "pipeline": "tsx pipeline/src/cli.ts"
