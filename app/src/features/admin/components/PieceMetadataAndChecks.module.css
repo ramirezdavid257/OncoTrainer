@@ -1,0 +1,102 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.sectionCard {
+  padding: var(--space-3);
+  background-color: var(--surface-white);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-micro);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.sectionTitle {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  letter-spacing: 0.04em;
+  margin: 0;
+  border-bottom: 1px solid var(--surface-border);
+  padding-bottom: var(--space-1);
+}
+
+.checksList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.checkItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2);
+  border-radius: var(--radius-micro);
+  font-size: 12px;
+}
+
+.checkPassed {
+  background-color: var(--tier-1-tint);
+  border-left: 3px solid var(--tier-1);
+}
+
+.checkFailedBlock {
+  background-color: var(--tier-3-tint);
+  border-left: 3px solid var(--tier-3);
+}
+
+.checkFailedWarn {
+  background-color: var(--tier-2-tint);
+  border-left: 3px solid var(--tier-2);
+}
+
+.checkHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 600;
+}
+
+.checkName {
+  font-family: var(--font-mono);
+  font-size: 11px;
+}
+
+.checkDetail {
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.metaRow {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--ink-secondary);
+}
+
+.metaValue {
+  font-weight: 600;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.eventTimeline {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.eventItem {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: var(--space-2);
+  background-color: var(--surface-subtle);
+  border-radius: var(--radius-micro);
+  font-size: 12px;
+}

@@ -66,6 +66,53 @@
   "admin": {
     "badge": "Mesa de Revisión",
     "title": "Mesa de Revisión Editorial",
-    "unauthorized": "Acceso restringido a editores y validadores del Comité Editorial."
+    "unauthorized": "Acceso restringido a editores y validadores del Comité Editorial.",
+    "tabs": {
+      "queue": "Cola de revisión",
+      "sources": "Fuentes autorizadas"
+    },
+    "summary": {
+      "autoVerified": "Auto-verificadas",
+      "changesRequested": "Cambios pedidos",
+      "inReview": "En revisión",
+      "totalQueue": "Pendientes en cola"
+    },
+    "filters": {
+      "allTypes": "Todos los tipos",
+      "allScenarios": "Todos los escenarios",
+      "allStatuses": "Todos los estados",
+      "typeQuestions": "Preguntas de control y casos",
+      "typeTrials": "Ensayos clínicos",
+      "typeChapters": "Capítulos de ruta",
+      "typeFlashcards": "Flashcards"
+    },
+    "actions": {
+      "approvePublish": "Aprobar y publicar",
+      "editOnline": "Editar en línea",
+      "requestRegen": "Pedir regeneración",
+      "reject": "Rechazar",
+      "save": "Guardar cambios",
+      "cancel": "Cancelar",
+      "sendNote": "Registrar nota y marcar pendiente",
+      "previous": "Anterior",
+      "next": "Siguiente"
+    },
+    "shortcuts": {
+      "title": "Atajos de teclado",
+      "help": "[A] Aprobar · [E] Editar · [R] Regenerar · [X] Rechazar · [J/K] Siguiente/Anterior"
+    },
+    "views": {
+      "residentPreview": "Vista residente",
+      "technicalChecks": "Evidencia y controles"
+    },
+    "sources": {
+      "title": "Guías y Fuentes Clínicas",
+      "subtitle": "Solo las fuentes autorizadas (authorized = true) son utilizadas por la IA en la generación de contenido clínico.",
+      "authorize": "Autorizar",
+      "deauthorize": "Desautorizar",
+      "statusAuthorized": "Autorizada",
+      "statusUnauthorized": "No autorizada",
+      "filterScenario": "Filtrar por escenario..."
+    }
   }
 }

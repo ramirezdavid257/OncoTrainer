@@ -162,7 +162,7 @@ describe('F2.3 - Navegación de 5 pestañas y control de rol en /admin', () => {
     );
 
     expect(await screen.findByText('Mesa de Revisión Editorial')).toBeInTheDocument();
-    expect(screen.getByText('Cola de revisión vacía')).toBeInTheDocument();
-    expect(screen.getByText('Editor Principal')).toBeInTheDocument();
+    expect(screen.getByText('Cola de revisión')).toBeInTheDocument();
+    expect(screen.getByText('Fuentes autorizadas')).toBeInTheDocument();
   });
 });

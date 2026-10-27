@@ -1,0 +1,70 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.headerCard {
+  padding: var(--space-4);
+  background-color: var(--surface-white);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-micro);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.subtitle {
+  margin: 0;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  line-height: 1.5;
+}
+
+.sourcesTable {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--surface-white);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-micro);
+  font-size: 14px;
+}
+
+.sourcesTable th {
+  text-align: left;
+  padding: var(--space-3);
+  background-color: var(--surface-subtle);
+  border-bottom: 1px solid var(--surface-border);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ink-secondary);
+  text-transform: uppercase;
+}
+
+.sourcesTable td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--surface-border);
+  vertical-align: middle;
+}
+
+.sourcesTable tr:last-child td {
+  border-bottom: none;
+}
+
+.sourceName {
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.sourceMeta {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin-top: 2px;
+}
