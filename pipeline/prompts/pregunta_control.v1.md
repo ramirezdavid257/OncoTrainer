@@ -4,6 +4,7 @@ version: 1
 schema: schemas/pregunta_control.schema.json
 model_env: LLM_MODEL
 temperature: 0.2
+tiers_source: docs/TIERS.md
 ---
 
 # Rol y Tarea
