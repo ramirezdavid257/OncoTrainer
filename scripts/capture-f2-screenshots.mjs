@@ -141,20 +141,14 @@ async function run() {
   // Avanzar a Paso 3
   await page.click('button:has-text("Continuar")');
 
-  // 4. Onboarding Paso 3
+  // 4. Onboarding Paso 3 (Diagnóstico Inicial)
   console.log('4. Capturando f2-04-onboarding-paso3.png...');
-  await page.waitForSelector('text=3. Recursos del Hospital');
-  await page.screenshot({ path: path.join(outDir, 'f2-04-onboarding-paso3.png'), fullPage: true });
-
-  // Avanzar a Paso 4
-  await page.click('button:has-text("Continuar")');
-
-  // 5. Onboarding Paso 4
-  console.log('5. Capturando f2-05-onboarding-paso4.png...');
-  await page.waitForSelector('text=4. Diagnóstico Inicial');
+  await page.waitForSelector('text=3. Diagnóstico Inicial');
   await page.waitForSelector('text=Tu perfil de especialista será verificado por el equipo editorial. Mientras tanto participas con perfil de residente.');
   await page.waitForSelector('text=Disponible cuando haya casos publicados');
-  await page.screenshot({ path: path.join(outDir, 'f2-05-onboarding-paso4.png'), fullPage: true });
+  await page.screenshot({ path: path.join(outDir, 'f2-04-onboarding-paso3.png'), fullPage: true });
+  const oldStep4 = path.join(outDir, 'f2-05-onboarding-paso4.png');
+  if (fs.existsSync(oldStep4)) fs.unlinkSync(oldStep4);
 
   // Finalizar onboarding y llegar a /inicio
   await page.click('button:has-text("Finalizar y Comenzar")');

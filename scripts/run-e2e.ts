@@ -174,14 +174,9 @@ async function run() {
     }
     await page.click('button:has-text("Continuar")');
 
-    // Paso 3: Recursos
-    console.log('4. Completando Paso 3 (recursos)...');
-    await page.waitForSelector('text=3. Recursos del Hospital');
-    await page.click('button:has-text("Continuar")');
-
-    // Paso 4: Diagnóstico y finalización
-    console.log('5. Verificando Paso 4 (nota especialista y diagnóstico deshabilitado)...');
-    await page.waitForSelector('text=4. Diagnóstico Inicial');
+    // Paso 3: Diagnóstico y finalización
+    console.log('4. Verificando Paso 3 (nota especialista y diagnóstico deshabilitado)...');
+    await page.waitForSelector('text=3. Diagnóstico Inicial');
     await page.waitForSelector('text=Tu perfil de especialista será verificado por el equipo editorial. Mientras tanto participas con perfil de residente.');
     await page.waitForSelector('text=Disponible cuando haya casos publicados');
 

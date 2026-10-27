@@ -1,7 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
-import { AppShell, EmptyState, LevelBadge, StreakPill, XpPill, TierBadge } from '../../design-system';
+import { AppShell, EmptyState, LevelBadge, StreakPill, XpPill } from '../../design-system';
 import { useTabNavigation } from '../navigation/useTabNavigation';
 import { t } from '../../i18n';
 import styles from './HomePage.module.css';
@@ -13,7 +13,6 @@ export default function HomePage(): React.ReactElement {
 
   const displayName = profile?.display_name || profile?.full_name || 'Colega';
   const hospital = profile?.institution || 'Hospital de Formación';
-  const defaultTier = profile?.default_tier || 2;
 
   return (
     <AppShell activeTab="inicio" onTabChange={handleTabChange}>
@@ -23,7 +22,6 @@ export default function HomePage(): React.ReactElement {
             <h1 className={styles.greetingTitle}>Hola, {displayName}</h1>
             <p className={styles.institutionSubtitle}>{hospital}</p>
           </div>
-          <TierBadge tier={defaultTier as 1 | 2 | 3} />
         </div>
 
         <div className={styles.statsRow}>
