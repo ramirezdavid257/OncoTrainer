@@ -117,3 +117,17 @@ Cada job registra modelo, versión de plantilla, fuentes usadas, piezas creadas,
 ## 8. Volumen y ritmo de revisión
 
 Mama completa son unas 650 piezas. A 1–2 minutos por pieza, unas 15–20 horas de revisión. Genera por lotes pequeños (20–30 piezas) del escenario prioritario para que la cola nunca supere lo que el Dr. puede revisar en una sesión.
+
+## 9. Límites y cuotas de la API LLM (Google AI Studio - Nivel Gratuito)
+
+- **RPM (Requests Per Minute):** 15 RPM.
+- **TPM (Tokens Per Minute):** 1,000,000 TPM.
+- **RPD (Requests Per Day):**
+  - Cuentas en nivel gratuito estándar: hasta 1,500 RPD.
+  - Proyectos de AI Studio en nivel gratuito sin facturación vinculada o modelos preview (p. ej. `gemini-3.5-flash`): límite estricto de **20 RPD** por modelo y proyecto (`GenerateRequestsPerDayPerProjectPerModel-FreeTier`).
+  - El reinicio de la cuota diaria se efectúa a las 00:00 PT (medianoche del Pacífico).
+- **Estrategia de mitigación:**
+  - **Generación por lotes (`--batch`):** solicita un array de $N$ piezas (por defecto 5) en una única llamada LLM para reducir el consumo de solicitudes en un 80 %.
+  - **Modelos por tarea:** `LLM_MODEL_GEN`, `LLM_MODEL_REGEN` y `LLM_MODEL_FLASHCARD` permiten distribuir el consumo y utilizar variantes Flash-Lite donde baste.
+  - **Detención limpia:** ante error HTTP 429 (`RESOURCE_EXHAUSTED`), el cliente lanza `QuotaExceededError` y cancela el trabajo sin reintentos ciegos.
+

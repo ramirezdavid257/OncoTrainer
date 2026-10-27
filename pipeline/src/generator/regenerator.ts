@@ -5,6 +5,7 @@ import { createPipelineSupabaseClient } from '../db/supabaseClient';
 import { LlmClient } from '../llm/client';
 import { loadPrompt, getRepoRoot, loadTiersDefinition } from '../prompts/promptLoader';
 import { validateEntity } from '../validate/entityValidator';
+import { loadPipelineConfig } from '../config/env';
 
 export interface RegenerateOptions {
   entityType: 'questions' | string;
@@ -35,7 +36,15 @@ const STYLE_GUIDE = `
 
 export async function regenerateEntity(options: RegenerateOptions): Promise<RegenerateReport> {
   const supabase = options.client || createPipelineSupabaseClient();
-  const llm = options.llmClient || new LlmClient();
+  const config = loadPipelineConfig();
+  const llm =
+    options.llmClient ||
+    new LlmClient({
+      config: {
+        ...config,
+        llmModel: config.llmModelRegen
+      }
+    });
   const entityType = options.entityType;
   const entityId = options.id;
 
@@ -366,4 +375,32 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
     totalTokens,
     errors: []
   };
+}
+
+export async function regeneratePending(
+  client?: SupabaseClient,
+  limit = 50
+): Promise<RegenerateReport[]> {
+  const supabase = client || createPipelineSupabaseClient();
+  const { data: pending, error } = await supabase
+    .from('questions')
+    .select('id, review_note')
+    .eq('status', 'changes_requested')
+    .limit(limit);
+
+  if (error) {
+    throw new Error(`Error consultando piezas pendientes: ${error.message}`);
+  }
+
+  const reports: RegenerateReport[] = [];
+  for (const q of pending || []) {
+    const rep = await regenerateEntity({
+      entityType: 'questions',
+      id: q.id,
+      note: q.review_note || undefined,
+      client: supabase
+    });
+    reports.push(rep);
+  }
+  return reports;
 }

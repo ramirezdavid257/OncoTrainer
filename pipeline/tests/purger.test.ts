@@ -41,7 +41,8 @@ describe('F3.2 - Purger (pipeline purge)', () => {
             })
           };
         }
-        // questions, route_chapters, flashcards, verification_checks, review_events
+        // questions, route_chapters, flashcards, trials, verification_checks, review_events
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const builder: any = {
           delete: vi.fn().mockReturnThis(),
           eq: vi.fn().mockReturnThis(),
@@ -53,13 +54,13 @@ describe('F3.2 - Purger (pipeline purge)', () => {
         builder.eq = vi.fn(() => ({
           ...builder,
           select: vi.fn().mockResolvedValue({ data: [{ id: '1' }, { id: '2' }], error: null }),
-          then: (resolve: any) => resolve({ data: [{ id: '1' }, { id: '2' }], error: null })
+          then: (resolve: (val: unknown) => void) => resolve({ data: [{ id: '1' }, { id: '2' }], error: null })
         }));
         builder.select = vi.fn(() => ({
           ...builder,
           eq: vi.fn().mockResolvedValue({ data: [{ id: '1' }, { id: '2' }], error: null }),
           in: vi.fn().mockResolvedValue({ data: [{ id: '1' }, { id: '2' }], error: null }),
-          then: (resolve: any) => resolve({ data: [{ id: '1' }, { id: '2' }], error: null })
+          then: (resolve: (val: unknown) => void) => resolve({ data: [{ id: '1' }, { id: '2' }], error: null })
         }));
         return builder;
       })
@@ -71,5 +72,6 @@ describe('F3.2 - Purger (pipeline purge)', () => {
     expect(res.purgedQuestions).toBe(2);
     expect(res.purgedChapters).toBe(2);
     expect(res.purgedFlashcards).toBe(2);
+    expect(res.purgedTrials).toBe(2);
   });
 });

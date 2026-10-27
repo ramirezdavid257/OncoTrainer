@@ -6,6 +6,9 @@ export interface PipelineConfig {
   llmBaseUrl: string;
   llmApiKey: string;
   llmModel: string;
+  llmModelGen: string;
+  llmModelRegen: string;
+  llmModelFlashcard: string;
   llmMaxTokens: number;
   supabaseUrl: string;
   supabaseServiceRoleKey: string;
@@ -53,6 +56,24 @@ export function loadPipelineConfig(overrides: Partial<PipelineConfig> = {}): Pip
     pipelineEnv.LLM_MODEL ||
     'gemini-3.5-flash';
 
+  const llmModelGen =
+    overrides.llmModelGen ||
+    process.env.LLM_MODEL_GEN ||
+    pipelineEnv.LLM_MODEL_GEN ||
+    llmModel;
+
+  const llmModelRegen =
+    overrides.llmModelRegen ||
+    process.env.LLM_MODEL_REGEN ||
+    pipelineEnv.LLM_MODEL_REGEN ||
+    llmModel;
+
+  const llmModelFlashcard =
+    overrides.llmModelFlashcard ||
+    process.env.LLM_MODEL_FLASHCARD ||
+    pipelineEnv.LLM_MODEL_FLASHCARD ||
+    llmModel;
+
   const llmMaxTokens =
     overrides.llmMaxTokens ||
     Number(process.env.LLM_MAX_TOKENS || pipelineEnv.LLM_MAX_TOKENS || 16384);
@@ -81,6 +102,9 @@ export function loadPipelineConfig(overrides: Partial<PipelineConfig> = {}): Pip
     llmBaseUrl,
     llmApiKey,
     llmModel,
+    llmModelGen,
+    llmModelRegen,
+    llmModelFlashcard,
     llmMaxTokens,
     supabaseUrl,
     supabaseServiceRoleKey,

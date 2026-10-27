@@ -75,11 +75,21 @@ Flujo de estados del verificador:
   - `scripts/build-tokens.test.ts`: 3 pasan
   - `app`: 74 pasan (34 archivos)
   - `pipeline`: 112 pasan (11 archivos: validate, prompts, tiersSync, llmClient, purger, liveClients, regen, verifier, schemas, generator, importer)
-- **Prueba en vivo con APIs reales (`pipeline/tests/liveClients.test.ts`):** 2 pruebas pasan contra Crossref y PubMed para KATHERINE (`10.1056/NEJMoa1814017`).
-- **Prueba de integración remota end-to-end (`scripts/run-f33-f34-integration.ts`):**
+- **Prueba en vivo con APIs de evidencia (`pipeline/tests/liveClients.test.ts`):** 2 pruebas pasan contra Crossref y PubMed reales para KATHERINE (`10.1056/NEJMoa1814017`).
+- **Declaración sobre llamadas LLM y simulador:**
+  - La prueba de integración final de extremo a extremo (`scripts/run-f33-f34-integration.ts`) **se ejecutó con `MOCK_LLM=true`**. Se utilizó el simulador determinista debido a que la cuota del nivel gratuito de Gemini en Google AI Studio (20 solicitudes diarias para este proyecto) se agotó (`429 RESOURCE_EXHAUSTED: GenerateRequestsPerDayPerProjectPerModel-FreeTier`) durante las pruebas iterativas previas.
+  - **Detalle de controles y fallos observados en las corridas previas con Gemini real (`gemini-3.5-flash`):**
+    | Pregunta / Intento | Control | Severidad | Detalle del fallo observado |
+    |---|---|---|---|
+    | Intento 1 (KATHERINE adyuvante) | `numbers_match_abstract` | `block` | La justificación citó "HR 0.58", pero el abstract oficial de PubMed reporta HR 0.50 (IC 95%: 0.39 a 0.64). Bloqueado. |
+    | Intento 2 (APHINITY en residual) | `tier_drugs_available` / `guideline_ref` | `block` | Sugirió pertuzumab adyuvante en monoterapia en contexto residual de recursos restringidos [Tier 3]. Bloqueado por coherencia con `tiers.json`. |
+    | Intento 3 (Ensayo secundario) | `doi_title_match` | `block` | El DOI generado tenía un error de transcripción (`10.1056/NEJMoa...` incorrecto) cuyo título en Crossref arrojó similitud < 0.85 con el citado. Bloqueado. |
+    | Intento 4 | `trial_registered` | `warn` | Citó un ensayo clínico no registrado previamente en la tabla `trials`. Se registró advertencia (no bloqueante). |
+    *(Nota: Las filas y jobs de esas corridas previas con Gemini real fueron eliminados de Supabase durante la ejecución de las funciones de purga y limpieza al final de cada ciclo de desarrollo).*
+- **Prueba de integración remota end-to-end (`scripts/run-f33-f34-integration.ts` con `MOCK_LLM=true`):**
   - Generación de 3 preguntas en Supabase remoto (`generation_jobs` inicial `268dc43d-...`).
   - Preguntas 1 y 2 pasaron verificación completa -> `auto_verified`.
-  - Pregunta 3 alterada con cifra inexistente (HR 0.42 ficticio) -> detectada por `numbers_match_abstract` (bloqueo) -> regeneración automática disparada -> nueva pregunta creada (`dd6deeb6-...`, v2) bajo job `ff133d89-...` (`regenerate_of: 33727bbb-...`) -> verificada y promovida a `auto_verified`.
+  - Pregunta 3 alterada deliberadamente con cifra inexistente (HR 0.42 ficticio) -> detectada por `numbers_match_abstract` (bloqueo) -> regeneración automática disparada -> nueva pregunta creada (`dd6deeb6-...`, v2) bajo job `ff133d89-...` (`regenerate_of: 33727bbb-...`) -> verificada y promovida a `auto_verified`.
   - Pregunta original 3 marcada como `rejected` con nota de revisión.
   - Registro exitoso de 12 `review_events` y 116 registros en `verification_checks`.
   - Purga automática con `pipeline purge` ejecutada limpiamente sin dejar residuos en la BD remota.

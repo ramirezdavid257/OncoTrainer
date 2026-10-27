@@ -6,6 +6,7 @@ export interface PurgeResult {
   purgedQuestions: number;
   purgedChapters: number;
   purgedFlashcards: number;
+  purgedTrials: number;
   purgedJob: boolean;
 }
 
@@ -98,7 +99,24 @@ export async function purgeJob(
     throw new Error(`Error purgando flashcards del job '${jobId}': ${fErr.message}`);
   }
 
-  // 5. Eliminar el generation_job
+  // 5. Eliminar ensayos creados por este job
+  const { data: delT, error: tErr } = await supabase
+    .from('trials')
+    .delete()
+    .eq('generation_job_id', jobId)
+    .select('id');
+
+  if (tErr) {
+    throw new Error(`Error purgando ensayos del job '${jobId}': ${tErr.message}`);
+  }
+
+  if (delT && delT.length > 0) {
+    const tIds = delT.map((t) => t.id);
+    await supabase.from('verification_checks').delete().in('entity_id', tIds);
+    await supabase.from('review_events').delete().in('entity_id', tIds);
+  }
+
+  // 6. Eliminar el generation_job
   const { error: delJobErr } = await supabase.from('generation_jobs').delete().eq('id', jobId);
   if (delJobErr) {
     throw new Error(`Error eliminando generation_job '${jobId}': ${delJobErr.message}`);
@@ -109,6 +127,7 @@ export async function purgeJob(
     purgedQuestions: (delQ?.length ?? 0),
     purgedChapters: delCh?.length ?? 0,
     purgedFlashcards: delF?.length ?? 0,
+    purgedTrials: delT?.length ?? 0,
     purgedJob: true
   };
 }

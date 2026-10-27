@@ -51,8 +51,10 @@ describe('F3.2 - Generator (pipeline gen)', () => {
         if (table === 'trials') {
           return {
             select: vi.fn().mockReturnThis(),
+            insert: vi.fn().mockReturnThis(),
             eq: vi.fn().mockReturnThis(),
-            limit: vi.fn().mockResolvedValue({ data: [], error: null })
+            limit: vi.fn().mockResolvedValue({ data: [], error: null }),
+            single: vi.fn().mockResolvedValue({ data: { id: 'mock-trial-id' }, error: null })
           };
         }
         return {
@@ -207,5 +209,168 @@ describe('F3.2 - Generator (pipeline gen)', () => {
     expect(report.items[0].valid).toBe(false);
     expect(report.items[0].attempts).toBe(3); // 1 intento inicial + 2 reintentos = 3 llamadas
     expect(callCount).toBe(3);
+  });
+
+  it('genera un lote de 5 elementos en 1 sola llamada cuando todos son válidos', async () => {
+    const mockSupabase = createMockSupabase(true);
+    const mockLlm = new LlmClient({ config: { llmApiKey: 'test' } });
+
+    // Lote de 5 elementos válidos
+    const batchData = {
+      items: [
+        { ...validQuestionData, stem: `${validQuestionData.stem} (variante #1)` },
+        { ...validQuestionData, stem: `${validQuestionData.stem} (variante #2)` },
+        { ...validQuestionData, stem: `${validQuestionData.stem} (variante #3)` },
+        { ...validQuestionData, stem: `${validQuestionData.stem} (variante #4)` },
+        { ...validQuestionData, stem: `${validQuestionData.stem} (variante #5)` }
+      ]
+    };
+
+    let callCount = 0;
+    vi.spyOn(mockLlm, 'completeJson').mockImplementation(async () => {
+      callCount++;
+      return {
+        data: batchData,
+        result: {
+          content: JSON.stringify(batchData),
+          reportedModel: 'gemini-3.5-flash',
+          usage: { promptTokens: 500, completionTokens: 250, totalTokens: 750 },
+          latencyMs: 300,
+          costUsd: 0
+        }
+      };
+    });
+
+    const report = await generateContent({
+      type: 'pregunta_control',
+      scenarioSlug: 'her2-temprano',
+      batch: true,
+      batchSize: 5,
+      count: 5,
+      tier: 1,
+      dryRun: true,
+      client: mockSupabase,
+      llmClient: mockLlm
+    });
+
+    expect(callCount).toBe(1); // 1 sola llamada para los 5 elementos
+    expect(report.createdCount).toBe(5);
+    expect(report.rejectedCount).toBe(0);
+    expect(report.items.length).toBe(5);
+    report.items.forEach((item) => {
+      expect(item.valid).toBe(true);
+      expect(item.attempts).toBe(1);
+    });
+  });
+
+  it('modo por lotes: lote de 5 con 1 inválida -> solo esa se regenera', async () => {
+    const mockSupabase = createMockSupabase(true);
+    const mockLlm = new LlmClient({ config: { llmApiKey: 'test' } });
+
+    const invalidItem = {
+      title: 'Pregunta #3 rota',
+      stem: 'Faltan opciones y justificación'
+    };
+
+    const initialBatch = {
+      items: [
+        { ...validQuestionData, stem: `${validQuestionData.stem} (variante #1)` },
+        { ...validQuestionData, stem: `${validQuestionData.stem} (variante #2)` },
+        invalidItem,
+        { ...validQuestionData, stem: `${validQuestionData.stem} (variante #4)` },
+        { ...validQuestionData, stem: `${validQuestionData.stem} (variante #5)` }
+      ]
+    };
+
+    let callCount = 0;
+    vi.spyOn(mockLlm, 'completeJson').mockImplementation(async () => {
+      callCount++;
+      if (callCount === 1) {
+        // Llamada 1: El lote de 5 con el elemento #3 roto
+        return {
+          data: initialBatch,
+          result: {
+            content: JSON.stringify(initialBatch),
+            reportedModel: 'gemini-3.5-flash',
+            usage: { promptTokens: 500, completionTokens: 250, totalTokens: 750 },
+            latencyMs: 300,
+            costUsd: 0
+          }
+        };
+      }
+      // Llamada 2: Reintento específico y exclusivo para el elemento #3
+      const fixedItem = { ...validQuestionData, stem: `${validQuestionData.stem} (variante #3 corregida)` };
+      return {
+        data: fixedItem,
+        result: {
+          content: JSON.stringify(fixedItem),
+          reportedModel: 'gemini-3.5-flash',
+          usage: { promptTokens: 120, completionTokens: 50, totalTokens: 170 },
+          latencyMs: 120,
+          costUsd: 0
+        }
+      };
+    });
+
+    const report = await generateContent({
+      type: 'pregunta_control',
+      scenarioSlug: 'her2-temprano',
+      batch: true,
+      batchSize: 5,
+      count: 5,
+      tier: 1,
+      dryRun: true,
+      client: mockSupabase,
+      llmClient: mockLlm
+    });
+
+    expect(callCount).toBe(2); // 1 llamada para el lote + 1 llamada de reintento solo para el elemento #3
+    expect(report.createdCount).toBe(5);
+    expect(report.rejectedCount).toBe(0);
+
+    // Los elementos 1, 2, 4 y 5 tuvieron 1 intento
+    expect(report.items[0].attempts).toBe(1);
+    expect(report.items[1].attempts).toBe(1);
+    expect(report.items[3].attempts).toBe(1);
+    expect(report.items[4].attempts).toBe(1);
+
+    // El elemento 3 tuvo 2 intentos (el del lote + la regeneración correctiva)
+    expect(report.items[2].attempts).toBe(2);
+    expect(report.items[2].valid).toBe(true);
+  });
+
+  it('soporta la generación y guardado de fichas de ensayo clínico (type = ensayo)', async () => {
+    const mockSupabase = createMockSupabase(true);
+    const mockLlm = new LlmClient({ config: { llmApiKey: 'test' } });
+
+    const ensayoFixturePath = path.resolve(__dirname, '../fixtures/ensayo.valid.json');
+    const validEnsayoData = JSON.parse(fs.readFileSync(ensayoFixturePath, 'utf8'));
+
+    vi.spyOn(mockLlm, 'completeJson').mockResolvedValue({
+      data: validEnsayoData,
+      result: {
+        content: JSON.stringify(validEnsayoData),
+        reportedModel: 'gemini-3.5-flash',
+        usage: { promptTokens: 300, completionTokens: 150, totalTokens: 450 },
+        latencyMs: 200,
+        costUsd: 0
+      }
+    });
+
+    const report = await generateContent({
+      type: 'ensayo',
+      scenarioSlug: 'her2-temprano',
+      count: 1,
+      tier: 1,
+      dryRun: false,
+      isFixture: true,
+      client: mockSupabase,
+      llmClient: mockLlm
+    });
+
+    expect(report.createdCount).toBe(1);
+    expect(report.rejectedCount).toBe(0);
+    expect(report.items[0].valid).toBe(true);
+    expect(mockSupabase.from).toHaveBeenCalledWith('trials');
   });
 });
