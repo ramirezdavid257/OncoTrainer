@@ -12,6 +12,8 @@ coverage/
 
 # Vite cache
 .vite/
+.cache/
+pipeline/.cache/
 
 # Environment files
 .env

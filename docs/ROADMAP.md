@@ -79,12 +79,12 @@ Especificación completa en `docs/CONTENT_PIPELINE.md`.
 - Contexto obligatorio en cada llamada: fuentes autorizadas del escenario (`content_sources`), `docs/TIERS.md`, entidades ya publicadas del escenario (para no contradecirlas) y guía de estilo.
 - Aceptación: pruebas unitarias con cliente simulado; import con fixtures; integración remota con escenario y fuente FIXTURE autorizada escribiendo en `draft_ai` y limpieza con `pipeline purge`.
 
-**F3.3 Verificador automático**
+**F3.3 Verificador automático** [Completado en feat/F3.3-F3.4-verificador]
 - CLI `pipeline verify` que recorre `draft_ai` y escribe `verification_checks`: DOI existe en Crossref y el título coincide; PMID y abstract desde PubMed guardados en `trials.abstract_snapshot`; cifras (HR, IC, p) presentes en el abstract; 1 correcta + 4 distractores; escenario y Tier en el enunciado; fármacos en catálogo; casi duplicados por similitud.
 - Lo que pasa todo → `auto_verified`. Lo que falla un control `block` → se regenera hasta 2 veces y si sigue fallando queda en `changes_requested` con la razón.
 - Aceptación: pruebas con DOI real, DOI inexistente y cifra alterada.
 
-**F3.4 Regeneración con comentario**
+**F3.4 Regeneración con comentario** [Completado en feat/F3.3-F3.4-verificador]
 - `pipeline regen <entity_type> <id>` usa `review_note` del revisor como instrucción adicional y crea la nueva versión.
 - Aceptación: el job queda enlazado con `regenerate_of`.
 

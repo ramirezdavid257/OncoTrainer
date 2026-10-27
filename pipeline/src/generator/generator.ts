@@ -296,6 +296,14 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
           }
         }
 
+        let finalRationale = String(itemData.rationale || 'Justificación clínica.');
+        const trialDois = Array.isArray(itemData.trial_dois) ? (itemData.trial_dois as string[]) : [];
+        for (const d of trialDois) {
+          if (!finalRationale.includes(d)) {
+            finalRationale += ` (DOI: ${d})`;
+          }
+        }
+
         const { data: insertedQ, error: qErr } = await supabase
           .from('questions')
           .insert({
@@ -309,7 +317,7 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
             vignette: (itemData.vignette as string) || (isCase ? 'Viñeta clínica' : null),
             vignette_data: (itemData.vignette_data as unknown[]) || [],
             stem: String(itemData.stem),
-            rationale: (itemData.rationale as string) || 'Justificación clínica.',
+            rationale: finalRationale,
             guideline_ref: (itemData.guideline_ref as string) || null,
             status: 'draft_ai',
             origin: 'ai',
@@ -323,6 +331,22 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
           report.items[i].valid = false;
           report.items[i].errors.push(`Error en Supabase insertando pregunta: ${qErr.message}`);
           continue;
+        }
+
+        // Vincular en question_trials si el ensayo ya existe en la base de datos
+        for (const d of trialDois) {
+          const { data: matchedTrial } = await supabase
+            .from('trials')
+            .select('id')
+            .eq('doi', d)
+            .maybeSingle();
+
+          if (matchedTrial) {
+            await supabase.from('question_trials').insert({
+              question_id: insertedQ.id,
+              trial_id: matchedTrial.id
+            });
+          }
         }
 
         // Insertar opciones

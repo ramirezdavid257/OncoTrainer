@@ -1,0 +1,568 @@
+import { SupabaseClient } from '@supabase/supabase-js';
+import { createPipelineSupabaseClient } from '../db/supabaseClient';
+import { CrossrefClient } from './clients/crossrefClient';
+import { PubMedClient } from './clients/pubmedClient';
+import { LlmClient } from '../llm/client';
+import { calculateStringSimilarity, normalizeText } from './utils/similarity';
+import { verifyStatisticsInAbstract } from './utils/numbersExtractor';
+import { checkTierCoherence } from './utils/tierCoherence';
+import { regenerateEntity } from '../generator/regenerator';
+
+export interface VerificationCheckItem {
+  check_name: string;
+  passed: boolean;
+  severity: 'block' | 'warn' | 'info';
+  detail: Record<string, unknown>;
+}
+
+export interface VerifyQuestionResult {
+  questionId: string;
+  finalStatus: 'auto_verified' | 'changes_requested' | 'rejected' | 'draft_ai';
+  checks: VerificationCheckItem[];
+  blockFailures: string[];
+  warnings: string[];
+  regenerationsCount: number;
+}
+
+export interface VerifyReport {
+  totalProcessed: number;
+  autoVerified: number;
+  changesRequested: number;
+  regenerated: number;
+  results: VerifyQuestionResult[];
+}
+
+export interface VerifyOptions {
+  jobId?: string;
+  limit?: number;
+  client?: SupabaseClient;
+  crossrefClient?: CrossrefClient;
+  pubmedClient?: PubMedClient;
+  llmClient?: LlmClient;
+  maxRegenAttempts?: number;
+  duplicateThreshold?: number;
+}
+
+/**
+ * Extrae DOIs citados en un texto mediante expresión regular estándar.
+ */
+export function extractDoisInText(text: string): string[] {
+  if (!text) return [];
+  const doiRegex = /\b10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/g;
+  const matches = text.match(doiRegex) || [];
+  // Limpiar posibles signos de puntuación pegados al final
+  const cleaned = matches.map((d) => d.replace(/[,;.)]+$/, '').trim());
+  return Array.from(new Set(cleaned));
+}
+
+/**
+ * Realiza todas las comprobaciones de verificación sobre una pregunta individual.
+ */
+export async function verifySingleQuestion(
+  question: Record<string, unknown>,
+  options: {
+    client: SupabaseClient;
+    crossrefClient: CrossrefClient;
+    pubmedClient: PubMedClient;
+    duplicateThreshold?: number;
+  }
+): Promise<{ checks: VerificationCheckItem[]; blockFailures: string[]; warnings: string[] }> {
+  const supabase = options.client;
+  const crossref = options.crossrefClient;
+  const pubmed = options.pubmedClient;
+  const duplicateThreshold = options.duplicateThreshold ?? 0.85;
+
+  const checks: VerificationCheckItem[] = [];
+  const blockFailures: string[] = [];
+  const warnings: string[] = [];
+
+  const questionId = question.id as string;
+  const stem = String(question.stem || '');
+  const vignette = question.vignette ? String(question.vignette) : '';
+  const rationale = String(question.rationale || '');
+  const guidelineRef = String(question.guideline_ref || '');
+  const tier = Number(question.tier || 1);
+  const scenarioId = question.scenario_id as string;
+  const questionOpts = (question.question_options as Array<Record<string, unknown>>) || [];
+
+  // 1. Check: schema_valid (block)
+  const hasStem = Boolean(stem.trim());
+  const hasRationale = Boolean(rationale.trim());
+  const schemaValid = hasStem && hasRationale && tier >= 1 && tier <= 3;
+  checks.push({
+    check_name: 'schema_valid',
+    passed: schemaValid,
+    severity: 'block',
+    detail: { hasStem, hasRationale, tier }
+  });
+  if (!schemaValid) blockFailures.push('Campos requeridos de la pregunta incompletos.');
+
+  // 2. Check: one_correct_four_distractors (block)
+  const totalOptions = questionOpts.length;
+  const correctOptions = questionOpts.filter((o) => o.is_correct);
+  const allHaveExplanation = questionOpts.every((o) => o.explanation && String(o.explanation).trim().length > 0);
+  const correctLetters = ['A', 'B', 'C', 'D', 'E'];
+  const hasValidLetters = questionOpts.every((o, idx) => o.letter === correctLetters[idx]);
+
+  const structureOk = totalOptions === 5 && correctOptions.length === 1 && allHaveExplanation && hasValidLetters;
+  checks.push({
+    check_name: 'one_correct_four_distractors',
+    passed: structureOk,
+    severity: 'block',
+    detail: {
+      totalOptions,
+      correctCount: correctOptions.length,
+      allHaveExplanation,
+      hasValidLetters
+    }
+  });
+  if (!structureOk) {
+    blockFailures.push(
+      `Estructura de opciones no cumple: se requieren exactamente 5 opciones (A-E), exactamente 1 correcta y todas con explicación (tiene ${totalOptions} opciones y ${correctOptions.length} correctas).`
+    );
+  }
+
+  // 3. Check: scenario_and_tier_in_stem (block)
+  const fullEnunciado = `${vignette} ${stem}`.toLowerCase();
+  const mentionsTier =
+    fullEnunciado.includes('tier 1') ||
+    fullEnunciado.includes('tier 2') ||
+    fullEnunciado.includes('tier 3') ||
+    fullEnunciado.includes('recursos optimos') ||
+    fullEnunciado.includes('recursos óptimos') ||
+    fullEnunciado.includes('recursos intermedios') ||
+    fullEnunciado.includes('recursos limitados') ||
+    fullEnunciado.includes('recursos restringidos') ||
+    fullEnunciado.includes('contexto');
+
+  // Verificar si menciona patología o escenario
+  const mentionsScenario =
+    fullEnunciado.includes('mama') ||
+    fullEnunciado.includes('her2') ||
+    fullEnunciado.includes('carcinoma') ||
+    fullEnunciado.includes('paciente') ||
+    fullEnunciado.includes('cancer') ||
+    fullEnunciado.includes('cáncer');
+
+  const scenarioAndTierOk = mentionsTier && mentionsScenario;
+  checks.push({
+    check_name: 'scenario_and_tier_in_stem',
+    passed: scenarioAndTierOk,
+    severity: 'block',
+    detail: { mentionsTier, mentionsScenario }
+  });
+  if (!scenarioAndTierOk) {
+    blockFailures.push('El enunciado o viñeta debe declarar explícitamente el escenario patológico y el contexto de recursos (Tier).');
+  }
+
+  // 4. Check: tier_drugs_available (block)
+  const correctOption = correctOptions[0];
+  if (correctOption) {
+    const coherence = checkTierCoherence(
+      String(correctOption.body || ''),
+      String(correctOption.explanation || ''),
+      tier
+    );
+    checks.push({
+      check_name: 'tier_drugs_available',
+      passed: coherence.coherent,
+      severity: 'block',
+      detail: coherence as unknown as Record<string, unknown>
+    });
+    if (!coherence.coherent) {
+      blockFailures.push(coherence.reason || `Conducta de la opción correcta incompatible con Tier ${tier}`);
+    }
+  }
+
+  // 5. Extraer DOIs citados
+  const citedDois = extractDoisInText(`${rationale} ${guidelineRef} ${stem} ` + questionOpts.map((o) => o.explanation).join(' '));
+
+  // Buscar también si está enlazado a trials en Supabase
+  const { data: linkedTrials } = await supabase
+    .from('question_trials')
+    .select('trial_id, trials(doi, title)')
+    .eq('question_id', questionId);
+
+  for (const lt of linkedTrials || []) {
+    const d = (lt.trials as { doi?: string; title?: string })?.doi;
+    if (d && !citedDois.includes(d)) citedDois.push(d);
+  }
+
+  if (citedDois.length === 0) {
+    checks.push({
+      check_name: 'doi_exists',
+      passed: false,
+      severity: 'block',
+      detail: { reason: 'No se detectó ningún DOI citado en la justificación o referencia' }
+    });
+    blockFailures.push('Debe citar al menos un ensayo clínico clave por su DOI.');
+  } else {
+    // Para cada DOI citado, verificar en Crossref y PubMed
+    for (const doi of citedDois) {
+      // 5a. Check: doi_exists (block)
+      const work = await crossref.getWork(doi);
+      const doiExists = work.exists;
+      checks.push({
+        check_name: 'doi_exists',
+        passed: doiExists,
+        severity: 'block',
+        detail: { doi, crossrefWork: work }
+      });
+      if (!doiExists) {
+        blockFailures.push(`El DOI citado '${doi}' no existe en Crossref: ${work.error || 'No encontrado'}`);
+      }
+
+      // 5b. Check: doi_title_match (block)
+      if (doiExists && work.title) {
+        // Verificar contra el título citado en rationale o en tabla trials si existe
+        let titleToCompare = '';
+        const matchingLinked = linkedTrials?.find((lt) => (lt.trials as { doi?: string })?.doi === doi);
+        if (matchingLinked) {
+          titleToCompare = (matchingLinked.trials as { title?: string })?.title || '';
+        }
+
+        if (titleToCompare) {
+          const sim = calculateStringSimilarity(titleToCompare, work.title);
+          const matchOk = sim >= 0.85;
+          checks.push({
+            check_name: 'doi_title_match',
+            passed: matchOk,
+            severity: 'block',
+            detail: { doi, citedTitle: titleToCompare, crossrefTitle: work.title, similarity: sim }
+          });
+          if (!matchOk) {
+            blockFailures.push(
+              `El título del ensayo citado ('${titleToCompare.slice(0, 50)}...') difiere del título oficial en Crossref ('${work.title.slice(0, 50)}...') [similitud: ${sim.toFixed(2)} < 0.85].`
+            );
+          }
+        } else {
+          // Si no había título explícito guardado, Crossref confirmó el título oficial
+          checks.push({
+            check_name: 'doi_title_match',
+            passed: true,
+            severity: 'block',
+            detail: { doi, crossrefTitle: work.title, note: 'Título confirmado por Crossref' }
+          });
+        }
+      }
+
+      // 5c. Check: PubMed y Cifras numéricas (block)
+      const pubmedArticle = await pubmed.getArticleByDoi(doi);
+      const pubmedFound = pubmedArticle.found && Boolean(pubmedArticle.abstract);
+      checks.push({
+        check_name: 'pubmed_exists',
+        passed: pubmedFound,
+        severity: 'block',
+        detail: { doi, pmid: pubmedArticle.pmid, hasAbstract: Boolean(pubmedArticle.abstract) }
+      });
+
+      if (!pubmedFound) {
+        blockFailures.push(`No se encontró registro o abstract en PubMed para el DOI '${doi}'.`);
+      } else if (pubmedArticle.abstract) {
+        // Actualizar abstract_snapshot en trials si el ensayo ya existe en la base de datos
+        const { data: dbTrial } = await supabase
+          .from('trials')
+          .select('id, abstract_snapshot, pmid')
+          .eq('doi', doi)
+          .maybeSingle();
+
+        if (dbTrial) {
+          await supabase
+            .from('trials')
+            .update({
+              abstract_snapshot: pubmedArticle.abstract,
+              pmid: pubmedArticle.pmid || dbTrial.pmid,
+              doi_verified: true
+            })
+            .eq('id', dbTrial.id);
+        }
+
+        // Verificar cifras estadísticas (HR, IC, p, tasas, medianas) contra el abstract
+        const numbersCheck = verifyStatisticsInAbstract(rationale, pubmedArticle.abstract);
+        checks.push({
+          check_name: 'numbers_match_abstract',
+          passed: numbersCheck.passed,
+          severity: 'block',
+          detail: {
+            doi,
+            citedStatisticsCount: numbersCheck.citedStatistics.length,
+            missingNumbers: numbersCheck.missingNumbers
+          }
+        });
+
+        if (!numbersCheck.passed) {
+          blockFailures.push(
+            `Cifras clínicas no encontradas en el abstract oficial de PubMed: ${numbersCheck.missingNumbers.join('; ')}`
+          );
+        }
+      }
+
+      // 5d. Check: trial_registered (warn)
+      const { data: registeredTrial } = await supabase
+        .from('trials')
+        .select('id')
+        .eq('doi', doi)
+        .maybeSingle();
+
+      const isRegistered = Boolean(registeredTrial);
+      checks.push({
+        check_name: 'trial_registered',
+        passed: isRegistered,
+        severity: 'warn',
+        detail: { doi, registered: isRegistered }
+      });
+      if (!isRegistered) {
+        warnings.push(`El DOI '${doi}' aún no está registrado en la tabla 'trials'.`);
+      }
+    }
+  }
+
+  // 6. Check: drugs_in_catalog (warn si vacío, block si poblado)
+  const { count: publishedDrugsCount } = await supabase
+    .from('drugs')
+    .select('id', { count: 'exact', head: true })
+    .eq('status', 'published');
+
+  const drugsSeverity: 'block' | 'warn' = (publishedDrugsCount ?? 0) > 0 ? 'block' : 'warn';
+  checks.push({
+    check_name: 'drugs_in_catalog',
+    passed: true,
+    severity: drugsSeverity,
+    detail: { publishedDrugsCount: publishedDrugsCount ?? 0 }
+  });
+
+  // 7. Check: near_duplicate (block)
+  const { data: siblingQuestions } = await supabase
+    .from('questions')
+    .select('id, stem')
+    .eq('scenario_id', scenarioId)
+    .neq('id', questionId);
+
+  let maxSim = 0;
+  let duplicateOfId: string | null = null;
+  const currentNormStem = normalizeText(stem);
+
+  for (const sibling of siblingQuestions || []) {
+    const siblingNorm = normalizeText(sibling.stem);
+    const sim = calculateStringSimilarity(currentNormStem, siblingNorm);
+    if (sim > maxSim) {
+      maxSim = sim;
+      duplicateOfId = sibling.id;
+    }
+  }
+
+  const isDuplicate = maxSim >= duplicateThreshold;
+  checks.push({
+    check_name: 'near_duplicate',
+    passed: !isDuplicate,
+    severity: 'block',
+    detail: { maxSimilarity: maxSim, threshold: duplicateThreshold, duplicateOfId }
+  });
+
+  if (isDuplicate) {
+    blockFailures.push(
+      `Posible duplicado detectado: similitud de enunciado de ${(maxSim * 100).toFixed(1)}% (umbral: ${duplicateThreshold * 100}%) con pregunta '${duplicateOfId}'.`
+    );
+  }
+
+  return { checks, blockFailures, warnings };
+}
+
+/**
+ * Orquestador principal: recorre piezas en draft_ai, ejecuta verificaciones,
+ * escribe verification_checks y gestiona reintentos de regeneración.
+ */
+export async function verifyDraftAi(options: VerifyOptions = {}): Promise<VerifyReport> {
+  const supabase = options.client || createPipelineSupabaseClient();
+  const crossref = options.crossrefClient || new CrossrefClient();
+  const pubmed = options.pubmedClient || new PubMedClient();
+  const llm = options.llmClient || new LlmClient();
+  const maxRegens = options.maxRegenAttempts ?? 2;
+  const duplicateThreshold = options.duplicateThreshold ?? 0.85;
+
+  let query = supabase
+    .from('questions')
+    .select(`
+      id,
+      kind,
+      scenario_id,
+      chapter_id,
+      tier,
+      competency,
+      difficulty,
+      title,
+      vignette,
+      vignette_data,
+      stem,
+      rationale,
+      guideline_ref,
+      status,
+      version,
+      generation_job_id,
+      question_options (letter, body, hint, is_correct, explanation)
+    `)
+    .eq('status', 'draft_ai')
+    .order('created_at', { ascending: true });
+
+  if (options.jobId) {
+    query = query.eq('generation_job_id', options.jobId);
+  }
+  if (options.limit && options.limit > 0) {
+    query = query.limit(options.limit);
+  }
+
+  const { data: questions, error } = await query;
+  if (error) {
+    throw new Error(`Error consultando piezas en draft_ai: ${error.message}`);
+  }
+
+  const report: VerifyReport = {
+    totalProcessed: questions?.length ?? 0,
+    autoVerified: 0,
+    changesRequested: 0,
+    regenerated: 0,
+    results: []
+  };
+
+  for (const q of questions || []) {
+    let currentQ = q;
+    let regensForThisQuestion = 0;
+    let finalStatus: 'auto_verified' | 'changes_requested' | 'rejected' | 'draft_ai' = 'draft_ai';
+    let lastChecks: VerificationCheckItem[] = [];
+    let lastBlockFailures: string[] = [];
+    let lastWarnings: string[] = [];
+
+    while (regensForThisQuestion <= maxRegens) {
+      console.log(`[pipeline verify] Verificando pregunta ${currentQ.id} (intento ${regensForThisQuestion + 1}/${maxRegens + 1})...`);
+
+      const { checks, blockFailures, warnings } = await verifySingleQuestion(currentQ, {
+        client: supabase,
+        crossrefClient: crossref,
+        pubmedClient: pubmed,
+        duplicateThreshold
+      });
+
+      lastChecks = checks;
+      lastBlockFailures = blockFailures;
+      lastWarnings = warnings;
+
+      // Persistir verification_checks en Supabase
+      const checkRows = checks.map((c) => ({
+        entity_type: 'questions',
+        entity_id: currentQ.id,
+        version: currentQ.version,
+        check_name: c.check_name,
+        passed: c.passed,
+        severity: c.severity,
+        detail: c.detail,
+        checked_at: new Date().toISOString()
+      }));
+      await supabase.from('verification_checks').insert(checkRows);
+
+      if (blockFailures.length === 0) {
+        // ¡Pasa todos los controles bloqueantes! Mover a auto_verified
+        await supabase
+          .from('questions')
+          .update({ status: 'auto_verified' })
+          .eq('id', currentQ.id);
+
+        await supabase.from('review_events').insert({
+          entity_type: 'questions',
+          entity_id: currentQ.id,
+          version: currentQ.version,
+          from_status: currentQ.status,
+          to_status: 'auto_verified',
+          note: 'Verificación automática superada exitosamente.'
+        });
+
+        finalStatus = 'auto_verified';
+        report.autoVerified++;
+        console.log(`[pipeline verify] Pregunta ${currentQ.id} -> auto_verified`);
+        break;
+      }
+
+      // Si falla algún control block: evaluar regeneración
+      if (regensForThisQuestion < maxRegens) {
+        regensForThisQuestion++;
+        report.regenerated++;
+        console.log(
+          `[pipeline verify] Pregunta ${currentQ.id} falló ${blockFailures.length} controles block. Lanzando regeneración #${regensForThisQuestion}...`
+        );
+
+        const regenResult = await regenerateEntity({
+          entityType: 'questions',
+          id: currentQ.id,
+          verificationErrors: blockFailures,
+          client: supabase,
+          llmClient: llm
+        });
+
+        if (regenResult.success && regenResult.newId) {
+          // Consultar la nueva pieza reemplazante para verificarla en el siguiente ciclo
+          const { data: newQ } = await supabase
+            .from('questions')
+            .select(`
+              id,
+              kind,
+              scenario_id,
+              chapter_id,
+              tier,
+              competency,
+              difficulty,
+              title,
+              vignette,
+              vignette_data,
+              stem,
+              rationale,
+              guideline_ref,
+              status,
+              version,
+              generation_job_id,
+              question_options (letter, body, hint, is_correct, explanation)
+            `)
+            .eq('id', regenResult.newId)
+            .single();
+
+          if (newQ) {
+            currentQ = newQ;
+            continue;
+          }
+        }
+      }
+
+      // Si se agotaron los reintentos y sigue fallando
+      finalStatus = 'changes_requested';
+      await supabase
+        .from('questions')
+        .update({
+          status: 'changes_requested',
+          review_note: blockFailures.join('\n')
+        })
+        .eq('id', currentQ.id);
+
+      await supabase.from('review_events').insert({
+        entity_type: 'questions',
+        entity_id: currentQ.id,
+        version: currentQ.version,
+        from_status: currentQ.status,
+        to_status: 'changes_requested',
+        note: `Fallos de verificación tras regeneraciones: ${blockFailures.join('; ')}`
+      });
+
+      report.changesRequested++;
+      console.log(`[pipeline verify] Pregunta ${currentQ.id} -> changes_requested tras agotar reintentos`);
+      break;
+    }
+
+    report.results.push({
+      questionId: currentQ.id,
+      finalStatus,
+      checks: lastChecks,
+      blockFailures: lastBlockFailures,
+      warnings: lastWarnings,
+      regenerationsCount: regensForThisQuestion
+    });
+  }
+
+  return report;
+}

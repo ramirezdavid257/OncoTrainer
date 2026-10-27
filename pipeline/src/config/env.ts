@@ -9,6 +9,7 @@ export interface PipelineConfig {
   llmMaxTokens: number;
   supabaseUrl: string;
   supabaseServiceRoleKey: string;
+  contactEmail: string;
 }
 
 function parseEnvFile(filePath: string): Record<string, string> {
@@ -70,12 +71,19 @@ export function loadPipelineConfig(overrides: Partial<PipelineConfig> = {}): Pip
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
     '';
 
+  const contactEmail =
+    overrides.contactEmail ||
+    process.env.CONTACT_EMAIL ||
+    pipelineEnv.CONTACT_EMAIL ||
+    'dev@oncotrainer.local';
+
   return {
     llmBaseUrl,
     llmApiKey,
     llmModel,
     llmMaxTokens,
     supabaseUrl,
-    supabaseServiceRoleKey
+    supabaseServiceRoleKey,
+    contactEmail
   };
 }
