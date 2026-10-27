@@ -11,6 +11,11 @@
     "disclaimer": "Acceso exclusivo para residentes y especialistas de oncología médica.",
     "academicNote": "Evidencia trazable · ESMO & NCCN · Tiers de recursos hospitalarios"
   },
+  "gamification": {
+    "level": "Nivel",
+    "streak": "días de racha",
+    "points": "pts"
+  },
   "onboarding": {
     "title": "Configuración de Perfil Clínico",
     "step1Title": "1. Rol y Formación Médica",

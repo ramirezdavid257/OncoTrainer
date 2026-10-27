@@ -20,4 +20,19 @@ describe('ErrorState', () => {
     fireEvent.click(btn);
     expect(handleRetry).toHaveBeenCalledTimes(1);
   });
+
+  it('renders secondary action and triggers callback', () => {
+    const handleSecondary = vi.fn();
+    render(
+      <ErrorState
+        title="Error de sesión"
+        message="No se pudo cargar tu perfil."
+        onSecondaryAction={handleSecondary}
+        secondaryActionLabel="Cerrar sesión"
+      />
+    );
+    const secBtn = screen.getByRole('button', { name: /Cerrar sesión/i });
+    fireEvent.click(secBtn);
+    expect(handleSecondary).toHaveBeenCalledTimes(1);
+  });
 });

@@ -70,7 +70,7 @@ export default function ProfilePage(): React.ReactElement {
           </div>
 
           <div className={styles.badgeRow} style={{ marginTop: 'var(--space-2)' }}>
-            <LevelBadge code="LVL" level="1" />
+            <LevelBadge code={t('gamification.level')} level="1" />
             <XpPill points={0} />
             <StreakPill days={0} />
           </div>

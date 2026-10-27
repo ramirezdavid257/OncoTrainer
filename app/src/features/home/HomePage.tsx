@@ -27,7 +27,7 @@ export default function HomePage(): React.ReactElement {
         </div>
 
         <div className={styles.statsRow}>
-          <LevelBadge code="LVL" level="1" />
+          <LevelBadge code={t('gamification.level')} level="1" />
           <XpPill points={0} />
           <StreakPill days={0} />
         </div>
