@@ -1,0 +1,83 @@
+import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import yaml from 'js-yaml';
+
+const ENTITY_TYPES = [
+  'escenario',
+  'ensayo',
+  'farmaco',
+  'familia',
+  'esquema',
+  'toxicidad',
+  'nodo_algoritmo',
+  'arista_algoritmo',
+  'capitulo_ruta',
+  'caso_clinico',
+  'pregunta_control',
+  'flashcard'
+];
+
+const REQUIRED_CONTEXT_MARKERS = [
+  '{{fuentes_autorizadas}}',
+  '{{tabla_tiers}}',
+  '{{entidades_publicadas}}',
+  '{{guia_estilo}}'
+];
+
+interface PromptFrontmatter {
+  key: string;
+  version: number;
+  schema: string;
+  model_env: string;
+  temperature: number;
+}
+
+function parsePromptFile(filePath: string): { frontmatter: PromptFrontmatter; body: string } {
+  const content = fs.readFileSync(filePath, 'utf8');
+  const match = content.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n([\s\S]*)$/);
+
+  if (!match) {
+    throw new Error(`El archivo de prompt ${filePath} no tiene un formato frontmatter YAML válido`);
+  }
+
+  const rawYaml = match[1];
+  const body = match[2];
+  const frontmatter = yaml.load(rawYaml) as PromptFrontmatter;
+
+  return { frontmatter, body };
+}
+
+describe('F3.1 - Plantillas de Prompt Versionadas (pipeline/prompts/*.v1.md)', () => {
+  ENTITY_TYPES.forEach((tipo) => {
+    describe(`Plantilla: ${tipo}.v1.md`, () => {
+      const promptPath = path.resolve(__dirname, `../prompts/${tipo}.v1.md`);
+
+      it(`archivo ${tipo}.v1.md existe`, () => {
+        expect(fs.existsSync(promptPath)).toBe(true);
+      });
+
+      it(`tiene frontmatter YAML válido con metadatos correctos`, () => {
+        const { frontmatter } = parsePromptFile(promptPath);
+        expect(frontmatter.key).toBe(tipo);
+        expect(frontmatter.version).toBe(1);
+        expect(frontmatter.schema).toBe(`schemas/${tipo}.schema.json`);
+        expect(frontmatter.model_env).toBe('LLM_MODEL');
+        expect(typeof frontmatter.temperature).toBe('number');
+        expect(frontmatter.temperature).toBeGreaterThanOrEqual(0);
+        expect(frontmatter.temperature).toBeLessThanOrEqual(1);
+
+        // Verificar que el esquema referenciado realmente existe en el disco
+        const referencedSchema = path.resolve(__dirname, `../${frontmatter.schema}`);
+        expect(fs.existsSync(referencedSchema)).toBe(true);
+      });
+
+      it(`contiene los 4 marcadores obligatorios de contexto clínico`, () => {
+        const { body } = parsePromptFile(promptPath);
+        REQUIRED_CONTEXT_MARKERS.forEach((marker) => {
+          expect(body).toContain(marker);
+        });
+      });
+    });
+  });
+});

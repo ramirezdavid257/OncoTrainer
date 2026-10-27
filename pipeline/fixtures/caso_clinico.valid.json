@@ -1,0 +1,56 @@
+{
+  "tier": 1,
+  "title": "Cáncer de mama HER2+ con enfermedad residual invasiva post-neoadyuvancia",
+  "competency": "treatment_selection",
+  "difficulty": 2,
+  "vignette": "Mujer de 48 años con carcinoma ductal infiltrante de mama izquierda cT2 cN1 M0 (HER2 3+ por IHQ, RE 0 %, RP 0 %). Completó 6 ciclos neoadyuvantes con TCHP (docetaxel, carboplatino, trastuzumab y pertuzumab), logrando respuesta clínica parcial. Es sometida a tumorectomía más linfadenectomía axilar. La biopsia definitiva revela un carcinoma residual invasivo de 18 mm y metástasis en 2 de 12 ganglios aislados (ypT1c ypN1a). La ecocardiografía muestra FEVI basal del 60 %. La paciente se atiende en un centro oncológico terciario de alta complejidad (Contexto: recursos óptimos [Tier 1]).",
+  "vignette_data": [
+    { "label": "Estadio inicial", "value": "cT2 cN1 M0 (Estadio IIIA)" },
+    { "label": "Respuesta patológica", "value": "ypT1c ypN1a (Residual invasivo)" },
+    { "label": "FEVI post-cirugía", "value": "60 %" },
+    { "label": "Receptores hormonales", "value": "RE 0 %, RP 0 % (Triple negativo para hormonoterapia)" }
+  ],
+  "stem": "¿Cuál es la conducta adyuvante sistémica de elección en este escenario de recursos óptimos?",
+  "options": [
+    {
+      "letter": "A",
+      "body": "Trastuzumab emtansina (T-DM1) 3.6 mg/kg IV cada 3 semanas durante 14 ciclos.",
+      "hint": "Estándar establecido por el ensayo KATHERINE",
+      "is_correct": true,
+      "explanation": "Correcta. En pacientes con cáncer de mama HER2+ que no alcanzan respuesta patológica completa (no-pCR) tras neoadyuvancia, el ensayo fase III KATHERINE demostró que T-DM1 reduce el riesgo de recurrencia invasiva o muerte en un 50 % frente a trastuzumab (HR 0.50; IC 95%: 0.39–0.64; p < 0.001), con ganancia absoluta en iDFS a 3 años de 11.3 puntos porcentuales. Al contar con disponibilidad completa (Tier 1), constituye el estándar absoluto de tratamiento."
+    },
+    {
+      "letter": "B",
+      "body": "Completar 1 año de trastuzumab más pertuzumab intravenoso cada 3 semanas.",
+      "hint": "Estrategia basada en el ensayo APHINITY",
+      "is_correct": false,
+      "explanation": "Incorrecta. Aunque el doble bloqueo con trastuzumab + pertuzumab demostró beneficio adyuvante en pacientes de alto riesgo en APHINITY, en el contexto específico de enfermedad residual post-neoadyuvante, T-DM1 demostró superioridad clínica frente a terapias basadas en anticuerpos monoclonales convencionales."
+    },
+    {
+      "letter": "C",
+      "body": "Continuar trastuzumab en monoterapia cada 3 semanas hasta completar 1 año.",
+      "hint": "Estándar histórico previo a 2018",
+      "is_correct": false,
+      "explanation": "Incorrecta. Continuar trastuzumab era el estándar previo al ensayo KATHERINE (2018). En la actualidad, reservar trastuzumab para residual invasivo solo está justificado en entornos con severa restricción de recursos (Tier 3) o por intolerancia/toxicidad inmanejable a T-DM1."
+    },
+    {
+      "letter": "D",
+      "body": "Trastuzumab deruxtecan (T-DXd) 5.4 mg/kg IV cada 3 semanas por 14 ciclos.",
+      "hint": "ADC anti-HER2 aprobado en enfermedad metastásica",
+      "is_correct": false,
+      "explanation": "Incorrecta. T-DXd es el estándar en segunda línea de enfermedad metastásica (ensayo DESTINY-Breast03) y se encuentra en investigación adyuvante en el ensayo DESTINY-Breast05, pero no está aprobado como estándar asistencial de práctica habitual en adyuvancia temprana."
+    },
+    {
+      "letter": "E",
+      "body": "Observación clínica estrecha sin tratamiento anti-HER2 adicional tras la cirugía.",
+      "hint": "Omisión de terapia adyuvante sistémica",
+      "is_correct": false,
+      "explanation": "Incorrecta. La omisión del tratamiento sistémico en una paciente joven con enfermedad residual invasiva ganglionar y HER2+ conlleva un riesgo inaceptable de recaída sistémica precoz mayor al 30-40 %."
+    }
+  ],
+  "rationale": "El estándar asistencial internacional de máxima evidencia (ESMO I, A; NCCN Categoría 1) para pacientes con cáncer de mama temprano HER2+ y enfermedad residual invasiva (no-pCR) tras neoadyuvancia con anti-HER2 es el cambio a trastuzumab emtansina (T-DM1) por 14 ciclos, avalado por el ensayo KATHERINE.",
+  "guideline_ref": "Guías ESMO Cáncer de Mama Temprano 2024 / NCCN Clinical Practice Guidelines in Oncology: Breast Cancer v2.2024.",
+  "trial_dois": ["10.1056/NEJMoa1814017"],
+  "drug_names": ["Trastuzumab emtansina", "Trastuzumab", "Pertuzumab"],
+  "notes_for_reviewer": "Caso de referencia para Tier 1. Pareado con la versión Tier 3 donde el estándar viable es trastuzumab biosimilar."
+}

@@ -1,0 +1,8 @@
+{
+  "slug": "conjugados-anticuerpo-farmaco",
+  "name": "Conjugados Anticuerpo-Fármaco (ADC)",
+  "short_label": "ADC",
+  "mechanism": "Moléculas biofarmacéuticas formadas por un anticuerpo monoclonal específico unido covalentemente mediante un conector químico a una carga citotóxica de alta potencia.",
+  "moa_template": "her2",
+  "sort": 20
+}

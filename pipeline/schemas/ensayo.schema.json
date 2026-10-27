@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Ensayo Clínico",
+  "description": "Esquema estructurado para registrar ensayos clínicos con evidencia cuantificable y DOI.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "acronym": {
+      "type": "string",
+      "description": "Acrónimo oficial del ensayo en mayúsculas (ej. 'KATHERINE')."
+    },
+    "title": {
+      "type": "string",
+      "description": "Título oficial de la publicación principal."
+    },
+    "year": {
+      "type": "integer",
+      "description": "Año de publicación primaria.",
+      "minimum": 1950,
+      "maximum": 2035
+    },
+    "phase": {
+      "type": "string",
+      "description": "Fase del ensayo clínico.",
+      "enum": ["I", "II", "III", "IV", "I/II", "II/III", "early-phase"]
+    },
+    "n": {
+      "type": "integer",
+      "description": "Número total de pacientes aleatorizados o evaluables.",
+      "minimum": 1
+    },
+    "population": {
+      "type": "string",
+      "description": "Criterios poblacionales clave y contexto clínico."
+    },
+    "design": {
+      "type": "string",
+      "description": "Diseño metodológico (aleatorizado, multicéntrico, cegamiento)."
+    },
+    "primary_endpoint": {
+      "type": "string",
+      "description": "Objetivo primario (ej. 'iDFS', 'SLP', 'SG', 'pCR')."
+    },
+    "hr": {
+      "type": "number",
+      "description": "Hazard Ratio del objetivo primario (ej. 0.50).",
+      "minimum": 0.01,
+      "maximum": 10.0
+    },
+    "ci_low": {
+      "type": "number",
+      "description": "Límite inferior del intervalo de confianza del 95 % (ej. 0.39).",
+      "minimum": 0.01
+    },
+    "ci_high": {
+      "type": "number",
+      "description": "Límite superior del intervalo de confianza del 95 % (ej. 0.64)."
+    },
+    "p_value": {
+      "type": "string",
+      "description": "Valor de significancia estadística (ej. '< 0.001' o '= 0.023')."
+    },
+    "key_results": {
+      "type": "string",
+      "description": "Resultados clave con porcentajes a tiempos de seguimiento definidos."
+    },
+    "practice_change": {
+      "type": "string",
+      "description": "Impacto y cambio de estándar de tratamiento en una sola frase concisa."
+    },
+    "citation": {
+      "type": "string",
+      "description": "Referencia bibliográfica en formato Vancouver (ej. 'N Engl J Med 2019; 380:617-628')."
+    },
+    "doi": {
+      "type": "string",
+      "description": "Identificador digital de objeto con prefijo '10.' estricto.",
+      "pattern": "^10\\.\\d{4,9}/\\S+$"
+    },
+    "pmid": {
+      "type": "string",
+      "description": "Identificador PubMed numérico.",
+      "pattern": "^\\d+$"
+    },
+    "arms": {
+      "type": "array",
+      "description": "Brazos de tratamiento comparados en el ensayo.",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": {
+            "type": "string",
+            "description": "Nombre del brazo (ej. 'Brazo Experimental')."
+          },
+          "description": {
+            "type": "string",
+            "description": "Detalle del esquema farmacológico administrado con dosis y ciclos."
+          },
+          "is_control": {
+            "type": "boolean",
+            "description": "Indica si representa el comparador control o estándar previo."
+          }
+        },
+        "required": ["label", "description", "is_control"]
+      }
+    }
+  },
+  "required": [
+    "acronym",
+    "title",
+    "year",
+    "phase",
+    "n",
+    "population",
+    "design",
+    "primary_endpoint",
+    "hr",
+    "ci_low",
+    "ci_high",
+    "p_value",
+    "key_results",
+    "practice_change",
+    "citation",
+    "doi",
+    "pmid",
+    "arms"
+  ]
+}

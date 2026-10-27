@@ -1,0 +1,130 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Caso Clínico de Aprendizaje",
+  "description": "Caso clínico interactivo calibrado por escenario y nivel de recursos hospitalarios (Tier 1, 2 o 3).",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "tier": {
+      "type": "integer",
+      "description": "Nivel de recursos hospitalarios del caso hipotético (1: óptimo, 2: intermedio, 3: restringido). Obligatorio.",
+      "enum": [1, 2, 3]
+    },
+    "title": {
+      "type": "string",
+      "description": "Título descriptivo del caso clínico (ej. 'Carcinoma de mama HER2+ con enfermedad residual invasiva')."
+    },
+    "competency": {
+      "type": "string",
+      "description": "Competencia médica evaluada.",
+      "enum": [
+        "treatment_selection",
+        "staging",
+        "adverse_event_management",
+        "biomarker_interpretation",
+        "prognostication",
+        "pharmacology"
+      ]
+    },
+    "difficulty": {
+      "type": "integer",
+      "description": "Nivel de complejidad clínica.",
+      "enum": [1, 2, 3]
+    },
+    "vignette": {
+      "type": "string",
+      "description": "Viñeta clínica detallada (80 a 160 palabras). Debe declarar explícitamente el escenario patológico y el contexto de recursos (ej. 'Contexto: recursos óptimos' o 'Contexto: recursos restringidos')."
+    },
+    "vignette_data": {
+      "type": "array",
+      "description": "Datos clínicos paraclínicos o moleculares tabulares estructurados (ej. FEVI, estadio, Ki67).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "label": { "type": "string" },
+          "value": { "type": "string" }
+        },
+        "required": ["label", "value"]
+      }
+    },
+    "stem": {
+      "type": "string",
+      "description": "Pregunta de decisión clínica formulada de manera unívoca y directa."
+    },
+    "options": {
+      "type": "array",
+      "description": "Exactamente 5 opciones de respuesta de la letra A a la E con sus justificaciones clínicas.",
+      "minItems": 5,
+      "maxItems": 5,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "letter": {
+            "type": "string",
+            "enum": ["A", "B", "C", "D", "E"]
+          },
+          "body": {
+            "type": "string",
+            "description": "Texto de la conducta médica propuesta."
+          },
+          "hint": {
+            "type": "string",
+            "description": "Pista contextual breve o contextualización temporal/histórica."
+          },
+          "is_correct": {
+            "type": "boolean",
+            "description": "Verdadero para la conducta óptima según el Tier; falso para los distractores."
+          },
+          "explanation": {
+            "type": "string",
+            "description": "Justificación clínica exhaustiva de por qué es la conducta correcta o por qué falla en este escenario y Tier."
+          }
+        },
+        "required": ["letter", "body", "hint", "is_correct", "explanation"]
+      }
+    },
+    "rationale": {
+      "type": "string",
+      "description": "Síntesis integradora de la justificación clínica y fisiopatológica de la respuesta correcta."
+    },
+    "guideline_ref": {
+      "type": "string",
+      "description": "Guía de práctica clínica de referencia con año y nivel de evidencia (ej. 'ESMO 2024: Nivel I, A')."
+    },
+    "trial_dois": {
+      "type": "array",
+      "description": "Lista de DOIs de los ensayos clínicos publicados que sustentan la decisión.",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^10\\.\\d{4,9}/\\S+$"
+      }
+    },
+    "drug_names": {
+      "type": "array",
+      "description": "Nombres genéricos de los fármacos implicados en las opciones de respuesta.",
+      "items": { "type": "string" }
+    },
+    "notes_for_reviewer": {
+      "type": "string",
+      "description": "Aclaraciones metodológicas para la Mesa de Revisión Editorial del Dr. Ramírez."
+    }
+  },
+  "required": [
+    "tier",
+    "title",
+    "competency",
+    "difficulty",
+    "vignette",
+    "vignette_data",
+    "stem",
+    "options",
+    "rationale",
+    "guideline_ref",
+    "trial_dois",
+    "drug_names",
+    "notes_for_reviewer"
+  ]
+}

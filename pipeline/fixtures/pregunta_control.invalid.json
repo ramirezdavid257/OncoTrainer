@@ -1,0 +1,15 @@
+{
+  "chapter_position": 0,
+  "tier": 4,
+  "stem": "Pregunta de control inválida",
+  "options": [
+    {
+      "letter": "A",
+      "body": "Opción única",
+      "hint": "",
+      "is_correct": true,
+      "explanation": "Exp"
+    }
+  ],
+  "trial_dois": []
+}

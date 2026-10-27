@@ -1,0 +1,7 @@
+{
+  "from_node_title": "¿Respuesta patológica completa (pCR)?",
+  "to_node_title": "Trastuzumab emtansina (T-DM1) 14 ciclos",
+  "label": "NO · Residual invasivo (ypT+ o ypN+)",
+  "tone": "no",
+  "sort": 10
+}

@@ -1,0 +1,74 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Esquema Terapéutico (Regimen)",
+  "description": "Combinación protocolizada de fármacos, dosis, vías, frecuencias y riesgo emetogénico.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Nombre oficial o acrónimo del esquema (ej. 'TCHP', 'AC-THP', 'T-DM1 Monoterapia')."
+    },
+    "description": {
+      "type": "string",
+      "description": "Descripción clínica del papel terapéutico y escenario habitual."
+    },
+    "cycle_length_days": {
+      "type": "integer",
+      "description": "Duración de cada ciclo en días (ej. 21).",
+      "minimum": 1,
+      "maximum": 90
+    },
+    "cycles": {
+      "type": "string",
+      "description": "Número habitual de ciclos previstos o duración (ej. '6 ciclos' o '14 ciclos')."
+    },
+    "emetogenic_risk": {
+      "type": "string",
+      "description": "Potencial emetogénico del esquema según criterios MASCC/ESMO/ASCO.",
+      "enum": ["minimal", "low", "moderate", "high"]
+    },
+    "drugs": {
+      "type": "array",
+      "description": "Fármacos integrantes del esquema con su pauta protocolizada.",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "drug_name": {
+            "type": "string",
+            "description": "Nombre genérico del fármaco."
+          },
+          "dose": {
+            "type": "string",
+            "description": "Dosis y unidad (ej. '3.6 mg/kg' o '75 mg/m²')."
+          },
+          "route": {
+            "type": "string",
+            "description": "Vía de administración (ej. 'IV', 'SC', 'Oral')."
+          },
+          "schedule": {
+            "type": "string",
+            "description": "Cronograma de administración (ej. 'D1 q21d')."
+          }
+        },
+        "required": ["drug_name", "dose", "route", "schedule"]
+      }
+    },
+    "tier_minimum": {
+      "type": "integer",
+      "description": "Nivel de recursos hospitalarios mínimo requerido para administrar este esquema completo (1: óptimo, 2: intermedio, 3: restringido).",
+      "enum": [1, 2, 3]
+    }
+  },
+  "required": [
+    "name",
+    "description",
+    "cycle_length_days",
+    "cycles",
+    "emetogenic_risk",
+    "drugs",
+    "tier_minimum"
+  ]
+}

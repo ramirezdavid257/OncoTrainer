@@ -1,0 +1,11 @@
+{
+  "position": 3,
+  "title": "La era de la resistencia: tratamiento adyuvante guiado por respuesta anatomopatológica",
+  "era": "2018–presente",
+  "narrative": "Durante casi dos décadas, el tratamiento adyuvante tras quimioterapia con trastuzumab neoadyuvante consistía invariablemente en completar un año de trastuzumab, con independencia de la respuesta alcanzada en la pieza quirúrgica. Sin embargo, los pacientes con enfermedad residual invasiva (no-pCR) mantenían una tasa de recaída a 3 años superior al 20 %, reflejando clones tumorales biológicamente resistentes.\n\nEn 2018, el ensayo clínico fase III KATHERINE aleatorizó a 1.486 pacientes con residuo invasivo tras neoadyuvancia anti-HER2 a recibir trastuzumab emtansina (T-DM1) frente a continuar trastuzumab convencional. Los resultados evidenciaron una reducción del 50 % en el riesgo de recurrencia invasiva o muerte (HR 0.50; IC 95%: 0.39–0.64; p < 0.001), con una supervivencia libre de enfermedad invasiva a 3 años del 88.3 % frente al 77.0 %.\n\nEste ensayo consolidó el principio de la terapia post-neoadyuvante adaptada a la respuesta biológica en tiempo real: el examen patológico de la pieza quirúrgica no es solo un indicador pronóstico, sino una guía terapéutica mandatoria que define el fármaco adyuvante.",
+  "paradigm_shift": "El tratamiento adyuvante anti-HER2 deja de ser uniforme: la presencia de enfermedad residual exige sustituir trastuzumab por T-DM1.",
+  "reading_minutes": 4,
+  "trial_acronyms": ["KATHERINE"],
+  "drug_names": ["Trastuzumab emtansina", "Trastuzumab"],
+  "node_titles": ["¿Respuesta patológica completa (pCR)?", "Trastuzumab emtansina (T-DM1) 14 ciclos"]
+}

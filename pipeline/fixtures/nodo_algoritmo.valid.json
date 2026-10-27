@@ -1,0 +1,12 @@
+{
+  "kind": "outcome",
+  "kicker": "Conducta adyuvante recomendada",
+  "title": "Trastuzumab emtansina (T-DM1) 14 ciclos",
+  "detail": "3.6 mg/kg IV cada 3 semanas durante 14 ciclos en ausencia de toxicidad limitante o recurrencia.",
+  "regimen_name": "T-DM1 Monoterapia Adyuvante",
+  "tiers": [1, 2],
+  "tier_note": "En Tier 3 (recursos restringidos): continuar Trastuzumab biosimilar hasta completar 1 año de tratamiento anti-HER2.",
+  "evidence_level": "ESMO I, A (NCCN Categoría 1)",
+  "trial_acronyms": ["KATHERINE"],
+  "sort": 40
+}

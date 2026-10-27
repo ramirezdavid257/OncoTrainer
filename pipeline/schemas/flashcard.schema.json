@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Flashcard de Repaso Espaciado",
+  "description": "Tarjeta mnemotécnica para el algoritmo de repetición espaciada SM-2.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "deck": {
+      "type": "string",
+      "description": "Mazo temático al que se asigna la tarjeta.",
+      "enum": ["general", "pharmacology", "toxicity", "trials", "staging"]
+    },
+    "front": {
+      "type": "string",
+      "description": "Pregunta o estímulo formativo del anverso (ej. '¿Cuál es el estándar adyuvante en cáncer de mama HER2+ con residuo invasivo post-neoadyuvancia?')."
+    },
+    "back": {
+      "type": "string",
+      "description": "Respuesta sintética y rigurosa del reverso con cifras clínicas exactas."
+    },
+    "detail": {
+      "type": "string",
+      "description": "Perla clínica adicional, ensayo sustentatorio o regla práctica mnemotécnica."
+    },
+    "entity_type": {
+      "type": "string",
+      "description": "Tipo de entidad clínica principal vinculada a la flashcard.",
+      "enum": ["trial", "drug", "toxicity", "regimen", "staging", "general"]
+    },
+    "entity_identifier": {
+      "type": "string",
+      "description": "Identificador único de la entidad (ej. DOI del ensayo, nombre genérico del fármaco, slug de la toxicidad)."
+    }
+  },
+  "required": [
+    "deck",
+    "front",
+    "back",
+    "detail",
+    "entity_type",
+    "entity_identifier"
+  ]
+}

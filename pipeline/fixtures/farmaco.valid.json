@@ -1,0 +1,32 @@
+{
+  "generic_name": "Trastuzumab emtansina",
+  "abbreviation": "T-DM1",
+  "brand_names": ["Kadcyla"],
+  "target": "Subdominio IV del receptor HER2 y polimerización de tubulina",
+  "mechanism": "Conjugado anticuerpo-fármaco compuesto por trastuzumab enlazado de forma estable al citotóxico inhibidor de microtúbulos DM1. Se internaliza mediado por receptor y libera DM1 intracelularmente provocando parada en G2/M y apoptosis.",
+  "routes": ["IV"],
+  "usual_dosing": "3.6 mg/kg en infusión intravenosa cada 21 días durante 14 ciclos en adyuvancia.",
+  "renal_adjustment": "No se requiere ajuste de dosis en insuficiencia renal leve a moderada. Sin datos suficientes en insuficiencia renal grave.",
+  "hepatic_adjustment": "Contraindicado en insuficiencia hepática moderada o grave (Child-Pugh B o C) por riesgo elevado de hepatotoxicidad grave.",
+  "premedication": "No suele requerir premedicación de rutina salvo antecedentes de reacciones infusionales previas.",
+  "interactions": "Evitar uso concomitante con inhibidores potentes de CYP3A4 (ej. ketoconazol, claritromicina) que pueden incrementar la exposición a DM1 libre.",
+  "monitoring": "Evaluación de la FEVI basal y trimestral durante el tratamiento. Hemograma con plaquetas y perfil hepático (transaminasas y bilirrubina) antes de cada ciclo.",
+  "pearls": "Vigilar trombocitopenia en los primeros ciclos (nadir habitual alrededor del día 8). No confundir ni intercambiar con trastuzumab convencional ni con trastuzumab deruxtecan.",
+  "tier_availability": [
+    {
+      "tier": 1,
+      "available": true,
+      "notes": "Acceso completo estándar según guías NCCN y ESMO."
+    },
+    {
+      "tier": 2,
+      "available": true,
+      "notes": "Acceso dependiente de cobertura de seguro o comité hospitalario de fármacos de alto costo."
+    },
+    {
+      "tier": 3,
+      "available": false,
+      "notes": "No disponible en hospitales de recursos básicos. El estándar se adapta a trastuzumab biosimilar hasta completar 1 año."
+    }
+  ]
+}

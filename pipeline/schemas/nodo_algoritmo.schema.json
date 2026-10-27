@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Nodo de Algoritmo Clínico",
+  "description": "Nodo de decisión, inicio o conducta terapéutica en el árbol clínico de un escenario.",
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "type": "string",
+      "description": "Tipo de nodo en el flujograma clínico.",
+      "enum": ["start", "decision", "outcome"]
+    },
+    "kicker": {
+      "type": "string",
+      "description": "Subtítulo superior clasificatorio (ej. 'Evaluación patológica tras neoadyuvancia')."
+    },
+    "title": {
+      "type": "string",
+      "description": "Texto principal del nodo (pregunta de bifurcación o conducta terapéutica)."
+    },
+    "detail": {
+      "type": "string",
+      "description": "Aclaración clínica adicional o criterios patológicos específicos."
+    },
+    "regimen_name": {
+      "type": "string",
+      "description": "Nombre del esquema terapéutico asociado al nodo de conducta si aplica."
+    },
+    "tiers": {
+      "type": "array",
+      "description": "Niveles de recursos hospitalarios en los que esta conducta o nodo es viable.",
+      "minItems": 1,
+      "maxItems": 3,
+      "items": {
+        "type": "integer",
+        "enum": [1, 2, 3]
+      }
+    },
+    "tier_note": {
+      "type": "string",
+      "description": "Nota de adaptación si en algún nivel de recursos debe ajustarse la conducta."
+    },
+    "evidence_level": {
+      "type": "string",
+      "description": "Grado y nivel de recomendación según guías internacionales (ej. 'ESMO I, A')."
+    },
+    "trial_acronyms": {
+      "type": "array",
+      "description": "Acrónimos de ensayos clínicos que sustentan este nodo.",
+      "items": { "type": "string" }
+    },
+    "sort": {
+      "type": "integer",
+      "description": "Orden ordinal dentro del escenario clínico.",
+      "minimum": 0
+    }
+  },
+  "required": [
+    "kind",
+    "kicker",
+    "title",
+    "detail",
+    "regimen_name",
+    "tiers",
+    "tier_note",
+    "evidence_level",
+    "trial_acronyms",
+    "sort"
+  ]
+}
