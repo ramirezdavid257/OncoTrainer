@@ -32,7 +32,7 @@ if (!fs.existsSync(pipelineDir)) {
 const envLocalContent = [
   'LLM_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai/',
   `LLM_API_KEY=${apiKey}`,
-  'LLM_MODEL=gemini-2.0-flash'
+  'LLM_MODEL=gemini-2.5-flash'
 ].join('\n') + '\n';
 
 fs.writeFileSync(path.join(pipelineDir, '.env.local'), envLocalContent, 'utf8');

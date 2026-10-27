@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import yaml from 'js-yaml';
+import { loadPrompt, loadTiersDefinition, getRepoRoot } from '../src/prompts/promptLoader';
 
 const ENTITY_TYPES = [
   'escenario',
@@ -31,6 +32,7 @@ interface PromptFrontmatter {
   schema: string;
   model_env: string;
   temperature: number;
+  tiers_source?: string;
 }
 
 function parsePromptFile(filePath: string): { frontmatter: PromptFrontmatter; body: string } {
@@ -78,6 +80,46 @@ describe('F3.1 - Plantillas de Prompt Versionadas (pipeline/prompts/*.v1.md)', (
           expect(body).toContain(marker);
         });
       });
+    });
+  });
+
+  describe('Adenda 4 · Conexión de docs/TIERS.md a plantillas caso_clinico y pregunta_control', () => {
+    it('docs/TIERS.md existe en la raíz del repositorio y contiene las definiciones aprobadas', () => {
+      const root = getRepoRoot();
+      const tiersFile = path.resolve(root, 'docs/TIERS.md');
+      expect(fs.existsSync(tiersFile)).toBe(true);
+
+      const content = loadTiersDefinition();
+      expect(content).toContain('# Definición de Tiers · OncoTrainer');
+      expect(content).toContain('Recursos limitados');
+      expect(content).toContain('Recursos intermedios');
+      expect(content).toContain('Recursos óptimos');
+      expect(content).toContain('Mama (piloto)');
+      expect(content).toContain('Pertuzumab');
+      expect(content).toContain('Anticuerpos conjugados (T-DM1, T-DXd, sacituzumab)');
+      expect(content).toContain('Reglas para el generador');
+    });
+
+    it('caso_clinico.v1.md declara tiers_source: docs/TIERS.md y carga su contenido al renderizar', () => {
+      const loaded = loadPrompt('caso_clinico');
+      expect(loaded.frontmatter.tiers_source).toBe('docs/TIERS.md');
+
+      const rendered = loaded.render();
+      expect(rendered).not.toContain('{{tabla_tiers}}');
+      expect(rendered).toContain('# Definición de Tiers · OncoTrainer');
+      expect(rendered).toContain('Quimioterapia convencional, hormonoterapia y trastuzumab');
+      expect(rendered).toContain('Anticuerpos conjugados (T-DM1, T-DXd, sacituzumab)');
+    });
+
+    it('pregunta_control.v1.md declara tiers_source: docs/TIERS.md y carga su contenido al renderizar', () => {
+      const loaded = loadPrompt('pregunta_control');
+      expect(loaded.frontmatter.tiers_source).toBe('docs/TIERS.md');
+
+      const rendered = loaded.render();
+      expect(rendered).not.toContain('{{tabla_tiers}}');
+      expect(rendered).toContain('# Definición de Tiers · OncoTrainer');
+      expect(rendered).toContain('Quimioterapia convencional, hormonoterapia y trastuzumab');
+      expect(rendered).toContain('Inhibidores de CDK4/6');
     });
   });
 });
