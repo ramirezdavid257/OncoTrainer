@@ -8,6 +8,8 @@ export interface ErrorStateProps {
   message?: string;
   onRetry?: () => void;
   retryLabel?: string;
+  onSecondaryAction?: () => void;
+  secondaryActionLabel?: string;
   className?: string;
 }
 
@@ -16,6 +18,8 @@ export function ErrorState({
   message = 'Ocurrió un problema al obtener los datos clínicos.',
   onRetry,
   retryLabel = 'Reintentar',
+  onSecondaryAction,
+  secondaryActionLabel = 'Cerrar sesión',
   className = ''
 }: ErrorStateProps): React.ReactElement {
   const classes = [styles.card, className].filter(Boolean).join(' ');
@@ -27,10 +31,19 @@ export function ErrorState({
       </div>
       <h3 className={styles.title}>{title}</h3>
       {message ? <p className={styles.message}>{message}</p> : null}
-      {onRetry ? (
-        <Button variant="primary" onClick={onRetry}>
-          {retryLabel}
-        </Button>
+      {onRetry || onSecondaryAction ? (
+        <div className={styles.actions}>
+          {onRetry ? (
+            <Button variant="primary" onClick={onRetry}>
+              {retryLabel}
+            </Button>
+          ) : null}
+          {onSecondaryAction ? (
+            <Button variant="secondary" onClick={onSecondaryAction}>
+              {secondaryActionLabel}
+            </Button>
+          ) : null}
+        </div>
       ) : null}
     </div>
   );

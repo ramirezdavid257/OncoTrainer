@@ -37,3 +37,12 @@
   line-height: 1.5;
   max-width: 320px;
 }
+
+.actions {
+  display: flex;
+  gap: var(--space-3);
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-top: var(--space-2);
+}
