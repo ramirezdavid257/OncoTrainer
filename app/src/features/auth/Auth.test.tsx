@@ -1,7 +1,8 @@
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { MemoryRouter, Routes, Route } from 'react-router-dom';
-import WelcomePage, { parseOAuthError } from './WelcomePage';
+import WelcomePage from './WelcomePage';
+import { parseOAuthError } from './oauthErrors';
 import { ProtectedRoute } from './ProtectedRoute';
 import { AuthProvider } from './AuthContext';
 import { supabase } from '../../lib/supabase';
