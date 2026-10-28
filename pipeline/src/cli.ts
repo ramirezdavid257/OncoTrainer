@@ -203,15 +203,21 @@ async function main(): Promise<void> {
         }
       }
     } else if (command === 'regen') {
-      if (args.includes('--pending')) {
-        console.log(`=== PIPELINE REGEN: Procesando todas las piezas pendientes (changes_requested) ===`);
-        const reports = await regeneratePending();
+      const isPending = args.includes('--pending');
+      const dryRun = args.includes('--dry-run');
+
+      if (isPending) {
+        console.log(`=== PIPELINE REGEN: Procesando pedidos de regeneración humanos pendientes ${dryRun ? '(--dry-run)' : ''} ===`);
+        const reports = await regeneratePending({ dryRun });
+        if (dryRun) {
+          return;
+        }
         console.log(`\nTotal procesadas: ${reports.length}`);
         const successful = reports.filter((r) => r.success).length;
         console.log(`Regeneradas con éxito: ${successful}`);
         console.log(`Fallidas:             ${reports.length - successful}`);
         for (const rep of reports) {
-          console.log(`* Anterior ${rep.previousId} -> Nuevo ${rep.newId || 'N/A'} (${rep.success ? 'ÉXITO' : 'FALLO'})`);
+          console.log(`* Anterior ${rep.previousId} -> Nuevo ${rep.newId || rep.previousId} (${rep.success ? 'ÉXITO' : 'FALLO'})`);
           if (!rep.success) {
             rep.errors.forEach((e) => console.log(`    - ${e}`));
           }
