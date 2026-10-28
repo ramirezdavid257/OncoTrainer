@@ -22,7 +22,8 @@ function createMockSupabase(initialStore: Record<string, Record<string, unknown>
       let updatePatch: Record<string, unknown> | null = null;
       let selectedCols: string[] | null = null;
 
-      const builder: Record<string, unknown> = {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const builder: any = {
         select: (cols = '*') => {
           if (cols !== '*') {
             selectedCols = cols.split(',').map((c) => c.trim());
