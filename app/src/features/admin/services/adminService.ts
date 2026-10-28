@@ -145,7 +145,74 @@ export const adminService = {
 
     const { data, error } = await query.order('entity_sort', { ascending: true }).order('updated_at', { ascending: false });
     if (error) throw new Error(`Error cargando cola de revisión: ${error.message}`);
-    return data || [];
+
+    const baseItems: ReviewQueueItem[] = (data || []) as ReviewQueueItem[];
+
+    // Incluir piezas en draft_ai editadas en la mesa para que no desaparezcan tras guardar
+    if (!filters.status || filters.status === 'all' || filters.status === 'draft_ai') {
+      if (!filters.entityType || filters.entityType === 'all' || filters.entityType === 'questions') {
+        let qQuery = supabase
+          .from('questions')
+          .select('id, title, stem, status, version, origin, scenario_id, updated_at, review_note')
+          .eq('status', 'draft_ai')
+          .like('review_note', '%Editado en mesa%');
+
+        if (filters.scenarioId && filters.scenarioId !== 'all') {
+          qQuery = qQuery.eq('scenario_id', filters.scenarioId);
+        }
+
+        const { data: editedQ } = await qQuery;
+        for (const eq of editedQ || []) {
+          if (!baseItems.some((bi) => bi.id === eq.id)) {
+            baseItems.push({
+              entity_type: 'questions',
+              id: eq.id,
+              label: eq.title || (eq.stem ? eq.stem.slice(0, 140) : eq.id),
+              status: 'draft_ai',
+              version: eq.version,
+              origin: eq.origin,
+              scenario_id: eq.scenario_id,
+              updated_at: eq.updated_at,
+              review_note: eq.review_note,
+              entity_label: 'Casos y preguntas',
+              entity_sort: 1,
+              blocking_checks: 0,
+              warnings: 0
+            });
+          }
+        }
+      }
+
+      if (!filters.entityType || filters.entityType === 'all' || filters.entityType === 'trials') {
+        const { data: editedT } = await supabase
+          .from('trials')
+          .select('id, acronym, year, status, version, origin, updated_at, review_note')
+          .eq('status', 'draft_ai')
+          .like('review_note', '%Editado en mesa%');
+
+        for (const et of editedT || []) {
+          if (!baseItems.some((bi) => bi.id === et.id)) {
+            baseItems.push({
+              entity_type: 'trials',
+              id: et.id,
+              label: `${et.acronym || 'Ensayo'} (${et.year || ''})`,
+              status: 'draft_ai',
+              version: et.version,
+              origin: et.origin,
+              scenario_id: null,
+              updated_at: et.updated_at,
+              review_note: et.review_note,
+              entity_label: 'Ensayos clínicos',
+              entity_sort: 3,
+              blocking_checks: 0,
+              warnings: 0
+            });
+          }
+        }
+      }
+    }
+
+    return baseItems;
   },
 
   async fetchScenarios(): Promise<Array<{ id: string; slug: string; name: string }>> {
@@ -171,7 +238,7 @@ export const adminService = {
     // Ensayos vinculados
     const { data: qTrials } = await supabase
       .from('question_trials')
-      .select('trial_id, trials(id, acronym, name, doi, status)')
+      .select('trial_id, trials(id, acronym, title, doi, status)')
       .eq('question_id', id);
 
     const trialsList = (qTrials || [])
@@ -280,15 +347,45 @@ export const adminService = {
   },
 
   async requestRegeneration(entityType: string, id: string, note: string): Promise<void> {
+    const { data: userData } = await supabase.auth.getUser();
+    const actorId = userData?.user?.id || null;
+
+    // Obtener estado y versión previos
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { data: current } = await (supabase.from(entityType as any) as any)
+      .select('status, version')
+      .eq('id', id)
+      .maybeSingle();
+
+    const oldStatus = current?.status;
+    const version = current?.version || 1;
+
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const { error } = await (supabase.from(entityType as any) as any)
       .update({
         status: 'changes_requested',
-        review_note: note
+        review_note: note,
+        reviewed_by: actorId,
+        reviewed_at: new Date().toISOString()
       })
       .eq('id', id);
 
     if (error) throw new Error(`Error marcando para regeneración: ${error.message}`);
+
+    // Si el estado ya era 'changes_requested', el trigger de la base no dispara
+    // (porque new.status = old.status). Registramos explícitamente en review_events
+    // para que quede el pedido humano con su actor y nota.
+    if (oldStatus === 'changes_requested') {
+      await supabase.from('review_events').insert({
+        entity_type: entityType,
+        entity_id: id,
+        version: version,
+        from_status: 'changes_requested',
+        to_status: 'changes_requested',
+        actor: actorId,
+        note: note
+      });
+    }
   },
 
   async rejectPiece(entityType: string, id: string, note?: string): Promise<void> {
@@ -314,7 +411,18 @@ export const adminService = {
     },
     options?: Array<{ letter: string; body: string; hint?: string | null; is_correct?: boolean; explanation?: string }>
   ): Promise<void> {
-    const { error: qErr } = await supabase.from('questions').update(payload).eq('id', id);
+    const { data: userData } = await supabase.auth.getUser();
+    const actorId = userData?.user?.id || null;
+
+    // Al guardar una edición en la mesa, la pieza vuelve a draft_ai para invalidar la verificación previa
+    const updatePayload = {
+      ...payload,
+      status: 'draft_ai' as const,
+      review_note: 'Editado en mesa de revisión. Pendiente de verificar tras edición.',
+      reviewed_by: actorId
+    };
+
+    const { error: qErr } = await supabase.from('questions').update(updatePayload).eq('id', id);
     if (qErr) throw new Error(`Error actualizando pregunta: ${qErr.message}`);
 
     if (options && options.length > 0) {
@@ -348,7 +456,18 @@ export const adminService = {
       doi_verified: boolean;
     }>
   ): Promise<void> {
-    const { error } = await supabase.from('trials').update(payload).eq('id', id);
+    const { data: userData } = await supabase.auth.getUser();
+    const actorId = userData?.user?.id || null;
+
+    // Al guardar una edición en la mesa, el ensayo vuelve a draft_ai para invalidar la verificación previa
+    const updatePayload = {
+      ...payload,
+      status: 'draft_ai' as const,
+      review_note: 'Editado en mesa de revisión. Pendiente de verificar tras edición.',
+      reviewed_by: actorId
+    };
+
+    const { error } = await supabase.from('trials').update(updatePayload).eq('id', id);
     if (error) throw new Error(`Error actualizando ensayo: ${error.message}`);
   },
 

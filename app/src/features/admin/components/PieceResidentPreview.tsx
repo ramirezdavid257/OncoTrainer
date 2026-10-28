@@ -31,6 +31,11 @@ export default function PieceResidentPreview({
 
     return (
       <div className={styles.container}>
+        {q.status === 'draft_ai' && (
+          <div style={{ padding: '8px 12px', backgroundColor: '#fffbeb', border: '1px solid #fef3c7', color: '#b45309', fontSize: '13px', fontWeight: 600, marginBottom: '12px' }}>
+            ⚠️ Pendiente de verificar tras edición
+          </div>
+        )}
         <div className={styles.pieceHeader}>
           <div className={styles.headerMeta}>
             <TierBadge tier={tierNum} />

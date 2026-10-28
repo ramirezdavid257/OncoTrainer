@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { AppShell, ScreenHeader, Button, StatusChip, Toast } from '../../design-system';
 import { t } from '../../i18n';
@@ -99,30 +99,38 @@ export default function AdminReviewPage(): React.ReactElement {
       const items = await adminService.fetchReviewQueue(filters);
       setQueueItems(items);
 
-      if (items.length === 0) {
-        setSelectedItem(null);
-        setPieceDetail(null);
-        setChecks([]);
-        setEvents([]);
-      } else if (selectFirst || !selectedItem || !items.some((it) => it.id === selectedItem.id)) {
-        setSelectedItem(items[0]);
-      }
+      setSelectedItem((prev) => {
+        if (items.length === 0) {
+          setPieceDetail(null);
+          setChecks([]);
+          setEvents([]);
+          return null;
+        }
+        if (selectFirst || !prev || !items.some((it) => it.id === prev.id)) {
+          return items[0];
+        }
+        return prev;
+      });
     } catch (err: unknown) {
       showToast(`Error al consultar cola: ${(err as Error).message}`, 'alert');
     } finally {
       setIsLoadingQueue(false);
     }
-  }, [filters, selectedItem]);
+  }, [filters]);
 
   useEffect(() => {
     loadQueue(false);
   }, [loadQueue]);
 
-  // Cargar detalles de la pieza seleccionada
+  const currentRequestIdRef = useRef(0);
+
+  // Cargar detalles de la pieza seleccionada (con protección contra condiciones de carrera)
   const loadPieceDetail = useCallback(async (item: ReviewQueueItem) => {
     if (!item.id || !item.entity_type) return;
+    const reqId = ++currentRequestIdRef.current;
     try {
       setIsLoadingPiece(true);
+      setPieceDetail(null);
       let detail: QuestionDetail | TrialDetail | FlashcardDetail | null = null;
 
       if (item.entity_type === 'questions') {
@@ -133,6 +141,8 @@ export default function AdminReviewPage(): React.ReactElement {
         detail = await adminService.fetchFlashcardDetail(item.id);
       }
 
+      if (reqId !== currentRequestIdRef.current) return;
+
       setPieceDetail(detail);
 
       const [checksData, eventsData] = await Promise.all([
@@ -140,12 +150,18 @@ export default function AdminReviewPage(): React.ReactElement {
         adminService.fetchReviewEvents(item.entity_type, item.id)
       ]);
 
+      if (reqId !== currentRequestIdRef.current) return;
+
       setChecks(checksData);
       setEvents(eventsData);
     } catch (err: unknown) {
-      showToast(`Error al cargar datos de la pieza: ${(err as Error).message}`, 'alert');
+      if (reqId === currentRequestIdRef.current) {
+        showToast(`Error al cargar datos de la pieza: ${(err as Error).message}`, 'alert');
+      }
     } finally {
-      setIsLoadingPiece(false);
+      if (reqId === currentRequestIdRef.current) {
+        setIsLoadingPiece(false);
+      }
     }
   }, []);
 
@@ -163,32 +179,38 @@ export default function AdminReviewPage(): React.ReactElement {
   const handleNext = useCallback(() => {
     if (queueItems.length === 0) return;
     const nextIdx = (currentIndex + 1) % queueItems.length;
-    setSelectedItem(queueItems[nextIdx]);
+    setSelectedItem({ ...queueItems[nextIdx] });
   }, [currentIndex, queueItems]);
 
   const handlePrev = useCallback(() => {
     if (queueItems.length === 0) return;
     const prevIdx = (currentIndex - 1 + queueItems.length) % queueItems.length;
-    setSelectedItem(queueItems[prevIdx]);
+    setSelectedItem({ ...queueItems[prevIdx] });
   }, [currentIndex, queueItems]);
 
   // Acciones de revisión
   const handleApprove = useCallback(async () => {
     if (!selectedItem || !selectedItem.id || !selectedItem.entity_type) return;
+    const targetId = selectedItem.id;
+    const targetType = selectedItem.entity_type;
     try {
       setIsActionInProgress(true);
-      await adminService.approveAndPublish(selectedItem.entity_type, selectedItem.id);
-      showToast(`Pieza aprobada y publicada con éxito (${selectedItem.entity_type}).`, 'success');
+      await adminService.approveAndPublish(targetType, targetId);
+      showToast(`Pieza aprobada y publicada con éxito (${targetType}).`, 'success');
 
       // Remover o actualizar cola
-      const nextItems = queueItems.filter((it) => it.id !== selectedItem.id);
-      setQueueItems(nextItems);
-      if (nextItems.length > 0) {
-        const nextIdx = currentIndex < nextItems.length ? currentIndex : 0;
-        setSelectedItem(nextItems[nextIdx]);
-      } else {
-        setSelectedItem(null);
-      }
+      setQueueItems((prevItems) => prevItems.filter((it) => it.id !== targetId));
+
+      setSelectedItem((prev) => {
+        if (prev && prev.id !== targetId) return prev;
+        const nextItems = queueItems.filter((it) => it.id !== targetId);
+        if (nextItems.length > 0) {
+          const nextIdx = currentIndex < nextItems.length ? currentIndex : 0;
+          return nextItems[nextIdx] ? { ...nextItems[nextIdx] } : null;
+        }
+        return null;
+      });
+
       // Actualizar resumen
       adminService.fetchPipelineSummary().then(setSummary).catch(() => {});
     } catch (err: unknown) {
@@ -200,19 +222,25 @@ export default function AdminReviewPage(): React.ReactElement {
 
   const handleConfirmRegen = async (note: string) => {
     if (!selectedItem || !selectedItem.id || !selectedItem.entity_type) return;
+    const targetId = selectedItem.id;
+    const targetType = selectedItem.entity_type;
     try {
       setIsActionInProgress(true);
-      await adminService.requestRegeneration(selectedItem.entity_type, selectedItem.id, note);
+      await adminService.requestRegeneration(targetType, targetId, note);
       showToast('Marcada para regeneración (changes_requested).', 'success');
 
-      const nextItems = queueItems.filter((it) => it.id !== selectedItem.id);
-      setQueueItems(nextItems);
-      if (nextItems.length > 0) {
-        const nextIdx = currentIndex < nextItems.length ? currentIndex : 0;
-        setSelectedItem(nextItems[nextIdx]);
-      } else {
-        setSelectedItem(null);
-      }
+      setQueueItems((prevItems) => prevItems.filter((it) => it.id !== targetId));
+
+      setSelectedItem((prev) => {
+        if (prev && prev.id !== targetId) return prev;
+        const nextItems = queueItems.filter((it) => it.id !== targetId);
+        if (nextItems.length > 0) {
+          const nextIdx = currentIndex < nextItems.length ? currentIndex : 0;
+          return nextItems[nextIdx] ? { ...nextItems[nextIdx] } : null;
+        }
+        return null;
+      });
+
       adminService.fetchPipelineSummary().then(setSummary).catch(() => {});
     } catch (err: unknown) {
       showToast((err as Error).message, 'alert');
@@ -223,19 +251,25 @@ export default function AdminReviewPage(): React.ReactElement {
 
   const handleConfirmReject = async (reason: string) => {
     if (!selectedItem || !selectedItem.id || !selectedItem.entity_type) return;
+    const targetId = selectedItem.id;
+    const targetType = selectedItem.entity_type;
     try {
       setIsActionInProgress(true);
-      await adminService.rejectPiece(selectedItem.entity_type, selectedItem.id, reason);
+      await adminService.rejectPiece(targetType, targetId, reason);
       showToast('Pieza rechazada (rejected).', 'alert');
 
-      const nextItems = queueItems.filter((it) => it.id !== selectedItem.id);
-      setQueueItems(nextItems);
-      if (nextItems.length > 0) {
-        const nextIdx = currentIndex < nextItems.length ? currentIndex : 0;
-        setSelectedItem(nextItems[nextIdx]);
-      } else {
-        setSelectedItem(null);
-      }
+      setQueueItems((prevItems) => prevItems.filter((it) => it.id !== targetId));
+
+      setSelectedItem((prev) => {
+        if (prev && prev.id !== targetId) return prev;
+        const nextItems = queueItems.filter((it) => it.id !== targetId);
+        if (nextItems.length > 0) {
+          const nextIdx = currentIndex < nextItems.length ? currentIndex : 0;
+          return nextItems[nextIdx] ? { ...nextItems[nextIdx] } : null;
+        }
+        return null;
+      });
+
       adminService.fetchPipelineSummary().then(setSummary).catch(() => {});
     } catch (err: unknown) {
       showToast((err as Error).message, 'alert');
@@ -366,7 +400,7 @@ export default function AdminReviewPage(): React.ReactElement {
                   onFilterChange={setFilters}
                   isLoading={isLoadingQueue}
                   onSelectItem={(item) => {
-                    setSelectedItem(item);
+                    setSelectedItem({ ...item });
                     setQueueViewMode('split');
                   }}
                 />
@@ -452,7 +486,7 @@ export default function AdminReviewPage(): React.ReactElement {
                     <Button
                       variant="primary"
                       onClick={handleApprove}
-                      disabled={isActionInProgress}
+                      disabled={isActionInProgress || selectedItem.status === 'draft_ai'}
                     >
                       Aprobar y publicar <kbd className={styles.kbd}>A</kbd>
                     </Button>

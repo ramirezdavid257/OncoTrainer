@@ -85,7 +85,7 @@ const mockQuestionDetail = {
   guideline_ref: 'NCCN Guidelines v1.2026',
   status: 'auto_verified',
   version: 1,
-  origin: 'ai',
+  origin: 'ai' as const,
   generation_job_id: 'job-1',
   review_note: null,
   question_options: [
@@ -334,6 +334,29 @@ describe('AdminReviewPage (F4 mínima - Mesa de Revisión)', () => {
     await waitFor(() => {
       expect(screen.getByText(/La pregunta requiere al menos un ensayo clínico publicado/)).toBeInTheDocument();
     });
+  });
+
+  it('displays "Pendiente de verificar tras edición" and disables approve button when piece is in draft_ai after edit', async () => {
+    vi.mocked(adminService.fetchQuestionDetail).mockResolvedValueOnce({
+      ...mockQuestionDetail,
+      status: 'draft_ai'
+    });
+    vi.mocked(adminService.fetchReviewQueue).mockResolvedValueOnce([
+      {
+        ...mockQueueQuestions[0],
+        status: 'draft_ai'
+      }
+    ]);
+
+    render(
+      <MemoryRouter>
+        <AdminReviewPage />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText(/Pendiente de verificar tras edición/)).toBeInTheDocument();
+    const approveBtn = screen.getByRole('button', { name: /Aprobar y publicar/ });
+    expect(approveBtn).toBeDisabled();
   });
 
   it('opens inline editor via E key and saves modifications', async () => {

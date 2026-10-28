@@ -146,7 +146,7 @@ export default function ReviewQueueList({
                     <span className={styles.entityTypeTag}>{item.entity_label || item.entity_type}</span>
                     <span style={{ fontSize: '11px', color: '#6b7280' }}>v{item.version || 1}</span>
                   </div>
-                  <StatusChip status={statusTone}>{item.status || 'draft'}</StatusChip>
+                  <StatusChip status={statusTone}>{item.status === 'draft_ai' ? 'Pendiente de verificar tras edición' : (item.status || 'draft')}</StatusChip>
                 </div>
 
                 <h4 className={styles.itemTitle}>{item.label || 'Sin título'}</h4>

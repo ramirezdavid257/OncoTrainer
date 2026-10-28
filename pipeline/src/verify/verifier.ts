@@ -399,6 +399,7 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
       status,
       version,
       generation_job_id,
+      review_note,
       question_options (letter, body, hint, is_correct, explanation)
     `)
     .eq('status', 'draft_ai')
@@ -432,7 +433,23 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
     let lastBlockFailures: string[] = [];
     let lastWarnings: string[] = [];
 
-    while (regensForThisQuestion <= maxRegens) {
+    // Comprobar si la pieza fue editada por un humano (en review_events con actor != null o nota de edición)
+    const { data: humanEvents } = await supabase
+      .from('review_events')
+      .select('id, actor, note')
+      .eq('entity_type', 'questions')
+      .eq('entity_id', currentQ.id)
+      .not('actor', 'is', null);
+
+    const isHumanEdited =
+      (humanEvents && humanEvents.length > 0) ||
+      Boolean(currentQ.review_note && currentQ.review_note.includes('Editado en mesa'));
+
+    // Tras una edición humana NO se regenera automáticamente: si un control block falla,
+    // la pieza queda en la cola visible para que el Dr. decida.
+    const effectiveMaxRegens = isHumanEdited ? 0 : maxRegens;
+
+    while (regensForThisQuestion <= effectiveMaxRegens) {
       console.log(`[pipeline verify] Verificando pregunta ${currentQ.id} (intento ${regensForThisQuestion + 1}/${maxRegens + 1})...`);
 
       const { checks, blockFailures, warnings } = await verifySingleQuestion(currentQ, {
@@ -482,7 +499,7 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
       }
 
       // Si falla algún control block: evaluar regeneración
-      if (regensForThisQuestion < maxRegens) {
+      if (regensForThisQuestion < effectiveMaxRegens) {
         regensForThisQuestion++;
         report.regenerated++;
         console.log(
@@ -518,6 +535,7 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
               status,
               version,
               generation_job_id,
+              review_note,
               question_options (letter, body, hint, is_correct, explanation)
             `)
             .eq('id', regenResult.newId)
@@ -530,13 +548,15 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
         }
       }
 
-      // Si se agotaron los reintentos y sigue fallando
+      // Si se agotaron los reintentos o es edición humana y sigue fallando
       finalStatus = 'changes_requested';
       await supabase
         .from('questions')
         .update({
           status: 'changes_requested',
-          review_note: blockFailures.join('\n')
+          review_note: isHumanEdited
+            ? `Pendiente de decisión médica tras edición humana:\n${blockFailures.join('\n')}`
+            : blockFailures.join('\n')
         })
         .eq('id', currentQ.id);
 
@@ -546,7 +566,9 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
         version: currentQ.version,
         from_status: currentQ.status,
         to_status: 'changes_requested',
-        note: `Fallos de verificación tras regeneraciones: ${blockFailures.join('; ')}`
+        note: isHumanEdited
+          ? `Edición humana no superó verificación (sin regeneración automática): ${blockFailures.join('; ')}`
+          : `Fallos de verificación tras regeneraciones: ${blockFailures.join('; ')}`
       });
 
       report.changesRequested++;
