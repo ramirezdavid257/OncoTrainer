@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import PracticePage from './PracticePage';
 import { practiceService } from './services/practiceService';
@@ -237,6 +237,49 @@ describe('F6.1 Practicar - Casos Clínicos y Sesión de Entrenamiento', () => {
     expect(screen.getByText(/2 \/ 2 \(100%\)/)).toBeInTheDocument();
     expect(screen.getByText('+30 XP')).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Nueva Sesión/ })).toBeInTheDocument();
+  });
+
+  it('registers unanswered questions in Modo Examen when time expires without an option selected', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    try {
+      render(
+        <MemoryRouter>
+          <PracticePage />
+        </MemoryRouter>
+      );
+
+      // Cambiar a Modo Examen
+      const examModeBtn = await screen.findByText('Modo Examen Cronometrado');
+      fireEvent.click(examModeBtn);
+
+      // Iniciar examen
+      const startButton = screen.getByRole('button', { name: /Comenzar práctica/ });
+      fireEvent.click(startButton);
+
+      expect(await screen.findByText('¿Cuál es el esquema adyuvante más apropiado considerando recursos intermedios [Tier 2]?')).toBeInTheDocument();
+
+      // Avanzar el tiempo 91 segundos para que se agote el tiempo de la pregunta 1 sin seleccionar opción
+      await act(async () => {
+        vi.advanceTimersByTime(91000);
+      });
+
+      // Debe avanzar a la pregunta 2 sin haber llamado submitAnswer
+      expect(await screen.findByText('¿Qué evidencia respalda la intensificación adyuvante en este escenario [Tier 1]?')).toBeInTheDocument();
+      expect(practiceService.submitAnswer).not.toHaveBeenCalled();
+
+      // Avanzar 91 segundos en la pregunta 2 también sin seleccionar opción
+      await act(async () => {
+        vi.advanceTimersByTime(91000);
+      });
+
+      // Al finalizar ambas preguntas sin responder, debe mostrar ExamSummary reflejando tiempo agotado
+      expect(await screen.findByText(/Resumen de la Sesión \(Modo Examen\)/)).toBeInTheDocument();
+      expect(screen.getByText('0 / 2 (0%)')).toBeInTheDocument();
+      expect(screen.getAllByText('No respondida (tiempo agotado)').length).toBe(2);
+      expect(screen.getByText('Sin responder')).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it('SECURITY TEST: confirms correct answer and explanations NEVER exist in questions_public or question_options_public before answering', async () => {

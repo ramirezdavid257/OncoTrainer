@@ -20,7 +20,8 @@ export default function ExamSummary({
   const [loadingFbId, setLoadingFbId] = useState<string | null>(null);
 
   const totalQuestions = results.length;
-  const correctCount = results.filter((r) => r.answerResult.is_correct).length;
+  const unansweredCount = results.filter((r) => !r.selectedLetter || r.selectedLetter === 'unanswered').length;
+  const correctCount = results.filter((r) => r.selectedLetter && r.selectedLetter !== 'unanswered' && r.answerResult.is_correct).length;
   const totalXp = results.reduce((acc, r) => acc + (r.answerResult.xp_awarded || 0), 0);
   const accuracyPercent = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
 
@@ -89,6 +90,14 @@ export default function ExamSummary({
               {mode === 'study' ? 'Estudio' : 'Examen Cronometrado'}
             </span>
           </div>
+          {mode === 'exam' && unansweredCount > 0 && (
+            <div className={styles.statItem}>
+              <span className={styles.statLabel}>Sin responder</span>
+              <span className={styles.statValue} style={{ color: 'var(--ink-muted)' }}>
+                {unansweredCount}
+              </span>
+            </div>
+          )}
         </div>
 
         {/* Lista detallada de casos respondidos */}
@@ -98,7 +107,8 @@ export default function ExamSummary({
           </h3>
 
           {results.map((res, idx) => {
-            const isCorrect = res.answerResult.is_correct;
+            const isUnanswered = !res.selectedLetter || res.selectedLetter === 'unanswered';
+            const isCorrect = !isUnanswered && res.answerResult.is_correct;
             const isExpanded = expandedIndex === idx;
             const qId = res.question.id || '';
             const fb = feedbacks[qId] || res.feedback;
@@ -107,20 +117,32 @@ export default function ExamSummary({
             return (
               <div
                 key={qId || idx}
-                className={`${styles.caseRow} ${isCorrect ? styles.caseRowPassed : styles.caseRowFailed}`}
+                className={`${styles.caseRow} ${
+                  isUnanswered
+                    ? styles.caseRowUnanswered
+                    : isCorrect
+                    ? styles.caseRowPassed
+                    : styles.caseRowFailed
+                }`}
               >
                 <div className={styles.caseHeader}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <TierBadge tier={tierNum} />
                     <span style={{ fontSize: '13px', fontWeight: 600 }}>Caso #{idx + 1}</span>
-                    <StatusChip status={isCorrect ? 'aprobado' : 'disputa'}>
-                      {isCorrect ? 'Acierto' : 'Fallo'}
+                    <StatusChip status={isUnanswered ? 'revision' : isCorrect ? 'aprobado' : 'disputa'}>
+                      {isUnanswered ? 'No respondida' : isCorrect ? 'Acierto' : 'Fallo'}
                     </StatusChip>
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
                     <span style={{ fontSize: '13px', color: 'var(--ink-secondary)' }}>
-                      Tu respuesta: <strong>Opción {res.selectedLetter}</strong>
+                      {isUnanswered ? (
+                        <strong style={{ color: 'var(--ink-muted)' }}>No respondida (tiempo agotado)</strong>
+                      ) : (
+                        <>
+                          Tu respuesta: <strong>Opción {res.selectedLetter}</strong>
+                        </>
+                      )}
                     </span>
                     <Button variant="secondary" onClick={() => toggleExpand(idx)}>
                       {isExpanded ? 'Ocultar análisis ▲' : 'Ver análisis clínico ▼'}
@@ -141,7 +163,13 @@ export default function ExamSummary({
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                         <FeedbackPanel
                           correct={isCorrect}
-                          verdict={isCorrect ? 'Conducta Correcta' : 'Conducta No Óptima'}
+                          verdict={
+                            isUnanswered
+                              ? 'Tiempo Agotado (No Respondida)'
+                              : isCorrect
+                              ? 'Conducta Correcta'
+                              : 'Conducta No Óptima'
+                          }
                           xp={res.answerResult.xp_awarded}
                           guideline={res.question.guideline_ref || fb.guideline_ref || undefined}
                           rationale={fb.rationale}

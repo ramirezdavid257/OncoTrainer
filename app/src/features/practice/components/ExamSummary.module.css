@@ -84,6 +84,10 @@
   border-left: 4px solid var(--tier-1);
 }
 
+.caseRowUnanswered {
+  border-left: 4px solid var(--ink-muted);
+}
+
 .caseRowFailed {
   border-left: 4px solid var(--tier-3);
 }

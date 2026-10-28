@@ -18,7 +18,7 @@ import styles from './QuestionRunner.module.css';
 
 export interface ExamSessionResult {
   question: QuestionPublicRow;
-  selectedLetter: string;
+  selectedLetter: string | null;
   answerResult: AnswerResult;
   feedback?: QuestionFeedback;
 }
@@ -125,14 +125,36 @@ export default function QuestionRunner({
   // Si el tiempo se agota en modo examen
   useEffect(() => {
     if (mode === 'exam' && timeLeft === 0 && !currentResult) {
-      // Auto-seleccionar primera opción disponible o enviar actual
       if (selectedLetter) {
         handleSubmit();
-      } else if (options.length > 0) {
-        setSelectedLetter(options[0].letter || 'A');
+      } else if (q) {
+        // Tiempo agotado sin opción seleccionada: registrar como NO respondida (no como error elegido)
+        const unansweredResult: ExamSessionResult = {
+          question: q,
+          selectedLetter: null,
+          answerResult: {
+            is_correct: false,
+            correct_letter: '',
+            xp_awarded: 0,
+            real_outcome: null
+          }
+        };
+        const updatedResults = [...sessionResults, unansweredResult];
+        setSessionResults(updatedResults);
+
+        if (currentIndex + 1 < questions.length) {
+          setCurrentIndex((prev) => prev + 1);
+          setSelectedLetter(null);
+          setCurrentResult(null);
+          setCurrentFeedback(null);
+          setTimeLeft(90);
+          startTimeRef.current = Date.now();
+        } else {
+          onFinishSession(updatedResults);
+        }
       }
     }
-  }, [timeLeft, mode, currentResult, selectedLetter, options, handleSubmit]);
+  }, [timeLeft, mode, currentResult, selectedLetter, q, sessionResults, currentIndex, questions.length, handleSubmit, onFinishSession]);
 
   const handleNextInStudyMode = () => {
     if (!q || !selectedLetter || !currentResult) return;
