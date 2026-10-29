@@ -4,9 +4,14 @@ import { CrossrefClient } from './clients/crossrefClient';
 import { PubMedClient } from './clients/pubmedClient';
 import { LlmClient } from '../llm/client';
 import { calculateStringSimilarity, normalizeText } from './utils/similarity';
-import { verifyStatisticsInAbstract } from './utils/numbersExtractor';
+import {
+  verifyStatisticsInAbstract,
+  isNumberInText,
+  extractClinicalStatistics
+} from './utils/numbersExtractor';
 import { checkTierCoherence } from './utils/tierCoherence';
 import { regenerateEntity } from '../generator/regenerator';
+import { normalizeDoi } from '../importer/importer';
 
 export interface VerificationCheckItem {
   check_name: string;
@@ -61,16 +66,17 @@ export function extractDoisInText(text: string): string[] {
   if (!text) return [];
   const doiRegex = /\b10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/g;
   const matches = text.match(doiRegex) || [];
-  // Limpiar posibles signos de puntuación pegados al final
-  const cleaned = matches.map((d) => d.replace(/[,;.)]+$/, '').trim());
+  // Limpiar posibles signos de puntuación pegados al final y normalizar
+  const cleaned = matches.map((d) => normalizeDoi(d.replace(/[,;.)]+$/, ''))).filter(Boolean);
   return Array.from(new Set(cleaned));
 }
 
 /**
  * Realiza las comprobaciones de verificación sobre un ensayo clínico individual (trials):
  * 1. Comprueba existencia del DOI en Crossref.
- * 2. Valida concordancia de título oficial en Crossref (similitud >= 0.85).
+ * 2. Valida concordancia de título oficial en Crossref (similitud >= 0.85, normalizando HTML).
  * 3. Valida registro y abstract en PubMed, actualizando PMID si aplica.
+ * 4. Valida concordancia de cifras estadísticas (HR, IC nivel variable, p-value, key_results) contra abstract de PubMed.
  */
 export async function verifySingleTrial(
   trial: Record<string, unknown>,
@@ -93,7 +99,8 @@ export async function verifySingleTrial(
   const blockFailures: string[] = [];
   const warnings: string[] = [];
 
-  const doi = String(trial.doi || '').trim();
+  const rawDoi = String(trial.doi || '');
+  const doi = normalizeDoi(rawDoi);
   const trialTitle = String(trial.title || '').trim();
   const expectedPmid = trial.pmid ? String(trial.pmid).trim() : null;
 
@@ -147,6 +154,90 @@ export async function verifySingleTrial(
     blockFailures.push(`No se encontró registro o abstract en PubMed para el DOI '${doi}'.`);
   } else if (expectedPmid && pubmedArticle.pmid && expectedPmid !== pubmedArticle.pmid) {
     warnings.push(`El PMID registrado '${expectedPmid}' difiere del PMID devuelto por PubMed '${pubmedArticle.pmid}'.`);
+  }
+
+  // 4. Check: numbers_match_abstract (block)
+  if (pubmedFound && pubmedArticle.abstract) {
+    const missingNumbers: string[] = [];
+    const verifiedNumbers: string[] = [];
+    const ciLevel = Number(trial.ci_level || 95);
+
+    // HR
+    if (trial.hr !== undefined && trial.hr !== null && trial.hr !== '') {
+      const hrStr = String(trial.hr);
+      if (isNumberInText(hrStr, pubmedArticle.abstract)) {
+        verifiedNumbers.push(`HR: ${hrStr}`);
+      } else {
+        missingNumbers.push(`HR: ${hrStr}`);
+      }
+    }
+
+    // CI
+    if (trial.ci_low !== undefined && trial.ci_low !== null && trial.ci_low !== '') {
+      const ciLowStr = String(trial.ci_low);
+      if (isNumberInText(ciLowStr, pubmedArticle.abstract)) {
+        verifiedNumbers.push(`CI_LOW: ${ciLowStr}`);
+      } else {
+        missingNumbers.push(`CI_LOW: ${ciLowStr}`);
+      }
+    }
+
+    if (trial.ci_high !== undefined && trial.ci_high !== null && trial.ci_high !== '') {
+      const ciHighStr = String(trial.ci_high);
+      if (isNumberInText(ciHighStr, pubmedArticle.abstract)) {
+        verifiedNumbers.push(`CI_HIGH: ${ciHighStr}`);
+      } else {
+        missingNumbers.push(`CI_HIGH: ${ciHighStr}`);
+      }
+    }
+
+    // p-value
+    if (trial.p_value) {
+      const pValStr = String(trial.p_value);
+      const numMatches = pValStr.match(/[0-9]+[.,][0-9]+/g);
+      if (numMatches) {
+        for (const num of numMatches) {
+          if (isNumberInText(num, pubmedArticle.abstract)) {
+            verifiedNumbers.push(`p_value: ${num}`);
+          } else {
+            missingNumbers.push(`p_value: ${num} (de '${pValStr}')`);
+          }
+        }
+      }
+    }
+
+    // key_results
+    if (trial.key_results) {
+      const stats = extractClinicalStatistics(String(trial.key_results), ciLevel);
+      for (const s of stats) {
+        for (const num of s.numbers) {
+          if (isNumberInText(num, pubmedArticle.abstract)) {
+            verifiedNumbers.push(`${s.type}: ${num}`);
+          } else {
+            missingNumbers.push(`${s.type}: ${num} (de '${s.raw}')`);
+          }
+        }
+      }
+    }
+
+    const numbersPassed = missingNumbers.length === 0;
+    checks.push({
+      check_name: 'numbers_match_abstract',
+      passed: numbersPassed,
+      severity: 'block',
+      detail: {
+        doi,
+        verifiedCount: verifiedNumbers.length,
+        missingNumbers,
+        ci_level: ciLevel
+      }
+    });
+
+    if (!numbersPassed) {
+      blockFailures.push(
+        `Cifras estadísticas del ensayo no encontradas en el abstract oficial de PubMed: ${missingNumbers.join('; ')}`
+      );
+    }
   }
 
   return {
@@ -287,8 +378,11 @@ export async function verifySingleQuestion(
     .eq('question_id', questionId);
 
   for (const lt of linkedTrials || []) {
-    const d = (lt.trials as { doi?: string; title?: string })?.doi;
-    if (d && !citedDois.includes(d)) citedDois.push(d);
+    const rawD = (lt.trials as { doi?: string; title?: string })?.doi;
+    if (rawD) {
+      const d = normalizeDoi(rawD);
+      if (d && !citedDois.includes(d)) citedDois.push(d);
+    }
   }
 
   if (citedDois.length === 0) {
@@ -319,7 +413,9 @@ export async function verifySingleQuestion(
       if (doiExists && work.title) {
         // Verificar contra el título citado en rationale o en tabla trials si existe
         let titleToCompare = '';
-        const matchingLinked = linkedTrials?.find((lt) => (lt.trials as { doi?: string })?.doi === doi);
+        const matchingLinked = linkedTrials?.find(
+          (lt) => normalizeDoi((lt.trials as { doi?: string })?.doi || '') === doi
+        );
         if (matchingLinked) {
           titleToCompare = (matchingLinked.trials as { title?: string })?.title || '';
         }
@@ -420,17 +516,16 @@ export async function verifySingleQuestion(
     }
   }
 
-  // 6. Check: drugs_in_catalog (warn si vacío, block si poblado)
+  // 6. Check: drugs_in_catalog (warn)
   const { count: publishedDrugsCount } = await supabase
     .from('drugs')
     .select('id', { count: 'exact', head: true })
     .eq('status', 'published');
 
-  const drugsSeverity: 'block' | 'warn' = (publishedDrugsCount ?? 0) > 0 ? 'block' : 'warn';
   checks.push({
     check_name: 'drugs_in_catalog',
     passed: true,
-    severity: drugsSeverity,
+    severity: 'warn',
     detail: { publishedDrugsCount: publishedDrugsCount ?? 0 }
   });
 

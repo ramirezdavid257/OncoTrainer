@@ -3,7 +3,7 @@ import path from 'node:path';
 import fs from 'node:fs';
 import os from 'node:os';
 import { SupabaseClient } from '@supabase/supabase-js';
-import { importFromPath, computeContentHash } from '../src/importer/importer';
+import { importFromPath, computeContentHash, normalizeDoi } from '../src/importer/importer';
 
 describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', () => {
   const fixturesDir = path.resolve(__dirname, '../fixtures');
@@ -152,14 +152,16 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
         }
 
         if (table === 'trials') {
+          const findTrial = (_col: string, val: string) => ({
+            maybeSingle: vi.fn().mockImplementation(() => {
+              const found = insertedTrials.find((t) => String(t.doi).toLowerCase() === val.toLowerCase());
+              return Promise.resolve({ data: found ? { id: found.id, doi: found.doi } : null, error: null });
+            })
+          });
           return {
             select: vi.fn().mockReturnThis(),
-            ilike: vi.fn((_col: string, val: string) => ({
-              maybeSingle: vi.fn().mockImplementation(() => {
-                const found = insertedTrials.find((t) => String(t.doi).toLowerCase() === val.toLowerCase());
-                return Promise.resolve({ data: found ? { id: found.id, doi: found.doi } : null, error: null });
-              })
-            })),
+            eq: vi.fn(findTrial),
+            ilike: vi.fn(findTrial),
             insert: vi.fn((trialData: Record<string, unknown>) => {
               tCounter++;
               const record = { id: `trial-${tCounter}-uuid`, ...trialData };
@@ -427,5 +429,78 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
         client: mockClient
       })
     ).rejects.toThrow(/no existe en la base de datos/);
+  });
+
+  it('normaliza DOIs y busca con igualdad exacta incluso si el DOI contiene guiones bajos (_)', async () => {
+    expect(normalizeDoi('https://doi.org/10.1056/NEJM_oa1814017')).toBe('10.1056/nejm_oa1814017');
+    expect(normalizeDoi('doi: 10.1056/NEJM_oa1814017')).toBe('10.1056/nejm_oa1814017');
+    expect(normalizeDoi('  10.1056/nejm_oa1814017  ')).toBe('10.1056/nejm_oa1814017');
+
+    const rawDoiWithUnderscore = '10.1056/NEJM_oa1814017';
+    const normalizedExpected = '10.1056/nejm_oa1814017';
+
+    const trialWithUnderscore = {
+      acronym: 'TEST_UNDERSCORE',
+      title: 'Trial With Underscore In DOI',
+      year: 2020,
+      phase: 'III',
+      n: 500,
+      population: 'Test pop',
+      design: 'Randomized',
+      primary_endpoint: 'PFS',
+      hr: 0.65,
+      ci_low: 0.50,
+      ci_high: 0.85,
+      ci_level: 95,
+      p_value: '< 0.001',
+      key_results: 'PFS mejorada',
+      practice_change: 'Cambio de estándar',
+      citation: 'Test Author et al. 2020',
+      doi: rawDoiWithUnderscore,
+      pmid: '12345678',
+      arms: [
+        { label: 'Arm 1', description: 'Drug A', is_control: false },
+        { label: 'Arm 2', description: 'Placebo', is_control: true }
+      ]
+    };
+
+    const caseCitingUnderscore = {
+      tier: 1,
+      title: 'Caso citando DOI con guión bajo',
+      competency: 'treatment_selection',
+      difficulty: 2,
+      vignette: 'Caso de prueba para DOI con underscore. Contexto: recursos óptimos (Tier 1).',
+      vignette_data: [{ label: 'Estadio', value: 'cT1' }],
+      stem: '¿Tratamiento indicado?',
+      options: [
+        { letter: 'A', body: 'T-DM1 14 ciclos', hint: 'A', is_correct: true, explanation: 'Correcto' },
+        { letter: 'B', body: 'Trastuzumab solo', hint: 'B', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'C', body: 'Capecitabina', hint: 'C', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'D', body: 'Observación', hint: 'D', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'E', body: 'Pertuzumab solo', hint: 'E', is_correct: false, explanation: 'Incorrecto' }
+      ],
+      rationale: 'Citando 10.1056/nejm_oa1814017',
+      guideline_ref: 'Ref NCCN',
+      trial_dois: ['10.1056/NEJM_oa1814017'],
+      drug_names: ['Trastuzumab'],
+      notes_for_reviewer: 'Notas'
+    };
+
+    const batchFile = path.join(tempDir, 'batch-doi-underscore.json');
+    fs.writeFileSync(batchFile, JSON.stringify([trialWithUnderscore, caseCitingUnderscore]), 'utf8');
+
+    const { mockClient, insertedTrials, insertedQuestionTrials } = createMockImporterSupabase();
+
+    const report = await importFromPath(batchFile, {
+      scenarioSlug: 'her2-temprano',
+      client: mockClient
+    });
+
+    expect(report.validCount).toBe(2);
+    expect(report.invalidCount).toBe(0);
+    expect(report.createdCount).toBe(2);
+    expect(insertedTrials[0].doi).toBe(normalizedExpected);
+    expect(insertedQuestionTrials).toHaveLength(1);
+    expect(insertedQuestionTrials[0].trial_id).toBe(insertedTrials[0].id);
   });
 });

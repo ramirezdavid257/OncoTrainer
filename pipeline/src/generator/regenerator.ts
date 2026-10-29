@@ -6,6 +6,7 @@ import { LlmClient } from '../llm/client';
 import { loadPrompt, getRepoRoot, loadTiersDefinition } from '../prompts/promptLoader';
 import { validateEntity } from '../validate/entityValidator';
 import { loadPipelineConfig } from '../config/env';
+import { normalizeDoi } from '../importer/importer';
 
 export interface RegenerateOptions {
   entityType: 'questions' | 'trials' | 'flashcards' | 'route_chapters' | string;
@@ -314,7 +315,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
       const { data: matchedTrial } = await supabase
         .from('trials')
         .select('id')
-        .eq('doi', d)
+        .eq('doi', normalizeDoi(d))
         .maybeSingle();
 
       if (matchedTrial) {
@@ -530,7 +531,8 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
         key_results: itemData.key_results ? String(itemData.key_results) : oldTrial.key_results,
         practice_change: itemData.practice_change ? String(itemData.practice_change) : oldTrial.practice_change,
         citation: itemData.citation ? String(itemData.citation) : oldTrial.citation,
-        doi: String(itemData.doi || oldTrial.doi),
+        ci_level: itemData.ci_level !== undefined && itemData.ci_level !== null ? Number(itemData.ci_level) : oldTrial.ci_level || 95,
+        doi: normalizeDoi(String(itemData.doi || oldTrial.doi)),
         pmid: itemData.pmid ? String(itemData.pmid) : oldTrial.pmid,
         doi_verified: false,
         status: 'draft_ai',

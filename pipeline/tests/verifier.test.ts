@@ -451,7 +451,13 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
         title: KATHERINE_TITLE,
         year: 2019,
         doi: KATHERINE_DOI,
-        pmid: '30516102'
+        pmid: '30516102',
+        hr: 0.5,
+        ci_low: 0.39,
+        ci_high: 0.64,
+        ci_level: 95,
+        p_value: '< 0.001',
+        key_results: 'At 3 years, 88.3% of patients in the T-DM1 group and 77.0% in the trastuzumab group.'
       };
 
       const result = await verifySingleTrial(trial, {
@@ -467,10 +473,108 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
       const doiCheck = result.checks.find((c) => c.check_name === 'doi_exists');
       const titleCheck = result.checks.find((c) => c.check_name === 'doi_title_match');
       const pubmedCheck = result.checks.find((c) => c.check_name === 'pubmed_match');
+      const numbersCheck = result.checks.find((c) => c.check_name === 'numbers_match_abstract');
 
       expect(doiCheck?.passed).toBe(true);
       expect(titleCheck?.passed).toBe(true);
       expect(pubmedCheck?.passed).toBe(true);
+      expect(numbersCheck?.passed).toBe(true);
+      expect(numbersCheck?.severity).toBe('block');
+    });
+
+    it('bloquea un ensayo cuando una cifra estadística está alterada (ej. HR 0.99 en vez de 0.50 en abstract)', async () => {
+      const mockCrossref = {
+        getWork: vi.fn().mockResolvedValue({
+          exists: true,
+          doi: KATHERINE_DOI,
+          title: KATHERINE_TITLE
+        })
+      } as unknown as CrossrefClient;
+
+      const mockPubMed = {
+        getArticleByDoi: vi.fn().mockResolvedValue({
+          found: true,
+          doi: KATHERINE_DOI,
+          pmid: '30516102',
+          title: KATHERINE_TITLE,
+          abstract: KATHERINE_ABSTRACT
+        })
+      } as unknown as PubMedClient;
+
+      const mockSupabase = {
+        from: vi.fn()
+      } as unknown as SupabaseClient;
+
+      const trialWithAlteredStat = {
+        id: 'trial-kat-altered',
+        acronym: 'KATHERINE',
+        title: KATHERINE_TITLE,
+        year: 2019,
+        doi: KATHERINE_DOI,
+        pmid: '30516102',
+        hr: 0.99, // Cifra alterada (el abstract tiene 0.50)
+        ci_low: 0.39,
+        ci_high: 0.64,
+        ci_level: 95,
+        p_value: '< 0.001'
+      };
+
+      const result = await verifySingleTrial(trialWithAlteredStat, {
+        client: mockSupabase,
+        crossrefClient: mockCrossref,
+        pubmedClient: mockPubMed
+      });
+
+      expect(result.blockFailures.length).toBeGreaterThan(0);
+      const numbersCheck = result.checks.find((c) => c.check_name === 'numbers_match_abstract');
+      expect(numbersCheck?.passed).toBe(false);
+      expect(numbersCheck?.severity).toBe('block');
+      expect(result.blockFailures.some((f) => f.includes('0.99'))).toBe(true);
+    });
+
+    it('normaliza títulos de Crossref con etiquetas HTML (ej. <i>Trastuzumab Emtansine</i>) superando el umbral de similitud', async () => {
+      const mockCrossref = {
+        getWork: vi.fn().mockResolvedValue({
+          exists: true,
+          doi: KATHERINE_DOI,
+          title: '<i>Trastuzumab Emtansine</i> for Residual Invasive HER2-Positive Breast Cancer'
+        })
+      } as unknown as CrossrefClient;
+
+      const mockPubMed = {
+        getArticleByDoi: vi.fn().mockResolvedValue({
+          found: true,
+          doi: KATHERINE_DOI,
+          pmid: '30516102',
+          abstract: KATHERINE_ABSTRACT
+        })
+      } as unknown as PubMedClient;
+
+      const mockSupabase = {
+        from: vi.fn()
+      } as unknown as SupabaseClient;
+
+      const trial = {
+        id: 'trial-kat-uuid',
+        acronym: 'KATHERINE',
+        title: KATHERINE_TITLE,
+        year: 2019,
+        doi: KATHERINE_DOI,
+        pmid: '30516102',
+        hr: 0.50,
+        ci_low: 0.39,
+        ci_high: 0.64
+      };
+
+      const result = await verifySingleTrial(trial, {
+        client: mockSupabase,
+        crossrefClient: mockCrossref,
+        pubmedClient: mockPubMed
+      });
+
+      const titleCheck = result.checks.find((c) => c.check_name === 'doi_title_match');
+      expect(titleCheck?.passed).toBe(true);
+      expect(titleCheck?.detail.similarity).toBeGreaterThanOrEqual(0.85);
     });
 
     it('falla con control block si el título oficial en Crossref difiere del registrado', async () => {

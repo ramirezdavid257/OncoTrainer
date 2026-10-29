@@ -38,6 +38,16 @@ export function computeContentHash(content: unknown): string {
   return crypto.createHash('sha256').update(canonical).digest('hex');
 }
 
+export function normalizeDoi(raw: string): string {
+  if (!raw) return '';
+  return raw
+    .trim()
+    .toLowerCase()
+    .replace(/^https?:\/\/(dx\.)?doi\.org\//i, '')
+    .replace(/^doi:\s*/i, '')
+    .trim();
+}
+
 function normalizeDrugName(name: string): string {
   return name
     .toLowerCase()
@@ -257,19 +267,19 @@ export async function importFromPath(
   for (const item of validItemsToInsert) {
     // 1. Tipo: ENSAYO
     if (item.type === 'ensayo') {
-      const doi = String(item.data.doi || '').trim();
-      const lowerDoi = doi.toLowerCase();
+      const rawDoi = String(item.data.doi || '');
+      const doi = normalizeDoi(rawDoi);
 
-      // Idempotencia: comprobar si ya existe en la tabla trials
+      // Idempotencia: comprobar si ya existe en la tabla trials con igualdad exacta
       const { data: existingTrial } = await supabase
         .from('trials')
         .select('id, doi')
-        .ilike('doi', doi)
+        .eq('doi', doi)
         .maybeSingle();
 
       if (existingTrial && existingTrial.id) {
         report.skippedCount++;
-        doiToTrialId.set(lowerDoi, existingTrial.id as string);
+        doiToTrialId.set(doi, existingTrial.id as string);
         continue;
       }
 
@@ -287,6 +297,7 @@ export async function importFromPath(
           hr: item.data.hr !== undefined && item.data.hr !== null ? Number(item.data.hr) : null,
           ci_low: item.data.ci_low !== undefined && item.data.ci_low !== null ? Number(item.data.ci_low) : null,
           ci_high: item.data.ci_high !== undefined && item.data.ci_high !== null ? Number(item.data.ci_high) : null,
+          ci_level: item.data.ci_level !== undefined && item.data.ci_level !== null ? Number(item.data.ci_level) : 95,
           p_value: (item.data.p_value as string) || null,
           key_results: (item.data.key_results as string) || null,
           practice_change: (item.data.practice_change as string) || null,
@@ -312,7 +323,7 @@ export async function importFromPath(
         continue;
       }
 
-      doiToTrialId.set(lowerDoi, insertedTrial.id);
+      doiToTrialId.set(doi, insertedTrial.id);
 
       // Insertar brazos del ensayo (trial_arms)
       const arms = (item.data.arms as Array<Record<string, unknown>>) || [];
@@ -357,26 +368,25 @@ export async function importFromPath(
         continue;
       }
 
-      // Validar DOIs de ensayos citados en trial_dois
+      // Validar DOIs de ensayos citados en trial_dois con normalización e igualdad exacta
       const trialDois = Array.isArray(item.data.trial_dois) ? (item.data.trial_dois as string[]) : [];
       const resolvedTrialIds: string[] = [];
       let missingDoi: string | null = null;
 
       for (const rawDoi of trialDois) {
-        const cleanDoi = String(rawDoi).trim();
-        const lowerDoi = cleanDoi.toLowerCase();
-        let trialId = doiToTrialId.get(lowerDoi);
+        const cleanDoi = normalizeDoi(rawDoi);
+        let trialId = doiToTrialId.get(cleanDoi);
 
         if (!trialId) {
           const { data: dbTrial } = await supabase
             .from('trials')
             .select('id')
-            .ilike('doi', cleanDoi)
+            .eq('doi', cleanDoi)
             .maybeSingle();
 
           if (dbTrial && dbTrial.id) {
             trialId = dbTrial.id as string;
-            doiToTrialId.set(lowerDoi, trialId);
+            doiToTrialId.set(cleanDoi, trialId);
           }
         }
 
@@ -434,6 +444,20 @@ export async function importFromPath(
         }
       }
 
+      const competencyMap: Record<string, string> = {
+        adverse_event_management: 'toxicity_management',
+        staging: 'diagnosis_staging',
+        biomarker_interpretation: 'diagnosis_staging',
+        prognostication: 'progression_strategy',
+        dose_adjustment: 'dose_adjustment',
+        treatment_selection: 'treatment_selection',
+        toxicity_management: 'toxicity_management',
+        diagnosis_staging: 'diagnosis_staging',
+        pharmacology: 'pharmacology',
+        progression_strategy: 'progression_strategy'
+      };
+      const dbCompetency = competencyMap[String(item.data.competency || '')] || 'treatment_selection';
+
       const { data: insertedQ, error: qErr } = await supabase
         .from('questions')
         .insert({
@@ -441,7 +465,7 @@ export async function importFromPath(
           scenario_id: scenarioId,
           chapter_id: chapterId,
           tier: itemTier,
-          competency: (item.data.competency as string) || 'treatment_selection',
+          competency: dbCompetency,
           difficulty: Number(item.data.difficulty || 2),
           title: (item.data.title as string) || stemText.slice(0, 80),
           vignette: (item.data.vignette as string) || (isCase ? 'Viñeta clínica de prueba' : null),

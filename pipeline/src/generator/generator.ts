@@ -6,6 +6,7 @@ import { loadPrompt, loadTiersDefinition, getRepoRoot } from '../prompts/promptL
 import { validateEntity } from '../validate/entityValidator';
 import { createPipelineSupabaseClient } from '../db/supabaseClient';
 import { loadPipelineConfig } from '../config/env';
+import { normalizeDoi } from '../importer/importer';
 
 export interface GenerateOptions {
   type: string;
@@ -151,7 +152,7 @@ export async function saveEntityToDatabase(
       const { data: matchedTrial } = await supabase
         .from('trials')
         .select('id')
-        .eq('doi', d)
+        .eq('doi', normalizeDoi(d))
         .maybeSingle();
 
       if (matchedTrial) {
@@ -195,7 +196,8 @@ export async function saveEntityToDatabase(
         key_results: itemData.key_results ? String(itemData.key_results) : null,
         practice_change: itemData.practice_change ? String(itemData.practice_change) : null,
         citation: itemData.citation ? String(itemData.citation) : null,
-        doi: String(itemData.doi),
+        ci_level: itemData.ci_level !== undefined && itemData.ci_level !== null ? Number(itemData.ci_level) : 95,
+        doi: normalizeDoi(String(itemData.doi)),
         pmid: itemData.pmid ? String(itemData.pmid) : null,
         doi_verified: false,
         status: 'draft_ai',

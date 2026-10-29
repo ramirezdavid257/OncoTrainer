@@ -40,6 +40,26 @@ end $$;
 update public.trials set doi_verified = true, status = 'published' where acronym = 'KATHERINE';
 select 'ok  ensayo publicado solo con DOI verificado';
 
+-- Verificación de ci_level (default 95, acepta 90, rechaza fuera de rango)
+do $$ begin
+  assert (select ci_level from public.trials where acronym = 'KATHERINE') = 95, 'FALLO: ci_level por defecto no es 95';
+end $$;
+
+insert into public.trials (acronym, title, year, doi, ci_level, status) values
+  ('PERSEPHONE-TEST', 'Persephone Trial', 2019, '10.1016/s0140-6736(19)31279-7', 90, 'draft_ai');
+
+do $$ begin
+  assert (select ci_level from public.trials where acronym = 'PERSEPHONE-TEST') = 90, 'FALLO: ci_level 90 no se guardó';
+  begin
+    insert into public.trials (acronym, title, year, doi, ci_level) values ('INVALID-CI', 'Trial', 2020, '10.1000/invalid-ci', 75);
+    raise exception 'FALLO: se permitió ci_level < 80';
+  exception when others then
+    if sqlerrm like 'FALLO%' then raise; end if;
+  end;
+end $$;
+delete from public.trials where acronym = 'PERSEPHONE-TEST';
+select 'ok  ci_level: default 95, acepta 90 y rechaza valores fuera de [80, 99]';
+
 insert into public.questions (id, kind, scenario_id, tier, competency, title, vignette, stem, rationale, status)
 select '40000000-0000-0000-0000-000000000001', 'clinical_case', s.id, 2, 'treatment_selection',
        'HER2+ con enfermedad residual', 'Mujer de 48 años, HER2+, enfermedad residual tras TCHP.',
@@ -419,7 +439,7 @@ update public.questions
    set status = 'published', publication_mode = 'ai_verified', review_note = 'Aprobado por revisores IA (gemini-3.5-flash / gpt-4o-mini)'
  where id = '40000000-0000-0000-0000-000000000002';
 
-do $
+do $$
 declare
   v_mode public.publication_mode;
   v_actor_type text;
@@ -428,7 +448,7 @@ begin
   assert v_mode = 'ai_verified', 'FALLO: content_versions no registró publication_mode = ai_verified';
   select actor_type into v_actor_type from public.review_events where entity_id = '40000000-0000-0000-0000-000000000002' order by id desc limit 1;
   assert v_actor_type = 'system', 'FALLO: review_events no registró actor_type = system';
-end $;
+end $$;
 select 'ok  autopublicación válida por IA registrada con publication_mode y actor_type';
 
 -- 2. Rechazo de autopublicación si falta ensayo o si hay ensayo no publicado
@@ -450,14 +470,14 @@ insert into public.question_options (question_id, letter, body, is_correct, expl
 
 insert into public.question_trials values ('40000000-0000-0000-0000-000000000003', '30000000-0000-0000-0000-000000000002');
 
-do $ begin
+do $$ begin
   begin
     update public.questions set status = 'published' where id = '40000000-0000-0000-0000-000000000003';
     raise exception 'FALLO: se autopublicó una pregunta con solo un ensayo no publicado';
   exception when others then
     if sqlerrm like 'FALLO%' then raise; end if;
   end;
-end $;
+end $$;
 
 -- Caso 2b: pregunta con 1 ensayo publicado y 1 ensayo NO publicado (debe fallar con "no puede autopublicarse...")
 insert into public.questions (id, kind, scenario_id, tier, competency, vignette, stem, rationale, status, publication_mode)
@@ -476,25 +496,25 @@ insert into public.question_trials values
   ('40000000-0000-0000-0000-000000000005', '30000000-0000-0000-0000-000000000001'), -- KATHERINE (publicado)
   ('40000000-0000-0000-0000-000000000005', '30000000-0000-0000-0000-000000000002'); -- BORRADOR (in_review)
 
-do $ begin
+do $$ begin
   begin
     update public.questions set status = 'published' where id = '40000000-0000-0000-0000-000000000005';
     raise exception 'FALLO: se autopublicó una pregunta teniendo un ensayo pendiente';
   exception when others then
     if sqlerrm not like '%no puede autopublicarse%' then raise; end if;
   end;
-end $;
+end $$;
 
 -- Caso 2c: pieza con human_edited_at no puede autopublicarse
-update public.questions set human_edited_at = now() where id = '40000000-0000-0000-0000-000000000002';
-do $ begin
+update public.questions set status = 'auto_verified', human_edited_at = now() where id = '40000000-0000-0000-0000-000000000002';
+do $$ begin
   begin
     update public.questions set status = 'published', publication_mode = 'ai_verified' where id = '40000000-0000-0000-0000-000000000002';
     raise exception 'FALLO: se autopublicó una pieza con human_edited_at';
   exception when others then
     if sqlerrm not like '%edición humana%' then raise; end if;
   end;
-end $;
+end $$;
 select 'ok  rechazo estricto de autopublicación si falta ensayo publicado o tiene edición humana';
 
 -- 3. Un residente no ve ai_reviews, la clave ni excepciones no publicadas
@@ -510,7 +530,7 @@ values ('questions', '40000000-0000-0000-0000-000000000004', 1, 'reviewer_a', 'm
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a1', false);
 set role authenticated;
 
-do $
+do $$
 declare
   n_reviews int;
   n_options int;
@@ -524,7 +544,7 @@ begin
 
   select count(*) into n_exceptions from public.questions where is_exception = true;
   assert n_exceptions = 0, 'FALLO: el residente pudo ver preguntas no publicadas marcadas como excepción';
-end $;
+end $$;
 
 reset role;
 select set_config('request.jwt.claim.sub', '', false);
@@ -532,10 +552,10 @@ select set_config('request.jwt.claim.sub', '', false);
 -- 4. Ciclo de is_exception: se limpia al aprobar, rechazar o regenerar (changes_requested)
 update public.questions set is_exception = true, exception_reason = 'Prueba ciclo' where id = '40000000-0000-0000-0000-000000000004';
 update public.questions set status = 'approved' where id = '40000000-0000-0000-0000-000000000004';
-do $ begin
+do $$ begin
   assert (select is_exception from public.questions where id = '40000000-0000-0000-0000-000000000004') = false,
     'FALLO: is_exception no se limpió al pasar a approved';
-end $;
+end $$;
 
 select 'ok  seguridad: residente no ve ai_reviews ni excepciones; ciclo is_exception probado';
 
