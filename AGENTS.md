@@ -37,7 +37,7 @@ Lee `docs/PRODUCT.md` para el concepto completo y la estructura de la UX.
 
 ### Contenido clínico
 1. **Nunca escribas contenido clínico a mano en el código** (dosis, ensayos, conductas, preguntas). Todo contenido clínico entra por el pipeline de `pipeline/` a Supabase y lo aprueba el Dr. Ramírez en la mesa de revisión.
-2. Para pruebas y pantallas de desarrollo usa datos de ejemplo marcados claramente como `FIXTURE` en `src/dev/fixtures/`, y nunca los publiques en la base real.
+2. Para pruebas y pantallas de desarrollo usa datos de ejemplo marcados claramente como `FIXTURE` en `src/dev/fixtures/`, y nunca los publiques en la base real. Ningún script de prueba puede cambiar el estado de contenido real (no FIXTURE). Si una prueba necesita taxonomía publicada, crea la suya marcada como fixture y púrgala al terminar.
 3. La app solo muestra contenido con `status = 'published'`. No hagas atajos que lo salten.
 4. La respuesta correcta y la justificación nunca llegan al cliente antes de responder: usa `questions_public`, `question_options_public`, `answer_question()` y `get_question_feedback()`.
 

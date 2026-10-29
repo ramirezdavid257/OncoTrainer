@@ -1,7 +1,7 @@
 import { importFromPath } from './importer/importer';
 import { generateContent } from './generator/generator';
 import { regenerateEntity, regeneratePending } from './generator/regenerator';
-import { purgeJob } from './purger/purger';
+import { purgeJob, purgeAllFixtures, failStaleRunningJobs, PurgeResult } from './purger/purger';
 import { verifyDraftAi } from './verify/verifier';
 
 function printHelp(): void {
@@ -25,8 +25,11 @@ Uso del CLI de OncoTrainer Pipeline:
   pipeline regen --pending
     Procesa y regenera automáticamente todas las piezas marcadas como changes_requested / pendientes.
 
-  pipeline purge --job <id>
-    Elimina registros de prueba en draft_ai asociados a un job marcado como FIXTURE.
+  pipeline purge --job <id> [--dry-run]
+    Elimina registros de prueba asociados a un job FIXTURE y toda su cadena transitiva.
+
+  pipeline purge --all-fixtures [--dry-run]
+    Elimina todos los datos FIXTURE de la base y residuos huérfanos de pruebas previas.
 
 Ejemplos:
   pipeline import fixtures/caso_clinico.valid.json --dry-run
@@ -34,8 +37,47 @@ Ejemplos:
   pipeline verify --job 8b6969c8-06ab-43e7-af5a-4a452413ff0d
   pipeline regen questions fdb80eaa-ac36-4a1d-9f6c-3710019d2f86 --note "Ajustar dosis"
   pipeline regen --pending
+  pipeline purge --all-fixtures --dry-run
+  pipeline purge --all-fixtures
   pipeline purge --job 8b6969c8-06ab-43e7-af5a-4a452413ff0d
 `);
+}
+
+function printPurgeResult(res: PurgeResult): void {
+  if (res.dryRun) {
+    console.log('\n--- SIMULACIÓN DE PURGA (--dry-run) ---');
+    console.log(`Trabajos en 'running' (>1h) detectados:  ${res.staleJobsTimedOut}`);
+    console.log(`Trabajos FIXTURE a eliminar:            ${res.purgedJobsCount} (${res.jobIds.join(', ') || 'ninguno'})`);
+    console.log(`Preguntas a eliminar:                   ${res.purgedQuestions}`);
+    if (res.details?.questions.length) {
+      res.details.questions.forEach((q) => console.log(`  - [${q.id.slice(0, 8)}] ${(q.stem || '').slice(0, 80)}...`));
+    }
+    console.log(`Opciones de preguntas a eliminar:       ${res.purgedOptions}`);
+    console.log(`Capítulos de ruta a eliminar:           ${res.purgedChapters}`);
+    if (res.details?.chapters.length) {
+      res.details.chapters.forEach((c) => console.log(`  - [${c.id.slice(0, 8)}] ${c.title || ''}`));
+    }
+    console.log(`Flashcards a eliminar:                  ${res.purgedFlashcards}`);
+    console.log(`Ensayos a eliminar:                     ${res.purgedTrials}`);
+    console.log(`Brazos de ensayo a eliminar:            ${res.purgedTrialArms}`);
+    console.log(`Checks de verificación a borrar:        ${res.purgedChecks}`);
+    console.log(`Eventos de revisión a borrar:           ${res.purgedEvents}`);
+    console.log('\n[DRY-RUN] No se realizó ninguna modificación en la base de datos.');
+  } else {
+    console.log('\n--- RESULTADO DE LA PURGA ---');
+    console.log(`Trabajos en 'running' (>1h) a 'failed': ${res.staleJobsTimedOut}`);
+    console.log(`Trabajos FIXTURE eliminados:            ${res.purgedJobsCount}`);
+    console.log(`Preguntas eliminadas:                   ${res.purgedQuestions}`);
+    console.log(`Opciones eliminadas:                    ${res.purgedOptions}`);
+    console.log(`Capítulos eliminados:                   ${res.purgedChapters}`);
+    console.log(`Flashcards eliminadas:                  ${res.purgedFlashcards}`);
+    console.log(`Ensayos eliminados:                     ${res.purgedTrials}`);
+    console.log(`Brazos eliminados:                      ${res.purgedTrialArms}`);
+    console.log(`Checks de verificación borrados:        ${res.purgedChecks}`);
+    console.log(`Eventos de revisión borrados:           ${res.purgedEvents}`);
+    console.log(`Job(s) eliminado(s):                    ${res.purgedJob ? 'SÍ' : 'NO'}`);
+    console.log('\nBase de datos limpia.');
+  }
 }
 
 async function main(): Promise<void> {
@@ -258,30 +300,39 @@ async function main(): Promise<void> {
         }
       }
     } else if (command === 'purge') {
+      const allFixtures = args.includes('--all-fixtures');
+      const dryRun = args.includes('--dry-run');
+
       let jobId = '';
       const jobIdx = args.indexOf('--job');
       if (jobIdx !== -1 && args[jobIdx + 1]) {
         jobId = args[jobIdx + 1];
-      } else if (args[1] && !args[1].startsWith('--')) {
+      } else if (!allFixtures && args[1] && !args[1].startsWith('--')) {
         jobId = args[1];
-      } else {
-        console.error('Error: Debes especificar el ID del job con --job <uuid>');
+      }
+
+      if (!allFixtures && !jobId) {
+        console.error('Error: Debes especificar --job <uuid> o --all-fixtures [--dry-run]');
         process.exit(1);
       }
 
-      console.log(`=== PIPELINE PURGE: Eliminando job FIXTURE ${jobId} ===`);
-      const res = await purgeJob(jobId);
-      console.log(`Preguntas eliminadas:  ${res.purgedQuestions}`);
-      console.log(`Capítulos eliminados:  ${res.purgedChapters}`);
-      console.log(`Flashcards eliminadas: ${res.purgedFlashcards}`);
-      console.log(`Ensayos eliminados:    ${res.purgedTrials}`);
-      console.log(`Job eliminado:         ${res.purgedJob ? 'SÍ' : 'NO'}`);
-      console.log('Base de datos limpia.');
+      if (allFixtures) {
+        console.log(`=== PIPELINE PURGE: Purgando TODOS los datos FIXTURE ${dryRun ? '(--dry-run SIMULACIÓN)' : ''} ===`);
+        const res = await purgeAllFixtures({ dryRun });
+        printPurgeResult(res);
+      } else {
+        console.log(`=== PIPELINE PURGE: Purgando job FIXTURE ${jobId} ${dryRun ? '(--dry-run SIMULACIÓN)' : ''} ===`);
+        const res = await purgeJob(jobId, { dryRun });
+        printPurgeResult(res);
+      }
     } else {
       console.error(`Comando desconocido: '${command}'`);
       printHelp();
       process.exit(1);
     }
+
+    // Al finalizar cualquier comando con éxito, marcar jobs atascados en running
+    await failStaleRunningJobs();
   } catch (err: unknown) {
     const msg = err instanceof Error ? err.message : String(err);
     console.error(`\nError en pipeline: ${msg}`);

@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import yaml from 'js-yaml';
 
 export interface PromptFrontmatter {
@@ -21,7 +22,7 @@ export interface LoadedPrompt {
  * Localiza la raíz del monorepo buscando package.json con "oncotrainer-monorepo"
  */
 export function getRepoRoot(): string {
-  let current = __dirname;
+  let current = typeof __dirname !== 'undefined' ? __dirname : path.dirname(fileURLToPath(import.meta.url));
   while (current !== path.dirname(current)) {
     const pkgPath = path.join(current, 'package.json');
     if (fs.existsSync(pkgPath)) {
