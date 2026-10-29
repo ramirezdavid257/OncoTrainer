@@ -14,6 +14,55 @@ export type Database = {
   }
   public: {
     Tables: {
+      ai_reviews: {
+        Row: {
+          id: number
+          entity_type: string
+          entity_id: string
+          version: number
+          reviewer_role: "reviewer_a" | "reviewer_b"
+          model: string
+          selected_letter: "A" | "B" | "C" | "D" | "E"
+          matches_key: boolean
+          rubric: Json
+          critique: string | null
+          tokens_used: number | null
+          latency_ms: number | null
+          created_at: string
+        }
+        Insert: {
+          id?: never
+          entity_type?: string
+          entity_id: string
+          version: number
+          reviewer_role: "reviewer_a" | "reviewer_b"
+          model: string
+          selected_letter: "A" | "B" | "C" | "D" | "E"
+          matches_key: boolean
+          rubric?: Json
+          critique?: string | null
+          tokens_used?: number | null
+          latency_ms?: number | null
+          created_at?: string
+        }
+        Update: {
+          id?: never
+          entity_type?: string
+          entity_id?: string
+          version?: number
+          reviewer_role?: "reviewer_a" | "reviewer_b"
+          model?: string
+          selected_letter?: "A" | "B" | "C" | "D" | "E"
+          matches_key?: boolean
+          rubric?: Json
+          critique?: string | null
+          tokens_used?: number | null
+          latency_ms?: number | null
+          created_at?: string
+        }
+        Relationships: []
+      }
+
       achievements: {
         Row: {
           code: string
@@ -731,6 +780,7 @@ export type Database = {
           entity_type: string
           published_at: string
           published_by: string | null
+          publication_mode: Database["public"]["Enums"]["publication_mode"]
           snapshot: Json
           version: number
         }
@@ -739,6 +789,7 @@ export type Database = {
           entity_type: string
           published_at?: string
           published_by?: string | null
+          publication_mode?: Database["public"]["Enums"]["publication_mode"]
           snapshot: Json
           version: number
         }
@@ -747,6 +798,7 @@ export type Database = {
           entity_type?: string
           published_at?: string
           published_by?: string | null
+          publication_mode?: Database["public"]["Enums"]["publication_mode"]
           snapshot?: Json
           version?: number
         }
@@ -1949,6 +2001,12 @@ export type Database = {
       }
       questions: {
         Row: {
+          publication_mode: Database["public"]["Enums"]["publication_mode"]
+          is_exception: boolean
+          exception_reason: string | null
+          exception_at: string | null
+          human_edited_at: string | null
+
           chapter_id: string | null
           competency: Database["public"]["Enums"]["competency"]
           created_at: string
@@ -1979,6 +2037,12 @@ export type Database = {
           vignette_data: Json
         }
         Insert: {
+          publication_mode?: Database["public"]["Enums"]["publication_mode"]
+          is_exception?: boolean
+          exception_reason?: string | null
+          exception_at?: string | null
+          human_edited_at?: string | null
+
           chapter_id?: string | null
           competency: Database["public"]["Enums"]["competency"]
           created_at?: string
@@ -2009,6 +2073,12 @@ export type Database = {
           vignette_data?: Json
         }
         Update: {
+          publication_mode?: Database["public"]["Enums"]["publication_mode"]
+          is_exception?: boolean
+          exception_reason?: string | null
+          exception_at?: string | null
+          human_edited_at?: string | null
+
           chapter_id?: string | null
           competency?: Database["public"]["Enums"]["competency"]
           created_at?: string
@@ -2348,6 +2418,7 @@ export type Database = {
       review_events: {
         Row: {
           actor: string | null
+          actor_type: "user" | "system"
           created_at: string
           entity_id: string
           entity_type: string
@@ -2359,6 +2430,7 @@ export type Database = {
         }
         Insert: {
           actor?: string | null
+          actor_type?: "user" | "system"
           created_at?: string
           entity_id: string
           entity_type: string
@@ -2370,6 +2442,7 @@ export type Database = {
         }
         Update: {
           actor?: string | null
+          actor_type?: "user" | "system"
           created_at?: string
           entity_id?: string
           entity_type?: string
@@ -3769,6 +3842,7 @@ export type Database = {
         | "rejected"
         | "archived"
       user_role: "resident" | "specialist" | "validator" | "editor" | "admin"
+      publication_mode: "specialist" | "ai_verified"
     }
     CompositeTypes: {
       [_ in never]: never
