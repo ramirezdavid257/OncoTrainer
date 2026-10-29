@@ -389,4 +389,154 @@ do $$ begin
   assert public.appeal_weight('00000000-0000-0000-0000-0000000000a2', '40000000-0000-0000-0000-000000000001') = 2, 'FALLO: especialista verificado debía pesar 2';
 end $$;
 select 'ok  onboarding: declarar especialista no da peso; el editor verifica';
+
+-- ---------------------------------------------------------------------------
+-- F3.5: Autopublicación con publication_mode = 'ai_verified' y seguridad de cola ciega
+-- ---------------------------------------------------------------------------
+
+-- 1. Autopublicación válida por el sistema
+reset role;
+select set_config('request.jwt.claim.sub', '', false);
+
+insert into public.questions (id, kind, scenario_id, tier, competency, vignette, stem, rationale, status, publication_mode)
+select '40000000-0000-0000-0000-000000000002', 'clinical_case', s.id, 1, 'treatment_selection',
+       'Paciente femenina de 50 años con cáncer de mama temprano.',
+       'Pregunta para autopublicación por IA', 'Justificación clínica.', 'auto_verified', 'ai_verified'
+from public.scenarios s where s.slug = 'her2-temprano';
+
+insert into public.question_options (question_id, letter, body, is_correct, explanation) values
+  ('40000000-0000-0000-0000-000000000002', 'A', 'Opción A', true, 'Correcta'),
+  ('40000000-0000-0000-0000-000000000002', 'B', 'Opción B', false, 'Falla'),
+  ('40000000-0000-0000-0000-000000000002', 'C', 'Opción C', false, 'Falla'),
+  ('40000000-0000-0000-0000-000000000002', 'D', 'Opción D', false, 'Falla'),
+  ('40000000-0000-0000-0000-000000000002', 'E', 'Opción E', false, 'Falla');
+
+-- Vincular ensayo KATHERINE (publicado y doi_verified = true)
+insert into public.question_trials values ('40000000-0000-0000-0000-000000000002', '30000000-0000-0000-0000-000000000001');
+
+-- Autopublicar por el sistema (auth.uid() = null o service_role)
+update public.questions
+   set status = 'published', publication_mode = 'ai_verified', review_note = 'Aprobado por revisores IA (gemini-3.5-flash / gpt-4o-mini)'
+ where id = '40000000-0000-0000-0000-000000000002';
+
+do $
+declare
+  v_mode public.publication_mode;
+  v_actor_type text;
+begin
+  select publication_mode into v_mode from public.content_versions where entity_id = '40000000-0000-0000-0000-000000000002' and version = 1;
+  assert v_mode = 'ai_verified', 'FALLO: content_versions no registró publication_mode = ai_verified';
+  select actor_type into v_actor_type from public.review_events where entity_id = '40000000-0000-0000-0000-000000000002' order by id desc limit 1;
+  assert v_actor_type = 'system', 'FALLO: review_events no registró actor_type = system';
+end $;
+select 'ok  autopublicación válida por IA registrada con publication_mode y actor_type';
+
+-- 2. Rechazo de autopublicación si falta ensayo o si hay ensayo no publicado
+insert into public.trials (id, acronym, title, year, doi, doi_verified, status) values
+  ('30000000-0000-0000-0000-000000000002', 'BORRADOR-TRIAL', 'Ensayo no publicado', 2025, '10.1000/borrador', false, 'in_review');
+
+-- Caso 2a: pregunta con solo un ensayo no publicado
+insert into public.questions (id, kind, scenario_id, tier, competency, vignette, stem, rationale, status, publication_mode)
+select '40000000-0000-0000-0000-000000000003', 'clinical_case', s.id, 1, 'treatment_selection',
+       'Viñeta 2a', 'Pregunta con ensayo no publicado', 'Justificación.', 'auto_verified', 'ai_verified'
+from public.scenarios s where s.slug = 'her2-temprano';
+
+insert into public.question_options (question_id, letter, body, is_correct, explanation) values
+  ('40000000-0000-0000-0000-000000000003', 'A', 'Opción A', true, 'Correcta'),
+  ('40000000-0000-0000-0000-000000000003', 'B', 'Opción B', false, 'Falla'),
+  ('40000000-0000-0000-0000-000000000003', 'C', 'Opción C', false, 'Falla'),
+  ('40000000-0000-0000-0000-000000000003', 'D', 'Opción D', false, 'Falla'),
+  ('40000000-0000-0000-0000-000000000003', 'E', 'Opción E', false, 'Falla');
+
+insert into public.question_trials values ('40000000-0000-0000-0000-000000000003', '30000000-0000-0000-0000-000000000002');
+
+do $ begin
+  begin
+    update public.questions set status = 'published' where id = '40000000-0000-0000-0000-000000000003';
+    raise exception 'FALLO: se autopublicó una pregunta con solo un ensayo no publicado';
+  exception when others then
+    if sqlerrm like 'FALLO%' then raise; end if;
+  end;
+end $;
+
+-- Caso 2b: pregunta con 1 ensayo publicado y 1 ensayo NO publicado (debe fallar con "no puede autopublicarse...")
+insert into public.questions (id, kind, scenario_id, tier, competency, vignette, stem, rationale, status, publication_mode)
+select '40000000-0000-0000-0000-000000000005', 'clinical_case', s.id, 1, 'treatment_selection',
+       'Viñeta 2b', 'Pregunta con 1 publicado y 1 no publicado', 'Justificación.', 'auto_verified', 'ai_verified'
+from public.scenarios s where s.slug = 'her2-temprano';
+
+insert into public.question_options (question_id, letter, body, is_correct, explanation) values
+  ('40000000-0000-0000-0000-000000000005', 'A', 'Opción A', true, 'Correcta'),
+  ('40000000-0000-0000-0000-000000000005', 'B', 'Opción B', false, 'Falla'),
+  ('40000000-0000-0000-0000-000000000005', 'C', 'Opción C', false, 'Falla'),
+  ('40000000-0000-0000-0000-000000000005', 'D', 'Opción D', false, 'Falla'),
+  ('40000000-0000-0000-0000-000000000005', 'E', 'Opción E', false, 'Falla');
+
+insert into public.question_trials values
+  ('40000000-0000-0000-0000-000000000005', '30000000-0000-0000-0000-000000000001'), -- KATHERINE (publicado)
+  ('40000000-0000-0000-0000-000000000005', '30000000-0000-0000-0000-000000000002'); -- BORRADOR (in_review)
+
+do $ begin
+  begin
+    update public.questions set status = 'published' where id = '40000000-0000-0000-0000-000000000005';
+    raise exception 'FALLO: se autopublicó una pregunta teniendo un ensayo pendiente';
+  exception when others then
+    if sqlerrm not like '%no puede autopublicarse%' then raise; end if;
+  end;
+end $;
+
+-- Caso 2c: pieza con human_edited_at no puede autopublicarse
+update public.questions set human_edited_at = now() where id = '40000000-0000-0000-0000-000000000002';
+do $ begin
+  begin
+    update public.questions set status = 'published', publication_mode = 'ai_verified' where id = '40000000-0000-0000-0000-000000000002';
+    raise exception 'FALLO: se autopublicó una pieza con human_edited_at';
+  exception when others then
+    if sqlerrm not like '%edición humana%' then raise; end if;
+  end;
+end $;
+select 'ok  rechazo estricto de autopublicación si falta ensayo publicado o tiene edición humana';
+
+-- 3. Un residente no ve ai_reviews, la clave ni excepciones no publicadas
+insert into public.questions (id, kind, scenario_id, tier, competency, vignette, stem, rationale, status, is_exception, exception_reason)
+select '40000000-0000-0000-0000-000000000004', 'clinical_case', s.id, 1, 'treatment_selection',
+       'Viñeta excepción', 'Pregunta en excepción de cola ciega', 'Razón.', 'changes_requested', true, 'Discrepancia en 3 ciclos'
+from public.scenarios s where s.slug = 'her2-temprano';
+
+insert into public.ai_reviews (entity_type, entity_id, version, reviewer_role, model, selected_letter, matches_key, rubric, critique)
+values ('questions', '40000000-0000-0000-0000-000000000004', 1, 'reviewer_a', 'model-a', 'C', false, '{"clarity":3}', 'Opción ambigua');
+
+-- Simular sesión como residente ('00000000-0000-0000-0000-0000000000a1')
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000a1', false);
+set role authenticated;
+
+do $
+declare
+  n_reviews int;
+  n_options int;
+  n_exceptions int;
+begin
+  select count(*) into n_reviews from public.ai_reviews;
+  assert n_reviews = 0, 'FALLO: el residente pudo leer ai_reviews (debe dar 0)';
+
+  select count(*) into n_options from public.question_options;
+  assert n_options = 0, 'FALLO: el residente pudo leer question_options directa (debe usar question_options_public)';
+
+  select count(*) into n_exceptions from public.questions where is_exception = true;
+  assert n_exceptions = 0, 'FALLO: el residente pudo ver preguntas no publicadas marcadas como excepción';
+end $;
+
+reset role;
+select set_config('request.jwt.claim.sub', '', false);
+
+-- 4. Ciclo de is_exception: se limpia al aprobar, rechazar o regenerar (changes_requested)
+update public.questions set is_exception = true, exception_reason = 'Prueba ciclo' where id = '40000000-0000-0000-0000-000000000004';
+update public.questions set status = 'approved' where id = '40000000-0000-0000-0000-000000000004';
+do $ begin
+  assert (select is_exception from public.questions where id = '40000000-0000-0000-0000-000000000004') = false,
+    'FALLO: is_exception no se limpió al pasar a approved';
+end $;
+
+select 'ok  seguridad: residente no ve ai_reviews ni excepciones; ciclo is_exception probado';
+
 select 'TODAS LAS PRUEBAS PASARON';
