@@ -1,0 +1,132 @@
+[
+  {
+    "tier": 1,
+    "title": "HER2+ pequeño con ganglios negativos: ¿doble bloqueo?",
+    "competency": "treatment_selection",
+    "difficulty": 3,
+    "vignette": "Mujer posmenopáusica de 63 años operada de entrada (cuadrantectomía y ganglio centinela) por carcinoma ductal infiltrante de 1,5 cm, ganglio centinela negativo (pT1c pN0 M0). HER2 3+ por inmunohistoquímica, RE 90 %, RP 60 %, Ki-67 20 %. FEVI 61 %. Recibirá radioterapia. Contexto: recursos óptimos (Tier 1); pertuzumab y todas las terapias de guía están disponibles.",
+    "vignette_data": [
+      { "label": "Estadio patológico", "value": "pT1c pN0 M0" },
+      { "label": "HER2", "value": "3+ (IHC)" },
+      { "label": "RE / RP", "value": "90 % / 60 %" },
+      { "label": "Estado menopáusico", "value": "Posmenopáusica" }
+    ],
+    "stem": "¿Cuál es la conducta sistémica adyuvante más adecuada?",
+    "options": [
+      { "letter": "A", "body": "Paclitaxel semanal por 12 semanas con trastuzumab por 1 año, seguido de un inhibidor de aromatasa.", "hint": "Desescalado sin pertuzumab", "is_correct": true, "explanation": "Correcta. En tumores pequeños con ganglios negativos, un taxano con trastuzumab es suficiente; añadir pertuzumab no mostró beneficio en ganglios negativos, y los receptores hormonales positivos indican hormonoterapia." },
+      { "letter": "B", "body": "Antraciclina y taxano con trastuzumab y pertuzumab por 1 año, seguido de un inhibidor de aromatasa.", "hint": "Sobretratamiento en N0", "is_correct": false, "explanation": "Incorrecta. En la cohorte con ganglios negativos de APHINITY, pertuzumab no mejoró la iDFS; además, la antraciclina añade toxicidad sin necesidad en un tumor pT1c pN0." },
+      { "letter": "C", "body": "Inhibidor de aromatasa solo, sin quimioterapia ni anti-HER2.", "hint": "Omite el anti-HER2", "is_correct": false, "explanation": "Incorrecta. Un tumor HER2+ de 1,5 cm tiene indicación de terapia anti-HER2 adyuvante." },
+      { "letter": "D", "body": "Trastuzumab solo por 1 año, sin quimioterapia ni hormonoterapia.", "hint": "Monoterapia sin respaldo", "is_correct": false, "explanation": "Incorrecta. El trastuzumab adyuvante se ha estudiado junto con quimioterapia, y la paciente necesita también hormonoterapia." },
+      { "letter": "E", "body": "Solicitar Oncotype DX para decidir si dar quimioterapia.", "hint": "Plataforma fuera de indicación", "is_correct": false, "explanation": "Incorrecta. Las plataformas genómicas se validaron en RH+ HER2 negativo; no guían el tratamiento del cáncer HER2+." }
+    ],
+    "rationale": "En APHINITY, la cohorte con ganglios negativos no obtuvo beneficio de pertuzumab: iDFS a 3 años de 97.5 % con pertuzumab frente a 98.4 % con placebo (HR 1.13; IC 95 % 0.68 a 1.86; P=0.64). En tumores pequeños sin ganglios, un taxano con trastuzumab es suficiente.",
+    "guideline_ref": "NCCN Breast Cancer; ESMO Early Breast Cancer: paclitaxel con trastuzumab en HER2+ pT1 pN0.",
+    "trial_dois": ["10.1056/NEJMoa1703643"],
+    "drug_names": ["paclitaxel", "trastuzumab", "pertuzumab", "letrozol", "anastrozol"],
+    "notes_for_reviewer": "El régimen de la respuesta correcta se basa en APT (Tolaney 2015), que no está en el catálogo. Sugerencia: agregar APT como ensayo y vincularlo."
+  },
+  {
+    "tier": 3,
+    "title": "HER2+ con ganglios positivos operada de entrada en recursos limitados",
+    "competency": "treatment_selection",
+    "difficulty": 2,
+    "vignette": "Mujer de 47 años operada de entrada (mastectomía con disección axilar) por carcinoma ductal infiltrante de 3,5 cm con 3 ganglios positivos (pT2 pN1a M0). HER2 3+ por inmunohistoquímica, RE 0 %, RP 0 %. FEVI 60 %. Contexto: recursos limitados (Tier 3); hay antraciclinas, taxanos, ciclofosfamida, hormonoterapia y trastuzumab.",
+    "vignette_data": [
+      { "label": "Estadio patológico", "value": "pT2 pN1a M0" },
+      { "label": "HER2", "value": "3+ (IHC)" },
+      { "label": "RE / RP", "value": "0 % / 0 %" },
+      { "label": "FEVI", "value": "60 %" }
+    ],
+    "stem": "Con los recursos disponibles, ¿cuál es el mejor esquema adyuvante?",
+    "options": [
+      { "letter": "A", "body": "Doxorrubicina y ciclofosfamida, seguidas de paclitaxel con trastuzumab concomitante, completando 1 año de trastuzumab.", "hint": "AC → TH", "is_correct": true, "explanation": "Correcta. Doxorrubicina y ciclofosfamida seguidas de paclitaxel con trastuzumab concomitante es un esquema estándar con beneficio demostrado en supervivencia libre de enfermedad y supervivencia global." },
+      { "letter": "B", "body": "Doxorrubicina y ciclofosfamida, seguidas de paclitaxel, sin trastuzumab.", "hint": "Brazo control histórico", "is_correct": false, "explanation": "Incorrecta. Omitir trastuzumab duplica aproximadamente el riesgo de recurrencia frente al esquema con trastuzumab." },
+      { "letter": "C", "body": "Doxorrubicina y ciclofosfamida, seguidas de paclitaxel con trastuzumab y pertuzumab.", "hint": "Doble bloqueo no disponible", "is_correct": false, "explanation": "Incorrecta en este contexto. El doble bloqueo es la opción con recursos óptimos, pero pertuzumab no está disponible en este centro." },
+      { "letter": "D", "body": "Trastuzumab solo por 1 año, sin quimioterapia.", "hint": "Monoterapia sin respaldo", "is_correct": false, "explanation": "Incorrecta. En pacientes con ganglios positivos, el trastuzumab adyuvante se acompaña de quimioterapia." },
+      { "letter": "E", "body": "Doxorrubicina y trastuzumab concomitantes desde el primer ciclo.", "hint": "Riesgo cardíaco", "is_correct": false, "explanation": "Incorrecta. La administración simultánea de antraciclina y trastuzumab aumenta la cardiotoxicidad; el trastuzumab se inicia con el taxano." }
+    ],
+    "rationale": "En el análisis conjunto de NSABP B-31 y NCCTG N9831, añadir trastuzumab a paclitaxel tras doxorrubicina y ciclofosfamida redujo el riesgo de recurrencia (HR 0.48; P<0.0001), con una diferencia absoluta de 12 puntos porcentuales a 3 años y un 33 % menos de riesgo de muerte (P=0.015). En recursos óptimos se añadiría pertuzumab.",
+    "guideline_ref": "ESMO Early Breast Cancer: AC seguido de taxano con trastuzumab por 1 año.",
+    "trial_dois": ["10.1056/NEJMoa052122"],
+    "drug_names": ["doxorrubicina", "ciclofosfamida", "paclitaxel", "trastuzumab", "pertuzumab"],
+    "notes_for_reviewer": "La opción B dice 'duplica aproximadamente' el riesgo, inferido del HR 0.48; revisar si prefiere otra redacción."
+  },
+  {
+    "tier": 2,
+    "title": "Vigilancia cardíaca durante trastuzumab adyuvante",
+    "competency": "adverse_event_management",
+    "difficulty": 1,
+    "vignette": "Mujer de 55 años con carcinoma de mama HER2+ pT2 pN1a, RE 70 %. Completó 4 ciclos de doxorrubicina y ciclofosfamida y va a iniciar paclitaxel semanal con trastuzumab. Hipertensa controlada, sin antecedente de cardiopatía. FEVI basal previa a la antraciclina: 64 %. Contexto: recursos intermedios (Tier 2); hay ecocardiografía disponible.",
+    "vignette_data": [
+      { "label": "Estadio patológico", "value": "pT2 pN1a" },
+      { "label": "Antraciclina recibida", "value": "Doxorrubicina y ciclofosfamida ×4" },
+      { "label": "FEVI basal", "value": "64 %" },
+      { "label": "Comorbilidad", "value": "Hipertensión arterial controlada" }
+    ],
+    "stem": "¿Qué plan de vigilancia cardíaca es el más adecuado al iniciar trastuzumab?",
+    "options": [
+      { "letter": "A", "body": "Medir la FEVI antes de iniciar trastuzumab y repetirla aproximadamente cada 3 meses durante el tratamiento.", "hint": "Vigilancia seriada de FEVI", "is_correct": true, "explanation": "Correcta. Tras antraciclina, la cardiotoxicidad de trastuzumab obliga a confirmar la FEVI antes de iniciarlo y a vigilarla en forma seriada durante el año de tratamiento." },
+      { "letter": "B", "body": "No es necesario vigilar la FEVI si la paciente está asintomática.", "hint": "La disfunción puede ser silente", "is_correct": false, "explanation": "Incorrecta. La disfunción ventricular por trastuzumab suele ser asintomática al inicio; esperar síntomas retrasa el diagnóstico." },
+      { "letter": "C", "body": "Medir troponina semanal y omitir la ecocardiografía.", "hint": "Marcador sin sustituir la FEVI", "is_correct": false, "explanation": "Incorrecta. Los biomarcadores pueden complementar, pero no sustituyen la medición seriada de la FEVI para decidir la continuidad del tratamiento." },
+      { "letter": "D", "body": "Medir la FEVI solo al terminar el año de trastuzumab.", "hint": "Demasiado tarde", "is_correct": false, "explanation": "Incorrecta. Una única medición final no permite detectar a tiempo una caída de la FEVI que obligue a suspender o ajustar el tratamiento." },
+      { "letter": "E", "body": "Suspender el trastuzumab de forma preventiva por el antecedente de hipertensión.", "hint": "Sin indicación", "is_correct": false, "explanation": "Incorrecta. La hipertensión controlada no contraindica trastuzumab; justifica vigilancia, no la omisión de un tratamiento con beneficio en supervivencia." }
+    ],
+    "rationale": "En NSABP B-31 y NCCTG N9831, la incidencia acumulada a 3 años de insuficiencia cardíaca clase III/IV o muerte cardíaca con trastuzumab fue de 4.1 % y 2.9 %, respectivamente; por eso se exige una FEVI adecuada antes de iniciarlo y su vigilancia seriada.",
+    "guideline_ref": "ESMO Clinical Practice Guidelines on cardio-oncology; ficha técnica de trastuzumab.",
+    "trial_dois": ["10.1056/NEJMoa052122"],
+    "drug_names": ["trastuzumab", "doxorrubicina", "ciclofosfamida", "paclitaxel"],
+    "notes_for_reviewer": "El intervalo de 3 meses viene de guías y ficha técnica, no del abstract; las cifras de la justificación sí vienen del abstract."
+  },
+  {
+    "tier": 3,
+    "title": "Trastuzumab tras completar la quimioterapia adyuvante",
+    "competency": "treatment_selection",
+    "difficulty": 2,
+    "vignette": "Mujer de 55 años operada por carcinoma ductal infiltrante pT2 pN1a M0. Recibió 4 ciclos de doxorrubicina y ciclofosfamida y 4 de paclitaxel adyuvante, que terminó hace 3 semanas. El resultado de HER2 (3+ por inmunohistoquímica) llegó tarde por demoras del laboratorio, y no recibió terapia anti-HER2. RE 0 %, RP 0 %. FEVI 59 %. Contexto: recursos limitados (Tier 3); hay trastuzumab disponible.",
+    "vignette_data": [
+      { "label": "Estadio patológico", "value": "pT2 pN1a M0" },
+      { "label": "Quimioterapia completada", "value": "AC ×4 → paclitaxel ×4" },
+      { "label": "HER2", "value": "3+ (IHC), informado tras la quimioterapia" },
+      { "label": "FEVI", "value": "59 %" }
+    ],
+    "stem": "¿Cuál es la conducta más adecuada ahora?",
+    "options": [
+      { "letter": "A", "body": "Iniciar trastuzumab de forma secuencial y completar 1 año.", "hint": "Secuencial, como en HERA", "is_correct": true, "explanation": "Correcta. Iniciar trastuzumab después de completar la quimioterapia adyuvante mejoró de forma significativa la supervivencia libre de enfermedad frente a la observación." },
+      { "letter": "B", "body": "Observación, porque ya completó la quimioterapia.", "hint": "Pierde el beneficio anti-HER2", "is_correct": false, "explanation": "Incorrecta. Haber terminado la quimioterapia no anula el beneficio de iniciar trastuzumab de forma secuencial." },
+      { "letter": "C", "body": "Repetir 4 ciclos de paclitaxel con trastuzumab concomitante.", "hint": "Toxicidad sin respaldo", "is_correct": false, "explanation": "Incorrecta. No hay evidencia que respalde repetir la quimioterapia; basta con iniciar trastuzumab." },
+      { "letter": "D", "body": "Iniciar trastuzumab solo por 9 semanas.", "hint": "Duración insuficiente", "is_correct": false, "explanation": "Incorrecta. La duración respaldada para iniciar de forma secuencial es de 1 año." },
+      { "letter": "E", "body": "Iniciar tamoxifeno por 5 años.", "hint": "Receptores hormonales negativos", "is_correct": false, "explanation": "Incorrecta. Con receptores hormonales negativos la hormonoterapia no aporta beneficio, y el factor a tratar es HER2." }
+    ],
+    "rationale": "En HERA, 1 año de trastuzumab iniciado tras completar la quimioterapia adyuvante redujo el riesgo de evento frente a la observación (HR 0.54; IC 95 % 0.43 a 0.67; P<0.0001), con un beneficio absoluto de 8.4 puntos porcentuales en la supervivencia libre de enfermedad a 2 años.",
+    "guideline_ref": "ESMO Early Breast Cancer: trastuzumab por 1 año, concomitante o secuencial a la quimioterapia.",
+    "trial_dois": ["10.1056/NEJMoa052306"],
+    "drug_names": ["trastuzumab", "doxorrubicina", "ciclofosfamida", "paclitaxel", "tamoxifeno"],
+    "notes_for_reviewer": "Escenario frecuente en centros con demoras de patología."
+  },
+  {
+    "tier": 2,
+    "title": "HER2 equívoco (2+) por inmunohistoquímica",
+    "competency": "biomarker_interpretation",
+    "difficulty": 1,
+    "vignette": "Mujer de 48 años con biopsia por aguja gruesa de una lesión de 2,8 cm en mama derecha: carcinoma ductal infiltrante grado 3, RE 0 %, RP 0 %, Ki-67 50 %. HER2 por inmunohistoquímica: 2+ (equívoco). Ganglios clínicamente negativos. Contexto: recursos intermedios (Tier 2); hay hibridación in situ (FISH) disponible.",
+    "vignette_data": [
+      { "label": "Tamaño", "value": "2,8 cm (cT2 cN0)" },
+      { "label": "Grado", "value": "3" },
+      { "label": "HER2 por IHC", "value": "2+ (equívoco)" },
+      { "label": "RE / RP", "value": "0 % / 0 %" }
+    ],
+    "stem": "¿Cuál es el siguiente paso antes de definir el tratamiento sistémico?",
+    "options": [
+      { "letter": "A", "body": "Solicitar FISH para HER2 en la misma muestra.", "hint": "Confirmar la amplificación", "is_correct": true, "explanation": "Correcta. Un resultado 2+ es equívoco; la hibridación in situ define si hay amplificación de HER2 y, por tanto, indicación de terapia anti-HER2." },
+      { "letter": "B", "body": "Considerarlo HER2 positivo e iniciar trastuzumab.", "hint": "Equívoco no es positivo", "is_correct": false, "explanation": "Incorrecta. Un resultado 2+ no confirma la positividad; iniciar anti-HER2 sin amplificación expone a toxicidad y costo sin beneficio esperado." },
+      { "letter": "C", "body": "Considerarlo HER2 negativo y tratarlo como triple negativo sin más estudio.", "hint": "Podría estar amplificado", "is_correct": false, "explanation": "Incorrecta. Una parte de los casos 2+ está amplificada; descartarlo sin hibridación in situ puede privar a la paciente del tratamiento anti-HER2." },
+      { "letter": "D", "body": "Solicitar Oncotype DX.", "hint": "Pregunta equivocada", "is_correct": false, "explanation": "Incorrecta. Las plataformas genómicas no determinan el estado de HER2 ni se validaron en esta población." },
+      { "letter": "E", "body": "Repetir la inmunohistoquímica en 6 meses.", "hint": "Retraso injustificado", "is_correct": false, "explanation": "Incorrecta. Retrasar la definición del biomarcador demora el tratamiento sin justificación." }
+    ],
+    "rationale": "Los ensayos adyuvantes con trastuzumab, como HERA, incluyeron tumores HER2 positivos confirmados (3+ por inmunohistoquímica o amplificados por hibridación in situ). Un 2+ es equívoco y debe resolverse con hibridación in situ antes de indicar terapia anti-HER2.",
+    "guideline_ref": "ASCO/CAP HER2 Testing in Breast Cancer Guideline Update.",
+    "trial_dois": ["10.1056/NEJMoa052306"],
+    "drug_names": ["trastuzumab"],
+    "notes_for_reviewer": "La evidencia de fondo es la guía ASCO/CAP, no un ensayo; HERA se cita como ejemplo de la población. Si prefiere, márquela como de farmacología/biomarcadores o vincúlela a otra fuente."
+  }
+]

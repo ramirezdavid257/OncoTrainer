@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { verifySingleQuestion } from '../src/verify/verifier';
+import { verifySingleQuestion, verifySingleTrial, verifyDraftAi } from '../src/verify/verifier';
 import { CrossrefClient } from '../src/verify/clients/crossrefClient';
 import { PubMedClient } from '../src/verify/clients/pubmedClient';
 import { SupabaseClient } from '@supabase/supabase-js';
@@ -420,4 +420,202 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
     expect(dupCheck?.passed).toBe(false);
     expect(dupCheck?.severity).toBe('block');
   });
+
+  describe('Verificación de Ensayos Clínicos (trials)', () => {
+    it('pasa todos los controles cuando el DOI existe en Crossref, el título coincide y PubMed devuelve abstract', async () => {
+      const mockCrossref = {
+        getWork: vi.fn().mockResolvedValue({
+          exists: true,
+          doi: KATHERINE_DOI,
+          title: KATHERINE_TITLE
+        })
+      } as unknown as CrossrefClient;
+
+      const mockPubMed = {
+        getArticleByDoi: vi.fn().mockResolvedValue({
+          found: true,
+          doi: KATHERINE_DOI,
+          pmid: '30516102',
+          title: KATHERINE_TITLE,
+          abstract: KATHERINE_ABSTRACT
+        })
+      } as unknown as PubMedClient;
+
+      const mockSupabase = {
+        from: vi.fn()
+      } as unknown as SupabaseClient;
+
+      const trial = {
+        id: 'trial-kat-uuid',
+        acronym: 'KATHERINE',
+        title: KATHERINE_TITLE,
+        year: 2019,
+        doi: KATHERINE_DOI,
+        pmid: '30516102'
+      };
+
+      const result = await verifySingleTrial(trial, {
+        client: mockSupabase,
+        crossrefClient: mockCrossref,
+        pubmedClient: mockPubMed
+      });
+
+      expect(result.blockFailures).toHaveLength(0);
+      expect(result.abstractSnapshot).toBe(KATHERINE_ABSTRACT);
+      expect(result.pmid).toBe('30516102');
+
+      const doiCheck = result.checks.find((c) => c.check_name === 'doi_exists');
+      const titleCheck = result.checks.find((c) => c.check_name === 'doi_title_match');
+      const pubmedCheck = result.checks.find((c) => c.check_name === 'pubmed_match');
+
+      expect(doiCheck?.passed).toBe(true);
+      expect(titleCheck?.passed).toBe(true);
+      expect(pubmedCheck?.passed).toBe(true);
+    });
+
+    it('falla con control block si el título oficial en Crossref difiere del registrado', async () => {
+      const mockCrossref = {
+        getWork: vi.fn().mockResolvedValue({
+          exists: true,
+          doi: KATHERINE_DOI,
+          title: 'Another completely unrelated study title in colorectal oncology'
+        })
+      } as unknown as CrossrefClient;
+
+      const mockPubMed = {
+        getArticleByDoi: vi.fn().mockResolvedValue({
+          found: true,
+          doi: KATHERINE_DOI,
+          pmid: '30516102',
+          abstract: KATHERINE_ABSTRACT
+        })
+      } as unknown as PubMedClient;
+
+      const mockSupabase = {
+        from: vi.fn()
+      } as unknown as SupabaseClient;
+
+      const trial = {
+        id: 'trial-kat-uuid',
+        acronym: 'KATHERINE',
+        title: KATHERINE_TITLE,
+        year: 2019,
+        doi: KATHERINE_DOI,
+        pmid: '30516102'
+      };
+
+      const result = await verifySingleTrial(trial, {
+        client: mockSupabase,
+        crossrefClient: mockCrossref,
+        pubmedClient: mockPubMed
+      });
+
+      expect(result.blockFailures.length).toBeGreaterThan(0);
+      const titleCheck = result.checks.find((c) => c.check_name === 'doi_title_match');
+      expect(titleCheck?.passed).toBe(false);
+      expect(titleCheck?.severity).toBe('block');
+    });
+
+    it('verifyDraftAi procesa ensayos en draft_ai y los actualiza a auto_verified con doi_verified = true', async () => {
+      const mockCrossref = {
+        getWork: vi.fn().mockResolvedValue({
+          exists: true,
+          doi: KATHERINE_DOI,
+          title: KATHERINE_TITLE
+        })
+      } as unknown as CrossrefClient;
+
+      const mockPubMed = {
+        getArticleByDoi: vi.fn().mockResolvedValue({
+          found: true,
+          doi: KATHERINE_DOI,
+          pmid: '30516102',
+          abstract: KATHERINE_ABSTRACT
+        })
+      } as unknown as PubMedClient;
+
+      const updatedTrialFields: Record<string, unknown> = {};
+      const insertedReviewEvents: Array<Record<string, unknown>> = [];
+      const insertedChecks: Array<Record<string, unknown>> = [];
+
+      const mockSupabase = {
+        from: vi.fn((table: string) => {
+          if (table === 'trials') {
+            return {
+              select: vi.fn().mockReturnThis(),
+              eq: vi.fn().mockReturnThis(),
+              order: vi.fn().mockResolvedValue({
+                data: [
+                  {
+                    id: 'trial-123',
+                    acronym: 'KATHERINE',
+                    title: KATHERINE_TITLE,
+                    year: 2019,
+                    phase: 'III',
+                    doi: KATHERINE_DOI,
+                    pmid: '30516102',
+                    status: 'draft_ai',
+                    version: 1
+                  }
+                ],
+                error: null
+              }),
+              update: vi.fn((fields: Record<string, unknown>) => {
+                Object.assign(updatedTrialFields, fields);
+                return {
+                  eq: vi.fn().mockResolvedValue({ data: null, error: null })
+                };
+              })
+            };
+          }
+          if (table === 'questions') {
+            return {
+              select: vi.fn().mockReturnThis(),
+              eq: vi.fn().mockReturnThis(),
+              order: vi.fn().mockResolvedValue({ data: [], error: null })
+            };
+          }
+          if (table === 'verification_checks') {
+            return {
+              insert: vi.fn((rows: Array<Record<string, unknown>>) => {
+                insertedChecks.push(...rows);
+                return Promise.resolve({ data: rows, error: null });
+              })
+            };
+          }
+          if (table === 'review_events') {
+            return {
+              insert: vi.fn((row: Record<string, unknown>) => {
+                insertedReviewEvents.push(row);
+                return Promise.resolve({ data: row, error: null });
+              })
+            };
+          }
+          return {
+            select: vi.fn().mockReturnThis(),
+            insert: vi.fn().mockResolvedValue({ data: null, error: null }),
+            update: vi.fn().mockReturnThis(),
+            eq: vi.fn().mockResolvedValue({ data: null, error: null })
+          };
+        })
+      } as unknown as SupabaseClient;
+
+      const report = await verifyDraftAi({
+        client: mockSupabase,
+        crossrefClient: mockCrossref,
+        pubmedClient: mockPubMed
+      });
+
+      expect(report.totalProcessed).toBe(1);
+      expect(report.autoVerified).toBe(1);
+      expect(report.trialResults).toHaveLength(1);
+      expect(report.trialResults?.[0].finalStatus).toBe('auto_verified');
+      expect(updatedTrialFields.status).toBe('auto_verified');
+      expect(updatedTrialFields.doi_verified).toBe(true);
+      expect(updatedTrialFields.abstract_snapshot).toBe(KATHERINE_ABSTRACT);
+      expect(insertedReviewEvents).toHaveLength(1);
+      expect(insertedReviewEvents[0].to_status).toBe('auto_verified');
+    });
+  });
+
 });

@@ -1,0 +1,117 @@
+[
+  {
+    "acronym": "KATHERINE",
+    "title": "Trastuzumab Emtansine for Residual Invasive HER2-Positive Breast Cancer",
+    "year": 2019,
+    "phase": "III",
+    "n": 1486,
+    "population": "Cáncer de mama temprano HER2+ con enfermedad residual invasiva en mama o axila tras neoadyuvancia con taxano (± antraciclina) y trastuzumab.",
+    "design": "Fase III, abierto, aleatorizado 1:1; adyuvancia por 14 ciclos.",
+    "primary_endpoint": "Supervivencia libre de enfermedad invasiva (iDFS)",
+    "hr": 0.5,
+    "ci_low": 0.39,
+    "ci_high": 0.64,
+    "p_value": "< 0.001",
+    "key_results": "iDFS a 3 años: 88.3 % con T-DM1 vs 77.0 % con trastuzumab. Eventos de enfermedad invasiva o muerte: 12.2 % vs 22.2 %. Recurrencia a distancia como primer evento: 10.5 % vs 15.9 %. Más eventos adversos con T-DM1.",
+    "practice_change": "T-DM1 adyuvante reemplazó a trastuzumab en pacientes HER2+ con enfermedad residual invasiva tras neoadyuvancia.",
+    "citation": "von Minckwitz G, et al. Trastuzumab emtansine for residual invasive HER2-positive breast cancer. N Engl J Med. 2019;380(7):617-628.",
+    "doi": "10.1056/NEJMoa1814017",
+    "pmid": "30516102",
+    "arms": [
+      { "label": "T-DM1", "description": "Trastuzumab emtansina 3.6 mg/kg IV cada 3 semanas por 14 ciclos.", "is_control": false },
+      { "label": "Trastuzumab", "description": "Trastuzumab 6 mg/kg IV cada 3 semanas por 14 ciclos.", "is_control": true }
+    ]
+  },
+  {
+    "acronym": "APHINITY",
+    "title": "Adjuvant Pertuzumab and Trastuzumab in Early HER2-Positive Breast Cancer",
+    "year": 2017,
+    "phase": "III",
+    "n": 4805,
+    "population": "Cáncer de mama temprano HER2+ operado, con ganglios positivos o ganglios negativos de alto riesgo (63 % ganglios positivos; 36 % receptores hormonales negativos).",
+    "design": "Fase III, aleatorizado, doble ciego, controlado con placebo; pertuzumab o placebo añadido a quimioterapia estándar más 1 año de trastuzumab.",
+    "primary_endpoint": "Supervivencia libre de enfermedad invasiva (iDFS)",
+    "hr": 0.81,
+    "ci_low": 0.66,
+    "ci_high": 1.0,
+    "p_value": "= 0.045",
+    "key_results": "iDFS a 3 años: 94.1 % con pertuzumab vs 93.2 % con placebo. Ganglios positivos: 92.0 % vs 90.2 % (HR 0.77; IC 95 % 0.62–0.96; p = 0.02). Ganglios negativos: 97.5 % vs 98.4 % (HR 1.13; IC 95 % 0.68–1.86; p = 0.64). Diarrea grado ≥ 3: 9.8 % vs 3.7 %, sobre todo durante la quimioterapia.",
+    "practice_change": "El doble bloqueo con pertuzumab y trastuzumab se incorporó a la adyuvancia de pacientes HER2+ de alto riesgo, sobre todo con ganglios positivos.",
+    "citation": "von Minckwitz G, et al. Adjuvant pertuzumab and trastuzumab in early HER2-positive breast cancer. N Engl J Med. 2017;377(2):122-131.",
+    "doi": "10.1056/NEJMoa1703643",
+    "pmid": "28581356",
+    "arms": [
+      { "label": "Pertuzumab", "description": "Pertuzumab más trastuzumab por 1 año, con quimioterapia estándar.", "is_control": false },
+      { "label": "Placebo", "description": "Placebo más trastuzumab por 1 año, con quimioterapia estándar.", "is_control": true }
+    ]
+  },
+  {
+    "acronym": "HERA",
+    "title": "Trastuzumab after Adjuvant Chemotherapy in HER2-Positive Breast Cancer",
+    "year": 2005,
+    "phase": "III",
+    "n": 5081,
+    "population": "Cáncer de mama temprano HER2+ (ganglios negativos o positivos) tras tratamiento locorregional y al menos 4 ciclos de quimioterapia neoadyuvante o adyuvante.",
+    "design": "Fase III, internacional, multicéntrico, abierto, aleatorizado a observación, 1 año o 2 años de trastuzumab; el análisis interino comparó 1 año frente a observación.",
+    "primary_endpoint": "Supervivencia libre de enfermedad (DFS)",
+    "hr": 0.54,
+    "ci_low": 0.43,
+    "ci_high": 0.67,
+    "p_value": "< 0.0001",
+    "key_results": "Análisis interino (seguimiento mediano 1 año): 127 eventos con trastuzumab vs 220 con observación; beneficio absoluto en DFS a 2 años de 8.4 puntos porcentuales. Cardiotoxicidad grave en 0.5 % de las tratadas.",
+    "practice_change": "Un año de trastuzumab después de la quimioterapia adyuvante se volvió estándar en cáncer de mama temprano HER2+.",
+    "citation": "Piccart-Gebhart MJ, et al. Trastuzumab after adjuvant chemotherapy in HER2-positive breast cancer. N Engl J Med. 2005;353(16):1659-1672.",
+    "doi": "10.1056/NEJMoa052306",
+    "pmid": "16236737",
+    "arms": [
+      { "label": "Trastuzumab 1 año", "description": "Trastuzumab cada 3 semanas por 1 año, iniciado tras completar la quimioterapia.", "is_control": false },
+      { "label": "Observación", "description": "Observación tras completar la quimioterapia.", "is_control": true }
+    ]
+  },
+  {
+    "acronym": "NSABP B-31 / NCCTG N9831",
+    "title": "Trastuzumab plus Adjuvant Chemotherapy for Operable HER2-Positive Breast Cancer",
+    "year": 2005,
+    "phase": "III",
+    "n": 3351,
+    "population": "Cáncer de mama HER2+ operado.",
+    "design": "Análisis conjunto de dos ensayos fase III aleatorizados: doxorrubicina-ciclofosfamida seguida de paclitaxel, con o sin trastuzumab concomitante con paclitaxel.",
+    "primary_endpoint": "Supervivencia libre de enfermedad (DFS)",
+    "hr": 0.48,
+    "ci_low": 0.39,
+    "ci_high": 0.59,
+    "p_value": "< 0.0001",
+    "key_results": "394 eventos al primer análisis interino (133 con trastuzumab vs 261 control). Diferencia absoluta en DFS a 3 años de 12 puntos porcentuales. Reducción del riesgo de muerte del 33 % (p = 0.015). Insuficiencia cardíaca clase III/IV o muerte cardíaca a 3 años: 4.1 % (B-31) y 2.9 % (N9831).",
+    "practice_change": "AC seguido de paclitaxel con trastuzumab concomitante se estableció como esquema adyuvante estándar en HER2+ operable.",
+    "citation": "Romond EH, et al. Trastuzumab plus adjuvant chemotherapy for operable HER2-positive breast cancer. N Engl J Med. 2005;353(16):1673-1684.",
+    "doi": "10.1056/NEJMoa052122",
+    "pmid": "16236738",
+    "arms": [
+      { "label": "AC → paclitaxel + trastuzumab", "description": "Doxorrubicina-ciclofosfamida seguida de paclitaxel con trastuzumab concomitante, completando 52 semanas de trastuzumab.", "is_control": false },
+      { "label": "AC → paclitaxel", "description": "Doxorrubicina-ciclofosfamida seguida de paclitaxel, sin trastuzumab.", "is_control": true }
+    ]
+  },
+  {
+    "acronym": "PERSEPHONE",
+    "title": "6 versus 12 months of adjuvant trastuzumab for HER2-positive early breast cancer (PERSEPHONE): 4-year disease-free survival results of a randomised phase 3 non-inferiority trial",
+    "year": 2019,
+    "phase": "III",
+    "n": 4088,
+    "population": "Cáncer de mama temprano HER2+ con indicación clara de quimioterapia; 152 centros del Reino Unido.",
+    "design": "Fase III, abierto, aleatorizado 1:1, de no inferioridad (margen 3 % en DFS a 4 años); trastuzumab IV o SC, concomitante o secuencial con la quimioterapia.",
+    "primary_endpoint": "Supervivencia libre de enfermedad (DFS) a 4 años",
+    "hr": 1.07,
+    "ci_low": 0.93,
+    "ci_high": 1.24,
+    "p_value": "= 0.011 (no inferioridad)",
+    "key_results": "DFS a 4 años: 89.4 % con 6 meses vs 89.8 % con 12 meses; HR 1.07 con IC 90 % (no 95 %) 0.93–1.24. Eventos adversos graves: 19 % vs 24 % (p = 0.0002). Suspensión temprana por cardiotoxicidad: 3 % vs 8 % (p < 0.0001).",
+    "practice_change": "Seis meses de trastuzumab fueron no inferiores a 12 meses, con menos cardiotoxicidad; respaldan acortar la duración en pacientes de riesgo similar.",
+    "citation": "Earl HM, et al. 6 versus 12 months of adjuvant trastuzumab for HER2-positive early breast cancer (PERSEPHONE): 4-year disease-free survival results of a randomised phase 3 non-inferiority trial. Lancet. 2019;393(10191):2599-2612.",
+    "doi": "10.1016/S0140-6736(19)30650-6",
+    "pmid": "31178152",
+    "arms": [
+      { "label": "Trastuzumab 6 meses", "description": "Trastuzumab cada 3 semanas por 6 meses (IV 8 mg/kg de carga y luego 6 mg/kg, o SC 600 mg).", "is_control": false },
+      { "label": "Trastuzumab 12 meses", "description": "Trastuzumab cada 3 semanas por 12 meses.", "is_control": true }
+    ]
+  }
+]

@@ -24,12 +24,23 @@ export interface VerifyQuestionResult {
   regenerationsCount: number;
 }
 
+export interface VerifyTrialResult {
+  trialId: string;
+  acronym: string;
+  doi: string;
+  finalStatus: 'auto_verified' | 'changes_requested';
+  checks: VerificationCheckItem[];
+  blockFailures: string[];
+  warnings: string[];
+}
+
 export interface VerifyReport {
   totalProcessed: number;
   autoVerified: number;
   changesRequested: number;
   regenerated: number;
   results: VerifyQuestionResult[];
+  trialResults?: VerifyTrialResult[];
 }
 
 export interface VerifyOptions {
@@ -53,6 +64,98 @@ export function extractDoisInText(text: string): string[] {
   // Limpiar posibles signos de puntuación pegados al final
   const cleaned = matches.map((d) => d.replace(/[,;.)]+$/, '').trim());
   return Array.from(new Set(cleaned));
+}
+
+/**
+ * Realiza las comprobaciones de verificación sobre un ensayo clínico individual (trials):
+ * 1. Comprueba existencia del DOI en Crossref.
+ * 2. Valida concordancia de título oficial en Crossref (similitud >= 0.85).
+ * 3. Valida registro y abstract en PubMed, actualizando PMID si aplica.
+ */
+export async function verifySingleTrial(
+  trial: Record<string, unknown>,
+  options: {
+    client: SupabaseClient;
+    crossrefClient: CrossrefClient;
+    pubmedClient: PubMedClient;
+  }
+): Promise<{
+  checks: VerificationCheckItem[];
+  blockFailures: string[];
+  warnings: string[];
+  abstractSnapshot?: string;
+  pmid?: string;
+}> {
+  const crossref = options.crossrefClient;
+  const pubmed = options.pubmedClient;
+
+  const checks: VerificationCheckItem[] = [];
+  const blockFailures: string[] = [];
+  const warnings: string[] = [];
+
+  const doi = String(trial.doi || '').trim();
+  const trialTitle = String(trial.title || '').trim();
+  const expectedPmid = trial.pmid ? String(trial.pmid).trim() : null;
+
+  // 1. Crossref: DOI existe (block)
+  const work = await crossref.getWork(doi);
+  const doiExists = work.exists;
+  checks.push({
+    check_name: 'doi_exists',
+    passed: doiExists,
+    severity: 'block',
+    detail: { doi, crossrefWork: work }
+  });
+
+  if (!doiExists) {
+    blockFailures.push(`El DOI '${doi}' no existe en Crossref: ${work.error || 'No encontrado'}`);
+  }
+
+  // 2. Crossref: Título coincide (similitud >= 0.85) (block)
+  if (doiExists && work.title) {
+    const sim = calculateStringSimilarity(trialTitle, work.title);
+    const matchOk = sim >= 0.85;
+    checks.push({
+      check_name: 'doi_title_match',
+      passed: matchOk,
+      severity: 'block',
+      detail: { doi, trialTitle, crossrefTitle: work.title, similarity: sim }
+    });
+    if (!matchOk) {
+      blockFailures.push(
+        `El título del ensayo registrado ('${trialTitle.slice(0, 50)}...') difiere del título oficial en Crossref ('${work.title.slice(0, 50)}...') [similitud: ${sim.toFixed(2)} < 0.85].`
+      );
+    }
+  }
+
+  // 3. PubMed: artículo y abstract presentes (block)
+  const pubmedArticle = await pubmed.getArticleByDoi(doi);
+  const pubmedFound = pubmedArticle.found && Boolean(pubmedArticle.abstract);
+  checks.push({
+    check_name: 'pubmed_match',
+    passed: pubmedFound,
+    severity: 'block',
+    detail: {
+      doi,
+      pmid: pubmedArticle.pmid,
+      expectedPmid,
+      hasAbstract: Boolean(pubmedArticle.abstract)
+    }
+  });
+
+  if (!pubmedFound) {
+    blockFailures.push(`No se encontró registro o abstract en PubMed para el DOI '${doi}'.`);
+  } else if (expectedPmid && pubmedArticle.pmid && expectedPmid !== pubmedArticle.pmid) {
+    warnings.push(`El PMID registrado '${expectedPmid}' difiere del PMID devuelto por PubMed '${pubmedArticle.pmid}'.`);
+  }
+
+  return {
+    checks,
+    blockFailures,
+    warnings,
+    abstractSnapshot: pubmedArticle.abstract,
+    pmid: pubmedArticle.pmid || expectedPmid || undefined
+  };
 }
 
 /**
@@ -369,7 +472,7 @@ export async function verifySingleQuestion(
 }
 
 /**
- * Orquestador principal: recorre piezas en draft_ai, ejecuta verificaciones,
+ * Orquestador principal: recorre piezas en draft_ai (trials y questions), ejecuta verificaciones,
  * escribe verification_checks y gestiona reintentos de regeneración.
  */
 export async function verifyDraftAi(options: VerifyOptions = {}): Promise<VerifyReport> {
@@ -380,6 +483,128 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
   const maxRegens = options.maxRegenAttempts ?? 2;
   const duplicateThreshold = options.duplicateThreshold ?? 0.85;
 
+  const report: VerifyReport = {
+    totalProcessed: 0,
+    autoVerified: 0,
+    changesRequested: 0,
+    regenerated: 0,
+    results: [],
+    trialResults: []
+  };
+
+  // ---------------------------------------------------------------------------
+  // 1. Verificación de ensayos clínicos (trials) en draft_ai
+  // ---------------------------------------------------------------------------
+  let trialQuery = supabase
+    .from('trials')
+    .select(`
+      id,
+      acronym,
+      title,
+      year,
+      phase,
+      doi,
+      pmid,
+      status,
+      version,
+      generation_job_id
+    `)
+    .eq('status', 'draft_ai')
+    .order('created_at', { ascending: true });
+
+  if (options.jobId) {
+    trialQuery = trialQuery.eq('generation_job_id', options.jobId);
+  }
+  if (options.limit && options.limit > 0) {
+    trialQuery = trialQuery.limit(options.limit);
+  }
+
+  const { data: draftTrials, error: trialError } = await trialQuery;
+  if (trialError) {
+    throw new Error(`Error consultando ensayos en draft_ai: ${trialError.message}`);
+  }
+
+  for (const t of draftTrials || []) {
+    console.log(`[pipeline verify] Verificando ensayo '${t.acronym}' (${t.doi})...`);
+    const { checks, blockFailures, warnings, abstractSnapshot, pmid } = await verifySingleTrial(t, {
+      client: supabase,
+      crossrefClient: crossref,
+      pubmedClient: pubmed
+    });
+
+    const checkRows = checks.map((c) => ({
+      entity_type: 'trials',
+      entity_id: t.id,
+      version: t.version,
+      check_name: c.check_name,
+      passed: c.passed,
+      severity: c.severity,
+      detail: c.detail,
+      checked_at: new Date().toISOString()
+    }));
+    await supabase.from('verification_checks').insert(checkRows);
+
+    let finalStatus: 'auto_verified' | 'changes_requested' = 'changes_requested';
+    if (blockFailures.length === 0) {
+      finalStatus = 'auto_verified';
+      await supabase
+        .from('trials')
+        .update({
+          status: 'auto_verified',
+          doi_verified: true,
+          abstract_snapshot: abstractSnapshot,
+          pmid: pmid || t.pmid
+        })
+        .eq('id', t.id);
+
+      await supabase.from('review_events').insert({
+        entity_type: 'trials',
+        entity_id: t.id,
+        version: t.version,
+        from_status: t.status,
+        to_status: 'auto_verified',
+        note: 'Verificación automática de ensayo superada (DOI y PubMed confirmados).'
+      });
+
+      report.autoVerified++;
+      console.log(`[pipeline verify] Ensayo '${t.acronym}' -> auto_verified (doi_verified = true)`);
+    } else {
+      finalStatus = 'changes_requested';
+      await supabase
+        .from('trials')
+        .update({
+          status: 'changes_requested',
+          review_note: blockFailures.join('\n')
+        })
+        .eq('id', t.id);
+
+      await supabase.from('review_events').insert({
+        entity_type: 'trials',
+        entity_id: t.id,
+        version: t.version,
+        from_status: t.status,
+        to_status: 'changes_requested',
+        note: `Fallos de verificación de ensayo: ${blockFailures.join('; ')}`
+      });
+
+      report.changesRequested++;
+      console.log(`[pipeline verify] Ensayo '${t.acronym}' -> changes_requested`);
+    }
+
+    report.trialResults?.push({
+      trialId: t.id,
+      acronym: t.acronym,
+      doi: t.doi,
+      finalStatus,
+      checks,
+      blockFailures,
+      warnings
+    });
+  }
+
+  // ---------------------------------------------------------------------------
+  // 2. Verificación de preguntas / casos clínicos (questions) en draft_ai
+  // ---------------------------------------------------------------------------
   let query = supabase
     .from('questions')
     .select(`
@@ -417,13 +642,7 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
     throw new Error(`Error consultando piezas en draft_ai: ${error.message}`);
   }
 
-  const report: VerifyReport = {
-    totalProcessed: questions?.length ?? 0,
-    autoVerified: 0,
-    changesRequested: 0,
-    regenerated: 0,
-    results: []
-  };
+  report.totalProcessed = (draftTrials?.length ?? 0) + (questions?.length ?? 0);
 
   for (const q of questions || []) {
     let currentQ = q;
