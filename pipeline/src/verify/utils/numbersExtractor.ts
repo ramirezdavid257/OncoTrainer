@@ -202,6 +202,7 @@ export function verifyStatisticsInAbstract(
   // 2. Comprobar co-ocurrencia para desenlaces con HR e IC
   const hrStats = stats.filter((s) => s.type === 'hr');
   const ciStats = stats.filter((s) => s.type === 'ci');
+  const pctStats = stats.filter((s) => s.type === 'percentage');
 
   if (hrStats.length > 0 && ciStats.length > 0 && missing.length === 0) {
     for (const hr of hrStats) {
@@ -214,6 +215,24 @@ export function verifyStatisticsInAbstract(
         }
       }
     }
+  } else if (hrStats.length === 0 && pctStats.length > 0 && ciStats.length > 0 && missing.length === 0) {
+    // Para ensayos de un solo brazo sin HR (ej. APT): verificar que el porcentaje del endpoint y el IC coexistan
+    let anyCooccurs = false;
+    for (const pct of pctStats) {
+      for (const ci of ciStats) {
+        const outcomeNums = [...pct.numbers, ...ci.numbers];
+        if (doNumbersCooccur(outcomeNums, abstractText)) {
+          anyCooccurs = true;
+          break;
+        }
+      }
+      if (anyCooccurs) break;
+    }
+    if (!anyCooccurs) {
+      missing.push(
+        `Las cifras del endpoint (${pctStats[0].raw}, ${ciStats[0].raw}) no coexisten en la misma oración o ventana de texto del abstract.`
+      );
+    }
   }
 
   return {
@@ -221,4 +240,32 @@ export function verifyStatisticsInAbstract(
     citedStatistics: stats,
     missingNumbers: missing
   };
+}
+
+/**
+ * Extrae la porción del texto de justificación que corresponde a un DOI específico
+ * cuando una pregunta referencia múltiples ensayos clínicos.
+ */
+export function extractRationaleForDoi(
+  rationale: string,
+  targetDoi: string,
+  allDois: string[]
+): string {
+  if (!allDois || allDois.length <= 1) return rationale;
+  const normTarget = targetDoi.replace(/^https?:\/\/doi\.org\//i, '').replace(/^doi:/i, '').toLowerCase().trim();
+  const otherDois = allDois
+    .map((d) => d.replace(/^https?:\/\/doi\.org\//i, '').replace(/^doi:/i, '').toLowerCase().trim())
+    .filter((d) => d !== normTarget);
+
+  if (otherDois.length === 0) return rationale;
+
+  const sentences = splitIntoSentences(rationale);
+  // Conservar oraciones que no citen explícitamente otro DOI diferente al target
+  const kept = sentences.filter((sentence) => {
+    const sLower = sentence.toLowerCase();
+    const hasOtherDoi = otherDois.some((other) => sLower.includes(other));
+    return !hasOtherDoi;
+  });
+
+  return kept.length > 0 ? kept.join(' ') : rationale;
 }

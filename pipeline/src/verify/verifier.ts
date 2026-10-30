@@ -9,7 +9,8 @@ import {
   isNumberInText,
   extractClinicalStatistics,
   doNumbersCooccur,
-  normalizeNumberStr
+  normalizeNumberStr,
+  extractRationaleForDoi
 } from './utils/numbersExtractor';
 import { checkTierCoherenceFromDrugsUsed } from './utils/tierCoherence';
 import { regenerateEntity } from '../generator/regenerator';
@@ -239,6 +240,31 @@ export async function verifySingleTrial(
       missingNumbers.push(
         `Las cifras principales del ensayo (HR ${trial.hr}, IC ${trial.ci_low}-${trial.ci_high}) no coexisten en la misma oración o ventana de texto del abstract.`
       );
+    } else if (efficacyNumbers.length <= 1 && (trial.hr === null || trial.hr === undefined || trial.hr === '')) {
+      // Ensayos de un solo brazo (sin HR): verificar co-ocurrencia de tasa del endpoint e IC reportados en key_results
+      if (trial.key_results) {
+        const stats = extractClinicalStatistics(String(trial.key_results), ciLevel);
+        const pctStats = stats.filter((s) => s.type === 'percentage');
+        const ciStats = stats.filter((s) => s.type === 'ci');
+        if (pctStats.length > 0 && ciStats.length > 0) {
+          let anyCooccurs = false;
+          for (const pct of pctStats) {
+            for (const ci of ciStats) {
+              const singleArmNums = [...pct.numbers, ...ci.numbers];
+              if (doNumbersCooccur(singleArmNums, pubmedArticle.abstract)) {
+                anyCooccurs = true;
+                break;
+              }
+            }
+            if (anyCooccurs) break;
+          }
+          if (!anyCooccurs) {
+            missingNumbers.push(
+              `Las cifras clave del endpoint (${pctStats[0].raw}, ${ciStats[0].raw}) no coexisten en la misma oración o ventana de texto del abstract.`
+            );
+          }
+        }
+      }
     }
 
     if (Array.isArray(trial.arms)) {
@@ -654,7 +680,9 @@ export async function verifySingleQuestion(
         }
 
         // Verificar cifras estadísticas (HR, IC, p, tasas, medianas) contra el abstract
-        const numbersCheck = verifyStatisticsInAbstract(rationale, pubmedArticle.abstract);
+        // Si hay múltiples ensayos citados en la justificación, aislar la sección correspondiente a este DOI
+        const relevantRationale = extractRationaleForDoi(rationale, doi, citedDois);
+        const numbersCheck = verifyStatisticsInAbstract(relevantRationale, pubmedArticle.abstract);
         checks.push({
           check_name: 'numbers_match_abstract',
           passed: numbersCheck.passed,
@@ -852,11 +880,18 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
       title,
       year,
       phase,
+      hr,
+      ci_low,
+      ci_high,
+      ci_level,
+      p_value,
+      key_results,
       doi,
       pmid,
       status,
       version,
-      generation_job_id
+      generation_job_id,
+      trial_arms(label, description, is_control)
     `)
     .eq('status', 'draft_ai')
     .order('created_at', { ascending: true });
@@ -875,7 +910,11 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
 
   for (const t of draftTrials || []) {
     console.log(`[pipeline verify] Verificando ensayo '${t.acronym}' (${t.doi})...`);
-    const { checks, blockFailures, warnings, abstractSnapshot, pmid } = await verifySingleTrial(t, {
+    const trialWithArms = {
+      ...t,
+      arms: Array.isArray(t.trial_arms) ? t.trial_arms : []
+    };
+    const { checks, blockFailures, warnings, abstractSnapshot, pmid } = await verifySingleTrial(trialWithArms, {
       client: supabase,
       crossrefClient: crossref,
       pubmedClient: pubmed

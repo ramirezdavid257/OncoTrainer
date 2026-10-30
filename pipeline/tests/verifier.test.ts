@@ -547,6 +547,68 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
       expect(result.blockFailures.some((f) => f.includes('0.99'))).toBe(true);
     });
 
+    it('soporta ensayos de un solo brazo (hr === null) verificando la tasa clave del endpoint e IC en el abstract sin exigir HR', async () => {
+      const aptDoi = '10.1056/nejmoa1406281';
+      const aptTitle = 'Adjuvant Paclitaxel and Trastuzumab for Node-Negative, HER2-Positive Breast Cancer';
+      const aptAbstract =
+        'We performed an uncontrolled, single-group, multicenter study in 406 patients. ' +
+        'The 3-year rate of survival free from invasive disease was 98.7% (95% confidence interval [CI], 97.6 to 99.8).';
+
+      const mockCrossref = {
+        getWork: vi.fn().mockResolvedValue({
+          exists: true,
+          doi: aptDoi,
+          title: aptTitle
+        })
+      } as unknown as CrossrefClient;
+
+      const mockPubMed = {
+        getArticleByDoi: vi.fn().mockResolvedValue({
+          found: true,
+          doi: aptDoi,
+          pmid: '25564897',
+          title: aptTitle,
+          abstract: aptAbstract
+        })
+      } as unknown as PubMedClient;
+
+      const mockSupabase = {
+        from: vi.fn()
+      } as unknown as SupabaseClient;
+
+      const singleArmTrial = {
+        id: 'trial-apt-uuid',
+        acronym: 'APT',
+        title: aptTitle,
+        year: 2015,
+        phase: 'II',
+        n: 406,
+        doi: aptDoi,
+        pmid: '25564897',
+        hr: null,
+        ci_low: null,
+        ci_high: null,
+        ci_level: 95,
+        p_value: null,
+        key_results: 'iDFS a 3 años del 98.7 % (IC 95 % 97.6–99.8). Se observaron 2 recurrencias invasivas tempranas.',
+        arms: [
+          { label: 'Paclitaxel + Trastuzumab', description: 'Paclitaxel semanal con trastuzumab', is_control: false }
+        ]
+      };
+
+      const result = await verifySingleTrial(singleArmTrial, {
+        client: mockSupabase,
+        crossrefClient: mockCrossref,
+        pubmedClient: mockPubMed
+      });
+
+      expect(result.blockFailures).toHaveLength(0);
+      const numbersCheck = result.checks.find((c) => c.check_name === 'numbers_match_abstract');
+      expect(numbersCheck?.passed).toBe(true);
+      expect(numbersCheck?.severity).toBe('block');
+      expect(numbersCheck?.detail.missingNumbers).toHaveLength(0);
+    });
+
     it('normaliza títulos de Crossref con etiquetas HTML (ej. <i>Trastuzumab Emtansine</i>) superando el umbral de similitud', async () => {
       const mockCrossref = {
         getWork: vi.fn().mockResolvedValue({

@@ -42,19 +42,19 @@
       "description": "Objetivo primario (ej. 'iDFS', 'SLP', 'SG', 'pCR')."
     },
     "hr": {
-      "type": "number",
+      "type": ["number", "null"],
       "description": "Hazard Ratio del objetivo primario (ej. 0.50).",
       "minimum": 0.01,
       "maximum": 10.0
     },
     "ci_low": {
-      "type": "number",
-      "description": "Límite inferior del intervalo de confianza del 95 % (ej. 0.39).",
+      "type": ["number", "null"],
+      "description": "Límite inferior del intervalo de confianza (ej. 0.39).",
       "minimum": 0.01
     },
     "ci_high": {
-      "type": "number",
-      "description": "Límite superior del intervalo de confianza del 95 % (ej. 0.64)."
+      "type": ["number", "null"],
+      "description": "Límite superior del intervalo de confianza (ej. 0.64)."
     },
     "ci_level": {
       "type": "integer",
@@ -64,7 +64,7 @@
       "default": 95
     },
     "p_value": {
-      "type": "string",
+      "type": ["string", "null"],
       "description": "Valor de significancia estadística (ej. '< 0.001' o '= 0.023')."
     },
     "key_results": {
@@ -91,8 +91,8 @@
     },
     "arms": {
       "type": "array",
-      "description": "Brazos de tratamiento comparados en el ensayo.",
-      "minItems": 2,
+      "description": "Brazos de tratamiento comparados en el ensayo (al menos 1 para ensayos de un solo brazo).",
+      "minItems": 1,
       "items": {
         "type": "object",
         "additionalProperties": false,

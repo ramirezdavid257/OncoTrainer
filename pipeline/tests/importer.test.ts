@@ -503,4 +503,54 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
     expect(insertedQuestionTrials).toHaveLength(1);
     expect(insertedQuestionTrials[0].trial_id).toBe(insertedTrials[0].id);
   });
+
+  it('valida e importa correctamente un ensayo de un solo brazo con hr nulo y un único brazo (como APT)', async () => {
+    const singleArmTrial = {
+      acronym: 'APT',
+      title: 'Adjuvant Paclitaxel and Trastuzumab for Node-Negative, HER2-Positive Breast Cancer',
+      year: 2015,
+      phase: 'II',
+      n: 406,
+      population: 'Tumores de mama HER2+ ≤ 3 cm con ganglios negativos (pT1-2 pN0 M0).',
+      design: 'Fase II, un solo brazo, multicéntrico.',
+      primary_endpoint: 'Supervivencia libre de enfermedad invasiva (iDFS)',
+      hr: null,
+      ci_low: null,
+      ci_high: null,
+      ci_level: 95,
+      p_value: null,
+      key_results: 'iDFS a 3 años del 98.7 % (IC 95 % 97.6–99.8).',
+      practice_change: 'Desescalar a paclitaxel semanal más trastuzumab en bajo riesgo.',
+      citation: 'Tolaney SM, et al. N Engl J Med. 2015;372(2):134-141.',
+      doi: '10.1056/NEJMoa1406281',
+      pmid: '25564897',
+      arms: [
+        {
+          label: 'Paclitaxel + Trastuzumab',
+          description: 'Paclitaxel semanal con trastuzumab x12 luego trastuzumab hasta 1 año.',
+          is_control: false
+        }
+      ]
+    };
+
+    const batchFile = path.join(tempDir, 'single-arm-trial.json');
+    fs.writeFileSync(batchFile, JSON.stringify([singleArmTrial]), 'utf8');
+
+    const { mockClient, insertedTrials, insertedArms } = createMockImporterSupabase();
+
+    const report = await importFromPath(batchFile, {
+      scenarioSlug: 'her2-temprano',
+      client: mockClient
+    });
+
+    expect(report.validCount).toBe(1);
+    expect(report.invalidCount).toBe(0);
+    expect(report.createdCount).toBe(1);
+    expect(insertedTrials).toHaveLength(1);
+    expect(insertedTrials[0].acronym).toBe('APT');
+    expect(insertedTrials[0].hr).toBeNull();
+    expect(insertedTrials[0].doi).toBe('10.1056/nejmoa1406281');
+    expect(insertedArms).toHaveLength(1);
+    expect(insertedArms[0].label).toBe('Paclitaxel + Trastuzumab');
+  });
 });

@@ -113,5 +113,32 @@
       { "label": "Trastuzumab 6 meses", "description": "Trastuzumab cada 3 semanas por 6 meses (IV 8 mg/kg de carga y luego 6 mg/kg, o SC 600 mg).", "is_control": false },
       { "label": "Trastuzumab 12 meses", "description": "Trastuzumab cada 3 semanas por 12 meses.", "is_control": true }
     ]
+  },
+  {
+    "acronym": "APT",
+    "title": "Adjuvant Paclitaxel and Trastuzumab for Node-Negative, HER2-Positive Breast Cancer",
+    "year": 2015,
+    "phase": "II",
+    "n": 406,
+    "population": "Tumores de mama HER2+ ≤ 3 cm con ganglios negativos (pT1-2 pN0 M0).",
+    "design": "Fase II, un solo brazo, multicéntrico; paclitaxel semanal con trastuzumab por 12 semanas, seguido de trastuzumab hasta completar 1 año.",
+    "primary_endpoint": "Supervivencia libre de enfermedad invasiva (iDFS)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "iDFS a 3 años del 98.7 % (IC 95 % 97.6–99.8). Se observaron 2 recurrencias invasivas tempranas. Tasa de eventos adversos manejable.",
+    "practice_change": "Desescalar a paclitaxel semanal más trastuzumab en tumores pequeños HER2+ con ganglios negativos (estándar de desescalamiento en bajo riesgo).",
+    "citation": "Tolaney SM, et al. Adjuvant paclitaxel and trastuzumab for node-negative, HER2-positive breast cancer. N Engl J Med. 2015;372(2):134-141.",
+    "doi": "10.1056/NEJMoa1406281",
+    "pmid": "25564897",
+    "arms": [
+      {
+        "label": "Paclitaxel + Trastuzumab",
+        "description": "Paclitaxel semanal 80 mg/m2 con trastuzumab semanal x12, luego trastuzumab cada 3 semanas hasta completar 1 año.",
+        "is_control": false
+      }
+    ]
   }
 ]
