@@ -432,7 +432,8 @@ export async function verifySingleQuestion(
   const guidelineRef = String(question.guideline_ref || '');
   const tier = Number(question.tier || 1);
   const scenarioId = question.scenario_id as string;
-  const questionOpts = (question.question_options as Array<Record<string, unknown>>) || [];
+  const rawOpts = (question.question_options as Array<Record<string, unknown>>) || [];
+  const questionOpts = [...rawOpts].sort((a, b) => String(a.letter || '').localeCompare(String(b.letter || '')));
 
   // Determinar si es pieza nueva (generada con plantilla v2+) o heredada (v1/import previo)
   let isNewPiece = options.isNewPiece ?? false;

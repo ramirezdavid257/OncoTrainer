@@ -13,11 +13,11 @@
     ],
     "stem": "¿Cuál es la conducta mejor respaldada por la evidencia en esta situación?",
     "options": [
-      { "letter": "A", "body": "Suspender trastuzumab a los 6 meses y mantener letrozol, con control de la FEVI.", "hint": "Duración acortada con respaldo", "is_correct": true, "explanation": "Correcta. En pacientes de riesgo similar, 6 meses de trastuzumab fueron no inferiores a 12 meses en supervivencia libre de enfermedad, con menos cardiotoxicidad; es una opción razonable ante el racionamiento y la caída de la FEVI." },
+      { "letter": "A", "body": "Suspender trastuzumab a los 6 meses y mantener letrozol, con control de la FEVI.", "hint": "Duración acortada con respaldo", "is_correct": true, "explanation": "PERSEPHONE demostró no inferioridad de 6 frente a 12 meses de trastuzumab en DFS a 4 años (89.4 % vs 89.8 %; HR 1.07; IC 90 % 0.93–1.24; p = 0.011 para no inferioridad) con la mitad de cardiotoxicidad grave (3 % vs 8 %; p < 0.0001). En un contexto de suministro restringido (Tier 3), 6 meses permiten asegurar el esquema completo a más pacientes sin comprometer la eficacia oncológica." },
       { "letter": "B", "body": "Continuar trastuzumab hasta 24 meses para compensar el riesgo cardíaco.", "hint": "Más no es mejor", "is_correct": false, "explanation": "Incorrecta. Prolongar más allá de 1 año no aporta beneficio y aumenta la toxicidad y el consumo de un recurso escaso." },
       { "letter": "C", "body": "Suspender también el letrozol por la caída de la FEVI.", "hint": "La hormonoterapia no es cardiotóxica así", "is_correct": false, "explanation": "Incorrecta. La caída de la FEVI se relaciona con trastuzumab; la hormonoterapia debe continuar 5 años por los receptores positivos." },
       { "letter": "D", "body": "Cambiar trastuzumab por capecitabina hasta completar el año.", "hint": "Sin respaldo en HER2+", "is_correct": false, "explanation": "Incorrecta. La capecitabina no sustituye al bloqueo anti-HER2 y no tiene indicación en esta paciente." },
-      { "letter": "E", "body": "Mantener trastuzumab hasta completar 12 meses sin cambios y sin control adicional de la FEVI.", "hint": "Ignora la caída de la FEVI", "is_correct": false, "explanation": "Incorrecta. Aunque 12 meses es el estándar en recursos óptimos, continuar sin vigilar una FEVI en descenso es inseguro y no considera el racionamiento." }
+      { "letter": "E", "body": "Completar 12 meses de trastuzumab asumiendo el riesgo de interrupciones si el hospital sufre desabastecimiento.", "hint": "Ignora la caída de la FEVI", "is_correct": false, "explanation": "En un escenario con desabastecimiento hospitalario recurrente (Tier 3), comprometerse a 12 meses con alto riesgo de abandono involuntario compromete el cumplimiento global y desaprovecha la oportunidad de consolidar un esquema completo y seguro de 6 meses." }
     ],
     "rationale": "En PERSEPHONE, la supervivencia libre de enfermedad a 4 años fue de 89.4 % con 6 meses frente a 89.8 % con 12 meses (HR 1.07; IC 90 % 0.93 a 1.24; P de no inferioridad 0.011), y la suspensión temprana por cardiotoxicidad fue de 3 % frente a 8 %. En recursos óptimos el estándar sigue siendo 12 meses.",
     "guideline_ref": "ESMO Early Breast Cancer: 6 meses de trastuzumab como opción en pacientes de bajo riesgo o con cardiotoxicidad.",
@@ -81,9 +81,10 @@
     "title": "Enfermedad residual en HER2+ con receptores hormonales positivos",
     "competency": "treatment_selection",
     "difficulty": 2,
-    "vignette": "Mujer posmenopáusica de 61 años con carcinoma ductal infiltrante cT2 cN1 M0, HER2 3+ por inmunohistoquímica, RE 90 %, RP 50 %. Recibió neoadyuvancia con taxano y trastuzumab y luego mastectomía: carcinoma residual de 1,8 cm (ypT1c) con 1 ganglio positivo (ypN1a). Recibirá radioterapia de pared y ganglios. FEVI 61 %. Contexto: recursos óptimos (Tier 1).",
+    "vignette": "Mujer posmenopáusica de 61 años con carcinoma ductal infiltrante cT2 cN0 M0, HER2 3+ por inmunohistoquímica, RE 90 %, RP 50 %. Recibió neoadyuvancia con taxano y trastuzumab y luego mastectomía: carcinoma residual de 1,8 cm (ypT1c) con ganglio centinela negativo (ypN0). Recibirá radioterapia de pared según indicación posmastectomía. FEVI 61 %. Contexto: recursos óptimos (Tier 1).",
     "vignette_data": [
-      { "label": "Estadio patológico", "value": "ypT1c ypN1a" },
+      { "label": "Estadio clínico inicial", "value": "cT2 cN0 M0" },
+      { "label": "Estadio patológico", "value": "ypT1c ypN0" },
       { "label": "HER2", "value": "3+ (IHC)" },
       { "label": "RE / RP", "value": "90 % / 50 %" },
       { "label": "Estado menopáusico", "value": "Posmenopáusica" }
@@ -100,7 +101,7 @@
     "guideline_ref": "ESMO Early Breast Cancer; NCCN Breast Cancer.",
     "trial_dois": ["10.1056/NEJMoa1814017"],
     "drug_names": ["trastuzumab emtansina", "letrozol", "anastrozol", "trastuzumab", "pertuzumab"],
-    "notes_for_reviewer": "La concomitancia con hormonoterapia y radioterapia figura en el protocolo de KATHERINE, no en el abstract; la justificación no cita cifras sobre ese punto."
+    "notes_for_reviewer": "Paciente con ganglio centinela negativo (ypN0) para diferenciar claramente este caso del residual de alto riesgo de DESTINY-Breast05; el estándar aprobado sigue siendo T-DM1 según KATHERINE. La concomitancia con hormonoterapia y radioterapia figura en el protocolo de KATHERINE, no en el abstract; la justificación no cita cifras sobre ese punto."
   },
   {
     "tier": 1,

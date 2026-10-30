@@ -228,7 +228,7 @@ export async function reshuffleScenarioQuestions(
   for (const q of questions) {
     const { data: opts } = await supabase
       .from('question_options')
-      .select('id, letter, body, hint, is_correct, explanation')
+      .select('letter, body, hint, is_correct, explanation')
       .eq('question_id', q.id)
       .order('letter', { ascending: true });
 
@@ -278,16 +278,17 @@ export async function reshuffleScenarioQuestions(
     const shuffledOpts = finalShuffledOptionsMap.get(q.id) || [];
     if (shuffledOpts.length === 0) continue;
 
-    for (const opt of shuffledOpts) {
-      if (opt.id) {
-        await supabase
-          .from('question_options')
-          .update({
-            letter: opt.letter
-          })
-          .eq('id', opt.id);
-      }
-    }
+    await supabase.from('question_options').delete().eq('question_id', q.id);
+    await supabase.from('question_options').insert(
+      shuffledOpts.map((opt) => ({
+        question_id: q.id,
+        letter: String(opt.letter),
+        body: String(opt.body),
+        hint: (opt.hint as string) || null,
+        is_correct: Boolean(opt.is_correct),
+        explanation: String(opt.explanation)
+      }))
+    );
 
     const newCorrect = shuffledOpts.find((o) => o.is_correct);
     if (newCorrect?.letter && distributionAfter[newCorrect.letter] !== undefined) {

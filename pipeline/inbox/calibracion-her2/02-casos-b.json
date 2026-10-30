@@ -19,11 +19,11 @@
       { "letter": "D", "body": "Trastuzumab solo por 1 año, sin quimioterapia ni hormonoterapia.", "hint": "Monoterapia sin respaldo", "is_correct": false, "explanation": "Incorrecta. El trastuzumab adyuvante se ha estudiado junto con quimioterapia, y la paciente necesita también hormonoterapia." },
       { "letter": "E", "body": "Solicitar Oncotype DX para decidir si dar quimioterapia.", "hint": "Plataforma fuera de indicación", "is_correct": false, "explanation": "Incorrecta. Las plataformas genómicas se validaron en RH+ HER2 negativo; no guían el tratamiento del cáncer HER2+." }
     ],
-    "rationale": "En APHINITY, la cohorte con ganglios negativos no obtuvo beneficio de pertuzumab: iDFS a 3 años de 97.5 % con pertuzumab frente a 98.4 % con placebo (HR 1.13; IC 95 % 0.68 a 1.86; P=0.64). En tumores pequeños sin ganglios, un taxano con trastuzumab es suficiente.",
+    "rationale": "El ensayo APT (Tolaney et al., 2015; DOI 10.1056/NEJMoa1406281) demostró que en tumores HER2+ ≤ 3 cm con ganglios negativos (pT1-2 pN0 M0), paclitaxel semanal con trastuzumab por 12 semanas seguido de trastuzumab hasta completar 1 año logra una iDFS a 3 años del 98.7 % (IC 95 % 97.6–99.8), con baja toxicidad. El ensayo APHINITY (von Minckwitz et al., 2017; DOI 10.1056/NEJMoa1703643) no demostró beneficio del agregado de pertuzumab en el subgrupo con ganglios negativos (iDFS 97.5 % vs 98.4 %; HR 1.13; IC 95 % 0.68–1.86; p = 0.64), reservando el doble bloqueo para alto riesgo (ganglios positivos). En este escenario de bajo riesgo, el esquema de desescalamiento de APT es el estándar.",
     "guideline_ref": "NCCN Breast Cancer; ESMO Early Breast Cancer: paclitaxel con trastuzumab en HER2+ pT1 pN0.",
-    "trial_dois": ["10.1056/NEJMoa1703643"],
+    "trial_dois": ["10.1056/NEJMoa1406281", "10.1056/NEJMoa1703643"],
     "drug_names": ["paclitaxel", "trastuzumab", "pertuzumab", "letrozol", "anastrozol"],
-    "notes_for_reviewer": "El régimen de la respuesta correcta se basa en APT (Tolaney 2015), que no está en el catálogo. Sugerencia: agregar APT como ensayo y vincularlo."
+    "notes_for_reviewer": "Caso de desescalamiento en bajo riesgo. Cita y contrasta los ensayos APT (Tolaney 2015) y APHINITY (von Minckwitz 2017) demostrando que no se requiere doble bloqueo."
   },
   {
     "tier": 3,
@@ -124,9 +124,9 @@
       { "letter": "E", "body": "Repetir la inmunohistoquímica en 6 meses.", "hint": "Retraso injustificado", "is_correct": false, "explanation": "Incorrecta. Retrasar la definición del biomarcador demora el tratamiento sin justificación." }
     ],
     "rationale": "Los ensayos adyuvantes con trastuzumab, como HERA, incluyeron tumores HER2 positivos confirmados (3+ por inmunohistoquímica o amplificados por hibridación in situ). Un 2+ es equívoco y debe resolverse con hibridación in situ antes de indicar terapia anti-HER2.",
-    "guideline_ref": "ASCO/CAP HER2 Testing in Breast Cancer Guideline Update.",
+    "guideline_ref": "ASCO/CAP 2018 (Wolff AC et al. Human Epidermal Growth Factor Receptor 2 Testing in Breast Cancer: American Society of Clinical Oncology/College of American Pathologists Clinical Practice Guideline Focused Update. J Clin Oncol 2018; 36(20):2105-2122) y actualización ASCO/CAP 2023.",
     "trial_dois": ["10.1056/NEJMoa052306"],
     "drug_names": ["trastuzumab"],
-    "notes_for_reviewer": "La evidencia de fondo es la guía ASCO/CAP, no un ensayo; HERA se cita como ejemplo de la población. Si prefiere, márquela como de farmacología/biomarcadores o vincúlela a otra fuente."
+    "notes_for_reviewer": "La evidencia de fondo es la guía ASCO/CAP 2018 y su actualización 2023, no un ensayo; HERA se cita como ejemplo de la población. Si prefiere, márquela como de farmacología/biomarcadores o vincúlela a otra fuente."
   }
 ]

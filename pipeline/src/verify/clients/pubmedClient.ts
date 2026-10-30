@@ -146,7 +146,10 @@ export class PubMedClient {
         let match: RegExpExecArray | null;
 
         while ((match = abstractRegex.exec(xmlText)) !== null) {
-          const cleanPart = match[1].replace(/<[^>]+>/g, '').trim();
+          const cleanPart = match[1]
+            .replace(/<[^>]+>/g, '')
+            .replace(/&#xb7;|&middot;|·/gi, '.')
+            .trim();
           if (cleanPart) abstractParts.push(cleanPart);
         }
 

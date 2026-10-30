@@ -4,10 +4,10 @@
     "title": "HER2+ con enfermedad residual invasiva tras neoadyuvancia",
     "competency": "treatment_selection",
     "difficulty": 2,
-    "vignette": "Mujer de 46 años con carcinoma ductal infiltrante de mama izquierda cT2 cN1 M0, HER2 3+ por inmunohistoquímica, RE 0 %, RP 0 %, Ki-67 40 %. Recibió neoadyuvancia con taxano y trastuzumab según protocolo y luego mastectomía con disección axilar. La pieza muestra carcinoma residual invasivo de 1,4 cm (ypT1c) y 2 ganglios positivos (ypN1a). FEVI 60 %. Contexto: recursos óptimos (Tier 1); todas las terapias recomendadas por guías están disponibles.",
+    "vignette": "Mujer de 46 años con carcinoma ductal infiltrante de mama izquierda cT2 cN0 M0, HER2 3+ por inmunohistoquímica, RE 0 %, RP 0 %, Ki-67 40 %. Recibió neoadyuvancia con taxano y trastuzumab según protocolo y luego mastectomía con biopsia de ganglio centinela. La pieza muestra carcinoma residual invasivo de 1,4 cm (ypT1c) con ganglio centinela negativo (ypN0). FEVI 60 %. Contexto: recursos óptimos (Tier 1); todas las terapias recomendadas por guías están disponibles.",
     "vignette_data": [
-      { "label": "Estadio clínico inicial", "value": "cT2 cN1 M0" },
-      { "label": "Estadio patológico", "value": "ypT1c ypN1a" },
+      { "label": "Estadio clínico inicial", "value": "cT2 cN0 M0" },
+      { "label": "Estadio patológico", "value": "ypT1c ypN0" },
       { "label": "HER2", "value": "3+ (IHC)" },
       { "label": "RE / RP", "value": "0 % / 0 %" },
       { "label": "FEVI", "value": "60 %" }
@@ -18,13 +18,13 @@
       { "letter": "B", "body": "Completar 1 año de trastuzumab sin otros cambios.", "hint": "Estándar previo a 2019", "is_correct": false, "explanation": "Incorrecta. Era el brazo control de KATHERINE; en presencia de enfermedad residual y con T-DM1 disponible, mantener solo trastuzumab es una conducta inferior." },
       { "letter": "C", "body": "Capecitabina por 6 a 8 ciclos.", "hint": "Evidencia de otro subtipo", "is_correct": false, "explanation": "Incorrecta. La capecitabina adyuvante tras enfermedad residual se respalda en cáncer de mama triple negativo, no en HER2+, donde la conducta de elección es anti-HER2." },
       { "letter": "D", "body": "Observación con seguimiento clínico e imagenológico.", "hint": "Sin tratamiento adyuvante", "is_correct": false, "explanation": "Incorrecta. La enfermedad residual invasiva confiere alto riesgo de recurrencia; omitir terapia anti-HER2 adyuvante no es aceptable." },
-      { "letter": "E", "body": "Trastuzumab deruxtecan por 1 año.", "hint": "ADC en estudio para este escenario", "is_correct": false, "explanation": "Incorrecta para este caso. La evidencia que estableció el estándar en enfermedad residual es con T-DM1; trastuzumab deruxtecan no es la conducta consolidada que respalda KATHERINE." }
+      { "letter": "E", "body": "Trastuzumab deruxtecan por 1 año.", "hint": "Evidencia para residual de alto riesgo", "is_correct": false, "explanation": "Incorrecta para este caso. El ensayo DESTINY-Breast05 evalúa T-DXd frente a T-DM1 en pacientes con enfermedad residual de alto riesgo tras neoadyuvancia (ypN+ o ypT2-4 con ganglios negativos). En esta paciente con ganglios negativos (ypN0), el beneficio de T-DXd frente a T-DM1 no está demostrado y T-DM1 (KATHERINE) sigue siendo el estándar aprobado." }
     ],
     "rationale": "En KATHERINE (n = 1486), T-DM1 adyuvante frente a trastuzumab en enfermedad residual invasiva logró una iDFS a 3 años de 88.3 % frente a 77.0 % (HR 0.50; IC 95 % 0.39 a 0.64; P<0.001), con un 50 % menos de riesgo de recurrencia invasiva o muerte.",
     "guideline_ref": "ESMO Early Breast Cancer; NCCN Breast Cancer: T-DM1 adyuvante ante enfermedad residual invasiva HER2+.",
     "trial_dois": ["10.1056/NEJMoa1814017"],
     "drug_names": ["trastuzumab emtansina", "trastuzumab", "capecitabina", "trastuzumab deruxtecan"],
-    "notes_for_reviewer": "Caso ancla del escenario. Cifras de la justificación tomadas del abstract de KATHERINE."
+    "notes_for_reviewer": "Caso ancla del escenario. Paciente ypN0 que no cumple los criterios de residual de alto riesgo de DESTINY-Breast05; el estándar aprobado sigue siendo T-DM1 según KATHERINE. Cifras de la justificación tomadas del abstract de KATHERINE."
   },
   {
     "tier": 3,

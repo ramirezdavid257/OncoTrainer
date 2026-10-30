@@ -23,14 +23,21 @@ export function normalizeNumberStr(val: string): string {
  */
 export function isNumberInText(numStr: string, text: string): boolean {
   if (!numStr || !text) return false;
-  const normText = text.replace(/\s+/g, ' ');
+  const normText = text
+    .replace(/&#xb7;|&middot;|·/gi, '.')
+    .replace(/\s+/g, ' ');
   const cleanNum = normalizeNumberStr(numStr);
 
   const regex = new RegExp(`(^|[^0-9.])${cleanNum.replace('.', '[.,]')}([^0-9.]|$)`);
   if (regex.test(normText)) return true;
 
-  // Manejar cero final si aplica (ej. 0.5 <-> 0.50)
-  if (cleanNum.endsWith('.0')) {
+  // Manejar cero final si aplica (ej. 0.5 <-> 0.50, o 1 <-> 1.0 <-> 1.00)
+  if (!cleanNum.includes('.')) {
+    const withDotZero = cleanNum + '.0';
+    const withDotZeroZero = cleanNum + '.00';
+    const rInt = new RegExp(`(^|[^0-9.])(${withDotZero.replace('.', '[.,]')}|${withDotZeroZero.replace('.', '[.,]')})([^0-9.]|$)`);
+    if (rInt.test(normText)) return true;
+  } else if (cleanNum.endsWith('.0')) {
     const withoutZero = cleanNum.slice(0, -2);
     const r2 = new RegExp(`(^|[^0-9.])${withoutZero.replace('.', '[.,]')}([^0-9.]|$)`);
     if (r2.test(normText)) return true;
@@ -49,7 +56,10 @@ export function isNumberInText(numStr: string, text: string): boolean {
  */
 export function splitIntoSentences(text: string): string[] {
   if (!text) return [];
-  const normalized = text.replace(/\r?\n+/g, ' ').trim();
+  const normalized = text
+    .replace(/&#xb7;|&middot;|·/gi, '.')
+    .replace(/\r?\n+/g, ' ')
+    .trim();
   // Divide por punto, signo de exclamación o interrogación seguido de espacio y mayúscula/dígito,
   // protegiendo decimales (ej. 0.48) y abreviaturas comunes.
   const rawSentences = normalized.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/g);
@@ -85,7 +95,9 @@ export function doNumbersCooccur(
   }
 
   // 2. Probar mediante ventanas deslizantes con solapamiento (ej. 350 caracteres, paso de 100)
-  const cleanAbstract = abstractText.replace(/\r?\n+/g, ' ');
+  const cleanAbstract = abstractText
+    .replace(/&#xb7;|&middot;|·/gi, '.')
+    .replace(/\r?\n+/g, ' ');
   const step = 100;
   for (let i = 0; i < cleanAbstract.length; i += step) {
     const window = cleanAbstract.slice(i, i + windowSize);
