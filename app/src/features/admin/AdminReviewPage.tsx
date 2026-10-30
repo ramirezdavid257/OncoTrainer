@@ -48,7 +48,8 @@ export default function AdminReviewPage({ initialEntityType }: AdminReviewPagePr
   const [filters, setFilters] = useState({
     entityType: initialEntityType || (window.location.pathname.includes('/admin/ensayos') ? 'trials' : 'all'),
     scenarioId: 'all',
-    status: 'all'
+    status: 'all',
+    publicationMode: 'all'
   });
 
   // Detalle de la pieza seleccionada

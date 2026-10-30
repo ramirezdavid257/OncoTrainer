@@ -206,5 +206,23 @@ export const practiceService = {
     if (error) throw new Error(`Error obteniendo retroalimentación: ${error.message}`);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     return data as any;
+  },
+
+  /**
+   * Registra la intención de apelación de una pregunta publicada en appeals_intent.
+   */
+  async recordAppealIntent(questionId: string, note?: string): Promise<void> {
+    const { data: authData } = await supabase.auth.getUser();
+    const user = authData?.user;
+
+    const { error } = await supabase.from('appeals_intent').insert({
+      question_id: questionId,
+      user_id: user?.id || null,
+      note: note || 'Apelación registrada desde la vista de práctica'
+    });
+
+    if (error) {
+      console.warn('Error registrando appeals_intent:', error.message);
+    }
   }
 };
