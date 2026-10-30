@@ -23,14 +23,21 @@ export function normalizeNumberStr(val: string): string {
  */
 export function isNumberInText(numStr: string, text: string): boolean {
   if (!numStr || !text) return false;
-  const normText = text.replace(/\s+/g, ' ');
+  const normText = text
+    .replace(/&#xb7;|&middot;|·/gi, '.')
+    .replace(/\s+/g, ' ');
   const cleanNum = normalizeNumberStr(numStr);
 
   const regex = new RegExp(`(^|[^0-9.])${cleanNum.replace('.', '[.,]')}([^0-9.]|$)`);
   if (regex.test(normText)) return true;
 
-  // Manejar cero final si aplica (ej. 0.5 <-> 0.50)
-  if (cleanNum.endsWith('.0')) {
+  // Manejar cero final si aplica (ej. 0.5 <-> 0.50, o 1 <-> 1.0 <-> 1.00)
+  if (!cleanNum.includes('.')) {
+    const withDotZero = cleanNum + '.0';
+    const withDotZeroZero = cleanNum + '.00';
+    const rInt = new RegExp(`(^|[^0-9.])(${withDotZero.replace('.', '[.,]')}|${withDotZeroZero.replace('.', '[.,]')})([^0-9.]|$)`);
+    if (rInt.test(normText)) return true;
+  } else if (cleanNum.endsWith('.0')) {
     const withoutZero = cleanNum.slice(0, -2);
     const r2 = new RegExp(`(^|[^0-9.])${withoutZero.replace('.', '[.,]')}([^0-9.]|$)`);
     if (r2.test(normText)) return true;
@@ -49,7 +56,10 @@ export function isNumberInText(numStr: string, text: string): boolean {
  */
 export function splitIntoSentences(text: string): string[] {
   if (!text) return [];
-  const normalized = text.replace(/\r?\n+/g, ' ').trim();
+  const normalized = text
+    .replace(/&#xb7;|&middot;|·/gi, '.')
+    .replace(/\r?\n+/g, ' ')
+    .trim();
   // Divide por punto, signo de exclamación o interrogación seguido de espacio y mayúscula/dígito,
   // protegiendo decimales (ej. 0.48) y abreviaturas comunes.
   const rawSentences = normalized.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/g);
@@ -85,7 +95,9 @@ export function doNumbersCooccur(
   }
 
   // 2. Probar mediante ventanas deslizantes con solapamiento (ej. 350 caracteres, paso de 100)
-  const cleanAbstract = abstractText.replace(/\r?\n+/g, ' ');
+  const cleanAbstract = abstractText
+    .replace(/&#xb7;|&middot;|·/gi, '.')
+    .replace(/\r?\n+/g, ' ');
   const step = 100;
   for (let i = 0; i < cleanAbstract.length; i += step) {
     const window = cleanAbstract.slice(i, i + windowSize);
@@ -202,6 +214,7 @@ export function verifyStatisticsInAbstract(
   // 2. Comprobar co-ocurrencia para desenlaces con HR e IC
   const hrStats = stats.filter((s) => s.type === 'hr');
   const ciStats = stats.filter((s) => s.type === 'ci');
+  const pctStats = stats.filter((s) => s.type === 'percentage');
 
   if (hrStats.length > 0 && ciStats.length > 0 && missing.length === 0) {
     for (const hr of hrStats) {
@@ -214,6 +227,24 @@ export function verifyStatisticsInAbstract(
         }
       }
     }
+  } else if (hrStats.length === 0 && pctStats.length > 0 && ciStats.length > 0 && missing.length === 0) {
+    // Para ensayos de un solo brazo sin HR (ej. APT): verificar que el porcentaje del endpoint y el IC coexistan
+    let anyCooccurs = false;
+    for (const pct of pctStats) {
+      for (const ci of ciStats) {
+        const outcomeNums = [...pct.numbers, ...ci.numbers];
+        if (doNumbersCooccur(outcomeNums, abstractText)) {
+          anyCooccurs = true;
+          break;
+        }
+      }
+      if (anyCooccurs) break;
+    }
+    if (!anyCooccurs) {
+      missing.push(
+        `Las cifras del endpoint (${pctStats[0].raw}, ${ciStats[0].raw}) no coexisten en la misma oración o ventana de texto del abstract.`
+      );
+    }
   }
 
   return {
@@ -221,4 +252,123 @@ export function verifyStatisticsInAbstract(
     citedStatistics: stats,
     missingNumbers: missing
   };
+}
+
+export interface TrialDoiInfo {
+  doi: string;
+  acronym?: string;
+}
+
+/**
+ * Normaliza un identificador DOI eliminando prefijos url o protocolo.
+ */
+function normalizeDoiString(doi: string): string {
+  return doi.replace(/^https?:\/\/doi\.org\//i, '').replace(/^doi:/i, '').toLowerCase().trim();
+}
+
+/**
+ * Genera tokens de coincidencia para un acrónimo de ensayo clínico.
+ * Para 'NSABP B-31 / NCCTG N9831', produce:
+ * ['NSABP B-31 / NCCTG N9831', 'NSABP B-31', 'NCCTG N9831', 'NSABP', 'B-31', 'NCCTG', 'N9831']
+ */
+export function getAcronymTokens(acronym?: string): string[] {
+  if (!acronym) return [];
+  const tokens = new Set<string>();
+  const trimmed = acronym.trim();
+  if (trimmed) tokens.add(trimmed);
+
+  if (trimmed.includes('/')) {
+    const parts = trimmed.split('/').map((p) => p.trim()).filter(Boolean);
+    for (const part of parts) {
+      tokens.add(part);
+      const subParts = part.split(/\s+/);
+      for (const sp of subParts) {
+        if (sp.length >= 3) {
+          tokens.add(sp);
+        }
+      }
+    }
+  }
+
+  return Array.from(tokens);
+}
+
+function sentenceMentionsToken(sentence: string, token: string): boolean {
+  if (!token || !token.trim()) return false;
+  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = new RegExp(`(^|[^a-zA-Z0-9_-])${escaped}([^a-zA-Z0-9_-]|$)`, 'i');
+  return pattern.test(sentence);
+}
+
+/**
+ * Extrae la porción del texto de justificación que corresponde a un DOI específico
+ * cuando una pregunta referencia múltiples ensayos clínicos.
+ * Asigna cada oración a un ensayo por su acrónimo (case-insensitive) y por su DOI.
+ * Una oración que no menciona ningún acrónimo ni DOI se verifica contra todos los abstracts citados.
+ */
+export function extractRationaleForDoi(
+  rationale: string,
+  targetDoi: string,
+  allDoisOrTrials: string[] | TrialDoiInfo[],
+  trialsInfo?: TrialDoiInfo[]
+): string {
+  if (!allDoisOrTrials || allDoisOrTrials.length === 0) return rationale;
+
+  // Normalizar lista de ensayos involucrados
+  const trialsMap = new Map<string, { doi: string; acronym?: string; tokens: string[] }>();
+
+  // Si se pasaron elementos en allDoisOrTrials
+  for (const item of allDoisOrTrials) {
+    if (typeof item === 'string') {
+      const norm = normalizeDoiString(item);
+      trialsMap.set(norm, { doi: norm, tokens: [norm] });
+    } else if (item && item.doi) {
+      const norm = normalizeDoiString(item.doi);
+      const acronymTokens = getAcronymTokens(item.acronym);
+      trialsMap.set(norm, { doi: norm, acronym: item.acronym, tokens: [norm, ...acronymTokens] });
+    }
+  }
+
+  // Si además se pasó trialsInfo como argumento adicional
+  if (trialsInfo && Array.isArray(trialsInfo)) {
+    for (const info of trialsInfo) {
+      const norm = normalizeDoiString(info.doi);
+      const existing = trialsMap.get(norm) || { doi: norm, tokens: [norm] };
+      const acronymTokens = getAcronymTokens(info.acronym);
+      trialsMap.set(norm, {
+        doi: norm,
+        acronym: info.acronym || existing.acronym,
+        tokens: Array.from(new Set([...existing.tokens, ...acronymTokens]))
+      });
+    }
+  }
+
+  if (trialsMap.size <= 1) return rationale;
+
+  const normTarget = normalizeDoiString(targetDoi);
+  const targetTrial = trialsMap.get(normTarget);
+  const otherTrials = Array.from(trialsMap.values()).filter((t) => t.doi !== normTarget);
+
+  if (otherTrials.length === 0) return rationale;
+
+  const targetTokens = targetTrial?.tokens || [normTarget];
+  const sentences = splitIntoSentences(rationale);
+
+  const kept = sentences.filter((sentence) => {
+    const mentionsTarget = targetTokens.some((tok) => sentenceMentionsToken(sentence, tok));
+    const mentionsOther = otherTrials.some((other) =>
+      other.tokens.some((tok) => sentenceMentionsToken(sentence, tok))
+    );
+
+    // Si menciona el ensayo objetivo, se conserva
+    if (mentionsTarget) return true;
+
+    // Si menciona explícitamente otro ensayo y no el objetivo, se excluye
+    if (mentionsOther) return false;
+
+    // Si no menciona ningún ensayo ni acrónimo conocido, se conserva para todos los abstracts
+    return true;
+  });
+
+  return kept.length > 0 ? kept.join(' ') : rationale;
 }

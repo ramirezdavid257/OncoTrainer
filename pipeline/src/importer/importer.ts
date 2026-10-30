@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import { SupabaseClient } from '@supabase/supabase-js';
 import { detectEntityType, validateEntity } from '../validate/entityValidator';
 import { createPipelineSupabaseClient } from '../db/supabaseClient';
+import { shuffleOptionsDeterministically, type OptionItem } from '../utils/shuffleOptions';
 
 export interface ImportItemError {
   file: string;
@@ -491,9 +492,16 @@ export async function importFromPath(
         continue;
       }
 
-      // Insertar opciones
-      const optionsList = (item.data.options as Array<Record<string, unknown>>) || [];
-      const optionsToInsert = optionsList.map((opt) => ({
+      // Insertar opciones (mezcladas deterministamente)
+      const rawOptions = (item.data.options as OptionItem[]) || [];
+      const seedContent = `${item.data.title || ''}|${item.data.stem || ''}|${item.data.vignette || ''}`;
+      const { shuffledOptions, warning } = shuffleOptionsDeterministically(rawOptions, seedContent);
+      if (warning) {
+        report.warnings = report.warnings || [];
+        report.warnings.push(`[${item.file}] Pregunta '${item.data.title || item.data.stem}': ${warning}`);
+      }
+
+      const optionsToInsert = shuffledOptions.map((opt) => ({
         question_id: insertedQ.id,
         letter: String(opt.letter),
         body: String(opt.body),

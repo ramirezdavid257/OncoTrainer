@@ -9,11 +9,13 @@ import {
   isNumberInText,
   extractClinicalStatistics,
   doNumbersCooccur,
-  normalizeNumberStr
+  normalizeNumberStr,
+  extractRationaleForDoi
 } from './utils/numbersExtractor';
 import { checkTierCoherenceFromDrugsUsed } from './utils/tierCoherence';
 import { regenerateEntity } from '../generator/regenerator';
 import { normalizeDoi } from '../importer/importer';
+import { checkAnswerPositionBalance, reshuffleScenarioQuestions } from '../utils/shuffleOptions';
 
 export interface VerificationCheckItem {
   check_name: string;
@@ -238,6 +240,31 @@ export async function verifySingleTrial(
       missingNumbers.push(
         `Las cifras principales del ensayo (HR ${trial.hr}, IC ${trial.ci_low}-${trial.ci_high}) no coexisten en la misma oración o ventana de texto del abstract.`
       );
+    } else if (efficacyNumbers.length <= 1 && (trial.hr === null || trial.hr === undefined || trial.hr === '')) {
+      // Ensayos de un solo brazo (sin HR): verificar co-ocurrencia de tasa del endpoint e IC reportados en key_results
+      if (trial.key_results) {
+        const stats = extractClinicalStatistics(String(trial.key_results), ciLevel);
+        const pctStats = stats.filter((s) => s.type === 'percentage');
+        const ciStats = stats.filter((s) => s.type === 'ci');
+        if (pctStats.length > 0 && ciStats.length > 0) {
+          let anyCooccurs = false;
+          for (const pct of pctStats) {
+            for (const ci of ciStats) {
+              const singleArmNums = [...pct.numbers, ...ci.numbers];
+              if (doNumbersCooccur(singleArmNums, pubmedArticle.abstract)) {
+                anyCooccurs = true;
+                break;
+              }
+            }
+            if (anyCooccurs) break;
+          }
+          if (!anyCooccurs) {
+            missingNumbers.push(
+              `Las cifras clave del endpoint (${pctStats[0].raw}, ${ciStats[0].raw}) no coexisten en la misma oración o ventana de texto del abstract.`
+            );
+          }
+        }
+      }
     }
 
     if (Array.isArray(trial.arms)) {
@@ -405,7 +432,8 @@ export async function verifySingleQuestion(
   const guidelineRef = String(question.guideline_ref || '');
   const tier = Number(question.tier || 1);
   const scenarioId = question.scenario_id as string;
-  const questionOpts = (question.question_options as Array<Record<string, unknown>>) || [];
+  const rawOpts = (question.question_options as Array<Record<string, unknown>>) || [];
+  const questionOpts = [...rawOpts].sort((a, b) => String(a.letter || '').localeCompare(String(b.letter || '')));
 
   // Determinar si es pieza nueva (generada con plantilla v2+) o heredada (v1/import previo)
   let isNewPiece = options.isNewPiece ?? false;
@@ -570,6 +598,14 @@ export async function verifySingleQuestion(
     });
     blockFailures.push('Debe citar al menos un ensayo clínico clave por su DOI.');
   } else {
+    // Obtener información de acrónimos de los ensayos citados para aislar el racional por ensayo
+    const { data: allTrialsDb } = await supabase.from('trials').select('doi, acronym');
+    const trialsInfo: Array<{ doi: string; acronym?: string }> = citedDois.map((d) => {
+      const norm = normalizeDoi(d);
+      const found = allTrialsDb?.find((t) => normalizeDoi(t.doi) === norm);
+      return { doi: d, acronym: found?.acronym };
+    });
+
     // Para cada DOI citado, verificar en Crossref y PubMed
     for (const doi of citedDois) {
       // 5a. Check: doi_exists (block)
@@ -653,7 +689,9 @@ export async function verifySingleQuestion(
         }
 
         // Verificar cifras estadísticas (HR, IC, p, tasas, medianas) contra el abstract
-        const numbersCheck = verifyStatisticsInAbstract(rationale, pubmedArticle.abstract);
+        // Si hay múltiples ensayos citados en la justificación, aislar la sección correspondiente a este DOI
+        const relevantRationale = extractRationaleForDoi(rationale, doi, citedDois, trialsInfo);
+        const numbersCheck = verifyStatisticsInAbstract(relevantRationale, pubmedArticle.abstract);
         checks.push({
           check_name: 'numbers_match_abstract',
           passed: numbersCheck.passed,
@@ -690,6 +728,30 @@ export async function verifySingleQuestion(
         warnings.push(`El DOI '${doi}' aún no está registrado en la tabla 'trials'.`);
       }
     }
+
+    // 5e. Check: rationale_contains_doi (warn)
+    const doiPattern = /10\.\d{4,9}\//;
+    const rationaleHasDoi = doiPattern.test(rationale);
+    const explanationsWithDoi = questionOpts.filter(
+      (o) => typeof o.explanation === 'string' && doiPattern.test(o.explanation)
+    );
+    const hasDoiInText = rationaleHasDoi || explanationsWithDoi.length > 0;
+
+    checks.push({
+      check_name: 'rationale_contains_doi',
+      passed: !hasDoiInText,
+      severity: 'warn',
+      detail: {
+        rationaleHasDoi,
+        explanationsWithDoi: explanationsWithDoi.map((o) => o.letter)
+      }
+    });
+
+    if (hasDoiInText) {
+      warnings.push(
+        'La justificación o explicación contiene un DOI en el texto clínico. Los DOIs deben registrarse únicamente en trial_dois.'
+      );
+    }
   }
 
   // 6. Check: drugs_in_catalog (warn)
@@ -711,19 +773,18 @@ export async function verifySingleQuestion(
 
   let siblingQuestions: Array<{ id: string; stem?: string; vignette?: string | null; status?: string; review_note?: string }> = [];
   try {
-    const { data } = await supabase
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    let qQuery: any = supabase
       .from('questions')
       .select('id, stem, vignette, status, review_note')
-      .eq('scenario_id', scenarioId)
-      .neq('id', questionId);
+      .eq('scenario_id', scenarioId);
+    if (qQuery && typeof qQuery.neq === 'function') {
+      qQuery = qQuery.neq('id', questionId);
+    }
+    const { data } = (await qQuery) || { data: null };
     siblingQuestions = (data as typeof siblingQuestions) || [];
   } catch {
-    const { data } = await supabase
-      .from('questions')
-      .select('id, stem, vignette')
-      .eq('scenario_id', scenarioId)
-      .neq('id', questionId);
-    siblingQuestions = (data as typeof siblingQuestions) || [];
+    siblingQuestions = [];
   }
 
   let maxSim = 0;
@@ -734,8 +795,8 @@ export async function verifySingleQuestion(
   for (const sibling of siblingQuestions || []) {
     // Excluir si pertenece a la cadena de regeneración (ancestros o descendientes identificados vía jobs)
     if (chainIds.has(sibling.id)) continue;
-    // Excluir piezas en rejected
-    if (sibling.status === 'rejected') continue;
+    // Excluir piezas en rejected o superseded
+    if (sibling.status === 'rejected' || sibling.status === 'superseded') continue;
 
     const siblingFullText = (sibling.vignette ? sibling.vignette + ' ' : '') + (sibling.stem || '');
     const siblingNormText = normalizeText(siblingFullText);
@@ -758,6 +819,76 @@ export async function verifySingleQuestion(
     blockFailures.push(
       `Posible duplicado detectado: similitud de caso clínico de ${(maxSim * 100).toFixed(1)}% (umbral: ${duplicateThreshold * 100}%) con pregunta '${duplicateOfId}'.`
     );
+  }
+
+  // 8. Check: answer_position_balance (block)
+  let balancePassed = true;
+  let balanceDetail: Record<string, unknown> = {};
+
+  if (scenarioId) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const siblingQuestionsQuery: any = supabase
+      .from('questions')
+      .select('id, question_options(letter, is_correct)')
+      .eq('scenario_id', scenarioId);
+    const { data: siblingQuestionsData } = (await siblingQuestionsQuery) || { data: null };
+
+    const allPositions: Array<{ id: string; correctLetter?: string }> = [];
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    for (const sq of (siblingQuestionsData || []) as any[]) {
+      if (sq.id === questionId) continue;
+      const opts = sq.question_options || [];
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const corr = opts.find((o: any) => o.is_correct);
+      if (corr?.letter) {
+        allPositions.push({ id: sq.id, correctLetter: corr.letter });
+      }
+    }
+
+    const currentCorrect = correctOptions[0];
+    if (currentCorrect?.letter) {
+      allPositions.push({ id: questionId, correctLetter: String(currentCorrect.letter) });
+    }
+
+    if (allPositions.length >= 5) {
+      const balance = checkAnswerPositionBalance(allPositions);
+      balancePassed = balance.passed;
+      balanceDetail = {
+        total: balance.total,
+        letterCounts: balance.letterCounts,
+        dominantLetter: balance.dominantLetter,
+        dominantPercentage: balance.dominantPercentage,
+        zeroCountLetters: balance.zeroCountLetters,
+        reason: balance.reason
+      };
+      if (!balancePassed) {
+        if (balance.severity === 'warn') {
+          warnings.push(
+            balance.reason ||
+              `Distribución de opciones: una o más letras no tienen respuestas correctas en el escenario.`
+          );
+        } else {
+          blockFailures.push(
+            balance.reason ||
+              `Desbalance de posición: la letra '${balance.dominantLetter}' supera el 40 % de respuestas correctas en el lote/escenario.`
+          );
+        }
+      }
+      checks.push({
+        check_name: 'answer_position_balance',
+        passed: balancePassed,
+        severity: balance.severity || 'block',
+        detail: balanceDetail
+      });
+    } else {
+      balanceDetail = { total: allPositions.length, note: 'Lote menor a 5 preguntas; balance de posición no evaluable aún.' };
+      checks.push({
+        check_name: 'answer_position_balance',
+        passed: true,
+        severity: 'block',
+        detail: balanceDetail
+      });
+    }
   }
 
   return { checks, blockFailures, warnings };
@@ -795,11 +926,18 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
       title,
       year,
       phase,
+      hr,
+      ci_low,
+      ci_high,
+      ci_level,
+      p_value,
+      key_results,
       doi,
       pmid,
       status,
       version,
-      generation_job_id
+      generation_job_id,
+      trial_arms(label, description, is_control)
     `)
     .eq('status', 'draft_ai')
     .order('created_at', { ascending: true });
@@ -818,7 +956,11 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
 
   for (const t of draftTrials || []) {
     console.log(`[pipeline verify] Verificando ensayo '${t.acronym}' (${t.doi})...`);
-    const { checks, blockFailures, warnings, abstractSnapshot, pmid } = await verifySingleTrial(t, {
+    const trialWithArms = {
+      ...t,
+      arms: Array.isArray(t.trial_arms) ? t.trial_arms : []
+    };
+    const { checks, blockFailures, warnings, abstractSnapshot, pmid } = await verifySingleTrial(trialWithArms, {
       client: supabase,
       crossrefClient: crossref,
       pubmedClient: pubmed
@@ -1007,6 +1149,44 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
         report.autoVerified++;
         console.log(`[pipeline verify] Pregunta ${currentQ.id} -> auto_verified`);
         break;
+      }
+
+      // Si el fallo es por 'answer_position_balance', se corrige volviendo a mezclar (sin regenerar con el LLM)
+      const hasOnlyBalanceFailure = blockFailures.every((f) => f.includes('Desbalance de posición'));
+      if (hasOnlyBalanceFailure && currentQ.scenario_id) {
+        console.log(`[pipeline verify] Pregunta ${currentQ.id} falló por 'answer_position_balance'. Corrigiendo mediante remezclado determinista sin LLM...`);
+        const { data: sc } = await supabase.from('scenarios').select('slug').eq('id', currentQ.scenario_id).maybeSingle();
+        if (sc?.slug) {
+          await reshuffleScenarioQuestions(supabase, sc.slug);
+          const { data: reloadedQ } = await supabase
+            .from('questions')
+            .select(`
+              id,
+              kind,
+              scenario_id,
+              chapter_id,
+              tier,
+              competency,
+              difficulty,
+              title,
+              vignette,
+              vignette_data,
+              stem,
+              rationale,
+              guideline_ref,
+              status,
+              version,
+              generation_job_id,
+              review_note,
+              question_options (letter, body, hint, is_correct, explanation)
+            `)
+            .eq('id', currentQ.id)
+            .single();
+          if (reloadedQ) {
+            currentQ = reloadedQ;
+            continue;
+          }
+        }
       }
 
       // Si falla algún control block: evaluar regeneración

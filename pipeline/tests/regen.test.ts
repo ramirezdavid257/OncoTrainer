@@ -394,7 +394,7 @@ describe('F3.4 - Regeneración (pipeline regen)', () => {
     expect(mockSupabase.from).toHaveBeenCalledWith('generation_jobs');
   });
 
-  it('regenera una pregunta vinculando regenerate_of y marcando la anterior como rejected', async () => {
+  it('regenera una pregunta vinculando regenerate_of y marcando la anterior como superseded', async () => {
     const mockSupabase = createMockSupabaseForRegen();
 
     const mockLlm = {
@@ -439,7 +439,7 @@ describe('F3.4 - Regeneración (pipeline regen)', () => {
     expect(report.jobId).toBe('new-job-789');
     expect(report.model).toBe('gemini-3.5-flash');
 
-    // Verificar que se llamó a la base para actualizar oldQuestion a rejected
+    // Verificar que se llamó a la base para actualizar oldQuestion a superseded
     expect(mockSupabase.from).toHaveBeenCalledWith('questions');
     expect(mockSupabase.from).toHaveBeenCalledWith('generation_jobs');
     expect(mockSupabase.from).toHaveBeenCalledWith('review_events');

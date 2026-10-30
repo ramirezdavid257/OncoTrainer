@@ -7,6 +7,7 @@ import { validateEntity } from '../validate/entityValidator';
 import { createPipelineSupabaseClient } from '../db/supabaseClient';
 import { loadPipelineConfig } from '../config/env';
 import { normalizeDoi } from '../importer/importer';
+import { shuffleOptionsDeterministically, type OptionItem } from '../utils/shuffleOptions';
 
 export interface GenerateOptions {
   type: string;
@@ -163,8 +164,14 @@ export async function saveEntityToDatabase(
       }
     }
 
-    const optionsList = (itemData.options as Array<Record<string, unknown>>) || [];
-    const optionsToInsert = optionsList.map((opt) => ({
+    const rawOptions = (itemData.options as OptionItem[]) || [];
+    const seedContent = `${itemData.title || ''}|${itemData.stem || ''}|${itemData.vignette || ''}`;
+    const { shuffledOptions, warning } = shuffleOptionsDeterministically(rawOptions, seedContent);
+    if (warning) {
+      console.warn(`[pipeline gen] Advertencia: ${warning}`);
+    }
+
+    const optionsToInsert = shuffledOptions.map((opt) => ({
       question_id: insertedQ.id,
       letter: String(opt.letter),
       body: String(opt.body),

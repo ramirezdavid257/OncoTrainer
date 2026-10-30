@@ -167,8 +167,7 @@ const server = http.createServer((req, res) => {
     if (!authHeader || authHeader.includes('mock-local-service-key') || authHeader.includes('sb_publishable')) {
       const serviceToken = signJwt(
         {
-          role: 'postgres',
-          sub: '00000000-0000-0000-0000-000000000000',
+          role: 'service_role',
           email: 'service_role@supabase.local'
         },
         JWT_SECRET
@@ -190,13 +189,26 @@ const server = http.createServer((req, res) => {
       headers: forwardHeaders
     };
 
+    req.on('error', (err) => {
+      console.error('[local-supabase-server] req error:', err.message);
+    });
+
+    res.on('error', (err) => {
+      console.error('[local-supabase-server] res error:', err.message);
+    });
+
     const proxyReq = http.request(options, (proxyRes) => {
+      proxyRes.on('error', (err) => {
+        console.error('[local-supabase-server] proxyRes error:', err.message);
+      });
       res.writeHead(proxyRes.statusCode || 200, proxyRes.headers);
       proxyRes.pipe(res, { end: true });
     });
 
     proxyReq.on('error', (err) => {
-      res.writeHead(502, { 'Content-Type': 'application/json' });
+      if (!res.headersSent) {
+        res.writeHead(502, { 'Content-Type': 'application/json' });
+      }
       res.end(JSON.stringify({ error: `PostgREST error: ${err.message}` }));
     });
 
@@ -205,6 +217,14 @@ const server = http.createServer((req, res) => {
     }
     proxyReq.end();
   });
+});
+
+process.on('uncaughtException', (err) => {
+  console.error('[local-supabase-server] Uncaught exception:', err);
+});
+
+process.on('unhandledRejection', (err) => {
+  console.error('[local-supabase-server] Unhandled rejection:', err);
 });
 
 server.listen(PROXY_PORT, '127.0.0.1', () => {

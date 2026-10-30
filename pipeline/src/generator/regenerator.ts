@@ -7,6 +7,7 @@ import { loadPrompt, getRepoRoot, loadTiersDefinition } from '../prompts/promptL
 import { validateEntity } from '../validate/entityValidator';
 import { loadPipelineConfig } from '../config/env';
 import { normalizeDoi } from '../importer/importer';
+import { shuffleOptionsDeterministically, type OptionItem } from '../utils/shuffleOptions';
 
 export interface RegenerateOptions {
   entityType: 'questions' | 'trials' | 'flashcards' | 'route_chapters' | string;
@@ -362,8 +363,14 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
       }
     }
 
-    const optionsList = (itemData.options as Array<Record<string, unknown>>) || [];
-    const optionsToInsert = optionsList.map((opt) => ({
+    const rawOptions = (itemData.options as OptionItem[]) || [];
+    const seedContent = `${itemData.title || ''}|${itemData.stem || ''}|${itemData.vignette || ''}`;
+    const { shuffledOptions, warning } = shuffleOptionsDeterministically(rawOptions, seedContent);
+    if (warning) {
+      console.warn(`[pipeline regen] Advertencia: ${warning}`);
+    }
+
+    const optionsToInsert = shuffledOptions.map((opt) => ({
       question_id: insertedQ.id,
       letter: String(opt.letter),
       body: String(opt.body),
@@ -373,12 +380,12 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
     }));
     await supabase.from('question_options').insert(optionsToInsert);
 
-    // Marcar la pieza anterior como rejected con evento en review_events
-    const replaceNote = `Reemplazada por regeneración (${insertedQ.id}): ${combinedNotes}`;
+    // Marcar la pieza anterior como superseded con evento en review_events
+    const replaceNote = `Sustituida por regeneración (${insertedQ.id}): ${combinedNotes}`;
     await supabase
       .from('questions')
       .update({
-        status: 'rejected',
+        status: 'superseded',
         review_note: replaceNote
       })
       .eq('id', oldQuestion.id);
@@ -388,8 +395,8 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
       entity_id: oldQuestion.id,
       version: oldQuestion.version,
       from_status: oldQuestion.status,
-      to_status: 'rejected',
-      note: `Reemplazada por regeneración (${insertedQ.id}): ${combinedNotes}`
+      to_status: 'superseded',
+      note: replaceNote
     });
 
     await supabase

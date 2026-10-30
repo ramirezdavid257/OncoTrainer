@@ -3,6 +3,8 @@ import { generateContent } from './generator/generator';
 import { regenerateEntity, regeneratePending } from './generator/regenerator';
 import { purgeJob, purgeAllFixtures, failStaleRunningJobs, PurgeResult } from './purger/purger';
 import { verifyDraftAi } from './verify/verifier';
+import { reshuffleScenarioQuestions } from './utils/shuffleOptions';
+import { createPipelineSupabaseClient } from './db/supabaseClient';
 
 function printHelp(): void {
   console.log(`
@@ -31,6 +33,9 @@ Uso del CLI de OncoTrainer Pipeline:
   pipeline purge --all-fixtures [--dry-run]
     Elimina todos los datos FIXTURE de la base y residuos huérfanos de pruebas previas.
 
+  pipeline reshuffle --scenario <slug>
+    Mezcla deterministamente las opciones de todas las preguntas de un escenario para balancear la posición de la respuesta correcta (máx. 40 % por letra).
+
 Ejemplos:
   pipeline import fixtures/caso_clinico.valid.json --dry-run
   pipeline gen pregunta_control --scenario her2-temprano --batch 5 --tier 1 --fixture
@@ -40,6 +45,7 @@ Ejemplos:
   pipeline purge --all-fixtures --dry-run
   pipeline purge --all-fixtures
   pipeline purge --job 8b6969c8-06ab-43e7-af5a-4a452413ff0d
+  pipeline reshuffle --scenario her2-temprano
 `);
 }
 
@@ -349,6 +355,26 @@ async function main(): Promise<void> {
         console.log(`=== PIPELINE PURGE: Purgando job FIXTURE ${jobId} ${dryRun ? '(--dry-run SIMULACIÓN)' : ''} ===`);
         const res = await purgeJob(jobId, { dryRun });
         printPurgeResult(res);
+      }
+    } else if (command === 'reshuffle') {
+      const scIdx = args.indexOf('--scenario');
+      const scenarioSlug = scIdx !== -1 && args[scIdx + 1] ? args[scIdx + 1] : args[1];
+      if (!scenarioSlug || scenarioSlug.startsWith('--')) {
+        console.error('Error: Debes especificar el escenario con --scenario <slug>');
+        process.exit(1);
+      }
+      console.log(`=== PIPELINE RESHUFFLE: Mezclando opciones para escenario '${scenarioSlug}' ===`);
+      const supabase = createPipelineSupabaseClient();
+      const report = await reshuffleScenarioQuestions(supabase, scenarioSlug);
+      console.log(`Total preguntas:       ${report.totalQuestions}`);
+      console.log(`Preguntas mezcladas:   ${report.shuffledQuestions}`);
+      console.log(`Preguntas omitidas:    ${report.skippedQuestions}`);
+      console.log('Distribución antes:   ', report.distributionBefore);
+      console.log('Distribución después:  ', report.distributionAfter);
+      console.log(`Balance de respuestas: ${report.balanceCheck.passed ? 'PASA (<= 40 %)' : 'FALLA (> 40 %)'}`);
+      if (!report.balanceCheck.passed) {
+        console.error(`Error: ${report.balanceCheck.reason}`);
+        process.exit(1);
       }
     } else {
       console.error(`Comando desconocido: '${command}'`);

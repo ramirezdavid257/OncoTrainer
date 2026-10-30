@@ -37,8 +37,22 @@ do $$ begin
     if sqlerrm like 'FALLO%' then raise; end if;
   end;
 end $$;
+
+-- Sin sesión (auth.uid() = null), update a published debe fallar aunque el DOI esté verificado
+do $$ begin
+  begin
+    update public.trials set doi_verified = true, status = 'published' where acronym = 'KATHERINE';
+    raise exception 'FALLO: se permitió publicar un ensayo sin sesión humana (auth.uid() = null)';
+  exception when others then
+    if sqlerrm like 'FALLO%' then raise; end if;
+  end;
+end $$;
+
+-- Con sesión de editor y DOI verificado debe pasar
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000e1', false);
 update public.trials set doi_verified = true, status = 'published' where acronym = 'KATHERINE';
-select 'ok  ensayo publicado solo con DOI verificado';
+select set_config('request.jwt.claim.sub', '', false);
+select 'ok  ensayo publicado solo con sesión de editor y DOI verificado';
 
 -- Verificación de ci_level (default 95, acepta 90, rechaza fuera de rango)
 do $$ begin
@@ -558,5 +572,19 @@ do $$ begin
 end $$;
 
 select 'ok  seguridad: residente no ve ai_reviews ni excepciones; ciclo is_exception probado';
+
+-- 5. Estado superseded: asignable a versiones reemplazadas y excluido de review_queue
+insert into public.questions (id, kind, scenario_id, tier, competency, vignette, stem, rationale, status)
+select '40000000-0000-0000-0000-000000000099', 'clinical_case', s.id, 1, 'treatment_selection',
+       'Caso previo sustituido por regeneración', '¿Pregunta previa?', 'Justificación.', 'superseded'
+  from public.scenarios s where s.slug = 'her2-temprano';
+
+do $$
+declare n int;
+begin
+  select count(*) into n from public.review_queue where id = '40000000-0000-0000-0000-000000000099';
+  assert n = 0, 'FALLO: una pieza en estado superseded no debe aparecer en review_queue';
+end $$;
+select 'ok  estado superseded asignable y excluido de review_queue';
 
 select 'TODAS LAS PRUEBAS PASARON';
