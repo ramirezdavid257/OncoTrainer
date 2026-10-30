@@ -101,12 +101,21 @@ describe('F3.4 - Regeneración (pipeline regen)', () => {
           };
         }
         if (table === 'trials') {
+          const trialsList = [{ id: 'trial-1', doi: KATHERINE_DOI, acronym: 'KATHERINE' }];
           return {
-            select: vi.fn().mockReturnThis(),
-            eq: vi.fn().mockReturnThis(),
-            maybeSingle: vi.fn().mockResolvedValue({
-              data: { id: 'trial-1', doi: KATHERINE_DOI },
-              error: null
+            select: vi.fn().mockImplementation(() => {
+              const builder: Record<string, unknown> = {
+                eq: vi.fn().mockImplementation((_col: string, val: string) => {
+                  return {
+                    maybeSingle: vi.fn().mockResolvedValue({
+                      data: trialsList.find((t) => t.doi === val) || null,
+                      error: null
+                    })
+                  };
+                }),
+                then: (resolve: (val: unknown) => void) => resolve({ data: trialsList, error: null })
+              };
+              return builder;
             })
           };
         }
@@ -434,5 +443,88 @@ describe('F3.4 - Regeneración (pipeline regen)', () => {
     expect(mockSupabase.from).toHaveBeenCalledWith('questions');
     expect(mockSupabase.from).toHaveBeenCalledWith('generation_jobs');
     expect(mockSupabase.from).toHaveBeenCalledWith('review_events');
+  });
+  it('aplica la validación del importador: reintenta con instrucción "usa solo estos DOIs: ..." ante un DOI inventado', async () => {
+    const mockSupabase = createMockSupabaseForRegen();
+
+    const FAKE_DOI = '10.9999/inventado.noexiste.2026';
+    let callCount = 0;
+    const sentMessages: Array<Array<{ role: string; content: string }>> = [];
+
+    const mockLlm = {
+      completeJson: vi.fn((messages: Array<{ role: string; content: string }>) => {
+        callCount++;
+        sentMessages.push([...messages]);
+        if (callCount === 1) {
+          // Intento 1: LLM inventa un DOI inexistente
+          return Promise.resolve({
+            data: {
+              chapter_position: 1,
+              tier: 1,
+              competency: 'treatment_selection',
+              difficulty: 2,
+              stem: '¿Cuál es la conducta adyuvante en carcinoma de mama HER2+ residual [Tier 1]?',
+              options: [
+                { letter: 'A', body: 'T-DM1 por 14 ciclos', hint: '', is_correct: true, explanation: 'Corregida' },
+                { letter: 'B', body: 'Trastuzumab', hint: '', is_correct: false, explanation: 'Distractor' },
+                { letter: 'C', body: 'Docetaxel', hint: '', is_correct: false, explanation: 'Distractor' },
+                { letter: 'D', body: 'Paclitaxel', hint: '', is_correct: false, explanation: 'Distractor' },
+                { letter: 'E', body: 'Observación', hint: '', is_correct: false, explanation: 'Distractor' }
+              ],
+              rationale: `Cita a ensayo inventado (DOI: ${FAKE_DOI}).`,
+              guideline_ref: 'NCCN 2024',
+              trial_dois: [FAKE_DOI],
+              notes_for_reviewer: 'Regenerada'
+            },
+            result: {
+              reportedModel: 'gemini-3.5-flash',
+              usage: { promptTokens: 300, completionTokens: 150, totalTokens: 450 }
+            }
+          });
+        }
+        // Intento 2: Corrige usando el DOI real autorizado
+        return Promise.resolve({
+          data: {
+            chapter_position: 1,
+            tier: 1,
+            competency: 'treatment_selection',
+            difficulty: 2,
+            stem: '¿Cuál es la conducta adyuvante en carcinoma de mama HER2+ residual [Tier 1]?',
+            options: [
+              { letter: 'A', body: 'T-DM1 por 14 ciclos', hint: '', is_correct: true, explanation: 'Corregida' },
+              { letter: 'B', body: 'Trastuzumab', hint: '', is_correct: false, explanation: 'Distractor' },
+              { letter: 'C', body: 'Docetaxel', hint: '', is_correct: false, explanation: 'Distractor' },
+              { letter: 'D', body: 'Paclitaxel', hint: '', is_correct: false, explanation: 'Distractor' },
+              { letter: 'E', body: 'Observación', hint: '', is_correct: false, explanation: 'Distractor' }
+            ],
+            rationale: `En KATHERINE (DOI: ${KATHERINE_DOI}), T-DM1 demostró beneficio significativo.`,
+            guideline_ref: 'NCCN 2024',
+            trial_dois: [KATHERINE_DOI],
+            notes_for_reviewer: 'Regenerada con DOI real'
+          },
+          result: {
+            reportedModel: 'gemini-3.5-flash',
+            usage: { promptTokens: 300, completionTokens: 150, totalTokens: 450 }
+          }
+        });
+      })
+    } as unknown as LlmClient;
+
+    const report = await regenerateEntity({
+      entityType: 'questions',
+      id: 'old-q-123',
+      verificationErrors: ['DOI no registrado'],
+      note: 'Corregir DOI',
+      client: mockSupabase,
+      llmClient: mockLlm
+    });
+
+    expect(report.success).toBe(true);
+    expect(callCount).toBe(2);
+    // Verificar que el segundo mensaje incluyó la instrucción de los DOIs autorizados
+    const secondTurnMessages = sentMessages[1];
+    const lastUserMsg = secondTurnMessages[secondTurnMessages.length - 1].content;
+    expect(lastUserMsg).toContain('Usa solo estos DOIs:');
+    expect(lastUserMsg).toContain(KATHERINE_DOI.toLowerCase());
   });
 });

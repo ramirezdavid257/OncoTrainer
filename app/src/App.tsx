@@ -80,6 +80,14 @@ export default function App(): React.ReactElement {
             </ProtectedRoute>
           }
         />
+        <Route
+          path="/admin/ensayos"
+          element={
+            <ProtectedRoute requireAdmin>
+              <AdminReviewPage initialEntityType="trials" />
+            </ProtectedRoute>
+          }
+        />
 
         {/* Entorno de desarrollo / Kit del sistema de diseño */}
         <Route path="/dev/kit" element={<DevKitPage />} />

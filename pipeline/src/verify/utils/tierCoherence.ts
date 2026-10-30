@@ -54,6 +54,54 @@ function normalizeForKeywords(text: string): string {
 }
 
 /**
+ * Verifica si los fármacos o esquemas declarados en drugs_used de la opción correcta
+ * son compatibles con el nivel de recursos (Tier).
+ *
+ * Solo evalúa los fármacos listados en drugs_used, permitiendo que la justificación
+ * o los distractores mencionen libremente terapias no disponibles sin falsos bloqueos.
+ */
+export function checkTierCoherenceFromDrugsUsed(
+  drugsUsed: string[],
+  tier: number,
+  tiersData: TiersData = loadTiersData()
+): TierCoherenceResult {
+  if (tier === 1) {
+    return { coherent: true, tier };
+  }
+
+  for (const drug of drugsUsed || []) {
+    const normDrug = normalizeForKeywords(drug);
+
+    for (const resource of tiersData.resources) {
+      let isAllowed = true;
+      if (tier === 3) {
+        isAllowed = resource.tier3;
+      } else if (tier === 2) {
+        isAllowed = resource.tier2;
+      }
+
+      if (!isAllowed) {
+        for (const kw of resource.keywords) {
+          const normKw = normalizeForKeywords(kw);
+          const regex = new RegExp(`(^|\\s)${normKw.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')}(\\s|$)`, 'i');
+          if (regex.test(normDrug)) {
+            return {
+              coherent: false,
+              disallowedResource: resource.name,
+              matchedKeyword: kw,
+              tier,
+              reason: `La opción correcta prescribe el fármaco '${drug}' (recurso '${resource.name}'), el cual NO está disponible en Tier ${tier} según docs/TIERS.md.`
+            };
+          }
+        }
+      }
+    }
+  }
+
+  return { coherent: true, tier };
+}
+
+/**
  * Verifica si la conducta de la respuesta correcta es coherente con los recursos disponibles en el Tier.
  * Regla: La respuesta correcta NO puede usar recursos marcados con "No" para ese Tier en docs/TIERS.md.
  */

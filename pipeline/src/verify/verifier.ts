@@ -7,9 +7,11 @@ import { calculateStringSimilarity, normalizeText } from './utils/similarity';
 import {
   verifyStatisticsInAbstract,
   isNumberInText,
-  extractClinicalStatistics
+  extractClinicalStatistics,
+  doNumbersCooccur,
+  normalizeNumberStr
 } from './utils/numbersExtractor';
-import { checkTierCoherence } from './utils/tierCoherence';
+import { checkTierCoherenceFromDrugsUsed } from './utils/tierCoherence';
 import { regenerateEntity } from '../generator/regenerator';
 import { normalizeDoi } from '../importer/importer';
 
@@ -220,6 +222,38 @@ export async function verifySingleTrial(
       }
     }
 
+        // Co-ocurrencia de cifras principales de eficacia en la misma oración o ventana de texto
+    const efficacyNumbers: string[] = [];
+    if (trial.hr !== undefined && trial.hr !== null && trial.hr !== '') {
+      efficacyNumbers.push(normalizeNumberStr(String(trial.hr)));
+    }
+    if (trial.ci_low !== undefined && trial.ci_low !== null && trial.ci_low !== '') {
+      efficacyNumbers.push(normalizeNumberStr(String(trial.ci_low)));
+    }
+    if (trial.ci_high !== undefined && trial.ci_high !== null && trial.ci_high !== '') {
+      efficacyNumbers.push(normalizeNumberStr(String(trial.ci_high)));
+    }
+
+    if (efficacyNumbers.length > 1 && !doNumbersCooccur(efficacyNumbers, pubmedArticle.abstract)) {
+      missingNumbers.push(
+        `Las cifras principales del ensayo (HR ${trial.hr}, IC ${trial.ci_low}-${trial.ci_high}) no coexisten en la misma oración o ventana de texto del abstract.`
+      );
+    }
+
+    if (Array.isArray(trial.arms)) {
+      for (const arm of trial.arms as Array<Record<string, unknown>>) {
+        const armNumbers: string[] = [];
+        if (arm.hr) armNumbers.push(normalizeNumberStr(String(arm.hr)));
+        if (arm.ci_low) armNumbers.push(normalizeNumberStr(String(arm.ci_low)));
+        if (arm.ci_high) armNumbers.push(normalizeNumberStr(String(arm.ci_high)));
+        if (armNumbers.length > 1 && !doNumbersCooccur(armNumbers, pubmedArticle.abstract)) {
+          missingNumbers.push(
+            `Las cifras del brazo '${arm.label}' (HR ${arm.hr}, IC ${arm.ci_low}-${arm.ci_high}) no coexisten en la misma oración o ventana de texto del abstract.`
+          );
+        }
+      }
+    }
+
     const numbersPassed = missingNumbers.length === 0;
     checks.push({
       check_name: 'numbers_match_abstract',
@@ -252,6 +286,97 @@ export async function verifySingleTrial(
 /**
  * Realiza todas las comprobaciones de verificación sobre una pregunta individual.
  */
+/**
+ * Obtiene todos los IDs de la cadena de regeneración (ancestros y descendientes en ambos sentidos)
+ * a partir de regenerate_of en generation_jobs y eventos de reemplazo.
+ */
+export async function getRegenerationChainIds(
+  supabase: SupabaseClient,
+  questionId: string
+): Promise<Set<string>> {
+  const chain = new Set<string>([questionId]);
+  if (!questionId) return chain;
+
+  let added = true;
+  let iterations = 0;
+
+  while (added && iterations < 10) {
+    added = false;
+    iterations++;
+    const currentIds = Array.from(chain);
+
+    try {
+      // 1. Ancestros: preguntas que originaron los jobs de las preguntas en la cadena
+      const { data: qRows } = await supabase
+        .from('questions')
+        .select('id, generation_job_id')
+        .in('id', currentIds);
+
+      const jobIds = ((qRows || []) as Array<{ id: string; generation_job_id?: string | null }>)
+        .map((q) => q.generation_job_id)
+        .filter((jid): jid is string => Boolean(jid));
+
+      if (jobIds.length > 0) {
+        const { data: jobRows } = await supabase
+          .from('generation_jobs')
+          .select('id, regenerate_of, scope')
+          .in('id', jobIds);
+
+        for (const job of ((jobRows || []) as Array<{ id: string; regenerate_of?: string | null; scope?: Record<string, unknown> | null }>)) {
+          if (job.regenerate_of && !chain.has(job.regenerate_of)) {
+            chain.add(job.regenerate_of);
+            added = true;
+          }
+          const regenFrom = job.scope?.regenerated_from;
+          if (typeof regenFrom === 'string' && !chain.has(regenFrom)) {
+            chain.add(regenFrom);
+            added = true;
+          }
+        }
+      }
+
+      // 2. Descendientes: jobs cuyo regenerate_of apunte a alguna pregunta de la cadena
+      const { data: childJobs } = await supabase
+        .from('generation_jobs')
+        .select('id, regenerate_of')
+        .in('regenerate_of', currentIds);
+
+      const childJobIds = ((childJobs || []) as Array<{ id: string }>).map((j) => j.id);
+      if (childJobIds.length > 0) {
+        const { data: childQuestions } = await supabase
+          .from('questions')
+          .select('id')
+          .in('generation_job_id', childJobIds);
+
+        for (const cq of ((childQuestions || []) as Array<{ id: string }>)) {
+          if (!chain.has(cq.id)) {
+            chain.add(cq.id);
+            added = true;
+          }
+        }
+      }
+
+      // 3. Eventos de revisión que indiquen reemplazo por regeneración
+      const { data: revEvents } = await supabase
+        .from('review_events')
+        .select('entity_id, note')
+        .eq('entity_type', 'questions')
+        .in('entity_id', currentIds);
+
+      for (const rev of ((revEvents || []) as Array<{ entity_id: string; note?: string | null }>)) {
+        const match = rev.note?.match(/reemplazada por regeneraci[oó]n\s*\(?([a-f0-9-]+)\)?/i);
+        if (match && match[1] && !chain.has(match[1])) {
+          chain.add(match[1]);
+          added = true;
+        }
+      }
+    } catch {
+      break;
+    }
+  }
+
+  return chain;
+}
 export async function verifySingleQuestion(
   question: Record<string, unknown>,
   options: {
@@ -349,22 +474,37 @@ export async function verifySingleQuestion(
     blockFailures.push('El enunciado o viñeta debe declarar explícitamente el escenario patológico y el contexto de recursos (Tier).');
   }
 
-  // 4. Check: tier_drugs_available (block)
+  // 4. Check: tier_drugs_available (evalúa drugs_used si está presente; warn si falta)
   const correctOption = correctOptions[0];
   if (correctOption) {
-    const coherence = checkTierCoherence(
-      String(correctOption.body || ''),
-      String(correctOption.explanation || ''),
-      tier
-    );
-    checks.push({
-      check_name: 'tier_drugs_available',
-      passed: coherence.coherent,
-      severity: 'block',
-      detail: coherence as unknown as Record<string, unknown>
-    });
-    if (!coherence.coherent) {
-      blockFailures.push(coherence.reason || `Conducta de la opción correcta incompatible con Tier ${tier}`);
+    const hasDrugsUsed = Array.isArray(correctOption.drugs_used);
+
+    if (hasDrugsUsed) {
+      const coherence = checkTierCoherenceFromDrugsUsed(
+        correctOption.drugs_used as string[],
+        tier
+      );
+      checks.push({
+        check_name: 'tier_drugs_available',
+        passed: coherence.coherent,
+        severity: 'block',
+        detail: coherence as unknown as Record<string, unknown>
+      });
+      if (!coherence.coherent) {
+        blockFailures.push(coherence.reason || `Conducta de la opción correcta incompatible con Tier ${tier}`);
+      }
+    } else {
+      // Si falta el campo drugs_used -> warn, no block
+      checks.push({
+        check_name: 'tier_drugs_available',
+        passed: true,
+        severity: 'warn',
+        detail: {
+          warning: "La opción correcta no especifica el campo 'drugs_used'. Se recomienda incluirlo para verificación de Tier determinista.",
+          tier
+        }
+      });
+      warnings.push("La opción correcta no contiene el campo 'drugs_used' (advertencia no bloqueante).");
     }
   }
 
@@ -530,18 +670,39 @@ export async function verifySingleQuestion(
   });
 
   // 7. Check: near_duplicate (block)
-  const { data: siblingQuestions } = await supabase
-    .from('questions')
-    .select('id, stem')
-    .eq('scenario_id', scenarioId)
-    .neq('id', questionId);
+  // Excluye la cadena de regeneración completa (en ambos sentidos) y las piezas en rejected o reemplazadas.
+  const chainIds = await getRegenerationChainIds(supabase, questionId);
+
+  let siblingQuestions: Array<{ id: string; stem?: string; status?: string; review_note?: string }> = [];
+  try {
+    const { data } = await supabase
+      .from('questions')
+      .select('id, stem, status, review_note')
+      .eq('scenario_id', scenarioId)
+      .neq('id', questionId);
+    siblingQuestions = (data as typeof siblingQuestions) || [];
+  } catch {
+    const { data } = await supabase
+      .from('questions')
+      .select('id, stem')
+      .eq('scenario_id', scenarioId)
+      .neq('id', questionId);
+    siblingQuestions = (data as typeof siblingQuestions) || [];
+  }
 
   let maxSim = 0;
   let duplicateOfId: string | null = null;
   const currentNormStem = normalizeText(stem);
 
   for (const sibling of siblingQuestions || []) {
-    const siblingNorm = normalizeText(sibling.stem);
+    // Excluir si pertenece a la cadena de regeneración (ancestros o descendientes)
+    if (chainIds.has(sibling.id)) continue;
+    // Excluir piezas en rejected
+    if (sibling.status === 'rejected') continue;
+    // Excluir piezas marcadas como reemplazadas
+    if (sibling.review_note && /reemplazada por regeneraci/i.test(sibling.review_note)) continue;
+
+    const siblingNorm = normalizeText(sibling.stem || '');
     const sim = calculateStringSimilarity(currentNormStem, siblingNorm);
     if (sim > maxSim) {
       maxSim = sim;

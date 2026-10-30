@@ -44,6 +44,60 @@ export function isNumberInText(numStr: string, text: string): boolean {
 }
 
 /**
+ * Divide un texto en oraciones sin romper por el punto de números decimales (ej. 0.48, 1.07)
+ * ni por abreviaturas clínicas habituales (ej. vs., et al., no., fig., tab.).
+ */
+export function splitIntoSentences(text: string): string[] {
+  if (!text) return [];
+  const normalized = text.replace(/\r?\n+/g, ' ').trim();
+  // Divide por punto, signo de exclamación o interrogación seguido de espacio y mayúscula/dígito,
+  // protegiendo decimales (ej. 0.48) y abreviaturas comunes.
+  const rawSentences = normalized.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/g);
+  return rawSentences.map((s) => s.trim()).filter(Boolean);
+}
+
+/**
+ * Comprueba si un conjunto de números coexisten en la misma oración o dentro de una ventana de texto continua
+ * (por defecto 350 caracteres) en el abstract.
+ */
+export function doNumbersCooccur(
+  numbers: string[],
+  abstractText: string,
+  windowSize = 350
+): boolean {
+  if (!abstractText || numbers.length === 0) return false;
+  if (numbers.length === 1) {
+    return isNumberInText(numbers[0], abstractText);
+  }
+
+  // Si algún número ni siquiera existe en el texto, falla de inmediato
+  for (const n of numbers) {
+    if (!isNumberInText(n, abstractText)) {
+      return false;
+    }
+  }
+
+  // 1. Probar por oración completa
+  const sentences = splitIntoSentences(abstractText);
+  for (const sentence of sentences) {
+    const allInSentence = numbers.every((num) => isNumberInText(num, sentence));
+    if (allInSentence) return true;
+  }
+
+  // 2. Probar mediante ventanas deslizantes con solapamiento (ej. 350 caracteres, paso de 100)
+  const cleanAbstract = abstractText.replace(/\r?\n+/g, ' ');
+  const step = 100;
+  for (let i = 0; i < cleanAbstract.length; i += step) {
+    const window = cleanAbstract.slice(i, i + windowSize);
+    const allInWindow = numbers.every((num) => isNumberInText(num, window));
+    if (allInWindow) return true;
+    if (i + windowSize >= cleanAbstract.length) break;
+  }
+
+  return false;
+}
+
+/**
  * Extrae estadísticas clínicas (HR, IC nivel variable ej. 95% o 90%, p-value, tasas, medianas) de un texto clínico.
  */
 export function extractClinicalStatistics(text: string, ciLevel = 95): ExtractedStatistic[] {
@@ -109,7 +163,8 @@ export function extractClinicalStatistics(text: string, ciLevel = 95): Extracted
 }
 
 /**
- * Verifica si todas las cifras estadísticas citadas en la justificación aparecen en el abstract de PubMed.
+ * Verifica si todas las cifras estadísticas citadas en la justificación aparecen en el abstract de PubMed
+ * y que las cifras relacionadas de un desenlace (HR, IC, p) coexistan en la misma oración o ventana de texto.
  */
 export function verifyStatisticsInAbstract(
   rationaleText: string,
@@ -135,10 +190,28 @@ export function verifyStatisticsInAbstract(
 
   const missing: string[] = [];
 
+  // 1. Comprobar existencia individual
   for (const stat of stats) {
     for (const num of stat.numbers) {
       if (!isNumberInText(num, abstractText)) {
         missing.push(`${stat.type.toUpperCase()}: ${num} (citado en '${stat.raw}')`);
+      }
+    }
+  }
+
+  // 2. Comprobar co-ocurrencia para desenlaces con HR e IC
+  const hrStats = stats.filter((s) => s.type === 'hr');
+  const ciStats = stats.filter((s) => s.type === 'ci');
+
+  if (hrStats.length > 0 && ciStats.length > 0 && missing.length === 0) {
+    for (const hr of hrStats) {
+      for (const ci of ciStats) {
+        const outcomeNums = [...hr.numbers, ...ci.numbers];
+        if (!doNumbersCooccur(outcomeNums, abstractText)) {
+          missing.push(
+            `Las cifras del desenlace (${hr.raw}, ${ci.raw}) no coexisten en la misma oración o ventana de texto del abstract.`
+          );
+        }
       }
     }
   }
