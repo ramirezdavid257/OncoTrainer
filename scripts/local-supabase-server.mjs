@@ -6,6 +6,12 @@ const PROXY_PORT = 54321;
 const JWT_SECRET = 'super-secret-jwt-token-with-at-least-32-characters-long';
 
 const KNOWN_USERS = {
+  'coordinador-ia@oncotrainer.local': {
+    id: '00000000-0000-0000-0000-0000000000ea',
+    email: 'coordinador-ia@oncotrainer.local',
+    full_name: 'Coordinador Clínico IA',
+    role: 'editor'
+  },
   'ramirezdavid257+editor@gmail.com': {
     id: '00000000-0000-0000-0000-0000000000e2',
     email: 'ramirezdavid257+editor@gmail.com',
