@@ -598,6 +598,14 @@ export async function verifySingleQuestion(
     });
     blockFailures.push('Debe citar al menos un ensayo clínico clave por su DOI.');
   } else {
+    // Obtener información de acrónimos de los ensayos citados para aislar el racional por ensayo
+    const { data: allTrialsDb } = await supabase.from('trials').select('doi, acronym');
+    const trialsInfo: Array<{ doi: string; acronym?: string }> = citedDois.map((d) => {
+      const norm = normalizeDoi(d);
+      const found = allTrialsDb?.find((t) => normalizeDoi(t.doi) === norm);
+      return { doi: d, acronym: found?.acronym };
+    });
+
     // Para cada DOI citado, verificar en Crossref y PubMed
     for (const doi of citedDois) {
       // 5a. Check: doi_exists (block)
@@ -682,7 +690,7 @@ export async function verifySingleQuestion(
 
         // Verificar cifras estadísticas (HR, IC, p, tasas, medianas) contra el abstract
         // Si hay múltiples ensayos citados en la justificación, aislar la sección correspondiente a este DOI
-        const relevantRationale = extractRationaleForDoi(rationale, doi, citedDois);
+        const relevantRationale = extractRationaleForDoi(rationale, doi, citedDois, trialsInfo);
         const numbersCheck = verifyStatisticsInAbstract(relevantRationale, pubmedArticle.abstract);
         checks.push({
           check_name: 'numbers_match_abstract',
@@ -719,6 +727,30 @@ export async function verifySingleQuestion(
       if (!isRegistered) {
         warnings.push(`El DOI '${doi}' aún no está registrado en la tabla 'trials'.`);
       }
+    }
+
+    // 5e. Check: rationale_contains_doi (warn)
+    const doiPattern = /10\.\d{4,9}\//;
+    const rationaleHasDoi = doiPattern.test(rationale);
+    const explanationsWithDoi = questionOpts.filter(
+      (o) => typeof o.explanation === 'string' && doiPattern.test(o.explanation)
+    );
+    const hasDoiInText = rationaleHasDoi || explanationsWithDoi.length > 0;
+
+    checks.push({
+      check_name: 'rationale_contains_doi',
+      passed: !hasDoiInText,
+      severity: 'warn',
+      detail: {
+        rationaleHasDoi,
+        explanationsWithDoi: explanationsWithDoi.map((o) => o.letter)
+      }
+    });
+
+    if (hasDoiInText) {
+      warnings.push(
+        'La justificación o explicación contiene un DOI en el texto clínico. Los DOIs deben registrarse únicamente en trial_dois.'
+      );
     }
   }
 
@@ -826,25 +858,38 @@ export async function verifySingleQuestion(
         letterCounts: balance.letterCounts,
         dominantLetter: balance.dominantLetter,
         dominantPercentage: balance.dominantPercentage,
+        zeroCountLetters: balance.zeroCountLetters,
         reason: balance.reason
       };
       if (!balancePassed) {
-        blockFailures.push(
-          balance.reason ||
-            `Desbalance de posición: la letra '${balance.dominantLetter}' supera el 40 % de respuestas correctas en el lote/escenario.`
-        );
+        if (balance.severity === 'warn') {
+          warnings.push(
+            balance.reason ||
+              `Distribución de opciones: una o más letras no tienen respuestas correctas en el escenario.`
+          );
+        } else {
+          blockFailures.push(
+            balance.reason ||
+              `Desbalance de posición: la letra '${balance.dominantLetter}' supera el 40 % de respuestas correctas en el lote/escenario.`
+          );
+        }
       }
+      checks.push({
+        check_name: 'answer_position_balance',
+        passed: balancePassed,
+        severity: balance.severity || 'block',
+        detail: balanceDetail
+      });
     } else {
       balanceDetail = { total: allPositions.length, note: 'Lote menor a 5 preguntas; balance de posición no evaluable aún.' };
+      checks.push({
+        check_name: 'answer_position_balance',
+        passed: true,
+        severity: 'block',
+        detail: balanceDetail
+      });
     }
   }
-
-  checks.push({
-    check_name: 'answer_position_balance',
-    passed: balancePassed,
-    severity: 'block',
-    detail: balanceDetail
-  });
 
   return { checks, blockFailures, warnings };
 }

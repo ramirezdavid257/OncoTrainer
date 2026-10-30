@@ -254,29 +254,120 @@ export function verifyStatisticsInAbstract(
   };
 }
 
+export interface TrialDoiInfo {
+  doi: string;
+  acronym?: string;
+}
+
+/**
+ * Normaliza un identificador DOI eliminando prefijos url o protocolo.
+ */
+function normalizeDoiString(doi: string): string {
+  return doi.replace(/^https?:\/\/doi\.org\//i, '').replace(/^doi:/i, '').toLowerCase().trim();
+}
+
+/**
+ * Genera tokens de coincidencia para un acrónimo de ensayo clínico.
+ * Para 'NSABP B-31 / NCCTG N9831', produce:
+ * ['NSABP B-31 / NCCTG N9831', 'NSABP B-31', 'NCCTG N9831', 'NSABP', 'B-31', 'NCCTG', 'N9831']
+ */
+export function getAcronymTokens(acronym?: string): string[] {
+  if (!acronym) return [];
+  const tokens = new Set<string>();
+  const trimmed = acronym.trim();
+  if (trimmed) tokens.add(trimmed);
+
+  if (trimmed.includes('/')) {
+    const parts = trimmed.split('/').map((p) => p.trim()).filter(Boolean);
+    for (const part of parts) {
+      tokens.add(part);
+      const subParts = part.split(/\s+/);
+      for (const sp of subParts) {
+        if (sp.length >= 3) {
+          tokens.add(sp);
+        }
+      }
+    }
+  }
+
+  return Array.from(tokens);
+}
+
+function sentenceMentionsToken(sentence: string, token: string): boolean {
+  if (!token || !token.trim()) return false;
+  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const pattern = new RegExp(`(^|[^a-zA-Z0-9_-])${escaped}([^a-zA-Z0-9_-]|$)`, 'i');
+  return pattern.test(sentence);
+}
+
 /**
  * Extrae la porción del texto de justificación que corresponde a un DOI específico
  * cuando una pregunta referencia múltiples ensayos clínicos.
+ * Asigna cada oración a un ensayo por su acrónimo (case-insensitive) y por su DOI.
+ * Una oración que no menciona ningún acrónimo ni DOI se verifica contra todos los abstracts citados.
  */
 export function extractRationaleForDoi(
   rationale: string,
   targetDoi: string,
-  allDois: string[]
+  allDoisOrTrials: string[] | TrialDoiInfo[],
+  trialsInfo?: TrialDoiInfo[]
 ): string {
-  if (!allDois || allDois.length <= 1) return rationale;
-  const normTarget = targetDoi.replace(/^https?:\/\/doi\.org\//i, '').replace(/^doi:/i, '').toLowerCase().trim();
-  const otherDois = allDois
-    .map((d) => d.replace(/^https?:\/\/doi\.org\//i, '').replace(/^doi:/i, '').toLowerCase().trim())
-    .filter((d) => d !== normTarget);
+  if (!allDoisOrTrials || allDoisOrTrials.length === 0) return rationale;
 
-  if (otherDois.length === 0) return rationale;
+  // Normalizar lista de ensayos involucrados
+  const trialsMap = new Map<string, { doi: string; acronym?: string; tokens: string[] }>();
 
+  // Si se pasaron elementos en allDoisOrTrials
+  for (const item of allDoisOrTrials) {
+    if (typeof item === 'string') {
+      const norm = normalizeDoiString(item);
+      trialsMap.set(norm, { doi: norm, tokens: [norm] });
+    } else if (item && item.doi) {
+      const norm = normalizeDoiString(item.doi);
+      const acronymTokens = getAcronymTokens(item.acronym);
+      trialsMap.set(norm, { doi: norm, acronym: item.acronym, tokens: [norm, ...acronymTokens] });
+    }
+  }
+
+  // Si además se pasó trialsInfo como argumento adicional
+  if (trialsInfo && Array.isArray(trialsInfo)) {
+    for (const info of trialsInfo) {
+      const norm = normalizeDoiString(info.doi);
+      const existing = trialsMap.get(norm) || { doi: norm, tokens: [norm] };
+      const acronymTokens = getAcronymTokens(info.acronym);
+      trialsMap.set(norm, {
+        doi: norm,
+        acronym: info.acronym || existing.acronym,
+        tokens: Array.from(new Set([...existing.tokens, ...acronymTokens]))
+      });
+    }
+  }
+
+  if (trialsMap.size <= 1) return rationale;
+
+  const normTarget = normalizeDoiString(targetDoi);
+  const targetTrial = trialsMap.get(normTarget);
+  const otherTrials = Array.from(trialsMap.values()).filter((t) => t.doi !== normTarget);
+
+  if (otherTrials.length === 0) return rationale;
+
+  const targetTokens = targetTrial?.tokens || [normTarget];
   const sentences = splitIntoSentences(rationale);
-  // Conservar oraciones que no citen explícitamente otro DOI diferente al target
+
   const kept = sentences.filter((sentence) => {
-    const sLower = sentence.toLowerCase();
-    const hasOtherDoi = otherDois.some((other) => sLower.includes(other));
-    return !hasOtherDoi;
+    const mentionsTarget = targetTokens.some((tok) => sentenceMentionsToken(sentence, tok));
+    const mentionsOther = otherTrials.some((other) =>
+      other.tokens.some((tok) => sentenceMentionsToken(sentence, tok))
+    );
+
+    // Si menciona el ensayo objetivo, se conserva
+    if (mentionsTarget) return true;
+
+    // Si menciona explícitamente otro ensayo y no el objetivo, se excluye
+    if (mentionsOther) return false;
+
+    // Si no menciona ningún ensayo ni acrónimo conocido, se conserva para todos los abstracts
+    return true;
   });
 
   return kept.length > 0 ? kept.join(' ') : rationale;

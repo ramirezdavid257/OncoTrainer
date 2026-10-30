@@ -112,12 +112,14 @@ export interface BalanceCheckResult {
   letterCounts: Record<string, number>;
   dominantLetter?: string;
   dominantPercentage: number;
+  zeroCountLetters?: string[];
   reason?: string;
 }
 
 /**
  * Control answer_position_balance:
  * Si en un lote o escenario más del 40 % de las respuestas correctas cae en la misma letra -> falla con block.
+ * Si alguna letra tiene 0 respuestas correctas en un escenario con >= 10 preguntas -> emite warn (no block).
  */
 export function checkAnswerPositionBalance(
   items: Array<{
@@ -164,20 +166,47 @@ export function checkAnswerPositionBalance(
   }
 
   const dominantPercentage = (maxCount / total) * 100;
-  const passed = dominantPercentage <= 40.0;
+  const isDominantOk = dominantPercentage <= 40.0;
+  const zeroCountLetters = ['A', 'B', 'C', 'D', 'E'].filter((l) => (counts[l] || 0) === 0);
+
+  if (!isDominantOk) {
+    return {
+      passed: false,
+      severity: 'block',
+      total,
+      letterCounts: counts,
+      dominantLetter,
+      dominantPercentage: Math.round(dominantPercentage * 10) / 10,
+      zeroCountLetters,
+      reason: `Desbalance de posición en respuestas correctas: la letra '${dominantLetter}' concentra el ${dominantPercentage.toFixed(
+        1
+      )} % (> 40.0 % permitido).`
+    };
+  }
+
+  if (total >= 10 && zeroCountLetters.length > 0) {
+    return {
+      passed: false,
+      severity: 'warn',
+      total,
+      letterCounts: counts,
+      dominantLetter,
+      dominantPercentage: Math.round(dominantPercentage * 10) / 10,
+      zeroCountLetters,
+      reason: `Distribución de opciones: las siguientes letras no tienen respuestas correctas en el escenario (${total} preguntas): ${zeroCountLetters.join(
+        ', '
+      )}`
+    };
+  }
 
   return {
-    passed,
+    passed: true,
     severity: 'block',
     total,
     letterCounts: counts,
     dominantLetter,
     dominantPercentage: Math.round(dominantPercentage * 10) / 10,
-    reason: passed
-      ? undefined
-      : `Desbalance de posición en respuestas correctas: la letra '${dominantLetter}' concentra el ${dominantPercentage.toFixed(
-          1
-        )} % (> 40.0 % permitido).`
+    zeroCountLetters
   };
 }
 

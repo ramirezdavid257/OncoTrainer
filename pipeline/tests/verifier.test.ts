@@ -1,5 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { verifySingleQuestion, verifySingleTrial, verifyDraftAi } from '../src/verify/verifier';
+import { extractRationaleForDoi } from '../src/verify/utils/numbersExtractor';
 import { CrossrefClient } from '../src/verify/clients/crossrefClient';
 import { PubMedClient } from '../src/verify/clients/pubmedClient';
 import { SupabaseClient } from '@supabase/supabase-js';
@@ -882,7 +883,7 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
       scenario_id: 'sc-1',
       tier: 3,
       stem: "Paciente con cáncer de mama HER2+ en recursos restringidos [Tier 3]. ¿Conducta?",
-      rationale: `En KATHERINE (DOI: ${KATHERINE_DOI}).`,
+      rationale: "En el estudio KATHERINE se evaluó el beneficio.",
       question_options: [
         {
           letter: 'A',
@@ -919,7 +920,7 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
       scenario_id: 'sc-1',
       tier: 3,
       stem: "Paciente con cáncer de mama HER2+ en recursos restringidos [Tier 3]. ¿Conducta?",
-      rationale: `En KATHERINE (DOI: ${KATHERINE_DOI}).`,
+      rationale: "En el estudio KATHERINE se evaluó el beneficio.",
       question_options: [
         { letter: 'A', body: 'Trastuzumab', is_correct: true, explanation: 'Estándar.' },
         { letter: 'B', body: 'Docetaxel', is_correct: false, explanation: 'Quimio.' },
@@ -950,7 +951,7 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
       scenario_id: 'sc-1',
       tier: 3,
       stem: "Paciente con cáncer de mama HER2+ en recursos restringidos [Tier 3]. ¿Conducta?",
-      rationale: `En KATHERINE (DOI: ${KATHERINE_DOI}).`,
+      rationale: "En el estudio KATHERINE se evaluó el beneficio.",
       question_options: [
         { letter: 'A', body: 'Trastuzumab', is_correct: true, explanation: 'Estándar.' },
         { letter: 'B', body: 'Docetaxel', is_correct: false, explanation: 'Quimio.' },
@@ -1171,6 +1172,157 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
     expect(balanceCheck?.passed).toBe(false);
     expect(balanceCheck?.severity).toBe('block');
     expect(res.blockFailures.some((f) => f.includes('Desbalance de posición'))).toBe(true);
+  });
+
+  it("extractRationaleForDoi: asigna oraciones por acrónimo y DOI, aislando cifras de APT y APHINITY", () => {
+    const rationale =
+      "En APT (n = 406), pacientes con tumores HER2+ de hasta 3 cm y ganglios negativos tratadas con paclitaxel semanal y trastuzumab tuvieron una iDFS a 3 años de 98.7 % (IC 95 % 97.6 a 99.8). En la cohorte con ganglios negativos de APHINITY, pertuzumab no mejoró la iDFS (HR 1.13; IC 95 % 0.68 a 1.86; P=0.64).";
+
+    const aptDoi = "10.1056/NEJMoa1406281";
+    const aphinityDoi = "10.1056/NEJMoa1703643";
+    const trials = [
+      { doi: aptDoi, acronym: "APT" },
+      { doi: aphinityDoi, acronym: "APHINITY" }
+    ];
+
+    // Para APT: solo la oración de APT debe ser devuelta
+    const aptRationale = extractRationaleForDoi(rationale, aptDoi, trials);
+    expect(aptRationale).toContain("En APT (n = 406)");
+    expect(aptRationale).toContain("98.7 %");
+    expect(aptRationale).not.toContain("APHINITY");
+    expect(aptRationale).not.toContain("1.13");
+
+    // Para APHINITY: solo la oración de APHINITY debe ser devuelta
+    const aphinityRationale = extractRationaleForDoi(rationale, aphinityDoi, trials);
+    expect(aphinityRationale).toContain("APHINITY");
+    expect(aphinityRationale).toContain("1.13");
+    expect(aphinityRationale).not.toContain("En APT");
+    expect(aphinityRationale).not.toContain("98.7 %");
+
+    // Oración neutra sin acrónimo: se conserva para ambos
+    const withNeutral = rationale + " El tratamiento fue generalmente bien tolerado en ambos estudios.";
+    const aptWithNeutral = extractRationaleForDoi(withNeutral, aptDoi, trials);
+    expect(aptWithNeutral).toContain("bien tolerado");
+    const aphinityWithNeutral = extractRationaleForDoi(withNeutral, aphinityDoi, trials);
+    expect(aphinityWithNeutral).toContain("bien tolerado");
+  });
+
+  it("rationale_contains_doi: emite warn cuando la rationale o explicación contiene un DOI en el texto", async () => {
+    const mockCrossref = {
+      getWork: vi.fn().mockResolvedValue({ exists: true, doi: KATHERINE_DOI, title: KATHERINE_TITLE })
+    } as unknown as CrossrefClient;
+    const mockPubMed = {
+      getArticleByDoi: vi.fn().mockResolvedValue({ found: true, doi: KATHERINE_DOI, pmid: "30516102", abstract: "Abstract." })
+    } as unknown as PubMedClient;
+    const mockSupabase = createMockSupabase();
+
+    const questionWithDoiInText = {
+      id: 'q-doi-warn',
+      scenario_id: 'sc-1',
+      tier: 1,
+      vignette: "Mujer de 50 años con cáncer de mama HER2+ evaluada para adyuvancia clínica en recursos óptimos [Tier 1].",
+      stem: "Paciente con cáncer de mama HER2+ en recursos óptimos [Tier 1]. ¿Conducta?",
+      rationale: "En el ensayo (DOI 10.1056/NEJMoa1814017) se observó beneficio.",
+      question_options: [
+        { letter: 'A', body: 'T-DM1', is_correct: true, explanation: 'Estándar.', drugs_used: ['trastuzumab emtansina'] },
+        { letter: 'B', body: 'Trastuzumab', is_correct: false, explanation: 'Control.', drugs_used: [] },
+        { letter: 'C', body: 'Observación', is_correct: false, explanation: 'Malo.', drugs_used: [] },
+        { letter: 'D', body: 'Docetaxel', is_correct: false, explanation: 'Quimio.', drugs_used: [] },
+        { letter: 'E', body: 'Radioterapia', is_correct: false, explanation: 'Local.', drugs_used: [] }
+      ]
+    };
+
+    const res = await verifySingleQuestion(questionWithDoiInText, { client: mockSupabase, crossrefClient: mockCrossref, pubmedClient: mockPubMed });
+    const doiWarnCheck = res.checks.find((c) => c.check_name === 'rationale_contains_doi');
+    expect(doiWarnCheck?.passed).toBe(false);
+    expect(doiWarnCheck?.severity).toBe('warn');
+    expect(res.warnings.some((w) => w.includes('contiene un DOI en el texto clínico'))).toBe(true);
+    expect(res.blockFailures.length).toBe(0);
+  });
+
+  it("answer_position_balance: emite warn (no block) si alguna letra tiene 0 respuestas correctas en escenario con >= 10 preguntas", async () => {
+    const mockCrossref = {
+      getWork: vi.fn().mockResolvedValue({ exists: true, doi: KATHERINE_DOI, title: KATHERINE_TITLE })
+    } as unknown as CrossrefClient;
+    const mockPubMed = {
+      getArticleByDoi: vi.fn().mockResolvedValue({ found: true, doi: KATHERINE_DOI, pmid: "30516102", abstract: "Abstract." })
+    } as unknown as PubMedClient;
+
+    // 10 preguntas hermanas: A tiene 4, B tiene 3, C tiene 2, D tiene 1, E tiene 0
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const mockSupabase: any = {
+      from: vi.fn((table: string) => {
+        if (table === 'questions') {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const mockQuery: any = {
+            eq: vi.fn().mockImplementation(() => mockQuery),
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            then: (resolve: any) =>
+              resolve({
+                data: [
+                  { id: 'q-1', question_options: [{ letter: 'A', is_correct: true }] },
+                  { id: 'q-2', question_options: [{ letter: 'A', is_correct: true }] },
+                  { id: 'q-3', question_options: [{ letter: 'A', is_correct: true }] },
+                  { id: 'q-4', question_options: [{ letter: 'B', is_correct: true }] },
+                  { id: 'q-5', question_options: [{ letter: 'B', is_correct: true }] },
+                  { id: 'q-6', question_options: [{ letter: 'B', is_correct: true }] },
+                  { id: 'q-7', question_options: [{ letter: 'C', is_correct: true }] },
+                  { id: 'q-8', question_options: [{ letter: 'C', is_correct: true }] },
+                  { id: 'q-9', question_options: [{ letter: 'D', is_correct: true }] }
+                ],
+                error: null
+              })
+          };
+          return { select: vi.fn().mockReturnValue(mockQuery) };
+        }
+        if (table === 'question_trials') {
+          return {
+            select: vi.fn().mockReturnThis(),
+            eq: vi.fn().mockResolvedValue({
+              data: [{ trial_id: 'trial-1', trials: { doi: KATHERINE_DOI, title: KATHERINE_TITLE } }],
+              error: null
+            })
+          };
+        }
+        if (table === 'trials') {
+          return {
+            select: vi.fn().mockReturnThis(),
+            eq: vi.fn().mockReturnThis(),
+            in: vi.fn().mockReturnThis(),
+            maybeSingle: vi.fn().mockResolvedValue({ data: { id: 'trial-1', doi: KATHERINE_DOI, acronym: 'KATHERINE' } }),
+            update: vi.fn().mockReturnThis()
+          };
+        }
+        return {
+          select: vi.fn().mockReturnThis(),
+          eq: vi.fn().mockReturnThis(),
+          maybeSingle: vi.fn().mockResolvedValue({ data: null })
+        };
+      })
+    };
+
+    const question = {
+      id: 'q-10',
+      scenario_id: 'sc-1',
+      tier: 1,
+      vignette: "Mujer de 50 años con cáncer de mama HER2+ evaluada para adyuvancia clínica en recursos óptimos [Tier 1].",
+      stem: "Paciente con cáncer de mama HER2+ en recursos óptimos [Tier 1]. ¿Conducta?",
+      rationale: "Rationale limpia sin DOI.",
+      question_options: [
+        { letter: 'A', body: 'T-DM1', is_correct: true, explanation: 'Estándar.', drugs_used: ['trastuzumab emtansina'] },
+        { letter: 'B', body: 'Trastuzumab', is_correct: false, explanation: 'Control.', drugs_used: [] },
+        { letter: 'C', body: 'Observación', is_correct: false, explanation: 'Malo.', drugs_used: [] },
+        { letter: 'D', body: 'Docetaxel', is_correct: false, explanation: 'Quimio.', drugs_used: [] },
+        { letter: 'E', body: 'Radioterapia', is_correct: false, explanation: 'Local.', drugs_used: [] }
+      ]
+    };
+
+    const res = await verifySingleQuestion(question, { client: mockSupabase, crossrefClient: mockCrossref, pubmedClient: mockPubMed });
+    const balanceCheck = res.checks.find((c) => c.check_name === 'answer_position_balance');
+    expect(balanceCheck?.passed).toBe(false);
+    expect(balanceCheck?.severity).toBe('warn');
+    expect(res.warnings.some((w) => w.includes('Distribución de opciones'))).toBe(true);
+    expect(res.blockFailures.length).toBe(0);
   });
 
 });
