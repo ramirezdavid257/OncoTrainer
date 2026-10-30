@@ -1,0 +1,596 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { createClient, SupabaseClient } from '@supabase/supabase-js';
+import { loadPipelineConfig, PipelineConfig } from '../config/env';
+import { validateAgainstSchema } from '../validate/schemaValidator';
+import { verifySingleQuestion } from '../verify/verifier';
+import { CrossrefClient } from '../verify/clients/crossrefClient';
+import { PubMedClient } from '../verify/clients/pubmedClient';
+import { getRepoRoot } from '../prompts/promptLoader';
+
+export interface VerdictOptionChange {
+  match_body: string;
+  body?: string;
+  is_correct?: boolean;
+  explanation?: string;
+}
+
+export interface VerdictChanges {
+  vignette?: string;
+  stem?: string;
+  rationale?: string;
+  guideline_ref?: string;
+  title?: string;
+  options?: VerdictOptionChange[];
+}
+
+export interface VerdictItem {
+  id: string;
+  entity_type?: 'questions' | 'trials' | string;
+  action: 'approve' | 'edit_and_approve' | 'regen' | 'reject';
+  review_note: string;
+  changes?: VerdictChanges;
+  regen_instructions?: string;
+}
+
+export interface VerdictPayload {
+  scenario?: string;
+  reviewer?: string;
+  date?: string;
+  note?: string;
+  items: VerdictItem[];
+}
+
+export interface ApplyVerdictOptions {
+  supabase?: SupabaseClient;
+  dryRun?: boolean;
+}
+
+export interface ApplyVerdictDetail {
+  id: string;
+  shortId: string;
+  entityType: 'questions' | 'trials';
+  action: string;
+  success: boolean;
+  finalStatus?: string;
+  error?: string;
+  titleOrLabel?: string;
+}
+
+export interface ApplyVerdictResult {
+  filePath: string;
+  resultMarkdownPath: string;
+  totalItems: number;
+  approvedCount: number;
+  editedAndApprovedCount: number;
+  regenCount: number;
+  rejectedCount: number;
+  details: ApplyVerdictDetail[];
+}
+
+interface ResolvedEntity {
+  id: string;
+  shortId: string;
+  entityType: 'questions' | 'trials';
+  version: number;
+  status: string;
+  titleOrLabel: string;
+  item: VerdictItem;
+}
+
+export async function getAuthenticatedCoordinatorClient(
+  configOverride?: Partial<PipelineConfig>
+): Promise<SupabaseClient> {
+  const config = loadPipelineConfig(configOverride);
+  const authClient = createClient(config.supabaseUrl, 'sb_publishable', {
+    auth: { autoRefreshToken: false, persistSession: false }
+  });
+
+  const email = config.aiCoordinatorEmail || 'coordinador-ia@oncotrainer.local';
+  const password = config.aiCoordinatorPassword || 'CoordinadorIA_pwd_2026_local';
+
+  const { data, error } = await authClient.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  if (error || !data.session?.access_token) {
+    throw new Error(
+      `No se pudo iniciar sesión con la cuenta del Coordinador IA (${email}): ${
+        error?.message || 'Token no devuelto'
+      }`
+    );
+  }
+
+  return authClient;
+}
+
+export async function applyVerdict(
+  verdictFilePath: string,
+  options: ApplyVerdictOptions = {}
+): Promise<ApplyVerdictResult> {
+  const root = getRepoRoot();
+  const fullPath = path.isAbsolute(verdictFilePath)
+    ? verdictFilePath
+    : path.resolve(root, verdictFilePath);
+
+  if (!fs.existsSync(fullPath)) {
+    throw new Error(`Archivo de veredicto no encontrado: ${fullPath}`);
+  }
+
+  const rawContent = fs.readFileSync(fullPath, 'utf8');
+  let parsedJson: unknown;
+  try {
+    parsedJson = JSON.parse(rawContent);
+  } catch (err: unknown) {
+    throw new Error(`Error parseando JSON de veredicto: ${(err as Error).message}`);
+  }
+
+  // 1. Validar contra el esquema JSON estricto
+  const schemaPath = path.resolve(root, 'pipeline/schemas/veredicto.schema.json');
+  const valRes = validateAgainstSchema(schemaPath, parsedJson);
+  if (!valRes.valid) {
+    throw new Error(
+      `El archivo de veredicto no cumple el esquema estricto (pipeline/schemas/veredicto.schema.json):\n${valRes.errors
+        .map((e) => `  - ${e}`)
+        .join('\n')}`
+    );
+  }
+
+  const rawItems: VerdictItem[] = Array.isArray(parsedJson)
+    ? (parsedJson as VerdictItem[])
+    : (parsedJson as { items: VerdictItem[] }).items;
+  if (!rawItems || rawItems.length === 0) {
+    throw new Error('El archivo de veredicto no contiene piezas en items[]');
+  }
+
+  // 2. Conectar cliente Supabase con sesión del Coordinador IA (si no se inyectó mock en tests)
+  const supabase = options.supabase || (await getAuthenticatedCoordinatorClient());
+
+  // 3. FASE DE VALIDACIÓN PREVIA (TODO O NADA)
+  // Verificar existencia de todas las piezas, opciones y viabilidad antes de hacer el primer cambio
+  const preValidationErrors: string[] = [];
+  const resolvedEntities: ResolvedEntity[] = [];
+
+  for (let i = 0; i < rawItems.length; i++) {
+    const item = rawItems[i];
+    const itemPrefix = `[Pieza #${i + 1} ID:${item.id}]`;
+
+    try {
+      const resolved = await resolveEntity(supabase, item);
+      if (!resolved) {
+        preValidationErrors.push(`${itemPrefix}: No encontrada en questions ni en trials.`);
+        continue;
+      }
+
+      // Validaciones específicas por acción
+      if (item.action === 'edit_and_approve') {
+        if (resolved.entityType !== 'questions') {
+          preValidationErrors.push(`${itemPrefix}: edit_and_approve solo está soportado para questions.`);
+        }
+        if (item.changes?.options && item.changes.options.length > 0) {
+          const { data: dbOptions } = await supabase
+            .from('question_options')
+            .select('letter, body')
+            .eq('question_id', resolved.id);
+
+          for (const optChange of item.changes.options) {
+            const match = (dbOptions || []).find((o) =>
+              normalizeOptionBody(o.body).includes(normalizeOptionBody(optChange.match_body))
+            );
+            if (!match) {
+              preValidationErrors.push(
+                `${itemPrefix}: No se encontró opción con match_body "${optChange.match_body}"`
+              );
+            }
+          }
+        }
+      }
+
+      resolvedEntities.push(resolved);
+    } catch (err: unknown) {
+      preValidationErrors.push(`${itemPrefix}: ${(err as Error).message}`);
+    }
+  }
+
+  if (preValidationErrors.length > 0) {
+    throw new Error(
+      `Validación de lote fallida. NINGUNA pieza fue modificada (política transaccional):\n${preValidationErrors
+        .map((e) => `  - ${e}`)
+        .join('\n')}`
+    );
+  }
+
+  // 4. FASE DE EJECUCIÓN (Si es dry-run, solo simular)
+  if (options.dryRun) {
+    const details: ApplyVerdictDetail[] = resolvedEntities.map((re) => ({
+      id: re.id,
+      shortId: re.shortId,
+      entityType: re.entityType,
+      action: re.item.action,
+      success: true,
+      finalStatus: re.item.action === 'approve' || re.item.action === 'edit_and_approve' ? 'published' : re.item.action === 'regen' ? 'changes_requested' : 'rejected',
+      titleOrLabel: re.titleOrLabel
+    }));
+
+    return {
+      filePath: fullPath,
+      resultMarkdownPath: fullPath.replace(/\.json$/, '-resultado.md'),
+      totalItems: details.length,
+      approvedCount: details.filter((d) => d.action === 'approve').length,
+      editedAndApprovedCount: details.filter((d) => d.action === 'edit_and_approve').length,
+      regenCount: details.filter((d) => d.action === 'regen').length,
+      rejectedCount: details.filter((d) => d.action === 'reject').length,
+      details
+    };
+  }
+
+  const executionDetails: ApplyVerdictDetail[] = [];
+
+  for (const re of resolvedEntities) {
+    const item = re.item;
+    try {
+      if (item.action === 'approve') {
+        if (re.entityType === 'trials') {
+          const { error } = await supabase
+            .from('trials')
+            .update({
+              status: 'published',
+              review_note: item.review_note
+            })
+            .eq('id', re.id);
+
+          if (error) throw new Error(`Error aprobando ensayo ${re.id}: ${error.message}`);
+        } else {
+          const { error } = await supabase
+            .from('questions')
+            .update({
+              status: 'published',
+              review_note: item.review_note
+            })
+            .eq('id', re.id);
+
+          if (error) throw new Error(`Error aprobando caso ${re.id}: ${error.message}`);
+        }
+
+        executionDetails.push({
+          id: re.id,
+          shortId: re.shortId,
+          entityType: re.entityType,
+          action: 'approve',
+          success: true,
+          finalStatus: 'published',
+          titleOrLabel: re.titleOrLabel
+        });
+      } else if (item.action === 'reject') {
+        const table = re.entityType;
+        const { error } = await supabase
+          .from(table)
+          .update({
+            status: 'rejected',
+            review_note: item.review_note
+          })
+          .eq('id', re.id);
+
+        if (error) throw new Error(`Error rechazando ${table} ${re.id}: ${error.message}`);
+
+        executionDetails.push({
+          id: re.id,
+          shortId: re.shortId,
+          entityType: re.entityType,
+          action: 'reject',
+          success: true,
+          finalStatus: 'rejected',
+          titleOrLabel: re.titleOrLabel
+        });
+      } else if (item.action === 'regen') {
+        const table = re.entityType;
+        const fullNote = `${item.review_note.trim()}\n\n[Instrucciones del coordinador IA]:\n${(
+          item.regen_instructions || ''
+        ).trim()}`;
+
+        const { error } = await supabase
+          .from(table)
+          .update({
+            status: 'changes_requested',
+            review_note: fullNote
+          })
+          .eq('id', re.id);
+
+        if (error) throw new Error(`Error marcando regen en ${table} ${re.id}: ${error.message}`);
+
+        executionDetails.push({
+          id: re.id,
+          shortId: re.shortId,
+          entityType: re.entityType,
+          action: 'regen',
+          success: true,
+          finalStatus: 'changes_requested',
+          titleOrLabel: re.titleOrLabel
+        });
+      } else if (item.action === 'edit_and_approve') {
+        // Aplicar cambios en question y sus opciones
+        const changes = item.changes!;
+        const updatePayload: Record<string, unknown> = {};
+        if (changes.vignette !== undefined) updatePayload.vignette = changes.vignette;
+        if (changes.stem !== undefined) updatePayload.stem = changes.stem;
+        if (changes.rationale !== undefined) updatePayload.rationale = changes.rationale;
+        if (changes.guideline_ref !== undefined) updatePayload.guideline_ref = changes.guideline_ref;
+        if (changes.title !== undefined) updatePayload.title = changes.title;
+
+        if (Object.keys(updatePayload).length > 0) {
+          const { error: updErr } = await supabase
+            .from('questions')
+            .update(updatePayload)
+            .eq('id', re.id);
+          if (updErr) throw new Error(`Error actualizando campos del caso ${re.id}: ${updErr.message}`);
+        }
+
+        if (changes.options && changes.options.length > 0) {
+          const { data: dbOptions } = await supabase
+            .from('question_options')
+            .select('*')
+            .eq('question_id', re.id);
+
+          for (const optChange of changes.options) {
+            const match = (dbOptions || []).find((o) =>
+              normalizeOptionBody(o.body).includes(normalizeOptionBody(optChange.match_body))
+            );
+            if (!match) {
+              throw new Error(`Opción no encontrada para match_body "${optChange.match_body}"`);
+            }
+
+            const optUpdate: Record<string, unknown> = {};
+            if (optChange.body !== undefined) optUpdate.body = optChange.body;
+            if (optChange.is_correct !== undefined) optUpdate.is_correct = optChange.is_correct;
+            if (optChange.explanation !== undefined) optUpdate.explanation = optChange.explanation;
+
+            if (Object.keys(optUpdate).length > 0) {
+              const { error: optErr } = await supabase
+                .from('question_options')
+                .update(optUpdate)
+                .eq('question_id', re.id)
+                .eq('letter', match.letter);
+              if (optErr) throw new Error(`Error actualizando opción ${match.letter}: ${optErr.message}`);
+            }
+          }
+        }
+
+        // Ejecutar verificación automática tras edición
+        const { data: updatedQuestion } = await supabase
+          .from('questions')
+          .select('*')
+          .eq('id', re.id)
+          .single();
+
+        if (updatedQuestion) {
+          const crossref = new CrossrefClient();
+          const pubmed = new PubMedClient();
+          const verifyReport = await verifySingleQuestion(updatedQuestion, {
+            client: supabase,
+            crossrefClient: crossref,
+            pubmedClient: pubmed
+          });
+          if (verifyReport.blockFailures.length > 0) {
+            throw new Error(
+              `Fallo de verificación tras edición (bloqueante): ${verifyReport.blockFailures.join('; ')}`
+            );
+          }
+        }
+
+        // Publicar con el coordinador IA
+        const { error: pubErr } = await supabase
+          .from('questions')
+          .update({
+            status: 'published',
+            review_note: item.review_note
+          })
+          .eq('id', re.id);
+
+        if (pubErr) throw new Error(`Error publicando caso editado ${re.id}: ${pubErr.message}`);
+
+        executionDetails.push({
+          id: re.id,
+          shortId: re.shortId,
+          entityType: re.entityType,
+          action: 'edit_and_approve',
+          success: true,
+          finalStatus: 'published',
+          titleOrLabel: re.titleOrLabel
+        });
+      }
+    } catch (err: unknown) {
+      executionDetails.push({
+        id: re.id,
+        shortId: re.shortId,
+        entityType: re.entityType,
+        action: item.action,
+        success: false,
+        error: (err as Error).message,
+        titleOrLabel: re.titleOrLabel
+      });
+    }
+  }
+
+  // 5. Generar archivo de resultado Markdown
+  const resultMarkdownPath = fullPath.replace(/\.json$/, '-resultado.md');
+  const resultMarkdown = renderResultMarkdown({
+    verdictFilePath: fullPath,
+    date: new Date().toISOString(),
+    details: executionDetails
+  });
+  fs.writeFileSync(resultMarkdownPath, resultMarkdown, 'utf8');
+
+  return {
+    filePath: fullPath,
+    resultMarkdownPath,
+    totalItems: executionDetails.length,
+    approvedCount: executionDetails.filter((d) => d.action === 'approve' && d.success).length,
+    editedAndApprovedCount: executionDetails.filter((d) => d.action === 'edit_and_approve' && d.success).length,
+    regenCount: executionDetails.filter((d) => d.action === 'regen' && d.success).length,
+    rejectedCount: executionDetails.filter((d) => d.action === 'reject' && d.success).length,
+    details: executionDetails
+  };
+}
+
+async function resolveEntity(
+  supabase: SupabaseClient,
+  item: VerdictItem
+): Promise<ResolvedEntity | null> {
+  const cleanId = item.id.trim().toLowerCase();
+
+  // Si especifica entity_type
+  if (item.entity_type === 'trials') {
+    const t = await findTrial(supabase, cleanId);
+    if (!t) return null;
+    return {
+      id: t.id,
+      shortId: t.id.slice(0, 8),
+      entityType: 'trials',
+      version: t.version,
+      status: t.status,
+      titleOrLabel: `${t.acronym} (${t.year})`,
+      item
+    };
+  }
+
+  if (item.entity_type === 'questions') {
+    const q = await findQuestion(supabase, cleanId);
+    if (!q) return null;
+    return {
+      id: q.id,
+      shortId: q.id.slice(0, 8),
+      entityType: 'questions',
+      version: q.version,
+      status: q.status,
+      titleOrLabel: q.title || q.stem.slice(0, 50),
+      item
+    };
+  }
+
+  // Si no especifica entity_type, buscar primero en questions, luego en trials
+  const q = await findQuestion(supabase, cleanId);
+  if (q) {
+    return {
+      id: q.id,
+      shortId: q.id.slice(0, 8),
+      entityType: 'questions',
+      version: q.version,
+      status: q.status,
+      titleOrLabel: q.title || q.stem.slice(0, 50),
+      item
+    };
+  }
+
+  const t = await findTrial(supabase, cleanId);
+  if (t) {
+    return {
+      id: t.id,
+      shortId: t.id.slice(0, 8),
+      entityType: 'trials',
+      version: t.version,
+      status: t.status,
+      titleOrLabel: `${t.acronym} (${t.year})`,
+      item
+    };
+  }
+
+  return null;
+}
+
+async function findQuestion(
+  supabase: SupabaseClient,
+  cleanId: string
+): Promise<{ id: string; version: number; status: string; title: string | null; stem: string } | null> {
+  let query = supabase.from('questions').select('id, version, status, title, stem');
+
+  if (cleanId.length === 36) {
+    query = query.eq('id', cleanId);
+  } else if (cleanId.length === 8) {
+    const minUuid = `${cleanId}-0000-0000-0000-000000000000`;
+    const maxUuid = `${cleanId}-ffff-ffff-ffff-ffffffffffff`;
+    query = query.gte('id', minUuid).lte('id', maxUuid);
+  } else {
+    return null;
+  }
+
+  const { data, error } = await query;
+  if (error || !data || data.length === 0) return null;
+  if (data.length > 1) {
+    throw new Error(`Prefijo corto '${cleanId}' ambiguo: coincide con ${data.length} preguntas.`);
+  }
+  return data[0];
+}
+
+async function findTrial(
+  supabase: SupabaseClient,
+  cleanId: string
+): Promise<{ id: string; version: number; status: string; acronym: string; year: number } | null> {
+  let query = supabase.from('trials').select('id, version, status, acronym, year');
+
+  if (cleanId.length === 36) {
+    query = query.eq('id', cleanId);
+  } else if (cleanId.length === 8) {
+    const minUuid = `${cleanId}-0000-0000-0000-000000000000`;
+    const maxUuid = `${cleanId}-ffff-ffff-ffff-ffffffffffff`;
+    query = query.gte('id', minUuid).lte('id', maxUuid);
+  } else {
+    return null;
+  }
+
+  const { data, error } = await query;
+  if (error || !data || data.length === 0) return null;
+  if (data.length > 1) {
+    throw new Error(`Prefijo corto '${cleanId}' ambiguo: coincide con ${data.length} ensayos.`);
+  }
+  return data[0];
+}
+
+function normalizeOptionBody(text: string): string {
+  return (text || '')
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function renderResultMarkdown(params: {
+  verdictFilePath: string;
+  date: string;
+  details: ApplyVerdictDetail[];
+}): string {
+  const lines: string[] = [];
+  const fileName = path.basename(params.verdictFilePath);
+  const total = params.details.length;
+  const successes = params.details.filter((d) => d.success).length;
+  const failures = params.details.filter((d) => !d.success).length;
+
+  lines.push(`# Resultado de Aplicación de Veredictos · Coordinador Clínico IA`);
+  lines.push(`- **Archivo procesado:** \`${fileName}\``);
+  lines.push(`- **Fecha y hora:** ${params.date}`);
+  lines.push(`- **Total piezas:** ${total}`);
+  lines.push(`- **Aplicadas con éxito:** ${successes}`);
+  if (failures > 0) {
+    lines.push(`- **Fallidas:** ${failures}`);
+  }
+  lines.push(`- **Actor:** \`coordinador-ia@oncotrainer.local\` (actor_type: \`ai_coordinator\`)`);
+  lines.push('');
+  lines.push('---');
+  lines.push('');
+  lines.push('## Detalle por Pieza');
+  lines.push('');
+  lines.push('| # | ID Corto | Tipo | Acción | Resultado | Estado Final | Título / Identificador | Error |');
+  lines.push('|---|---|---|---|---|---|---|---|');
+
+  params.details.forEach((d, idx) => {
+    const resBadge = d.success ? '✅ Éxito' : '❌ Fallo';
+    const errText = d.error ? d.error.replace(/\|/g, '/') : '-';
+    lines.push(
+      `| ${idx + 1} | \`${d.shortId}\` | ${d.entityType} | \`${d.action}\` | ${resBadge} | \`${d.finalStatus || '-'}\` | ${d.titleOrLabel || '-'} | ${errText} |`
+    );
+  });
+
+  lines.push('');
+  return lines.join('\n');
+}
