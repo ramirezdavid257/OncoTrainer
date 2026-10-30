@@ -10,6 +10,7 @@ export interface AppShellProps {
   bottomAction?: React.ReactNode;
   hideTabBar?: boolean;
   className?: string;
+  maxWidth?: 'mobile' | 'wide';
 }
 
 export function AppShell({
@@ -19,11 +20,12 @@ export function AppShell({
   onTabChange,
   bottomAction,
   hideTabBar = false,
-  className = ''
+  className = '',
+  maxWidth = 'mobile'
 }: AppShellProps): React.ReactElement {
   return (
     <div className={`${styles.shell} ${className}`}>
-      <div className={styles.container}>
+      <div className={`${styles.container} ${maxWidth === 'wide' ? styles.containerWide : ''}`}>
         {header ? <header>{header}</header> : null}
         <main
           className={`${styles.main} ${bottomAction ? styles.hasBottomAction : ''}`}

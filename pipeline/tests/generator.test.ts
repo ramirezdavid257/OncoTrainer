@@ -53,6 +53,7 @@ describe('F3.2 - Generator (pipeline gen)', () => {
             select: vi.fn().mockReturnThis(),
             insert: vi.fn().mockReturnThis(),
             eq: vi.fn().mockReturnThis(),
+            order: vi.fn().mockReturnThis(),
             limit: vi.fn().mockResolvedValue({ data: [], error: null }),
             single: vi.fn().mockResolvedValue({ data: { id: 'mock-trial-id' }, error: null })
           };
@@ -62,6 +63,7 @@ describe('F3.2 - Generator (pipeline gen)', () => {
           insert: vi.fn().mockReturnThis(),
           update: vi.fn().mockReturnThis(),
           eq: vi.fn().mockReturnThis(),
+          order: vi.fn().mockReturnThis(),
           limit: vi.fn().mockReturnThis(),
           maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
           single: vi.fn().mockResolvedValue({ data: { id: 'mock-id' }, error: null })
@@ -372,5 +374,86 @@ describe('F3.2 - Generator (pipeline gen)', () => {
     expect(report.rejectedCount).toBe(0);
     expect(report.items[0].valid).toBe(true);
     expect(mockSupabase.from).toHaveBeenCalledWith('trials');
+  });
+
+  it('reintenta la generación inicial si el LLM cita un DOI que no está registrado en trials', async () => {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const mockSupabase: any = {
+      from: vi.fn((table: string) => {
+        if (table === 'scenarios') {
+          return {
+            select: vi.fn().mockReturnThis(),
+            eq: vi.fn().mockReturnThis(),
+            maybeSingle: vi.fn().mockResolvedValue({ data: mockScenario, error: null })
+          };
+        }
+        if (table === 'content_sources') {
+          return {
+            select: vi.fn().mockReturnThis(),
+            eq: vi.fn().mockResolvedValue({ data: mockSources, error: null })
+          };
+        }
+        if (table === 'trials') {
+          return {
+            select: vi.fn().mockReturnThis(),
+            order: vi.fn().mockResolvedValue({
+              data: [{ id: 'trial-1', acronym: 'KATHERINE', doi: '10.1056/nejmoa1814017' }],
+              error: null
+            }),
+            limit: vi.fn().mockResolvedValue({ data: [], error: null }),
+            eq: vi.fn().mockReturnThis()
+          };
+        }
+        return {
+          select: vi.fn().mockReturnThis(),
+          insert: vi.fn().mockReturnThis(),
+          order: vi.fn().mockReturnThis(),
+          limit: vi.fn().mockResolvedValue({ data: [], error: null }),
+          eq: vi.fn().mockReturnThis()
+        };
+      })
+    };
+
+    const mockLlm = new LlmClient({ config: { llmApiKey: 'test' } });
+
+    const invalidDoiData = {
+      ...validQuestionData,
+      trial_dois: ['10.9999/fake-doi']
+    };
+    const validDoiData = {
+      ...validQuestionData,
+      trial_dois: ['10.1056/nejmoa1814017']
+    };
+
+    let call = 0;
+    vi.spyOn(mockLlm, 'completeJson').mockImplementation(async () => {
+      call++;
+      const dataToReturn = call === 1 ? invalidDoiData : validDoiData;
+      return {
+        data: dataToReturn,
+        result: {
+          content: JSON.stringify(dataToReturn),
+          reportedModel: 'gemini-3.5-flash',
+          usage: { promptTokens: 300, completionTokens: 100, totalTokens: 400 },
+          latencyMs: 150,
+          costUsd: 0
+        }
+      };
+    });
+
+    const report = await generateContent({
+      type: 'pregunta_control',
+      scenarioSlug: 'her2-temprano',
+      count: 1,
+      tier: 1,
+      dryRun: true,
+      client: mockSupabase,
+      llmClient: mockLlm
+    });
+
+    expect(call).toBe(2);
+    expect(report.createdCount).toBe(1);
+    expect(report.items[0].attempts).toBe(2);
+    expect(report.items[0].valid).toBe(true);
   });
 });

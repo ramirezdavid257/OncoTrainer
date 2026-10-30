@@ -874,6 +874,86 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
     expect(res.warnings).toHaveLength(1);
   });
 
+  it("bloquea (severity: 'block') cuando la pieza es nueva (isNewPiece = true) y la opción correcta no incluye drugs_used", async () => {
+    const mockCrossref = {
+      getWork: vi.fn().mockResolvedValue({ exists: true, doi: KATHERINE_DOI, title: KATHERINE_TITLE })
+    } as unknown as CrossrefClient;
+    const mockPubMed = {
+      getArticleByDoi: vi.fn().mockResolvedValue({ found: true, doi: KATHERINE_DOI, pmid: "30516102", abstract: "Abstract." })
+    } as unknown as PubMedClient;
+    const mockSupabase = createMockSupabase();
+
+    const question = {
+      id: 'q-tier3-new-no-drugsused',
+      scenario_id: 'sc-1',
+      tier: 3,
+      stem: "Paciente con cáncer de mama HER2+ en recursos restringidos [Tier 3]. ¿Conducta?",
+      rationale: `En KATHERINE (DOI: ${KATHERINE_DOI}).`,
+      question_options: [
+        { letter: 'A', body: 'Trastuzumab', is_correct: true, explanation: 'Estándar.' },
+        { letter: 'B', body: 'Docetaxel', is_correct: false, explanation: 'Quimio.' },
+        { letter: 'C', body: 'Paclitaxel', is_correct: false, explanation: 'Quimio.' },
+        { letter: 'D', body: 'Ciclofosfamida', is_correct: false, explanation: 'Quimio.' },
+        { letter: 'E', body: 'Observación', is_correct: false, explanation: 'Inadecuado.' }
+      ]
+    };
+
+    const res = await verifySingleQuestion(question, {
+      client: mockSupabase,
+      crossrefClient: mockCrossref,
+      pubmedClient: mockPubMed,
+      isNewPiece: true
+    });
+    const tierCheck = res.checks.find((c) => c.check_name === "tier_drugs_available");
+    expect(tierCheck?.passed).toBe(false);
+    expect(tierCheck?.severity).toBe("block");
+    expect(res.blockFailures.some((f) => f.includes("drugs_used"))).toBe(true);
+  });
+
+  it("near_duplicate: dos casos clínicos independientes con viñetas distintas pero misma pregunta de decisión NO disparan bloqueo", async () => {
+    const mockCrossref = {
+      getWork: vi.fn().mockResolvedValue({ exists: true, doi: KATHERINE_DOI, title: KATHERINE_TITLE })
+    } as unknown as CrossrefClient;
+    const mockPubMed = {
+      getArticleByDoi: vi.fn().mockResolvedValue({ found: true, doi: KATHERINE_DOI, pmid: "30516102", abstract: "Abstract." })
+    } as unknown as PubMedClient;
+
+    const commonStem = "¿Cuál es la conducta adyuvante más adecuada?";
+    const vignette1 = "Mujer posmenopáusica de 63 años operada de entrada por carcinoma de 1,5 cm pT1c pN0. RE 90 %, RP 60 %. Recibirá radioterapia. Contexto: recursos óptimos [Tier 1].";
+    const vignette2 = "Mujer de 44 años con carcinoma cT2 cN1 tras neoadyuvancia con AC-TH y mastectomía con respuesta patológica completa ypT0 ypN0. Contexto: recursos limitados [Tier 3].";
+
+    const mockSupabase = createMockSupabase({
+      siblingQuestions: [
+        {
+          id: 'q-case-1',
+          stem: commonStem,
+          vignette: vignette1,
+          status: 'auto_verified'
+        } as { id: string; stem: string; vignette: string; status: string }
+      ]
+    });
+
+    const question2 = {
+      id: 'q-case-2',
+      scenario_id: 'sc-1',
+      tier: 3,
+      stem: commonStem,
+      vignette: vignette2,
+      rationale: `En KATHERINE (DOI: ${KATHERINE_DOI}).`,
+      question_options: [
+        { letter: 'A', body: 'Trastuzumab', is_correct: true, explanation: 'Estándar.', drugs_used: ['trastuzumab'] },
+        { letter: 'B', body: 'Docetaxel', is_correct: false, explanation: 'Quimio.', drugs_used: ['docetaxel'] },
+        { letter: 'C', body: 'Paclitaxel', is_correct: false, explanation: 'Quimio.', drugs_used: ['paclitaxel'] },
+        { letter: 'D', body: 'Ciclofosfamida', is_correct: false, explanation: 'Quimio.', drugs_used: ['ciclofosfamida'] },
+        { letter: 'E', body: 'Observación', is_correct: false, explanation: 'Inadecuado.', drugs_used: [] }
+      ]
+    };
+
+    const res = await verifySingleQuestion(question2, { client: mockSupabase, crossrefClient: mockCrossref, pubmedClient: mockPubMed });
+    const dupCheck = res.checks.find((c) => c.check_name === "near_duplicate");
+    expect(dupCheck?.passed).toBe(true);
+  });
+
   it("near_duplicate: una regeneración casi idéntica a su predecesora en rejected/reemplazada NO dispara bloqueo", async () => {
     const mockCrossref = {
       getWork: vi.fn().mockResolvedValue({ exists: true, doi: KATHERINE_DOI, title: KATHERINE_TITLE })

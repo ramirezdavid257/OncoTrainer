@@ -415,16 +415,39 @@ export const adminService = {
     const { data: userData } = await supabase.auth.getUser();
     const actorId = userData?.user?.id || null;
 
+    // Obtener estado y versión previos para la bitácora
+    const { data: prevQ } = await supabase
+      .from('questions')
+      .select('status, version')
+      .eq('id', id)
+      .maybeSingle();
+
+    const prevStatus = prevQ?.status || null;
+    const prevVersion = prevQ?.version || 1;
+
     // Al guardar una edición en la mesa, la pieza vuelve a draft_ai para invalidar la verificación previa
+    // y fija human_edited_at para que quede excluida de cualquier autopublicación
     const updatePayload = {
       ...payload,
       status: 'draft_ai' as const,
       review_note: 'Editado en mesa de revisión. Pendiente de verificar tras edición.',
-      reviewed_by: actorId
+      reviewed_by: actorId,
+      human_edited_at: new Date().toISOString()
     };
 
     const { error: qErr } = await supabase.from('questions').update(updatePayload).eq('id', id);
     if (qErr) throw new Error(`Error actualizando pregunta: ${qErr.message}`);
+
+    // Registrar explícitamente en review_events la edición humana
+    await supabase.from('review_events').insert({
+      entity_type: 'questions',
+      entity_id: id,
+      version: prevVersion,
+      from_status: prevStatus,
+      to_status: 'draft_ai',
+      actor: actorId,
+      note: 'Edición en línea realizada por el revisor desde la mesa de revisión.'
+    });
 
     if (options && options.length > 0) {
       for (const opt of options) {
@@ -468,6 +491,16 @@ export const adminService = {
     const { data: userData } = await supabase.auth.getUser();
     const actorId = userData?.user?.id || null;
 
+    // Obtener estado y versión previos para la bitácora
+    const { data: prevT } = await supabase
+      .from('trials')
+      .select('status, version')
+      .eq('id', id)
+      .maybeSingle();
+
+    const prevStatus = prevT?.status || null;
+    const prevVersion = prevT?.version || 1;
+
     // Al guardar una edición en la mesa, el ensayo vuelve a draft_ai para invalidar la verificación previa
     const updatePayload = {
       ...payload,
@@ -478,6 +511,17 @@ export const adminService = {
 
     const { error } = await supabase.from('trials').update(updatePayload).eq('id', id);
     if (error) throw new Error(`Error actualizando ensayo: ${error.message}`);
+
+    // Registrar explícitamente en review_events la edición humana
+    await supabase.from('review_events').insert({
+      entity_type: 'trials',
+      entity_id: id,
+      version: prevVersion,
+      from_status: prevStatus,
+      to_status: 'draft_ai',
+      actor: actorId,
+      note: 'Edición en línea realizada por el revisor desde la mesa de revisión.'
+    });
   },
 
   async fetchContentSources(): Promise<ContentSourceWithStats[]> {

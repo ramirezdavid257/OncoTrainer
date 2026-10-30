@@ -243,6 +243,30 @@ export async function saveEntityToDatabase(
   }
 }
 
+function validateEntityWithDois(
+  type: string,
+  data: Record<string, unknown>,
+  availableDois: string[]
+): { valid: boolean; errors: string[] } {
+  const result = validateEntity(type, data);
+  if (result.valid && (type === 'caso_clinico' || type === 'pregunta_control') && availableDois.length > 0) {
+    const citedDois = Array.isArray(data.trial_dois)
+      ? (data.trial_dois as string[]).map((d) => normalizeDoi(String(d)))
+      : [];
+    const invalidDois = citedDois.filter((d) => !availableDois.includes(d));
+    if (invalidDois.length > 0) {
+      return {
+        valid: false,
+        errors: [
+          ...result.errors,
+          `Los siguientes DOIs citados no existen en los ensayos del escenario: ${invalidDois.join(', ')}. Usa solo estos DOIs: ${availableDois.join(', ')}.`
+        ]
+      };
+    }
+  }
+  return result;
+}
+
 export async function generateContent(options: GenerateOptions): Promise<GenerateReport> {
   const type = options.type;
   const isBatchMode = Boolean(options.batch || options.batchSize);
@@ -307,6 +331,69 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
       ? publishedTrials.map((t) => `- Ensayo ${t.acronym}: ${t.name} (DOI: ${t.doi || 'N/A'})`).join('\n')
       : 'Ninguna entidad publicada aún en este escenario.';
 
+  // 3b. Perfiles clínicos existentes en el escenario (para evitar duplicados intra e inter-lotes)
+  interface ExistingCaseProfile {
+    id: string;
+    title: string | null;
+    vignette: string | null;
+    stem: string;
+    tier: number;
+  }
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let existingQuery: any = supabase
+    .from('questions')
+    .select('id, title, vignette, stem, tier')
+    .eq('scenario_id', scenario.id);
+  if (existingQuery && typeof existingQuery.order === 'function') {
+    existingQuery = existingQuery.order('created_at', { ascending: false });
+  }
+  if (existingQuery && typeof existingQuery.limit === 'function') {
+    existingQuery = existingQuery.limit(10);
+  }
+  const existingRes = await existingQuery;
+  const existingCases: ExistingCaseProfile[] = (existingRes && Array.isArray(existingRes.data)) ? existingRes.data : [];
+
+  const existingProfilesText =
+    existingCases.length > 0
+      ? existingCases
+          .map(
+            (c: ExistingCaseProfile, i: number) =>
+              `- Perfil #${i + 1} (${c.title || 'Sin título'}, Tier ${c.tier}): ${
+                c.vignette ? c.vignette.slice(0, 140) + '...' : c.stem.slice(0, 100)
+              }`
+          )
+          .join('\n')
+      : 'No hay perfiles previos registrados en este escenario.';
+
+  // 3c. Ensayos clínicos disponibles en el escenario (para vinculación estricta de DOIs)
+  interface ScenarioTrialItem {
+    id: string;
+    acronym: string;
+    title: string | null;
+    doi: string;
+  }
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  let trialsQuery: any = supabase
+    .from('trials')
+    .select('id, acronym, title, doi');
+  if (trialsQuery && typeof trialsQuery.order === 'function') {
+    trialsQuery = trialsQuery.order('created_at', { ascending: true });
+  }
+  const trialsRes = await trialsQuery;
+  const scenarioTrials: ScenarioTrialItem[] = (trialsRes && Array.isArray(trialsRes.data)) ? trialsRes.data : [];
+
+  const availableTrialsText =
+    scenarioTrials.length > 0
+      ? scenarioTrials
+          .map((t: ScenarioTrialItem) => `- Ensayo ${t.acronym}: ${t.title || 'Ensayo clínico'} (DOI: ${t.doi})`)
+          .join('\n')
+      : 'No hay ensayos registrados aún en este escenario.';
+
+  const availableDois = scenarioTrials
+    .map((t: ScenarioTrialItem) => t.doi)
+    .filter(Boolean)
+    .map(normalizeDoi);
+
   // 4. Cargar tabla de Tiers y plantilla de prompt
   const tiersText = loadTiersDefinition();
   const loadedPrompt = loadPrompt(type);
@@ -315,6 +402,8 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
     '{{fuentes_autorizadas}}': authorizedSourcesText,
     '{{tabla_tiers}}': tiersText,
     '{{entidades_publicadas}}': publishedEntitiesText,
+    '{{perfiles_existentes}}': existingProfilesText,
+    '{{ensayos_disponibles}}': availableTrialsText,
     '{{guia_estilo}}': STYLE_GUIDE
   };
 
@@ -427,7 +516,7 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
         let itemData = rawList[k] || {};
         normalizeEntityItem(type, itemData, tier);
 
-        let validation = validateEntity(type, itemData);
+        let validation = validateEntityWithDois(type, itemData, availableDois);
         let attempts = 1;
 
         // Si falla la validación, reintentar SOLO este elemento individual
@@ -478,7 +567,7 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
             );
             report.totalTokens += fixResult.usage.totalTokens;
             normalizeEntityItem(type, fixedData, tier);
-            validation = validateEntity(type, fixedData);
+            validation = validateEntityWithDois(type, fixedData, availableDois);
             itemData = fixedData;
 
             if (!validation.valid && retryAttempts < maxRetries) {
@@ -567,7 +656,7 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
         itemData = data;
         normalizeEntityItem(type, itemData, tier);
 
-        const validation = validateEntity(type, itemData);
+        const validation = validateEntityWithDois(type, itemData, availableDois);
         if (validation.valid) {
           itemValid = true;
           itemErrors = [];

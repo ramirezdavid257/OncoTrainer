@@ -372,7 +372,7 @@ export default function AdminReviewPage({ initialEntityType }: AdminReviewPagePr
   ]);
 
   return (
-    <AppShell hideTabBar={true}>
+    <AppShell hideTabBar={true} maxWidth="wide">
       <ScreenHeader
         title={t('admin.title')}
         kicker="Comité Editorial Clínico"
