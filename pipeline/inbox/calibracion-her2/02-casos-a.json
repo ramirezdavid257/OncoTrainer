@@ -1,0 +1,133 @@
+[
+  {
+    "tier": 1,
+    "title": "HER2+ con enfermedad residual invasiva tras neoadyuvancia",
+    "competency": "treatment_selection",
+    "difficulty": 2,
+    "vignette": "Mujer de 46 años con carcinoma ductal infiltrante de mama izquierda cT2 cN1 M0, HER2 3+ por inmunohistoquímica, RE 0 %, RP 0 %, Ki-67 40 %. Recibió neoadyuvancia con taxano y trastuzumab según protocolo y luego mastectomía con disección axilar. La pieza muestra carcinoma residual invasivo de 1,4 cm (ypT1c) y 2 ganglios positivos (ypN1a). FEVI 60 %. Contexto: recursos óptimos (Tier 1); todas las terapias recomendadas por guías están disponibles.",
+    "vignette_data": [
+      { "label": "Estadio clínico inicial", "value": "cT2 cN1 M0" },
+      { "label": "Estadio patológico", "value": "ypT1c ypN1a" },
+      { "label": "HER2", "value": "3+ (IHC)" },
+      { "label": "RE / RP", "value": "0 % / 0 %" },
+      { "label": "FEVI", "value": "60 %" }
+    ],
+    "stem": "¿Cuál es el tratamiento sistémico adyuvante anti-HER2 más adecuado para esta paciente en un contexto de recursos óptimos?",
+    "options": [
+      { "letter": "A", "body": "Trastuzumab emtansina (T-DM1) por 14 ciclos.", "hint": "Conducta post-KATHERINE", "is_correct": true, "explanation": "Correcta. Ante enfermedad residual invasiva tras neoadyuvancia con taxano y trastuzumab, T-DM1 por 14 ciclos redujo a la mitad el riesgo de recurrencia invasiva o muerte frente a continuar trastuzumab." },
+      { "letter": "B", "body": "Completar 1 año de trastuzumab sin otros cambios.", "hint": "Estándar previo a 2019", "is_correct": false, "explanation": "Incorrecta. Era el brazo control de KATHERINE; en presencia de enfermedad residual y con T-DM1 disponible, mantener solo trastuzumab es una conducta inferior." },
+      { "letter": "C", "body": "Capecitabina por 6 a 8 ciclos.", "hint": "Evidencia de otro subtipo", "is_correct": false, "explanation": "Incorrecta. La capecitabina adyuvante tras enfermedad residual se respalda en cáncer de mama triple negativo, no en HER2+, donde la conducta de elección es anti-HER2." },
+      { "letter": "D", "body": "Observación con seguimiento clínico e imagenológico.", "hint": "Sin tratamiento adyuvante", "is_correct": false, "explanation": "Incorrecta. La enfermedad residual invasiva confiere alto riesgo de recurrencia; omitir terapia anti-HER2 adyuvante no es aceptable." },
+      { "letter": "E", "body": "Trastuzumab deruxtecan por 1 año.", "hint": "ADC en estudio para este escenario", "is_correct": false, "explanation": "Incorrecta para este caso. La evidencia que estableció el estándar en enfermedad residual es con T-DM1; trastuzumab deruxtecan no es la conducta consolidada que respalda KATHERINE." }
+    ],
+    "rationale": "En KATHERINE (n = 1486), T-DM1 adyuvante frente a trastuzumab en enfermedad residual invasiva logró una iDFS a 3 años de 88.3 % frente a 77.0 % (HR 0.50; IC 95 % 0.39 a 0.64; P<0.001), con un 50 % menos de riesgo de recurrencia invasiva o muerte.",
+    "guideline_ref": "ESMO Early Breast Cancer; NCCN Breast Cancer: T-DM1 adyuvante ante enfermedad residual invasiva HER2+.",
+    "trial_dois": ["10.1056/NEJMoa1814017"],
+    "drug_names": ["trastuzumab emtansina", "trastuzumab", "capecitabina", "trastuzumab deruxtecan"],
+    "notes_for_reviewer": "Caso ancla del escenario. Cifras de la justificación tomadas del abstract de KATHERINE."
+  },
+  {
+    "tier": 3,
+    "title": "HER2+ con enfermedad residual en un centro con recursos limitados",
+    "competency": "treatment_selection",
+    "difficulty": 2,
+    "vignette": "Mujer de 52 años con carcinoma ductal infiltrante de mama derecha cT3 cN1 M0, HER2 3+ por inmunohistoquímica, RE 0 %, RP 0 %. Completó neoadyuvancia con antraciclina, taxano y trastuzumab y luego mastectomía con disección axilar: carcinoma residual de 2,1 cm (ypT2) y 1 ganglio positivo (ypN1a). FEVI 58 %. Contexto: recursos limitados (Tier 3); hay quimioterapia convencional, hormonoterapia y trastuzumab, sin acceso a anticuerpos conjugados ni a pertuzumab.",
+    "vignette_data": [
+      { "label": "Estadio patológico", "value": "ypT2 ypN1a" },
+      { "label": "HER2", "value": "3+ (IHC)" },
+      { "label": "RE / RP", "value": "0 % / 0 %" },
+      { "label": "FEVI", "value": "58 %" }
+    ],
+    "stem": "Con los recursos disponibles en su centro, ¿cuál es la mejor conducta sistémica adyuvante?",
+    "options": [
+      { "letter": "A", "body": "Completar trastuzumab adyuvante hasta 14 ciclos, junto con la radioterapia indicada.", "hint": "Mejor opción disponible", "is_correct": true, "explanation": "Correcta. Con los recursos de este centro, completar el bloqueo anti-HER2 con trastuzumab hasta 14 ciclos es la mejor conducta disponible y corresponde al tratamiento con el que se comparó el estándar actual." },
+      { "letter": "B", "body": "Trastuzumab emtansina (T-DM1) por 14 ciclos.", "hint": "Conducta en recursos óptimos", "is_correct": false, "explanation": "Incorrecta en este contexto. Es la conducta de elección con recursos óptimos, pero el centro no dispone de anticuerpos conjugados." },
+      { "letter": "C", "body": "Añadir pertuzumab a trastuzumab por 1 año.", "hint": "Doble bloqueo no disponible", "is_correct": false, "explanation": "Incorrecta. Pertuzumab no está disponible en este nivel de recursos y no es la conducta respaldada para enfermedad residual." },
+      { "letter": "D", "body": "Suspender trastuzumab e iniciar capecitabina por 8 ciclos.", "hint": "Evidencia de otro subtipo", "is_correct": false, "explanation": "Incorrecta. Retirar el anti-HER2 en una paciente HER2+ de alto riesgo es perjudicial; la capecitabina post-neoadyuvancia se respalda en triple negativo." },
+      { "letter": "E", "body": "Observación, dado que ya recibió trastuzumab en la neoadyuvancia.", "hint": "Tratamiento incompleto", "is_correct": false, "explanation": "Incorrecta. El bloqueo anti-HER2 debe completarse; detenerlo tras la cirugía deja a la paciente sin el beneficio adyuvante." }
+    ],
+    "rationale": "En recursos óptimos la conducta sería T-DM1, que en KATHERINE mejoró la iDFS a 3 años (88.3 % frente a 77.0 %; HR 0.50; P<0.001). Sin acceso a anticuerpos conjugados, completar trastuzumab hasta 14 ciclos —el brazo comparador de ese ensayo— es la mejor alternativa disponible.",
+    "guideline_ref": "ESMO Early Breast Cancer: completar 1 año de anti-HER2; T-DM1 preferido ante enfermedad residual cuando está disponible.",
+    "trial_dois": ["10.1056/NEJMoa1814017"],
+    "drug_names": ["trastuzumab", "trastuzumab emtansina", "pertuzumab", "capecitabina"],
+    "notes_for_reviewer": "Par del caso 1 en Tier 3. La conducta óptima se menciona en la justificación general (no en la explicación de la correcta) porque el verificador de Tier revisa la opción correcta y su explicación."
+  },
+  {
+    "tier": 2,
+    "title": "HER2+ con receptores hormonales positivos y enfermedad residual",
+    "competency": "treatment_selection",
+    "difficulty": 2,
+    "vignette": "Mujer posmenopáusica de 58 años con carcinoma ductal infiltrante cT2 cN0 M0, HER2 3+ por inmunohistoquímica, RE 80 %, RP 30 %. Recibió neoadyuvancia con taxano y trastuzumab y luego cuadrantectomía con ganglio centinela: carcinoma residual de 2,3 cm (ypT2) con ganglio centinela negativo (ypN0). Recibirá radioterapia. FEVI 62 %. Contexto: recursos intermedios (Tier 2); hay quimioterapia, hormonoterapia, trastuzumab y pruebas moleculares, pero no anticuerpos conjugados ni pertuzumab.",
+    "vignette_data": [
+      { "label": "Estadio patológico", "value": "ypT2 ypN0" },
+      { "label": "HER2", "value": "3+ (IHC)" },
+      { "label": "RE / RP", "value": "80 % / 30 %" },
+      { "label": "Estado menopáusico", "value": "Posmenopáusica" }
+    ],
+    "stem": "¿Qué esquema adyuvante sistémico es el más adecuado con los recursos disponibles?",
+    "options": [
+      { "letter": "A", "body": "Completar trastuzumab hasta 14 ciclos y asociar un inhibidor de aromatasa.", "hint": "Anti-HER2 más hormonoterapia", "is_correct": true, "explanation": "Correcta. Con estos recursos, la mejor conducta es completar el bloqueo anti-HER2 con trastuzumab y, por ser receptores hormonales positivos en una posmenopáusica, añadir un inhibidor de aromatasa." },
+      { "letter": "B", "body": "Inhibidor de aromatasa solo, sin más trastuzumab.", "hint": "Tratamiento incompleto", "is_correct": false, "explanation": "Incorrecta. La hormonoterapia no sustituye al anti-HER2; suspender trastuzumab deja sin tratar el factor biológico de mayor riesgo." },
+      { "letter": "C", "body": "Trastuzumab emtansina (T-DM1) por 14 ciclos con inhibidor de aromatasa.", "hint": "Conducta en recursos óptimos", "is_correct": false, "explanation": "Incorrecta en este contexto. Sería la conducta preferida con recursos óptimos, pero el centro no dispone de anticuerpos conjugados." },
+      { "letter": "D", "body": "Solicitar Oncotype DX para decidir si continuar con quimioterapia.", "hint": "Plataforma genómica fuera de indicación", "is_correct": false, "explanation": "Incorrecta. Las plataformas genómicas se validaron en enfermedad RH+ y HER2 negativa; no guían la terapia en HER2+." },
+      { "letter": "E", "body": "Tamoxifeno por 2 años y luego observación.", "hint": "Duración y fármaco inadecuados", "is_correct": false, "explanation": "Incorrecta. Omite el anti-HER2 y propone una hormonoterapia de duración insuficiente para una paciente con enfermedad residual." }
+    ],
+    "rationale": "KATHERINE mostró que, ante enfermedad residual, T-DM1 supera a trastuzumab (iDFS a 3 años 88.3 % frente a 77.0 %; HR 0.50), pero ese fármaco no está disponible aquí. La mejor alternativa es completar trastuzumab hasta 14 ciclos y asociar hormonoterapia por los receptores hormonales positivos.",
+    "guideline_ref": "ESMO Early Breast Cancer: anti-HER2 por 1 año y hormonoterapia adyuvante en RH+.",
+    "trial_dois": ["10.1056/NEJMoa1814017"],
+    "drug_names": ["trastuzumab", "letrozol", "anastrozol", "trastuzumab emtansina", "tamoxifeno"],
+    "notes_for_reviewer": "Tier 2 con RH+. Verificar que la decisión de hormonoterapia concomitante coincide con su práctica."
+  },
+  {
+    "tier": 1,
+    "title": "HER2+ con respuesta patológica completa",
+    "competency": "treatment_selection",
+    "difficulty": 1,
+    "vignette": "Mujer premenopáusica de 39 años con carcinoma ductal infiltrante cT2 cN1 M0, HER2 3+ por inmunohistoquímica, RE 0 %, RP 0 %. Recibió 6 ciclos de docetaxel, carboplatino, trastuzumab y pertuzumab, seguidos de cuadrantectomía con disección axilar. La pieza no muestra carcinoma invasivo residual en mama ni en ganglios (ypT0 ypN0). FEVI 64 %. Contexto: recursos óptimos (Tier 1).",
+    "vignette_data": [
+      { "label": "Estadio clínico inicial", "value": "cT2 cN1 M0" },
+      { "label": "Estadio patológico", "value": "ypT0 ypN0 (pCR)" },
+      { "label": "HER2", "value": "3+ (IHC)" },
+      { "label": "Neoadyuvancia", "value": "Docetaxel, carboplatino, trastuzumab y pertuzumab ×6" }
+    ],
+    "stem": "¿Cuál es la conducta adyuvante anti-HER2 más adecuada?",
+    "options": [
+      { "letter": "A", "body": "Completar hasta 1 año de bloqueo anti-HER2 con trastuzumab y pertuzumab.", "hint": "Continuar lo que funcionó", "is_correct": true, "explanation": "Correcta. Con respuesta patológica completa se completa el año de bloqueo anti-HER2 iniciado en la neoadyuvancia; no hay indicación de cambiar a T-DM1." },
+      { "letter": "B", "body": "Cambiar a T-DM1 por 14 ciclos.", "hint": "Indicado solo con enfermedad residual", "is_correct": false, "explanation": "Incorrecta. KATHERINE incluyó exclusivamente pacientes con enfermedad residual invasiva; su resultado no se aplica a quien logró pCR." },
+      { "letter": "C", "body": "Suspender todo tratamiento sistémico por la respuesta completa.", "hint": "Tratamiento incompleto", "is_correct": false, "explanation": "Incorrecta. La pCR mejora el pronóstico, pero el bloqueo anti-HER2 debe completarse hasta 1 año." },
+      { "letter": "D", "body": "Iniciar capecitabina por 6 ciclos.", "hint": "Sin indicación", "is_correct": false, "explanation": "Incorrecta. No hay indicación de quimioterapia adicional tras pCR en HER2+." },
+      { "letter": "E", "body": "Iniciar tamoxifeno por 5 años.", "hint": "Receptores hormonales negativos", "is_correct": false, "explanation": "Incorrecta. La paciente tiene receptores hormonales negativos; la hormonoterapia no aporta beneficio." }
+    ],
+    "rationale": "KATHERINE (n = 1486) incluyó solo pacientes con enfermedad residual invasiva; en esa población T-DM1 redujo el riesgo de recurrencia invasiva o muerte en un 50 % (HR 0.50). Con pCR, ese beneficio no se extrapola y se completa el año de bloqueo anti-HER2 iniciado en la neoadyuvancia.",
+    "guideline_ref": "ESMO Early Breast Cancer; NCCN Breast Cancer: completar 1 año de anti-HER2 tras pCR.",
+    "trial_dois": ["10.1056/NEJMoa1814017"],
+    "drug_names": ["trastuzumab", "pertuzumab", "trastuzumab emtansina", "capecitabina", "tamoxifeno"],
+    "notes_for_reviewer": "Pregunta de discriminación pCR frente a enfermedad residual. Podría añadirse NeoSphere/TRYPHAENA como evidencia de la neoadyuvancia cuando estén en el catálogo."
+  },
+  {
+    "tier": 1,
+    "title": "HER2+ con ganglios positivos operada de entrada",
+    "competency": "treatment_selection",
+    "difficulty": 2,
+    "vignette": "Mujer de 51 años operada de entrada (mastectomía y disección axilar) por carcinoma ductal infiltrante de 3,0 cm con 5 ganglios positivos de 14 (pT2 pN2a M0). HER2 3+ por inmunohistoquímica, RE 0 %, RP 0 %, Ki-67 35 %. FEVI 63 %, sin comorbilidades. Contexto: recursos óptimos (Tier 1); todas las terapias recomendadas por guías están disponibles.",
+    "vignette_data": [
+      { "label": "Estadio patológico", "value": "pT2 pN2a M0" },
+      { "label": "HER2", "value": "3+ (IHC)" },
+      { "label": "RE / RP", "value": "0 % / 0 %" },
+      { "label": "FEVI", "value": "63 %" }
+    ],
+    "stem": "¿Qué esquema adyuvante ofrece el mayor beneficio respaldado por la evidencia?",
+    "options": [
+      { "letter": "A", "body": "Quimioterapia con antraciclina y taxano, con trastuzumab y pertuzumab por 1 año.", "hint": "Doble bloqueo en ganglios positivos", "is_correct": true, "explanation": "Correcta. En pacientes con ganglios positivos, añadir pertuzumab a trastuzumab y quimioterapia mejoró la iDFS en APHINITY; es la conducta de elección con recursos óptimos." },
+      { "letter": "B", "body": "Quimioterapia con antraciclina y taxano, con trastuzumab solo por 1 año.", "hint": "Estándar previo a 2017", "is_correct": false, "explanation": "Incorrecta en este contexto. Es una conducta válida, pero con ganglios positivos y recursos óptimos el doble bloqueo ofrece un beneficio adicional demostrado." },
+      { "letter": "C", "body": "Paclitaxel semanal por 12 semanas con trastuzumab por 1 año.", "hint": "Desescalado para tumores pequeños N0", "is_correct": false, "explanation": "Incorrecta. Ese desescalado se reserva para tumores pequeños con ganglios negativos, no para enfermedad pN2a." },
+      { "letter": "D", "body": "Trastuzumab emtansina (T-DM1) por 14 ciclos.", "hint": "Indicado tras enfermedad residual post-neoadyuvancia", "is_correct": false, "explanation": "Incorrecta. T-DM1 adyuvante se respalda en enfermedad residual tras neoadyuvancia, no en pacientes operadas de entrada." },
+      { "letter": "E", "body": "Quimioterapia con antraciclina y taxano, sin terapia anti-HER2.", "hint": "Omite el blanco terapéutico", "is_correct": false, "explanation": "Incorrecta. Omitir el anti-HER2 en un tumor HER2+ de alto riesgo es una conducta inferior." }
+    ],
+    "rationale": "En APHINITY, en la cohorte con ganglios positivos, añadir pertuzumab elevó la iDFS a 3 años de 90.2 % a 92.0 % (HR 0.77; IC 95 % 0.62 a 0.96; P=0.02).",
+    "guideline_ref": "ESMO Early Breast Cancer; NCCN Breast Cancer: pertuzumab adyuvante en HER2+ con ganglios positivos.",
+    "trial_dois": ["10.1056/NEJMoa1703643"],
+    "drug_names": ["pertuzumab", "trastuzumab", "doxorrubicina", "ciclofosfamida", "paclitaxel", "docetaxel", "trastuzumab emtansina"],
+    "notes_for_reviewer": "Cifras del subgrupo con ganglios positivos del abstract de APHINITY."
+  }
+]

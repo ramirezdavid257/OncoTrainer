@@ -16,12 +16,17 @@ import ReviewQueueList from './components/ReviewQueueList';
 import PieceResidentPreview from './components/PieceResidentPreview';
 import PieceMetadataAndChecks from './components/PieceMetadataAndChecks';
 import PieceEditModal from './components/PieceEditModal';
+import TrialEditModal from './components/TrialEditModal';
 import RegenRequestModal from './components/RegenRequestModal';
 import RejectModal from './components/RejectModal';
 import ContentSourcesView from './components/ContentSourcesView';
 import styles from './AdminReviewPage.module.css';
 
-export default function AdminReviewPage(): React.ReactElement {
+interface AdminReviewPageProps {
+  initialEntityType?: string;
+}
+
+export default function AdminReviewPage({ initialEntityType }: AdminReviewPageProps = {}): React.ReactElement {
   const navigate = useNavigate();
 
   // Pestaña principal: 'queue' | 'sources'
@@ -41,7 +46,7 @@ export default function AdminReviewPage(): React.ReactElement {
 
   // Filtros de la cola
   const [filters, setFilters] = useState({
-    entityType: 'all',
+    entityType: initialEntityType || (window.location.pathname.includes('/admin/ensayos') ? 'trials' : 'all'),
     scenarioId: 'all',
     status: 'all'
   });
@@ -58,6 +63,7 @@ export default function AdminReviewPage(): React.ReactElement {
 
   // Modales
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
+  const [isTrialEditModalOpen, setIsTrialEditModalOpen] = useState(false);
   const [isRegenModalOpen, setIsRegenModalOpen] = useState(false);
   const [isRejectModalOpen, setIsRejectModalOpen] = useState(false);
 
@@ -297,11 +303,30 @@ export default function AdminReviewPage(): React.ReactElement {
     }
   };
 
+  const handleSaveTrialEdit = async (
+    id: string,
+    payload: Parameters<typeof adminService.updateTrialContent>[1]
+  ) => {
+    try {
+      setIsActionInProgress(true);
+      await adminService.updateTrialContent(id, payload);
+      showToast('Cambios guardados con éxito en el ensayo.', 'success');
+      if (selectedItem) {
+        await loadPieceDetail(selectedItem);
+      }
+      setIsTrialEditModalOpen(false);
+    } catch (err: unknown) {
+      showToast((err as Error).message, 'alert');
+    } finally {
+      setIsActionInProgress(false);
+    }
+  };
+
   // Atajos de teclado (A, E, R, X, J, K)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       // Si un modal está abierto o el usuario escribe en un campo de formulario, ignorar
-      if (isEditModalOpen || isRegenModalOpen || isRejectModalOpen) return;
+      if (isEditModalOpen || isTrialEditModalOpen || isRegenModalOpen || isRejectModalOpen) return;
       const target = e.target as HTMLElement;
       if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
 
@@ -313,6 +338,8 @@ export default function AdminReviewPage(): React.ReactElement {
         e.preventDefault();
         if (selectedItem?.entity_type === 'questions') {
           setIsEditModalOpen(true);
+        } else if (selectedItem?.entity_type === 'trials') {
+          setIsTrialEditModalOpen(true);
         }
       } else if (key === 'r') {
         e.preventDefault();
@@ -333,6 +360,7 @@ export default function AdminReviewPage(): React.ReactElement {
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [
     isEditModalOpen,
+    isTrialEditModalOpen,
     isRegenModalOpen,
     isRejectModalOpen,
     selectedItem,
@@ -501,6 +529,16 @@ export default function AdminReviewPage(): React.ReactElement {
                       </Button>
                     )}
 
+                    {selectedItem.entity_type === 'trials' && (
+                      <Button
+                        variant="secondary"
+                        onClick={() => setIsTrialEditModalOpen(true)}
+                        disabled={isActionInProgress}
+                      >
+                        Editar en línea <kbd className={styles.kbd}>E</kbd>
+                      </Button>
+                    )}
+
                     <Button
                       variant="secondary"
                       onClick={() => setIsRegenModalOpen(true)}
@@ -520,7 +558,7 @@ export default function AdminReviewPage(): React.ReactElement {
 
                   <div className={styles.navControls}>
                     <span style={{ fontSize: '12px', color: '#64748b' }}>
-                      Atajos: [A] Aprobar · [E] Editar · [R] Regenerar · [X] Rechazar · [J/K] Navegar
+                      Atajos: [A] Aprobar · [E] Editar · [R] Devolver con nota · [X] Rechazar · [J/K] Navegar
                     </span>
                   </div>
                 </div>
@@ -530,7 +568,7 @@ export default function AdminReviewPage(): React.ReactElement {
         )}
       </div>
 
-      {/* Modal: Edición en línea */}
+      {/* Modal: Edición en línea de pregunta */}
       {selectedItem?.entity_type === 'questions' && (
         <PieceEditModal
           key={selectedItem.id || 'edit-modal'}
@@ -538,6 +576,18 @@ export default function AdminReviewPage(): React.ReactElement {
           onClose={() => setIsEditModalOpen(false)}
           question={pieceDetail as QuestionDetail}
           onSave={handleSaveEdit}
+          isSaving={isActionInProgress}
+        />
+      )}
+
+      {/* Modal: Edición en línea de ensayo clínico */}
+      {selectedItem?.entity_type === 'trials' && (
+        <TrialEditModal
+          key={selectedItem.id || 'trial-edit-modal'}
+          isOpen={isTrialEditModalOpen}
+          onClose={() => setIsTrialEditModalOpen(false)}
+          trial={pieceDetail as TrialDetail}
+          onSave={handleSaveTrialEdit}
           isSaving={isActionInProgress}
         />
       )}

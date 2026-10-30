@@ -112,6 +112,11 @@ async function main(): Promise<void> {
       console.log(`\nArchivos analizados: ${report.totalFiles}`);
       console.log(`Total elementos:    ${report.totalItems}`);
       console.log(`Elementos válidos:  ${report.validCount}`);
+      if (report.breakdown && Object.keys(report.breakdown).length > 0) {
+        for (const [entityType, count] of Object.entries(report.breakdown)) {
+          console.log(`  · ${entityType}: ${count}`);
+        }
+      }
       console.log(`Elementos inválidos:${report.invalidCount}`);
       console.log(`Duplicados omitidos:${report.skippedCount}`);
       console.log(`Insertados en BD:   ${report.createdCount}`);
@@ -125,6 +130,11 @@ async function main(): Promise<void> {
           console.log(`[${err.file}] Elemento #${err.index + 1} (${err.type || 'desconocido'}):`);
           err.errors.forEach((e) => console.log(`  - ${e}`));
         }
+      }
+
+      if (report.warnings && report.warnings.length > 0) {
+        console.log('\n--- Advertencias del Importador ---');
+        report.warnings.forEach((w) => console.log(`  [WARN] ${w}`));
       }
 
       if (report.invalidCount > 0 && report.createdCount === 0 && !dryRun) {
@@ -242,6 +252,21 @@ async function main(): Promise<void> {
         if (r.warnings.length > 0) {
           console.log('  Advertencias:');
           r.warnings.forEach((w) => console.log(`   [WARN]  ${w}`));
+        }
+      }
+
+      if (report.trialResults && report.trialResults.length > 0) {
+        console.log(`\n--- Ensayos Clínicos Verificados (${report.trialResults.length}) ---`);
+        for (const tr of report.trialResults) {
+          console.log(`\n* Ensayo ${tr.acronym} (${tr.doi}) -> ${tr.finalStatus.toUpperCase()}`);
+          if (tr.blockFailures.length > 0) {
+            console.log('  Fallos bloqueantes:');
+            tr.blockFailures.forEach((f) => console.log(`   [BLOCK] ${f}`));
+          }
+          if (tr.warnings.length > 0) {
+            console.log('  Advertencias:');
+            tr.warnings.forEach((w) => console.log(`   [WARN]  ${w}`));
+          }
         }
       }
     } else if (command === 'regen') {

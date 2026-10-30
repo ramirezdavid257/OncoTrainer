@@ -1,6 +1,7 @@
 import { RateLimiter } from './rateLimiter';
 import { DiskCache } from './diskCache';
 import { loadPipelineConfig } from '../../config/env';
+import { stripHtmlTags } from '../utils/similarity';
 
 export interface CrossrefWork {
   exists: boolean;
@@ -44,7 +45,7 @@ export class CrossrefClient {
       return cached;
     }
 
-    // 2. Consulta a la API con reintentos y rate limiter
+    // 2. Consulta a la API con reintentos y rate limiter (Polite pool con mailto)
     const url = `https://api.crossref.org/works/${encodeURIComponent(doi)}`;
     let attempts = 0;
     const maxAttempts = 3;
@@ -57,6 +58,7 @@ export class CrossrefClient {
         const response = await this.fetchFn(url, {
           headers: {
             'User-Agent': `OncoTrainer/1.0 (mailto:${this.contactEmail})`,
+            'Mailto': this.contactEmail,
             'Accept': 'application/json'
           }
         });
@@ -101,7 +103,7 @@ export class CrossrefClient {
         };
 
         const msg = data.message;
-        const title = Array.isArray(msg?.title) ? msg.title[0] : (msg?.title || '');
+        const rawTitle = Array.isArray(msg?.title) ? msg.title[0] : (msg?.title || '');
         const journal = Array.isArray(msg?.['container-title'])
           ? msg['container-title'][0]
           : (msg?.['container-title'] || '');
@@ -112,8 +114,8 @@ export class CrossrefClient {
         const work: CrossrefWork = {
           exists: true,
           doi,
-          title: String(title).trim(),
-          journal: String(journal).trim(),
+          title: stripHtmlTags(String(rawTitle)).trim(),
+          journal: stripHtmlTags(String(journal)).trim(),
           year
         };
 

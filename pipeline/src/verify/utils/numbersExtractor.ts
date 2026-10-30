@@ -18,9 +18,89 @@ export function normalizeNumberStr(val: string): string {
 }
 
 /**
- * Extrae estadísticas clínicas (HR, IC 95%, p-value, tasas, medianas) de un texto clínico (justificación/rationale).
+ * Comprueba si un número específico aparece en el texto como token numérico
+ * (soporta comas o puntos, así como diferencias leves de ceros finales como 0.5 vs 0.50).
  */
-export function extractClinicalStatistics(text: string): ExtractedStatistic[] {
+export function isNumberInText(numStr: string, text: string): boolean {
+  if (!numStr || !text) return false;
+  const normText = text.replace(/\s+/g, ' ');
+  const cleanNum = normalizeNumberStr(numStr);
+
+  const regex = new RegExp(`(^|[^0-9.])${cleanNum.replace('.', '[.,]')}([^0-9.]|$)`);
+  if (regex.test(normText)) return true;
+
+  // Manejar cero final si aplica (ej. 0.5 <-> 0.50)
+  if (cleanNum.endsWith('.0')) {
+    const withoutZero = cleanNum.slice(0, -2);
+    const r2 = new RegExp(`(^|[^0-9.])${withoutZero.replace('.', '[.,]')}([^0-9.]|$)`);
+    if (r2.test(normText)) return true;
+  } else if (cleanNum.includes('.') && cleanNum.split('.')[1].length === 1) {
+    const withZero = cleanNum + '0';
+    const r3 = new RegExp(`(^|[^0-9.])${withZero.replace('.', '[.,]')}([^0-9.]|$)`);
+    if (r3.test(normText)) return true;
+  }
+
+  return false;
+}
+
+/**
+ * Divide un texto en oraciones sin romper por el punto de números decimales (ej. 0.48, 1.07)
+ * ni por abreviaturas clínicas habituales (ej. vs., et al., no., fig., tab.).
+ */
+export function splitIntoSentences(text: string): string[] {
+  if (!text) return [];
+  const normalized = text.replace(/\r?\n+/g, ' ').trim();
+  // Divide por punto, signo de exclamación o interrogación seguido de espacio y mayúscula/dígito,
+  // protegiendo decimales (ej. 0.48) y abreviaturas comunes.
+  const rawSentences = normalized.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/g);
+  return rawSentences.map((s) => s.trim()).filter(Boolean);
+}
+
+/**
+ * Comprueba si un conjunto de números coexisten en la misma oración o dentro de una ventana de texto continua
+ * (por defecto 350 caracteres) en el abstract.
+ */
+export function doNumbersCooccur(
+  numbers: string[],
+  abstractText: string,
+  windowSize = 350
+): boolean {
+  if (!abstractText || numbers.length === 0) return false;
+  if (numbers.length === 1) {
+    return isNumberInText(numbers[0], abstractText);
+  }
+
+  // Si algún número ni siquiera existe en el texto, falla de inmediato
+  for (const n of numbers) {
+    if (!isNumberInText(n, abstractText)) {
+      return false;
+    }
+  }
+
+  // 1. Probar por oración completa
+  const sentences = splitIntoSentences(abstractText);
+  for (const sentence of sentences) {
+    const allInSentence = numbers.every((num) => isNumberInText(num, sentence));
+    if (allInSentence) return true;
+  }
+
+  // 2. Probar mediante ventanas deslizantes con solapamiento (ej. 350 caracteres, paso de 100)
+  const cleanAbstract = abstractText.replace(/\r?\n+/g, ' ');
+  const step = 100;
+  for (let i = 0; i < cleanAbstract.length; i += step) {
+    const window = cleanAbstract.slice(i, i + windowSize);
+    const allInWindow = numbers.every((num) => isNumberInText(num, window));
+    if (allInWindow) return true;
+    if (i + windowSize >= cleanAbstract.length) break;
+  }
+
+  return false;
+}
+
+/**
+ * Extrae estadísticas clínicas (HR, IC nivel variable ej. 95% o 90%, p-value, tasas, medianas) de un texto clínico.
+ */
+export function extractClinicalStatistics(text: string, ciLevel = 95): ExtractedStatistic[] {
   if (!text) return [];
 
   const results: ExtractedStatistic[] = [];
@@ -36,8 +116,11 @@ export function extractClinicalStatistics(text: string): ExtractedStatistic[] {
     });
   }
 
-  // 2. Intervalo de Confianza (IC 95% / 95% CI): ej. "IC 95%: 0.39–0.64", "[0.39-0.64]", "0,39 a 0,64"
-  const ciRegex = /(?:IC|CI)\s*95\s*%?\s*[:=]?\s*\[?\s*([0-9]+[.,][0-9]+)\s*(?:a|–|-|to)\s*([0-9]+[.,][0-9]+)\s*\]?/gi;
+  // 2. Intervalo de Confianza (IC 95%, IC 90%, etc.): ej. "IC 95%: 0.39–0.64", "[0.39-0.64]", "0,39 a 0,64"
+  const ciRegex = new RegExp(
+    `(?:IC|CI)\\s*(?:${ciLevel}|\\d{2})?\\s*%?\\s*[:=]?\\s*\\[?\\s*([0-9]+[.,][0-9]+)\\s*(?:a|–|-|to)\\s*([0-9]+[.,][0-9]+)\\s*\\]?`,
+    'gi'
+  );
   while ((match = ciRegex.exec(text)) !== null) {
     results.push({
       type: 'ci',
@@ -80,11 +163,13 @@ export function extractClinicalStatistics(text: string): ExtractedStatistic[] {
 }
 
 /**
- * Verifica si todas las cifras estadísticas citadas en la justificación aparecen en el abstract de PubMed.
+ * Verifica si todas las cifras estadísticas citadas en la justificación aparecen en el abstract de PubMed
+ * y que las cifras relacionadas de un desenlace (HR, IC, p) coexistan en la misma oración o ventana de texto.
  */
 export function verifyStatisticsInAbstract(
   rationaleText: string,
-  abstractText: string
+  abstractText: string,
+  ciLevel = 95
 ): NumbersCheckResult {
   if (!abstractText) {
     return {
@@ -94,9 +179,8 @@ export function verifyStatisticsInAbstract(
     };
   }
 
-  const stats = extractClinicalStatistics(rationaleText);
+  const stats = extractClinicalStatistics(rationaleText, ciLevel);
   if (stats.length === 0) {
-    // Si no se citaron cifras estadísticas numéricas específicas, pasa el control
     return {
       passed: true,
       citedStatistics: [],
@@ -104,19 +188,30 @@ export function verifyStatisticsInAbstract(
     };
   }
 
-  // Normalizar el abstract creando versiones con punto y con coma
-  const normAbstract = abstractText.replace(/\s+/g, ' ');
-
   const missing: string[] = [];
 
+  // 1. Comprobar existencia individual
   for (const stat of stats) {
     for (const num of stat.numbers) {
-      const dotVersion = num;
-
-      // Buscar si el número exacto aparece en el abstract como token numérico
-      const regex = new RegExp(`(^|[^0-9.])${dotVersion.replace('.', '[.,]')}([^0-9.]|$)`);
-      if (!regex.test(normAbstract)) {
+      if (!isNumberInText(num, abstractText)) {
         missing.push(`${stat.type.toUpperCase()}: ${num} (citado en '${stat.raw}')`);
+      }
+    }
+  }
+
+  // 2. Comprobar co-ocurrencia para desenlaces con HR e IC
+  const hrStats = stats.filter((s) => s.type === 'hr');
+  const ciStats = stats.filter((s) => s.type === 'ci');
+
+  if (hrStats.length > 0 && ciStats.length > 0 && missing.length === 0) {
+    for (const hr of hrStats) {
+      for (const ci of ciStats) {
+        const outcomeNums = [...hr.numbers, ...ci.numbers];
+        if (!doNumbersCooccur(outcomeNums, abstractText)) {
+          missing.push(
+            `Las cifras del desenlace (${hr.raw}, ${ci.raw}) no coexisten en la misma oración o ventana de texto del abstract.`
+          );
+        }
       }
     }
   }

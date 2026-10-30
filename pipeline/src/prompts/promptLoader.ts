@@ -56,11 +56,26 @@ export function loadTiersDefinition(sourcePath?: string): string {
 }
 
 /**
- * Carga una plantilla de prompt versionada y expone su método render()
+ * Detecta la versión más reciente disponible para una clave de prompt dada.
  */
-export function loadPrompt(key: string, version = 1): LoadedPrompt {
+export function getLatestPromptVersion(key: string): number {
   const root = getRepoRoot();
-  const promptPath = path.resolve(root, `pipeline/prompts/${key}.v${version}.md`);
+  const dir = path.resolve(root, 'pipeline/prompts');
+  let ver = 1;
+  while (fs.existsSync(path.join(dir, `${key}.v${ver + 1}.md`))) {
+    ver++;
+  }
+  return ver;
+}
+
+/**
+ * Carga una plantilla de prompt versionada y expone su método render().
+ * Si no se especifica version, carga la versión más reciente existente.
+ */
+export function loadPrompt(key: string, version?: number): LoadedPrompt {
+  const root = getRepoRoot();
+  const actualVersion = version ?? getLatestPromptVersion(key);
+  const promptPath = path.resolve(root, `pipeline/prompts/${key}.v${actualVersion}.md`);
 
   if (!fs.existsSync(promptPath)) {
     throw new Error(`Plantilla de prompt no encontrada: ${promptPath}`);
@@ -99,5 +114,9 @@ export function loadPrompt(key: string, version = 1): LoadedPrompt {
     return rendered;
   };
 
-  return { frontmatter, template, render };
+  return {
+    frontmatter,
+    template,
+    render
+  };
 }

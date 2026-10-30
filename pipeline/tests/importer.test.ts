@@ -1,9 +1,23 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, beforeAll, afterAll } from 'vitest';
 import path from 'node:path';
-import { importFromPath, computeContentHash } from '../src/importer/importer';
+import fs from 'node:fs';
+import os from 'node:os';
+import { SupabaseClient } from '@supabase/supabase-js';
+import { importFromPath, computeContentHash, normalizeDoi } from '../src/importer/importer';
 
-describe('F3.2 - Importer (pipeline import)', () => {
+describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', () => {
   const fixturesDir = path.resolve(__dirname, '../fixtures');
+  let tempDir: string;
+
+  beforeAll(() => {
+    tempDir = fs.mkdtempSync(path.join(os.tmpdir(), 'onco-importer-test-'));
+  });
+
+  afterAll(() => {
+    if (tempDir && fs.existsSync(tempDir)) {
+      fs.rmSync(tempDir, { recursive: true, force: true });
+    }
+  });
 
   it('calcula un hash de contenido determinista e independiente del orden de claves', () => {
     const objA = { title: 'Trastuzumab', tier: 1, dose: '6 mg/kg' };
@@ -69,5 +83,424 @@ describe('F3.2 - Importer (pipeline import)', () => {
     const report = await importFromPath(fixturePath, { dryRun: true });
     expect(report.totalFiles).toBe(1);
     expect(report.validCount).toBe(1);
+  });
+
+  // ---------------------------------------------------------------------------
+  // Pruebas unitarias de F3.5 corrección del importador y vinculación de ensayos
+  // ---------------------------------------------------------------------------
+
+  function createMockImporterSupabase() {
+    const insertedTrials: Array<Record<string, unknown>> = [];
+    const insertedArms: Array<Record<string, unknown>> = [];
+    const insertedQuestions: Array<Record<string, unknown>> = [];
+    const insertedOptions: Array<Record<string, unknown>> = [];
+    const insertedQuestionTrials: Array<{ question_id: string; trial_id: string }> = [];
+    const insertedQuestionDrugs: Array<{ question_id: string; drug_id: string }> = [];
+
+    let qCounter = 0;
+    let tCounter = 0;
+
+    const mockClient = {
+      from: vi.fn((table: string) => {
+        if (table === 'scenarios') {
+          return {
+            select: vi.fn().mockReturnThis(),
+            eq: vi.fn((_col: string, val: string) => ({
+              maybeSingle: vi.fn().mockImplementation(() => {
+                if (val === 'her2-temprano') {
+                  return Promise.resolve({ data: { id: 'sc-her2-uuid', slug: 'her2-temprano' }, error: null });
+                }
+                return Promise.resolve({ data: null, error: null });
+              })
+            }))
+          };
+        }
+
+        if (table === 'route_chapters') {
+          return {
+            select: vi.fn().mockReturnThis(),
+            eq: vi.fn().mockReturnThis(),
+            order: vi.fn().mockReturnThis(),
+            limit: vi.fn().mockReturnThis(),
+            maybeSingle: vi.fn().mockResolvedValue({ data: { id: 'chapter-1-uuid' }, error: null })
+          };
+        }
+
+        if (table === 'drugs') {
+          return {
+            select: vi.fn().mockResolvedValue({
+              data: [
+                { id: 'drug-tras-uuid', generic_name: 'Trastuzumab', abbreviation: 'T-DM1', brand_names: ['Herceptin'] },
+                { id: 'drug-pert-uuid', generic_name: 'Pertuzumab', abbreviation: null, brand_names: ['Perjeta'] }
+              ],
+              error: null
+            })
+          };
+        }
+
+        if (table === 'generation_jobs') {
+          return {
+            insert: vi.fn().mockReturnValue({
+              select: vi.fn().mockReturnValue({
+                single: vi.fn().mockResolvedValue({ data: { id: 'job-test-uuid' }, error: null })
+              })
+            }),
+            update: vi.fn().mockReturnValue({
+              eq: vi.fn().mockResolvedValue({ data: null, error: null })
+            })
+          };
+        }
+
+        if (table === 'trials') {
+          const findTrial = (_col: string, val: string) => ({
+            maybeSingle: vi.fn().mockImplementation(() => {
+              const found = insertedTrials.find((t) => String(t.doi).toLowerCase() === val.toLowerCase());
+              return Promise.resolve({ data: found ? { id: found.id, doi: found.doi } : null, error: null });
+            })
+          });
+          return {
+            select: vi.fn().mockReturnThis(),
+            eq: vi.fn(findTrial),
+            ilike: vi.fn(findTrial),
+            insert: vi.fn((trialData: Record<string, unknown>) => {
+              tCounter++;
+              const record = { id: `trial-${tCounter}-uuid`, ...trialData };
+              insertedTrials.push(record);
+              return {
+                select: vi.fn().mockReturnValue({
+                  single: vi.fn().mockResolvedValue({ data: record, error: null })
+                })
+              };
+            })
+          };
+        }
+
+        if (table === 'trial_arms') {
+          return {
+            insert: vi.fn((armsData: Array<Record<string, unknown>>) => {
+              insertedArms.push(...armsData);
+              return Promise.resolve({ data: armsData, error: null });
+            })
+          };
+        }
+
+        if (table === 'questions') {
+          return {
+            select: vi.fn().mockReturnThis(),
+            eq: vi.fn().mockReturnThis(),
+            maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
+            insert: vi.fn((qData: Record<string, unknown>) => {
+              qCounter++;
+              const record = { id: `question-${qCounter}-uuid`, ...qData };
+              insertedQuestions.push(record);
+              return {
+                select: vi.fn().mockReturnValue({
+                  single: vi.fn().mockResolvedValue({ data: record, error: null })
+                })
+              };
+            })
+          };
+        }
+
+        if (table === 'question_options') {
+          return {
+            insert: vi.fn((opts: Array<Record<string, unknown>>) => {
+              insertedOptions.push(...opts);
+              return Promise.resolve({ data: opts, error: null });
+            })
+          };
+        }
+
+        if (table === 'question_trials') {
+          return {
+            insert: vi.fn((links: Array<{ question_id: string; trial_id: string }>) => {
+              insertedQuestionTrials.push(...links);
+              return Promise.resolve({ data: links, error: null });
+            })
+          };
+        }
+
+        if (table === 'question_drugs') {
+          return {
+            insert: vi.fn((links: Array<{ question_id: string; drug_id: string }>) => {
+              insertedQuestionDrugs.push(...links);
+              return Promise.resolve({ data: links, error: null });
+            })
+          };
+        }
+
+        return {
+          select: vi.fn().mockReturnThis(),
+          insert: vi.fn().mockResolvedValue({ data: null, error: null }),
+          update: vi.fn().mockReturnThis(),
+          eq: vi.fn().mockResolvedValue({ data: null, error: null })
+        };
+      })
+    } as unknown as SupabaseClient;
+
+    return {
+      mockClient,
+      insertedTrials,
+      insertedArms,
+      insertedQuestions,
+      insertedOptions,
+      insertedQuestionTrials,
+      insertedQuestionDrugs
+    };
+  }
+
+  it('lote con 1 ensayo y 2 casos que lo citan crea 1 trial, 2 questions y 2 question_trials', async () => {
+    const katherineTrial = {
+      acronym: 'KATHERINE',
+      title: 'Trastuzumab Emtansine for Residual Invasive HER2-Positive Breast Cancer',
+      year: 2019,
+      phase: 'III',
+      n: 1486,
+      population: 'Cáncer de mama temprano HER2+ con enfermedad residual invasiva.',
+      design: 'Fase III, aleatorizado 1:1, abierto.',
+      primary_endpoint: 'iDFS',
+      hr: 0.5,
+      ci_low: 0.39,
+      ci_high: 0.64,
+      p_value: '< 0.001',
+      key_results: 'iDFS a 3 años 88.3 % vs 77.0 %.',
+      practice_change: 'T-DM1 adyuvante reemplazó a trastuzumab ante residual.',
+      citation: 'N Engl J Med 2019;380:617-628',
+      doi: '10.1056/NEJMoa1814017',
+      pmid: '30516102',
+      arms: [
+        { label: 'T-DM1', description: 'T-DM1 3.6 mg/kg cada 3 semanas.', is_control: false },
+        { label: 'Trastuzumab', description: 'Trastuzumab 6 mg/kg cada 3 semanas.', is_control: true }
+      ]
+    };
+
+    const caso1 = {
+      tier: 1,
+      title: 'Caso A - HER2+ residual',
+      competency: 'treatment_selection',
+      difficulty: 2,
+      vignette: 'Mujer de 46 años con residual ypT1c. Contexto: recursos óptimos (Tier 1).',
+      vignette_data: [{ label: 'Estadio', value: 'ypT1c' }],
+      stem: '¿Tratamiento indicado?',
+      options: [
+        { letter: 'A', body: 'T-DM1 14 ciclos', hint: 'KATHERINE', is_correct: true, explanation: 'Correcto' },
+        { letter: 'B', body: 'Trastuzumab solo', hint: 'Control', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'C', body: 'Capecitabina', hint: 'TNBC', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'D', body: 'Observación', hint: 'No', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'E', body: 'Pertuzumab solo', hint: 'No', is_correct: false, explanation: 'Incorrecto' }
+      ],
+      rationale: 'KATHERINE demostró HR 0.50 en iDFS.',
+      guideline_ref: 'NCCN 2026',
+      trial_dois: ['10.1056/NEJMoa1814017'],
+      drug_names: ['Trastuzumab', 'farmaco-inexistente-123'],
+      notes_for_reviewer: 'Notas editoriales caso 1.'
+    };
+
+    const caso2 = {
+      tier: 2,
+      title: 'Caso B - HER2+ residual Tier 2',
+      competency: 'treatment_selection',
+      difficulty: 2,
+      vignette: 'Mujer de 58 años con residual. Contexto: recursos intermedios (Tier 2).',
+      vignette_data: [{ label: 'Estadio', value: 'ypT2' }],
+      stem: '¿Tratamiento indicado en este centro?',
+      options: [
+        { letter: 'A', body: 'Trastuzumab 1 año', hint: 'Disponible', is_correct: true, explanation: 'Correcto' },
+        { letter: 'B', body: 'T-DM1 14 ciclos', hint: 'No disponible', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'C', body: 'Capecitabina', hint: 'TNBC', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'D', body: 'Observación', hint: 'No', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'E', body: 'Pertuzumab solo', hint: 'No', is_correct: false, explanation: 'Incorrecto' }
+      ],
+      rationale: 'KATHERINE brazo control fue trastuzumab.',
+      guideline_ref: 'ESMO 2026',
+      trial_dois: ['10.1056/NEJMoa1814017'],
+      drug_names: ['Trastuzumab'],
+      notes_for_reviewer: 'Notas editoriales caso 2.'
+    };
+
+    const batchFile = path.join(tempDir, 'batch-1trial-2casos.json');
+    // Nótese: ponemos los casos primero deliberadamente para probar que el importador ordena 'ensayo' primero
+    fs.writeFileSync(batchFile, JSON.stringify([caso1, caso2, katherineTrial]), 'utf8');
+
+    const { mockClient, insertedTrials, insertedArms, insertedQuestions, insertedQuestionTrials, insertedQuestionDrugs } =
+      createMockImporterSupabase();
+
+    const report = await importFromPath(batchFile, {
+      scenarioSlug: 'her2-temprano',
+      client: mockClient
+    });
+
+    expect(report.validCount).toBe(3);
+    expect(report.invalidCount).toBe(0);
+    expect(report.createdCount).toBe(3);
+    expect(insertedTrials).toHaveLength(1);
+    expect(insertedArms).toHaveLength(2);
+    expect(insertedQuestions).toHaveLength(2);
+    expect(insertedQuestionTrials).toHaveLength(2);
+    expect(insertedQuestionTrials[0].trial_id).toBe('trial-1-uuid');
+    expect(insertedQuestionTrials[1].trial_id).toBe('trial-1-uuid');
+
+    // Comprobar drogas vinculadas y advertencia
+    expect(insertedQuestionDrugs).toHaveLength(2);
+    expect(report.warnings).toBeDefined();
+    expect(report.warnings?.some((w) => w.includes('farmaco-inexistente-123'))).toBe(true);
+  });
+
+  it('rechaza una pregunta que cita un DOI inexistente en la BD ni en el lote', async () => {
+    const casoConDoiFalso = {
+      tier: 1,
+      title: 'Caso con DOI Inexistente',
+      competency: 'treatment_selection',
+      difficulty: 2,
+      vignette: 'Paciente HER2+. Contexto: recursos óptimos (Tier 1).',
+      vignette_data: [{ label: 'Estadio', value: 'ypT1c' }],
+      stem: '¿Tratamiento indicado?',
+      options: [
+        { letter: 'A', body: 'Opción A', hint: 'A', is_correct: true, explanation: 'Correcto' },
+        { letter: 'B', body: 'Opción B', hint: 'B', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'C', body: 'Opción C', hint: 'C', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'D', body: 'Opción D', hint: 'D', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'E', body: 'Opción E', hint: 'E', is_correct: false, explanation: 'Incorrecto' }
+      ],
+      rationale: 'Cita DOI inexistente 10.9999/nonexistent.trial.doi',
+      guideline_ref: 'NCCN 2026',
+      trial_dois: ['10.9999/nonexistent.trial.doi'],
+      drug_names: ['Trastuzumab'],
+      notes_for_reviewer: 'Notas de prueba DOI inexistente'
+    };
+
+    const batchFile = path.join(tempDir, 'caso-doi-inexistente.json');
+    fs.writeFileSync(batchFile, JSON.stringify([casoConDoiFalso]), 'utf8');
+
+    const { mockClient, insertedQuestions, insertedQuestionTrials } = createMockImporterSupabase();
+
+    const report = await importFromPath(batchFile, {
+      scenarioSlug: 'her2-temprano',
+      client: mockClient
+    });
+
+    expect(report.createdCount).toBe(0);
+    expect(report.invalidCount).toBe(1);
+    expect(insertedQuestions).toHaveLength(0);
+    expect(insertedQuestionTrials).toHaveLength(0);
+    expect(report.errors).toHaveLength(1);
+    expect(report.errors[0].errors[0]).toContain('10.9999/nonexistent.trial.doi');
+  });
+
+  it('lanza error si falta el parámetro obligatorio --scenario para preguntas o casos', async () => {
+    const caso = {
+      tier: 1,
+      title: 'Caso sin escenario',
+      competency: 'treatment_selection',
+      difficulty: 2,
+      vignette: 'Paciente HER2+. Contexto: recursos óptimos (Tier 1).',
+      vignette_data: [{ label: 'Estadio', value: 'cT2 cN0' }],
+      stem: '¿Tratamiento indicado?',
+      options: [
+        { letter: 'A', body: 'Opción A', hint: 'A', is_correct: true, explanation: 'Correcto' },
+        { letter: 'B', body: 'Opción B', hint: 'B', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'C', body: 'Opción C', hint: 'C', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'D', body: 'Opción D', hint: 'D', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'E', body: 'Opción E', hint: 'E', is_correct: false, explanation: 'Incorrecto' }
+      ],
+      rationale: 'Justificación.',
+      guideline_ref: 'NCCN',
+      trial_dois: ['10.1056/NEJMoa1814017'],
+      drug_names: ['Trastuzumab'],
+      notes_for_reviewer: 'Nota de revisión'
+    };
+
+    const batchFile = path.join(tempDir, 'caso-sin-escenario.json');
+    fs.writeFileSync(batchFile, JSON.stringify([caso]), 'utf8');
+
+    const { mockClient } = createMockImporterSupabase();
+
+    // Sin --scenario
+    await expect(
+      importFromPath(batchFile, {
+        client: mockClient
+      })
+    ).rejects.toThrow(/--scenario/);
+
+    // Con --scenario que no existe en BD
+    await expect(
+      importFromPath(batchFile, {
+        scenarioSlug: 'slug-inexistente-123',
+        client: mockClient
+      })
+    ).rejects.toThrow(/no existe en la base de datos/);
+  });
+
+  it('normaliza DOIs y busca con igualdad exacta incluso si el DOI contiene guiones bajos (_)', async () => {
+    expect(normalizeDoi('https://doi.org/10.1056/NEJM_oa1814017')).toBe('10.1056/nejm_oa1814017');
+    expect(normalizeDoi('doi: 10.1056/NEJM_oa1814017')).toBe('10.1056/nejm_oa1814017');
+    expect(normalizeDoi('  10.1056/nejm_oa1814017  ')).toBe('10.1056/nejm_oa1814017');
+
+    const rawDoiWithUnderscore = '10.1056/NEJM_oa1814017';
+    const normalizedExpected = '10.1056/nejm_oa1814017';
+
+    const trialWithUnderscore = {
+      acronym: 'TEST_UNDERSCORE',
+      title: 'Trial With Underscore In DOI',
+      year: 2020,
+      phase: 'III',
+      n: 500,
+      population: 'Test pop',
+      design: 'Randomized',
+      primary_endpoint: 'PFS',
+      hr: 0.65,
+      ci_low: 0.50,
+      ci_high: 0.85,
+      ci_level: 95,
+      p_value: '< 0.001',
+      key_results: 'PFS mejorada',
+      practice_change: 'Cambio de estándar',
+      citation: 'Test Author et al. 2020',
+      doi: rawDoiWithUnderscore,
+      pmid: '12345678',
+      arms: [
+        { label: 'Arm 1', description: 'Drug A', is_control: false },
+        { label: 'Arm 2', description: 'Placebo', is_control: true }
+      ]
+    };
+
+    const caseCitingUnderscore = {
+      tier: 1,
+      title: 'Caso citando DOI con guión bajo',
+      competency: 'treatment_selection',
+      difficulty: 2,
+      vignette: 'Caso de prueba para DOI con underscore. Contexto: recursos óptimos (Tier 1).',
+      vignette_data: [{ label: 'Estadio', value: 'cT1' }],
+      stem: '¿Tratamiento indicado?',
+      options: [
+        { letter: 'A', body: 'T-DM1 14 ciclos', hint: 'A', is_correct: true, explanation: 'Correcto' },
+        { letter: 'B', body: 'Trastuzumab solo', hint: 'B', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'C', body: 'Capecitabina', hint: 'C', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'D', body: 'Observación', hint: 'D', is_correct: false, explanation: 'Incorrecto' },
+        { letter: 'E', body: 'Pertuzumab solo', hint: 'E', is_correct: false, explanation: 'Incorrecto' }
+      ],
+      rationale: 'Citando 10.1056/nejm_oa1814017',
+      guideline_ref: 'Ref NCCN',
+      trial_dois: ['10.1056/NEJM_oa1814017'],
+      drug_names: ['Trastuzumab'],
+      notes_for_reviewer: 'Notas'
+    };
+
+    const batchFile = path.join(tempDir, 'batch-doi-underscore.json');
+    fs.writeFileSync(batchFile, JSON.stringify([trialWithUnderscore, caseCitingUnderscore]), 'utf8');
+
+    const { mockClient, insertedTrials, insertedQuestionTrials } = createMockImporterSupabase();
+
+    const report = await importFromPath(batchFile, {
+      scenarioSlug: 'her2-temprano',
+      client: mockClient
+    });
+
+    expect(report.validCount).toBe(2);
+    expect(report.invalidCount).toBe(0);
+    expect(report.createdCount).toBe(2);
+    expect(insertedTrials[0].doi).toBe(normalizedExpected);
+    expect(insertedQuestionTrials).toHaveLength(1);
+    expect(insertedQuestionTrials[0].trial_id).toBe(insertedTrials[0].id);
   });
 });

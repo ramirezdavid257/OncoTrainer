@@ -6,6 +6,7 @@ import { LlmClient } from '../llm/client';
 import { loadPrompt, getRepoRoot, loadTiersDefinition } from '../prompts/promptLoader';
 import { validateEntity } from '../validate/entityValidator';
 import { loadPipelineConfig } from '../config/env';
+import { normalizeDoi } from '../importer/importer';
 
 export interface RegenerateOptions {
   entityType: 'questions' | 'trials' | 'flashcards' | 'route_chapters' | string;
@@ -204,6 +205,15 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
       { role: 'user', content: regenInstruction }
     ];
 
+    // Catálogo de ensayos en base de datos para validación estricta de DOIs
+    const { data: dbTrials } = await supabase
+      .from('trials')
+      .select('id, doi, acronym');
+
+    const availableDois = (dbTrials || [])
+      .map((t) => (t.doi ? normalizeDoi(t.doi) : ''))
+      .filter(Boolean);
+
     let attempts = 0;
     const maxRetries = 2;
     let itemValid = false;
@@ -240,16 +250,43 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
       }
 
       const validation = validateEntity(promptKey, itemData);
+      let doiValidationPassed = true;
+      let doiErrorMsg = '';
+
       if (validation.valid) {
+        const rawDois = Array.isArray(itemData.trial_dois) ? (itemData.trial_dois as string[]) : [];
+        const missingDois: string[] = [];
+
+        for (const rawDoi of rawDois) {
+          const clean = normalizeDoi(rawDoi);
+          const found = availableDois.includes(clean);
+          if (!found) {
+            missingDois.push(rawDoi);
+          }
+        }
+
+        if (missingDois.length > 0) {
+          doiValidationPassed = false;
+          doiErrorMsg = `Los siguientes DOIs citados no existen en el catálogo de ensayos de la base de datos: ${missingDois.join(", ")}. Usa solo estos DOIs: ${availableDois.join(", ")}`;
+        }
+      }
+
+      if (validation.valid && doiValidationPassed) {
         itemValid = true;
         itemErrors = [];
       } else {
-        itemErrors = validation.errors;
+        itemErrors = validation.valid ? [doiErrorMsg] : validation.errors;
+        if (validation.valid && !doiValidationPassed) {
+          itemErrors = [doiErrorMsg];
+        }
         if (attempts <= maxRetries) {
-          messages.push({ role: 'assistant', content: JSON.stringify(itemData) });
+          messages.push({ role: "assistant", content: JSON.stringify(itemData) });
+          const userCorrection = !doiValidationPassed
+            ? `${doiErrorMsg}\nCorrige y devuelve JSON válido usando únicamente los DOIs autorizados.`
+            : `La respuesta no cumple las reglas de validación:\n` + validation.errors.map((e) => "- " + e).join("\n") + `\nCorrige y devuelve JSON válido.`;
           messages.push({
-            role: 'user',
-            content: `La respuesta no cumple las reglas de validación:\n` + validation.errors.map((e) => `- ${e}`).join('\n') + `\nCorrige y devuelve JSON válido.`
+            role: "user",
+            content: userCorrection
           });
         }
       }
@@ -314,7 +351,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
       const { data: matchedTrial } = await supabase
         .from('trials')
         .select('id')
-        .eq('doi', d)
+        .eq('doi', normalizeDoi(d))
         .maybeSingle();
 
       if (matchedTrial) {
@@ -337,11 +374,12 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
     await supabase.from('question_options').insert(optionsToInsert);
 
     // Marcar la pieza anterior como rejected con evento en review_events
+    const replaceNote = `Reemplazada por regeneración (${insertedQ.id}): ${combinedNotes}`;
     await supabase
       .from('questions')
       .update({
         status: 'rejected',
-        review_note: combinedNotes
+        review_note: replaceNote
       })
       .eq('id', oldQuestion.id);
 
@@ -530,7 +568,8 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
         key_results: itemData.key_results ? String(itemData.key_results) : oldTrial.key_results,
         practice_change: itemData.practice_change ? String(itemData.practice_change) : oldTrial.practice_change,
         citation: itemData.citation ? String(itemData.citation) : oldTrial.citation,
-        doi: String(itemData.doi || oldTrial.doi),
+        ci_level: itemData.ci_level !== undefined && itemData.ci_level !== null ? Number(itemData.ci_level) : oldTrial.ci_level || 95,
+        doi: normalizeDoi(String(itemData.doi || oldTrial.doi)),
         pmid: itemData.pmid ? String(itemData.pmid) : oldTrial.pmid,
         doi_verified: false,
         status: 'draft_ai',

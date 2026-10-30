@@ -96,20 +96,71 @@ export default function PieceResidentPreview({
   if (entityType === 'trials' && 'acronym' in data) {
     const t = data as TrialDetail;
     const arms = t.trial_arms || [];
+    const ciPct = t.ci_level || 95;
+
     return (
       <div className={styles.container}>
+        {t.status === 'draft_ai' && (
+          <div style={{ padding: '8px 12px', backgroundColor: '#fffbeb', border: '1px solid #fef3c7', color: '#b45309', fontSize: '13px', fontWeight: 600, marginBottom: '12px' }}>
+            ⚠️ Pendiente de verificar tras edición
+          </div>
+        )}
+
         <div className={styles.pieceHeader}>
           <div>
-            <h3 style={{ margin: 0, fontSize: '18px' }}>
-              {t.acronym} ({t.year})
-            </h3>
-            <span style={{ fontSize: '13px', color: 'var(--ink-secondary)' }}>{t.title}</span>
+            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '4px' }}>
+              <h3 style={{ margin: 0, fontSize: '20px', color: '#0f172a' }}>
+                {t.acronym} ({t.year})
+              </h3>
+            </div>
+            <h4 style={{ margin: '0 0 6px 0', fontSize: '14px', fontWeight: 500, color: '#1e293b' }}>
+              {t.title}
+            </h4>
+            {t.citation && (
+              <div style={{ fontSize: '12px', color: '#64748b', fontStyle: 'italic', marginBottom: '4px' }}>
+                <strong>Revista / Cita:</strong> {t.citation}
+              </div>
+            )}
           </div>
-          <StatusChip status={t.doi_verified ? 'aprobado' : 'disputa'}>
-            {t.doi_verified ? 'DOI Verificado' : 'DOI Pendiente'}
-          </StatusChip>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '6px' }}>
+            <StatusChip status={t.doi_verified ? 'aprobado' : 'disputa'}>
+              {t.doi_verified ? 'DOI Verificado' : 'DOI Pendiente'}
+            </StatusChip>
+            <span style={{ fontSize: '11px', color: '#64748b' }}>v{t.version}</span>
+          </div>
         </div>
 
+        {/* Enlaces oficiales externos */}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '16px', padding: '10px 12px', backgroundColor: '#f8fafc', border: '1px solid #e2e8f0', borderRadius: '2px', fontSize: '13px', margin: '8px 0 16px 0' }}>
+          <div>
+            <strong style={{ color: '#334155' }}>DOI: </strong>
+            <a
+              href={`https://doi.org/${t.doi}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ color: '#1f4e79', textDecoration: 'underline', wordBreak: 'break-all' }}
+            >
+              https://doi.org/{t.doi}
+            </a>
+          </div>
+          <div>
+            <strong style={{ color: '#334155' }}>PMID: </strong>
+            {t.pmid ? (
+              <a
+                href={`https://pubmed.ncbi.nlm.nih.gov/${t.pmid}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ color: '#1f4e79', textDecoration: 'underline' }}
+              >
+                {t.pmid} (PubMed)
+              </a>
+            ) : (
+              <span style={{ color: '#94a3b8' }}>Sin PMID registrado</span>
+            )}
+          </div>
+        </div>
+
+        {/* Resumen Metodológico y Estadístico */}
         <div className={styles.trialGrid}>
           <div className={styles.trialField}>
             <span className={styles.trialLabel}>Fase</span>
@@ -117,7 +168,9 @@ export default function PieceResidentPreview({
           </div>
           <div className={styles.trialField}>
             <span className={styles.trialLabel}>Pacientes (N)</span>
-            <span className={styles.trialValue}>{t.n || 'N/A'}</span>
+            <span className={styles.trialValue} style={{ fontVariantNumeric: 'tabular-nums' }}>
+              {t.n || 'N/A'}
+            </span>
           </div>
           <div className={styles.trialField}>
             <span className={styles.trialLabel}>Endpoint Primario</span>
@@ -125,51 +178,87 @@ export default function PieceResidentPreview({
           </div>
           <div className={styles.trialField}>
             <span className={styles.trialLabel}>Hazard Ratio (HR)</span>
-            <span className={styles.trialValue}>
-              {t.hr !== null ? `${t.hr} (IC 95%: ${t.ci_low ?? '?'}-${t.ci_high ?? '?'})` : 'N/A'}
+            <span className={styles.trialValue} style={{ fontVariantNumeric: 'tabular-nums' }}>
+              {t.hr !== null ? `${t.hr} (IC ${ciPct}%: ${t.ci_low ?? '?'}-${t.ci_high ?? '?'})` : 'N/A'}
             </span>
           </div>
           <div className={styles.trialField}>
             <span className={styles.trialLabel}>p-value</span>
-            <span className={styles.trialValue}>{t.p_value || 'N/A'}</span>
+            <span className={styles.trialValue} style={{ fontVariantNumeric: 'tabular-nums' }}>
+              {t.p_value || 'N/A'}
+            </span>
           </div>
           <div className={styles.trialField}>
-            <span className={styles.trialLabel}>DOI</span>
-            <span className={styles.trialValue}>{t.doi}</span>
+            <span className={styles.trialLabel}>Nivel de Confianza</span>
+            <span className={styles.trialValue}>IC {ciPct} %</span>
           </div>
         </div>
 
         {t.population && (
-          <div>
+          <div style={{ marginTop: '12px' }}>
             <span className={styles.trialLabel}>Población:</span>
-            <p style={{ margin: '4px 0', fontSize: '14px' }}>{t.population}</p>
+            <p style={{ margin: '4px 0', fontSize: '14px', lineHeight: '1.45', color: '#1e293b' }}>
+              {t.population}
+            </p>
+          </div>
+        )}
+
+        {t.design && (
+          <div style={{ marginTop: '12px' }}>
+            <span className={styles.trialLabel}>Diseño del Estudio y Seguimiento:</span>
+            <p style={{ margin: '4px 0', fontSize: '14px', lineHeight: '1.45', color: '#1e293b' }}>
+              {t.design}
+            </p>
+          </div>
+        )}
+
+        {/* Brazos de Tratamiento y Resultados por Brazo */}
+        {arms.length > 0 && (
+          <div style={{ marginTop: '16px' }}>
+            <span className={styles.trialLabel}>Brazos de Tratamiento y Cifras Estadísticas:</span>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', marginTop: '6px' }}>
+              {arms.map((arm) => (
+                <div
+                  key={arm.id}
+                  style={{
+                    padding: '10px 14px',
+                    border: '1px solid #e2e8f0',
+                    borderRadius: '2px',
+                    backgroundColor: arm.is_control ? '#f8fafc' : '#ffffff'
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '4px' }}>
+                    <strong style={{ fontSize: '14px', color: '#0f172a' }}>
+                      {arm.label} {arm.is_control && <span style={{ color: '#64748b', fontWeight: 'normal' }}>(Brazo Control)</span>}
+                    </strong>
+                    {!arm.is_control && t.hr !== null && (
+                      <span style={{ fontSize: '12px', fontWeight: 600, color: '#047857', fontVariantNumeric: 'tabular-nums' }}>
+                        HR {t.hr} (IC {ciPct}%: {t.ci_low ?? '?'}-{t.ci_high ?? '?'}), p {t.p_value ?? 'N/A'}
+                      </span>
+                    )}
+                  </div>
+                  <div style={{ fontSize: '13px', color: '#334155', lineHeight: '1.4' }}>
+                    {arm.description}
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 
         {t.key_results && (
-          <div className={styles.vignetteCard}>
+          <div className={styles.vignetteCard} style={{ marginTop: '16px' }}>
             <span className={styles.trialLabel}>Resultados Clave:</span>
-            <p style={{ margin: '4px 0', fontSize: '14px' }}>{t.key_results}</p>
+            <p style={{ margin: '4px 0', fontSize: '14px', lineHeight: '1.45', color: '#1e293b' }}>
+              {t.key_results}
+            </p>
           </div>
         )}
 
         {t.practice_change && (
-          <div className={styles.rationaleCard}>
-            <span className={styles.rationaleHeading}>Cambio de Práctica</span>
+          <div className={styles.rationaleCard} style={{ marginTop: '16px' }}>
+            <span className={styles.rationaleHeading}>Cambio de Práctica Clínica</span>
             <p className={styles.rationaleBody}>{t.practice_change}</p>
-          </div>
-        )}
-
-        {arms.length > 0 && (
-          <div>
-            <span className={styles.trialLabel}>Brazos de Tratamiento:</span>
-            <ul style={{ margin: '4px 0', paddingLeft: '20px', fontSize: '14px' }}>
-              {arms.map((arm) => (
-                <li key={arm.id}>
-                  <strong>{arm.label}:</strong> {arm.description} {arm.is_control && '(Control)'}
-                </li>
-              ))}
-            </ul>
           </div>
         )}
       </div>

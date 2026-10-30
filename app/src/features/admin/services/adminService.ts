@@ -66,6 +66,7 @@ export interface TrialDetail {
   hr: number | null;
   ci_low: number | null;
   ci_high: number | null;
+  ci_level?: number;
   p_value: string | null;
   key_results: string | null;
   practice_change: string | null;
@@ -271,7 +272,7 @@ export const adminService = {
       .from('trials')
       .select(`
         id, acronym, title, year, phase, n, population, design, primary_endpoint,
-        hr, ci_low, ci_high, p_value, key_results, practice_change, citation,
+        hr, ci_low, ci_high, ci_level, p_value, key_results, practice_change, citation,
         doi, pmid, doi_verified, abstract_snapshot, status, version, review_note,
         generation_job_id,
         trial_arms(id, label, description, is_control, sort)
@@ -454,6 +455,14 @@ export const adminService = {
       doi: string;
       pmid: string;
       doi_verified: boolean;
+      population: string;
+      design: string;
+      primary_endpoint: string;
+      hr: number | null;
+      ci_low: number | null;
+      ci_high: number | null;
+      ci_level: number;
+      p_value: string;
     }>
   ): Promise<void> {
     const { data: userData } = await supabase.auth.getUser();

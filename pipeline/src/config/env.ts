@@ -13,6 +13,7 @@ export interface PipelineConfig {
   supabaseUrl: string;
   supabaseServiceRoleKey: string;
   contactEmail: string;
+  ncbiApiKey?: string;
 }
 
 function parseEnvFile(filePath: string): Record<string, string> {
@@ -80,16 +81,20 @@ export function loadPipelineConfig(overrides: Partial<PipelineConfig> = {}): Pip
 
   const supabaseUrl =
     overrides.supabaseUrl ||
-    process.env.VITE_SUPABASE_URL ||
-    appEnv.VITE_SUPABASE_URL ||
     process.env.SUPABASE_URL ||
+    process.env.VITE_SUPABASE_URL ||
+    pipelineEnv.SUPABASE_URL ||
+    pipelineEnv.VITE_SUPABASE_URL ||
+    appEnv.VITE_SUPABASE_URL ||
     '';
 
   const supabaseServiceRoleKey =
     overrides.supabaseServiceRoleKey ||
-    process.env.E2E_SUPABASE_SERVICE_ROLE_KEY ||
-    appEnv.E2E_SUPABASE_SERVICE_ROLE_KEY ||
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
+    process.env.E2E_SUPABASE_SERVICE_ROLE_KEY ||
+    pipelineEnv.SUPABASE_SERVICE_ROLE_KEY ||
+    pipelineEnv.E2E_SUPABASE_SERVICE_ROLE_KEY ||
+    appEnv.E2E_SUPABASE_SERVICE_ROLE_KEY ||
     '';
 
   const contactEmail =
@@ -97,6 +102,12 @@ export function loadPipelineConfig(overrides: Partial<PipelineConfig> = {}): Pip
     process.env.CONTACT_EMAIL ||
     pipelineEnv.CONTACT_EMAIL ||
     'dev@oncotrainer.local';
+
+  const ncbiApiKey =
+    overrides.ncbiApiKey ||
+    process.env.NCBI_API_KEY ||
+    pipelineEnv.NCBI_API_KEY ||
+    '';
 
   return {
     llmBaseUrl,
@@ -108,6 +119,7 @@ export function loadPipelineConfig(overrides: Partial<PipelineConfig> = {}): Pip
     llmMaxTokens,
     supabaseUrl,
     supabaseServiceRoleKey,
-    contactEmail
+    contactEmail,
+    ncbiApiKey
   };
 }

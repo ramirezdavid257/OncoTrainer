@@ -1,5 +1,21 @@
 /**
+ * Elimina etiquetas HTML y decodifica entidades comunes en títulos y textos.
+ */
+export function stripHtmlTags(text: string): string {
+  if (!text) return '';
+  return text
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&nbsp;/g, ' ');
+}
+
+/**
  * Normaliza una cadena para comparación:
+ * - Remueve etiquetas HTML
  * - Convierte a minúsculas
  * - Remueve acentos y diacríticos
  * - Remueve signos de puntuación
@@ -7,7 +23,7 @@
  */
 export function normalizeText(text: string): string {
   if (!text) return '';
-  return text
+  return stripHtmlTags(text)
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '') // Quitar tildes

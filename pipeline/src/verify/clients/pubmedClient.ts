@@ -13,6 +13,7 @@ export interface PubMedArticle {
 
 export interface PubMedClientOptions {
   contactEmail?: string;
+  apiKey?: string;
   rateLimiter?: RateLimiter;
   cache?: DiskCache;
   fetchFn?: typeof fetch;
@@ -20,6 +21,7 @@ export interface PubMedClientOptions {
 
 export class PubMedClient {
   private contactEmail: string;
+  private apiKey: string;
   private rateLimiter: RateLimiter;
   private cache: DiskCache;
   private fetchFn: typeof fetch;
@@ -27,7 +29,9 @@ export class PubMedClient {
   constructor(options: PubMedClientOptions = {}) {
     const config = loadPipelineConfig();
     this.contactEmail = options.contactEmail || config.contactEmail || 'dev@oncotrainer.local';
-    this.rateLimiter = options.rateLimiter || new RateLimiter(3);
+    this.apiKey = options.apiKey || config.ncbiApiKey || '';
+    // Límite de NCBI: 3 req/s sin clave, hasta 10 req/s con clave
+    this.rateLimiter = options.rateLimiter || new RateLimiter(this.apiKey ? 10 : 3);
     this.cache = options.cache || new DiskCache('pubmed');
     this.fetchFn = options.fetchFn || fetch;
   }
@@ -44,10 +48,12 @@ export class PubMedClient {
       return cached;
     }
 
+    const apiKeyParam = this.apiKey ? `&api_key=${encodeURIComponent(this.apiKey)}` : '';
+
     // 2. Paso 1: Buscar PMID con esearch
     const searchUrl =
       `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/esearch.fcgi?db=pubmed&term=` +
-      `${encodeURIComponent(doi)}[doi]&retmode=json&tool=OncoTrainer&email=${encodeURIComponent(this.contactEmail)}`;
+      `${encodeURIComponent(doi)}[doi]&retmode=json&tool=OncoTrainer&email=${encodeURIComponent(this.contactEmail)}${apiKeyParam}`;
 
     let pmid: string | null = null;
     let attempts = 0;
@@ -107,7 +113,7 @@ export class PubMedClient {
     // 3. Paso 2: Obtener XML y Abstract con efetch
     const fetchUrl =
       `https://eutils.ncbi.nlm.nih.gov/entrez/eutils/efetch.fcgi?db=pubmed&id=${pmid}` +
-      `&retmode=xml&tool=OncoTrainer&email=${encodeURIComponent(this.contactEmail)}`;
+      `&retmode=xml&tool=OncoTrainer&email=${encodeURIComponent(this.contactEmail)}${apiKeyParam}`;
 
     attempts = 0;
     while (attempts < maxAttempts) {

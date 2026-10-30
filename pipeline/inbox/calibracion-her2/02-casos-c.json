@@ -1,0 +1,131 @@
+[
+  {
+    "tier": 3,
+    "title": "Duración de trastuzumab con suministro restringido",
+    "competency": "treatment_selection",
+    "difficulty": 3,
+    "vignette": "Mujer posmenopáusica de 60 años con carcinoma ductal infiltrante pT1c pN0 M0, HER2 3+ por inmunohistoquímica, RE 85 %. Recibió 4 ciclos de docetaxel y ciclofosfamida con trastuzumab y continúa trastuzumab de mantenimiento junto con letrozol. Ha completado 6 meses de trastuzumab. La FEVI bajó de 63 % a 54 %, sin síntomas. El suministro de trastuzumab del hospital se racionó y debe priorizarse para pacientes de mayor riesgo. Contexto: recursos limitados (Tier 3).",
+    "vignette_data": [
+      { "label": "Estadio patológico", "value": "pT1c pN0 M0" },
+      { "label": "Trastuzumab recibido", "value": "6 meses" },
+      { "label": "FEVI", "value": "63 % → 54 %, asintomática" },
+      { "label": "Hormonoterapia", "value": "Letrozol en curso" }
+    ],
+    "stem": "¿Cuál es la conducta mejor respaldada por la evidencia en esta situación?",
+    "options": [
+      { "letter": "A", "body": "Suspender trastuzumab a los 6 meses y mantener letrozol, con control de la FEVI.", "hint": "Duración acortada con respaldo", "is_correct": true, "explanation": "Correcta. En pacientes de riesgo similar, 6 meses de trastuzumab fueron no inferiores a 12 meses en supervivencia libre de enfermedad, con menos cardiotoxicidad; es una opción razonable ante el racionamiento y la caída de la FEVI." },
+      { "letter": "B", "body": "Continuar trastuzumab hasta 24 meses para compensar el riesgo cardíaco.", "hint": "Más no es mejor", "is_correct": false, "explanation": "Incorrecta. Prolongar más allá de 1 año no aporta beneficio y aumenta la toxicidad y el consumo de un recurso escaso." },
+      { "letter": "C", "body": "Suspender también el letrozol por la caída de la FEVI.", "hint": "La hormonoterapia no es cardiotóxica así", "is_correct": false, "explanation": "Incorrecta. La caída de la FEVI se relaciona con trastuzumab; la hormonoterapia debe continuar 5 años por los receptores positivos." },
+      { "letter": "D", "body": "Cambiar trastuzumab por capecitabina hasta completar el año.", "hint": "Sin respaldo en HER2+", "is_correct": false, "explanation": "Incorrecta. La capecitabina no sustituye al bloqueo anti-HER2 y no tiene indicación en esta paciente." },
+      { "letter": "E", "body": "Mantener trastuzumab hasta completar 12 meses sin cambios y sin control adicional de la FEVI.", "hint": "Ignora la caída de la FEVI", "is_correct": false, "explanation": "Incorrecta. Aunque 12 meses es el estándar en recursos óptimos, continuar sin vigilar una FEVI en descenso es inseguro y no considera el racionamiento." }
+    ],
+    "rationale": "En PERSEPHONE, la supervivencia libre de enfermedad a 4 años fue de 89.4 % con 6 meses frente a 89.8 % con 12 meses (HR 1.07; IC 90 % 0.93 a 1.24; P de no inferioridad 0.011), y la suspensión temprana por cardiotoxicidad fue de 3 % frente a 8 %. En recursos óptimos el estándar sigue siendo 12 meses.",
+    "guideline_ref": "ESMO Early Breast Cancer: 6 meses de trastuzumab como opción en pacientes de bajo riesgo o con cardiotoxicidad.",
+    "trial_dois": ["10.1016/S0140-6736(19)30650-6"],
+    "drug_names": ["trastuzumab", "letrozol", "docetaxel", "ciclofosfamida", "capecitabina"],
+    "notes_for_reviewer": "Pregunta de juicio clínico en Tier 3. El IC de PERSEPHONE es de 90 %, no de 95 %. Revise si la redacción de la correcta coincide con su práctica."
+  },
+  {
+    "tier": 1,
+    "title": "Toxicidad esperable con el doble bloqueo adyuvante",
+    "competency": "adverse_event_management",
+    "difficulty": 1,
+    "vignette": "Mujer de 49 años con carcinoma de mama HER2+ pT2 pN1a, RE 0 %, operada de entrada. Va a iniciar adyuvancia con quimioterapia, trastuzumab y pertuzumab por 1 año. Pregunta qué efecto adverso debe vigilar con más atención por añadir pertuzumab. Contexto: recursos óptimos (Tier 1).",
+    "vignette_data": [
+      { "label": "Estadio patológico", "value": "pT2 pN1a" },
+      { "label": "Esquema planificado", "value": "Quimioterapia + trastuzumab + pertuzumab" },
+      { "label": "FEVI basal", "value": "62 %" }
+    ],
+    "stem": "¿Qué efecto adverso aumenta de forma más clara al añadir pertuzumab, y cuándo aparece con mayor frecuencia?",
+    "options": [
+      { "letter": "A", "body": "Diarrea, sobre todo durante la fase de quimioterapia.", "hint": "Toxicidad gastrointestinal", "is_correct": true, "explanation": "Correcta. La diarrea grado 3 o mayor fue más frecuente con pertuzumab y se concentró durante la quimioterapia; conviene educar a la paciente y tener antidiarreicos disponibles." },
+      { "letter": "B", "body": "Insuficiencia cardíaca sintomática, sobre todo tras terminar el año.", "hint": "Infrecuente en ambos brazos", "is_correct": false, "explanation": "Incorrecta. La insuficiencia cardíaca y la muerte cardíaca fueron infrecuentes en ambos grupos; el exceso claro fue de diarrea." },
+      { "letter": "C", "body": "Neumonitis, sobre todo en el primer mes.", "hint": "Asociada a otros fármacos", "is_correct": false, "explanation": "Incorrecta. La neumonitis se asocia sobre todo a trastuzumab deruxtecan, no a pertuzumab." },
+      { "letter": "D", "body": "Hiperglucemia, sobre todo en el mantenimiento.", "hint": "Asociada a otras vías", "is_correct": false, "explanation": "Incorrecta. La hiperglucemia es típica de inhibidores de PI3K, no del bloqueo HER2." },
+      { "letter": "E", "body": "Hipotiroidismo autoinmune durante el mantenimiento.", "hint": "Efecto de inmunoterapia", "is_correct": false, "explanation": "Incorrecta. El hipotiroidismo autoinmune es propio de los inhibidores de puntos de control inmunitario." }
+    ],
+    "rationale": "En APHINITY, la diarrea grado 3 o mayor se presentó en 9.8 % con pertuzumab frente a 3.7 % con placebo, principalmente durante la quimioterapia, mientras que la insuficiencia cardíaca, la muerte cardíaca y la disfunción cardíaca fueron infrecuentes en ambos grupos.",
+    "guideline_ref": "Ficha técnica de pertuzumab; ESMO Early Breast Cancer.",
+    "trial_dois": ["10.1056/NEJMoa1703643"],
+    "drug_names": ["pertuzumab", "trastuzumab", "trastuzumab deruxtecan"],
+    "notes_for_reviewer": "Pregunta de toxicidad con cifras del abstract de APHINITY."
+  },
+  {
+    "tier": 3,
+    "title": "Respuesta patológica completa en recursos limitados",
+    "competency": "treatment_selection",
+    "difficulty": 1,
+    "vignette": "Mujer de 44 años con carcinoma ductal infiltrante cT2 cN1 M0, HER2 3+ por inmunohistoquímica, RE 0 %, RP 0 %. Recibió neoadyuvancia con doxorrubicina y ciclofosfamida seguidas de paclitaxel con trastuzumab, y luego mastectomía con disección axilar sin carcinoma invasivo residual (ypT0 ypN0). Lleva 12 semanas de trastuzumab. FEVI 60 %. Contexto: recursos limitados (Tier 3); hay trastuzumab disponible, sin pertuzumab ni anticuerpos conjugados.",
+    "vignette_data": [
+      { "label": "Estadio patológico", "value": "ypT0 ypN0 (pCR)" },
+      { "label": "Trastuzumab recibido", "value": "12 semanas" },
+      { "label": "RE / RP", "value": "0 % / 0 %" },
+      { "label": "FEVI", "value": "60 %" }
+    ],
+    "stem": "¿Cuál es la conducta adyuvante más adecuada?",
+    "options": [
+      { "letter": "A", "body": "Continuar trastuzumab hasta completar 1 año de tratamiento total.", "hint": "Completar el año", "is_correct": true, "explanation": "Correcta. Con respuesta completa, se completa el año de trastuzumab iniciado en la neoadyuvancia; es la conducta estándar y está disponible." },
+      { "letter": "B", "body": "Suspender trastuzumab por la respuesta completa.", "hint": "Tratamiento incompleto", "is_correct": false, "explanation": "Incorrecta. La respuesta completa no justifica interrumpir el bloqueo anti-HER2 antes de completar el año." },
+      { "letter": "C", "body": "Cambiar a T-DM1 por 14 ciclos.", "hint": "No indicado y no disponible", "is_correct": false, "explanation": "Incorrecta. T-DM1 se indica ante enfermedad residual y además no está disponible en este centro." },
+      { "letter": "D", "body": "Añadir 4 ciclos de capecitabina.", "hint": "Sin indicación", "is_correct": false, "explanation": "Incorrecta. No hay indicación de quimioterapia adicional tras pCR en HER2+." },
+      { "letter": "E", "body": "Iniciar tamoxifeno por 5 años.", "hint": "Receptores negativos", "is_correct": false, "explanation": "Incorrecta. Con receptores hormonales negativos la hormonoterapia no aporta beneficio." }
+    ],
+    "rationale": "HERA estableció 1 año de trastuzumab como estándar adyuvante al demostrar una reducción significativa de eventos frente a la observación (HR 0.54; IC 95 % 0.43 a 0.67; P<0.0001). Tras pCR, el bloqueo anti-HER2 se completa hasta 1 año.",
+    "guideline_ref": "ESMO Early Breast Cancer: completar 1 año de anti-HER2 tras neoadyuvancia.",
+    "trial_dois": ["10.1056/NEJMoa052306"],
+    "drug_names": ["trastuzumab", "trastuzumab emtansina", "capecitabina", "tamoxifeno"],
+    "notes_for_reviewer": "Par del caso de pCR en Tier 1."
+  },
+  {
+    "tier": 1,
+    "title": "Enfermedad residual en HER2+ con receptores hormonales positivos",
+    "competency": "treatment_selection",
+    "difficulty": 2,
+    "vignette": "Mujer posmenopáusica de 61 años con carcinoma ductal infiltrante cT2 cN1 M0, HER2 3+ por inmunohistoquímica, RE 90 %, RP 50 %. Recibió neoadyuvancia con taxano y trastuzumab y luego mastectomía: carcinoma residual de 1,8 cm (ypT1c) con 1 ganglio positivo (ypN1a). Recibirá radioterapia de pared y ganglios. FEVI 61 %. Contexto: recursos óptimos (Tier 1).",
+    "vignette_data": [
+      { "label": "Estadio patológico", "value": "ypT1c ypN1a" },
+      { "label": "HER2", "value": "3+ (IHC)" },
+      { "label": "RE / RP", "value": "90 % / 50 %" },
+      { "label": "Estado menopáusico", "value": "Posmenopáusica" }
+    ],
+    "stem": "¿Qué combinación adyuvante sistémica es la más adecuada?",
+    "options": [
+      { "letter": "A", "body": "T-DM1 por 14 ciclos junto con un inhibidor de aromatasa, con la radioterapia indicada.", "hint": "Anti-HER2 de elección más hormonoterapia", "is_correct": true, "explanation": "Correcta. Ante enfermedad residual se indica T-DM1; los receptores hormonales positivos agregan hormonoterapia, que puede darse junto con T-DM1 y la radioterapia." },
+      { "letter": "B", "body": "Inhibidor de aromatasa solo.", "hint": "Omite el anti-HER2", "is_correct": false, "explanation": "Incorrecta. La hormonoterapia no sustituye el tratamiento anti-HER2 en enfermedad residual HER2+." },
+      { "letter": "C", "body": "T-DM1 por 14 ciclos, posponiendo la hormonoterapia hasta terminarlo.", "hint": "Retraso innecesario", "is_correct": false, "explanation": "Incorrecta. No hace falta posponer la hormonoterapia; puede iniciarse junto con T-DM1." },
+      { "letter": "D", "body": "Completar 1 año de trastuzumab con inhibidor de aromatasa.", "hint": "Conducta previa a 2019", "is_correct": false, "explanation": "Incorrecta en este contexto. Con recursos óptimos, T-DM1 es superior a trastuzumab ante enfermedad residual." },
+      { "letter": "E", "body": "Trastuzumab y pertuzumab por 1 año, sin hormonoterapia.", "hint": "Doble bloqueo no es lo indicado aquí", "is_correct": false, "explanation": "Incorrecta. Ante enfermedad residual la conducta respaldada es T-DM1, y omitir la hormonoterapia es inadecuado en RH+." }
+    ],
+    "rationale": "En KATHERINE, T-DM1 frente a trastuzumab en enfermedad residual invasiva logró una iDFS a 3 años de 88.3 % frente a 77.0 % (HR 0.50; IC 95 % 0.39 a 0.64; P<0.001); la hormonoterapia en tumores con receptores positivos y la radioterapia podían administrarse junto con el tratamiento del estudio.",
+    "guideline_ref": "ESMO Early Breast Cancer; NCCN Breast Cancer.",
+    "trial_dois": ["10.1056/NEJMoa1814017"],
+    "drug_names": ["trastuzumab emtansina", "letrozol", "anastrozol", "trastuzumab", "pertuzumab"],
+    "notes_for_reviewer": "La concomitancia con hormonoterapia y radioterapia figura en el protocolo de KATHERINE, no en el abstract; la justificación no cita cifras sobre ese punto."
+  },
+  {
+    "tier": 1,
+    "title": "Caída de la FEVI durante el bloqueo anti-HER2 adyuvante",
+    "competency": "adverse_event_management",
+    "difficulty": 2,
+    "vignette": "Mujer de 57 años con carcinoma de mama HER2+ pT2 pN1a, en el cuarto mes de trastuzumab con pertuzumab adyuvantes tras completar la quimioterapia. Asintomática. La FEVI bajó de 62 % (basal) a 47 % en el ecocardiograma de control. Presión arterial 128/80 mmHg. Contexto: recursos óptimos (Tier 1).",
+    "vignette_data": [
+      { "label": "FEVI basal", "value": "62 %" },
+      { "label": "FEVI actual", "value": "47 %" },
+      { "label": "Síntomas", "value": "Asintomática" },
+      { "label": "Tratamiento en curso", "value": "Trastuzumab + pertuzumab, mes 4" }
+    ],
+    "stem": "¿Cuál es la conducta más adecuada?",
+    "options": [
+      { "letter": "A", "body": "Suspender temporalmente el bloqueo anti-HER2, iniciar cardioprotección con la valoración de cardiología y repetir la FEVI en 3 a 4 semanas.", "hint": "Suspender, tratar y reevaluar", "is_correct": true, "explanation": "Correcta. Una caída de la FEVI por debajo de 50 % con un descenso de 10 puntos o más obliga a suspender temporalmente, iniciar tratamiento cardioprotector y reevaluar antes de reanudar." },
+      { "letter": "B", "body": "Continuar sin cambios, porque la paciente está asintomática.", "hint": "La disfunción es silente", "is_correct": false, "explanation": "Incorrecta. La ausencia de síntomas no permite continuar con una FEVI de 47 % y una caída de 15 puntos." },
+      { "letter": "C", "body": "Suspender de forma definitiva todo tratamiento anti-HER2.", "hint": "Suele ser reversible", "is_correct": false, "explanation": "Incorrecta. La cardiotoxicidad por trastuzumab suele ser reversible; muchas pacientes pueden reanudarlo si la FEVI se recupera." },
+      { "letter": "D", "body": "Retirar solo pertuzumab y continuar trastuzumab.", "hint": "El trastuzumab es la causa principal", "is_correct": false, "explanation": "Incorrecta. La disfunción ventricular se asocia principalmente a trastuzumab; retirar solo pertuzumab no resuelve el problema." },
+      { "letter": "E", "body": "Cambiar a T-DM1 de inmediato para completar el año.", "hint": "También es anti-HER2", "is_correct": false, "explanation": "Incorrecta. T-DM1 contiene trastuzumab y no evita la cardiotoxicidad; además, no está indicado en este escenario." }
+    ],
+    "rationale": "En APHINITY, la insuficiencia cardíaca, la muerte cardíaca y la disfunción cardíaca fueron infrecuentes con el doble bloqueo, pero la disfunción ventricular por trastuzumab exige vigilancia seriada de la FEVI y la suspensión temporal ante una caída significativa, con reanudación si se recupera.",
+    "guideline_ref": "ESMO Clinical Practice Guidelines on cardio-oncology; ficha técnica de trastuzumab y pertuzumab.",
+    "trial_dois": ["10.1056/NEJMoa1703643"],
+    "drug_names": ["trastuzumab", "pertuzumab", "trastuzumab emtansina"],
+    "notes_for_reviewer": "Los umbrales de suspensión (FEVI < 50 % con caída ≥ 10 puntos) vienen de la ficha técnica y las guías, no del abstract. Revisar contra su protocolo local."
+  }
+]

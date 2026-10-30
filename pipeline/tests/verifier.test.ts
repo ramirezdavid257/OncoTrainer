@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { verifySingleQuestion } from '../src/verify/verifier';
+import { verifySingleQuestion, verifySingleTrial, verifyDraftAi } from '../src/verify/verifier';
 import { CrossrefClient } from '../src/verify/clients/crossrefClient';
 import { PubMedClient } from '../src/verify/clients/pubmedClient';
 import { SupabaseClient } from '@supabase/supabase-js';
@@ -60,10 +60,25 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
           return {
             select: vi.fn().mockReturnThis(),
             eq: vi.fn().mockReturnThis(),
+            in: vi.fn().mockResolvedValue({ data: [], error: null }),
             neq: vi.fn().mockResolvedValue({
               data: options.siblingQuestions || [],
               error: null
             })
+          };
+        }
+        if (table === 'generation_jobs') {
+          return {
+            select: vi.fn().mockReturnThis(),
+            in: vi.fn().mockResolvedValue({ data: [], error: null })
+          };
+        }
+        if (table === 'review_events') {
+          return {
+            select: vi.fn().mockReturnThis(),
+            eq: vi.fn().mockReturnThis(),
+            in: vi.fn().mockResolvedValue({ data: [], error: null }),
+            insert: vi.fn().mockResolvedValue({ data: null, error: null })
           };
         }
         return {
@@ -347,7 +362,7 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
       rationale: `Referencia al estudio (DOI: ${KATHERINE_DOI}).`,
       question_options: [
         // Pertuzumab NO está disponible en Tier 3 según docs/TIERS.md
-        { letter: 'A', body: 'Docetaxel + Trastuzumab + Pertuzumab', is_correct: true, explanation: 'Bloqueo dual HER2 con pertuzumab.' },
+        { letter: 'A', body: 'Docetaxel + Trastuzumab + Pertuzumab', is_correct: true, explanation: 'Bloqueo dual HER2 con pertuzumab.', drugs_used: ['docetaxel', 'trastuzumab', 'pertuzumab'] },
         { letter: 'B', body: 'Docetaxel + Trastuzumab', is_correct: false, explanation: 'Monobloqueo.' },
         { letter: 'C', body: 'Trastuzumab solo', is_correct: false, explanation: 'Monoterapia.' },
         { letter: 'D', body: 'Paclitaxel semanal', is_correct: false, explanation: 'Monoterapia.' },
@@ -420,4 +435,537 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
     expect(dupCheck?.passed).toBe(false);
     expect(dupCheck?.severity).toBe('block');
   });
+
+  describe('Verificación de Ensayos Clínicos (trials)', () => {
+    it('pasa todos los controles cuando el DOI existe en Crossref, el título coincide y PubMed devuelve abstract', async () => {
+      const mockCrossref = {
+        getWork: vi.fn().mockResolvedValue({
+          exists: true,
+          doi: KATHERINE_DOI,
+          title: KATHERINE_TITLE
+        })
+      } as unknown as CrossrefClient;
+
+      const mockPubMed = {
+        getArticleByDoi: vi.fn().mockResolvedValue({
+          found: true,
+          doi: KATHERINE_DOI,
+          pmid: '30516102',
+          title: KATHERINE_TITLE,
+          abstract: KATHERINE_ABSTRACT
+        })
+      } as unknown as PubMedClient;
+
+      const mockSupabase = {
+        from: vi.fn()
+      } as unknown as SupabaseClient;
+
+      const trial = {
+        id: 'trial-kat-uuid',
+        acronym: 'KATHERINE',
+        title: KATHERINE_TITLE,
+        year: 2019,
+        doi: KATHERINE_DOI,
+        pmid: '30516102',
+        hr: 0.5,
+        ci_low: 0.39,
+        ci_high: 0.64,
+        ci_level: 95,
+        p_value: '< 0.001',
+        key_results: 'At 3 years, 88.3% of patients in the T-DM1 group and 77.0% in the trastuzumab group.'
+      };
+
+      const result = await verifySingleTrial(trial, {
+        client: mockSupabase,
+        crossrefClient: mockCrossref,
+        pubmedClient: mockPubMed
+      });
+
+      expect(result.blockFailures).toHaveLength(0);
+      expect(result.abstractSnapshot).toBe(KATHERINE_ABSTRACT);
+      expect(result.pmid).toBe('30516102');
+
+      const doiCheck = result.checks.find((c) => c.check_name === 'doi_exists');
+      const titleCheck = result.checks.find((c) => c.check_name === 'doi_title_match');
+      const pubmedCheck = result.checks.find((c) => c.check_name === 'pubmed_match');
+      const numbersCheck = result.checks.find((c) => c.check_name === 'numbers_match_abstract');
+
+      expect(doiCheck?.passed).toBe(true);
+      expect(titleCheck?.passed).toBe(true);
+      expect(pubmedCheck?.passed).toBe(true);
+      expect(numbersCheck?.passed).toBe(true);
+      expect(numbersCheck?.severity).toBe('block');
+    });
+
+    it('bloquea un ensayo cuando una cifra estadística está alterada (ej. HR 0.99 en vez de 0.50 en abstract)', async () => {
+      const mockCrossref = {
+        getWork: vi.fn().mockResolvedValue({
+          exists: true,
+          doi: KATHERINE_DOI,
+          title: KATHERINE_TITLE
+        })
+      } as unknown as CrossrefClient;
+
+      const mockPubMed = {
+        getArticleByDoi: vi.fn().mockResolvedValue({
+          found: true,
+          doi: KATHERINE_DOI,
+          pmid: '30516102',
+          title: KATHERINE_TITLE,
+          abstract: KATHERINE_ABSTRACT
+        })
+      } as unknown as PubMedClient;
+
+      const mockSupabase = {
+        from: vi.fn()
+      } as unknown as SupabaseClient;
+
+      const trialWithAlteredStat = {
+        id: 'trial-kat-altered',
+        acronym: 'KATHERINE',
+        title: KATHERINE_TITLE,
+        year: 2019,
+        doi: KATHERINE_DOI,
+        pmid: '30516102',
+        hr: 0.99, // Cifra alterada (el abstract tiene 0.50)
+        ci_low: 0.39,
+        ci_high: 0.64,
+        ci_level: 95,
+        p_value: '< 0.001'
+      };
+
+      const result = await verifySingleTrial(trialWithAlteredStat, {
+        client: mockSupabase,
+        crossrefClient: mockCrossref,
+        pubmedClient: mockPubMed
+      });
+
+      expect(result.blockFailures.length).toBeGreaterThan(0);
+      const numbersCheck = result.checks.find((c) => c.check_name === 'numbers_match_abstract');
+      expect(numbersCheck?.passed).toBe(false);
+      expect(numbersCheck?.severity).toBe('block');
+      expect(result.blockFailures.some((f) => f.includes('0.99'))).toBe(true);
+    });
+
+    it('normaliza títulos de Crossref con etiquetas HTML (ej. <i>Trastuzumab Emtansine</i>) superando el umbral de similitud', async () => {
+      const mockCrossref = {
+        getWork: vi.fn().mockResolvedValue({
+          exists: true,
+          doi: KATHERINE_DOI,
+          title: '<i>Trastuzumab Emtansine</i> for Residual Invasive HER2-Positive Breast Cancer'
+        })
+      } as unknown as CrossrefClient;
+
+      const mockPubMed = {
+        getArticleByDoi: vi.fn().mockResolvedValue({
+          found: true,
+          doi: KATHERINE_DOI,
+          pmid: '30516102',
+          abstract: KATHERINE_ABSTRACT
+        })
+      } as unknown as PubMedClient;
+
+      const mockSupabase = {
+        from: vi.fn()
+      } as unknown as SupabaseClient;
+
+      const trial = {
+        id: 'trial-kat-uuid',
+        acronym: 'KATHERINE',
+        title: KATHERINE_TITLE,
+        year: 2019,
+        doi: KATHERINE_DOI,
+        pmid: '30516102',
+        hr: 0.50,
+        ci_low: 0.39,
+        ci_high: 0.64
+      };
+
+      const result = await verifySingleTrial(trial, {
+        client: mockSupabase,
+        crossrefClient: mockCrossref,
+        pubmedClient: mockPubMed
+      });
+
+      const titleCheck = result.checks.find((c) => c.check_name === 'doi_title_match');
+      expect(titleCheck?.passed).toBe(true);
+      expect(titleCheck?.detail.similarity).toBeGreaterThanOrEqual(0.85);
+    });
+
+    it('falla con control block si el título oficial en Crossref difiere del registrado', async () => {
+      const mockCrossref = {
+        getWork: vi.fn().mockResolvedValue({
+          exists: true,
+          doi: KATHERINE_DOI,
+          title: 'Another completely unrelated study title in colorectal oncology'
+        })
+      } as unknown as CrossrefClient;
+
+      const mockPubMed = {
+        getArticleByDoi: vi.fn().mockResolvedValue({
+          found: true,
+          doi: KATHERINE_DOI,
+          pmid: '30516102',
+          abstract: KATHERINE_ABSTRACT
+        })
+      } as unknown as PubMedClient;
+
+      const mockSupabase = {
+        from: vi.fn()
+      } as unknown as SupabaseClient;
+
+      const trial = {
+        id: 'trial-kat-uuid',
+        acronym: 'KATHERINE',
+        title: KATHERINE_TITLE,
+        year: 2019,
+        doi: KATHERINE_DOI,
+        pmid: '30516102'
+      };
+
+      const result = await verifySingleTrial(trial, {
+        client: mockSupabase,
+        crossrefClient: mockCrossref,
+        pubmedClient: mockPubMed
+      });
+
+      expect(result.blockFailures.length).toBeGreaterThan(0);
+      const titleCheck = result.checks.find((c) => c.check_name === 'doi_title_match');
+      expect(titleCheck?.passed).toBe(false);
+      expect(titleCheck?.severity).toBe('block');
+    });
+
+    it('verifyDraftAi procesa ensayos en draft_ai y los actualiza a auto_verified con doi_verified = true', async () => {
+      const mockCrossref = {
+        getWork: vi.fn().mockResolvedValue({
+          exists: true,
+          doi: KATHERINE_DOI,
+          title: KATHERINE_TITLE
+        })
+      } as unknown as CrossrefClient;
+
+      const mockPubMed = {
+        getArticleByDoi: vi.fn().mockResolvedValue({
+          found: true,
+          doi: KATHERINE_DOI,
+          pmid: '30516102',
+          abstract: KATHERINE_ABSTRACT
+        })
+      } as unknown as PubMedClient;
+
+      const updatedTrialFields: Record<string, unknown> = {};
+      const insertedReviewEvents: Array<Record<string, unknown>> = [];
+      const insertedChecks: Array<Record<string, unknown>> = [];
+
+      const mockSupabase = {
+        from: vi.fn((table: string) => {
+          if (table === 'trials') {
+            return {
+              select: vi.fn().mockReturnThis(),
+              eq: vi.fn().mockReturnThis(),
+              order: vi.fn().mockResolvedValue({
+                data: [
+                  {
+                    id: 'trial-123',
+                    acronym: 'KATHERINE',
+                    title: KATHERINE_TITLE,
+                    year: 2019,
+                    phase: 'III',
+                    doi: KATHERINE_DOI,
+                    pmid: '30516102',
+                    status: 'draft_ai',
+                    version: 1
+                  }
+                ],
+                error: null
+              }),
+              update: vi.fn((fields: Record<string, unknown>) => {
+                Object.assign(updatedTrialFields, fields);
+                return {
+                  eq: vi.fn().mockResolvedValue({ data: null, error: null })
+                };
+              })
+            };
+          }
+          if (table === 'questions') {
+            return {
+              select: vi.fn().mockReturnThis(),
+              eq: vi.fn().mockReturnThis(),
+              order: vi.fn().mockResolvedValue({ data: [], error: null })
+            };
+          }
+          if (table === 'verification_checks') {
+            return {
+              insert: vi.fn((rows: Array<Record<string, unknown>>) => {
+                insertedChecks.push(...rows);
+                return Promise.resolve({ data: rows, error: null });
+              })
+            };
+          }
+          if (table === 'review_events') {
+            return {
+              insert: vi.fn((row: Record<string, unknown>) => {
+                insertedReviewEvents.push(row);
+                return Promise.resolve({ data: row, error: null });
+              })
+            };
+          }
+          return {
+            select: vi.fn().mockReturnThis(),
+            insert: vi.fn().mockResolvedValue({ data: null, error: null }),
+            update: vi.fn().mockReturnThis(),
+            eq: vi.fn().mockResolvedValue({ data: null, error: null })
+          };
+        })
+      } as unknown as SupabaseClient;
+
+      const report = await verifyDraftAi({
+        client: mockSupabase,
+        crossrefClient: mockCrossref,
+        pubmedClient: mockPubMed
+      });
+
+      expect(report.totalProcessed).toBe(1);
+      expect(report.autoVerified).toBe(1);
+      expect(report.trialResults).toHaveLength(1);
+      expect(report.trialResults?.[0].finalStatus).toBe('auto_verified');
+      expect(updatedTrialFields.status).toBe('auto_verified');
+      expect(updatedTrialFields.status).not.toBe('published');
+      expect(updatedTrialFields.doi_verified).toBe(true);
+      expect(updatedTrialFields.abstract_snapshot).toBe(KATHERINE_ABSTRACT);
+      expect(insertedReviewEvents).toHaveLength(1);
+      expect(insertedReviewEvents[0].to_status).toBe('auto_verified');
+    });
+
+    it('regla clínica nueva (Dr. Ramírez): los ensayos clínicos NUNCA se autopublican, siempre quedan en auto_verified', async () => {
+      // Incluso con 100% de comprobaciones superadas con éxito
+      const mockCrossref = {
+        getWork: vi.fn().mockResolvedValue({
+          exists: true,
+          doi: KATHERINE_DOI,
+          title: KATHERINE_TITLE
+        })
+      } as unknown as CrossrefClient;
+
+      const mockPubMed = {
+        getArticleByDoi: vi.fn().mockResolvedValue({
+          found: true,
+          doi: KATHERINE_DOI,
+          pmid: '30516102',
+          title: KATHERINE_TITLE,
+          abstract: KATHERINE_ABSTRACT
+        })
+      } as unknown as PubMedClient;
+
+      let savedStatus: string | undefined;
+      const mockSupabase = {
+        from: vi.fn((table: string) => {
+          if (table === 'trials') {
+            return {
+              select: vi.fn().mockReturnThis(),
+              eq: vi.fn().mockReturnThis(),
+              order: vi.fn().mockResolvedValue({
+                data: [
+                  {
+                    id: 'trial-kat',
+                    acronym: 'KATHERINE',
+                    title: KATHERINE_TITLE,
+                    doi: KATHERINE_DOI,
+                    status: 'draft_ai',
+                    version: 1
+                  }
+                ],
+                error: null
+              }),
+              update: vi.fn((fields: { status?: string }) => {
+                savedStatus = fields.status;
+                return { eq: vi.fn().mockResolvedValue({ data: null, error: null }) };
+              })
+            };
+          }
+          if (table === 'questions') {
+            return {
+              select: vi.fn().mockReturnThis(),
+              eq: vi.fn().mockReturnThis(),
+              order: vi.fn().mockResolvedValue({ data: [], error: null })
+            };
+          }
+          return {
+            insert: vi.fn().mockResolvedValue({ data: null, error: null })
+          };
+        })
+      } as unknown as SupabaseClient;
+
+      const report = await verifyDraftAi({
+        client: mockSupabase,
+        crossrefClient: mockCrossref,
+        pubmedClient: mockPubMed
+      });
+
+      expect(savedStatus).toBe('auto_verified');
+      expect(savedStatus).not.toBe('published');
+      expect(report.autoVerified).toBe(1);
+    });
+    it('pasa cuando la opción correcta usa fármaco autorizado en drugs_used aunque la explicación discuta pertuzumab', async () => {
+    const mockCrossref = {
+      getWork: vi.fn().mockResolvedValue({ exists: true, doi: KATHERINE_DOI, title: KATHERINE_TITLE })
+    } as unknown as CrossrefClient;
+    const mockPubMed = {
+      getArticleByDoi: vi.fn().mockResolvedValue({ found: true, doi: KATHERINE_DOI, pmid: "30516102", abstract: "Abstract." })
+    } as unknown as PubMedClient;
+    const mockSupabase = createMockSupabase();
+
+    const question = {
+      id: 'q-tier3-drugsused-ok',
+      scenario_id: 'sc-1',
+      tier: 3,
+      stem: "Paciente con cáncer de mama HER2+ en recursos restringidos [Tier 3]. ¿Conducta?",
+      rationale: `En KATHERINE (DOI: ${KATHERINE_DOI}).`,
+      question_options: [
+        {
+          letter: 'A',
+          body: "Trastuzumab adyuvante estándar",
+          is_correct: true,
+          explanation: "En Tier 3 no se dispone de pertuzumab ni T-DM1; trastuzumab es el estándar básico.",
+          drugs_used: ['trastuzumab']
+        },
+        { letter: 'B', body: 'Pertuzumab', is_correct: false, explanation: 'No disponible.', drugs_used: ['pertuzumab'] },
+        { letter: 'C', body: 'T-DM1', is_correct: false, explanation: 'No disponible.', drugs_used: ['t-dm1'] },
+        { letter: 'D', body: 'Observación', is_correct: false, explanation: 'Inadecuado.', drugs_used: [] },
+        { letter: 'E', body: 'Radioterapia', is_correct: false, explanation: 'Requiere sistémico.', drugs_used: [] }
+      ]
+    };
+
+    const res = await verifySingleQuestion(question, { client: mockSupabase, crossrefClient: mockCrossref, pubmedClient: mockPubMed });
+    const tierCheck = res.checks.find((c) => c.check_name === "tier_drugs_available");
+    expect(tierCheck?.passed).toBe(true);
+    expect(tierCheck?.severity).toBe("block");
+    expect(res.blockFailures).not.toContain(expect.stringContaining("pertuzumab"));
+  });
+
+  it("emite advertencia warn (no bloquea) cuando la opción correcta no incluye el campo drugs_used", async () => {
+    const mockCrossref = {
+      getWork: vi.fn().mockResolvedValue({ exists: true, doi: KATHERINE_DOI, title: KATHERINE_TITLE })
+    } as unknown as CrossrefClient;
+    const mockPubMed = {
+      getArticleByDoi: vi.fn().mockResolvedValue({ found: true, doi: KATHERINE_DOI, pmid: "30516102", abstract: "Abstract." })
+    } as unknown as PubMedClient;
+    const mockSupabase = createMockSupabase();
+
+    const question = {
+      id: 'q-tier3-no-drugsused',
+      scenario_id: 'sc-1',
+      tier: 3,
+      stem: "Paciente con cáncer de mama HER2+ en recursos restringidos [Tier 3]. ¿Conducta?",
+      rationale: `En KATHERINE (DOI: ${KATHERINE_DOI}).`,
+      question_options: [
+        { letter: 'A', body: 'Trastuzumab', is_correct: true, explanation: 'Estándar.' },
+        { letter: 'B', body: 'Docetaxel', is_correct: false, explanation: 'Quimio.' },
+        { letter: 'C', body: 'Paclitaxel', is_correct: false, explanation: 'Quimio.' },
+        { letter: 'D', body: 'Ciclofosfamida', is_correct: false, explanation: 'Quimio.' },
+        { letter: 'E', body: 'Observación', is_correct: false, explanation: 'Inadecuado.' }
+      ]
+    };
+
+    const res = await verifySingleQuestion(question, { client: mockSupabase, crossrefClient: mockCrossref, pubmedClient: mockPubMed });
+    const tierCheck = res.checks.find((c) => c.check_name === "tier_drugs_available");
+    expect(tierCheck?.passed).toBe(true);
+    expect(tierCheck?.severity).toBe("warn");
+    expect(res.warnings).toHaveLength(1);
+  });
+
+  it("near_duplicate: una regeneración casi idéntica a su predecesora en rejected/reemplazada NO dispara bloqueo", async () => {
+    const mockCrossref = {
+      getWork: vi.fn().mockResolvedValue({ exists: true, doi: KATHERINE_DOI, title: KATHERINE_TITLE })
+    } as unknown as CrossrefClient;
+    const mockPubMed = {
+      getArticleByDoi: vi.fn().mockResolvedValue({ found: true, doi: KATHERINE_DOI, pmid: "30516102", abstract: "Abstract." })
+    } as unknown as PubMedClient;
+
+    const commonStem = "¿Cuál es la conducta adyuvante recomendada en carcinoma de mama HER2+ en recursos óptimos [Tier 1]?";
+
+    // Predecesora con status: rejected y nota de reemplazo
+    const mockSupabase = createMockSupabase({
+      siblingQuestions: [
+        {
+          id: 'q-predecessor-v1',
+          stem: commonStem,
+          status: 'rejected',
+          review_note: 'Reemplazada por regeneración (q-v2-regen): error en cifras'
+        } as { id: string; stem: string; status: string; review_note: string }
+      ]
+    });
+
+    const questionV2 = {
+      id: 'q-v2-regen',
+      scenario_id: 'sc-1',
+      tier: 1,
+      stem: commonStem,
+      rationale: `En KATHERINE (DOI: ${KATHERINE_DOI}).`,
+      question_options: [
+        { letter: 'A', body: 'T-DM1', is_correct: true, explanation: 'Estándar.', drugs_used: ['t-dm1'] },
+        { letter: 'B', body: 'Trastuzumab', is_correct: false, explanation: 'Inferior.', drugs_used: ['trastuzumab'] },
+        { letter: 'C', body: 'Observación', is_correct: false, explanation: 'Malo.', drugs_used: [] },
+        { letter: 'D', body: 'Docetaxel', is_correct: false, explanation: 'Quimio.', drugs_used: ['docetaxel'] },
+        { letter: 'E', body: 'Radioterapia', is_correct: false, explanation: 'Local.', drugs_used: [] }
+      ]
+    };
+
+    const res = await verifySingleQuestion(questionV2, { client: mockSupabase, crossrefClient: mockCrossref, pubmedClient: mockPubMed });
+    const dupCheck = res.checks.find((c) => c.check_name === "near_duplicate");
+    expect(dupCheck?.passed).toBe(true);
+  });
+
+  it("numbers_match_abstract falla con control block cuando una cifra ('0.48') aparece en otro contexto del abstract", async () => {
+    const TRIAL_DOI = "10.1056/nejmoa052122";
+    const mockCrossref = {
+      getWork: vi.fn().mockResolvedValue({ exists: true, doi: TRIAL_DOI, title: "NSABP Trial" })
+    } as unknown as CrossrefClient;
+
+    // Abstract donde "0.48" aparece en el contexto de prevalencia de fondo y no en los resultados del HR
+    const abstractConCifraEnOtroContexto =
+      "Background: Gastric adenocarcinoma incidence is 0.48 per 100,000 in this population. " +
+      "Methods: A total of 2043 patients with HER2-positive operative breast cancer were randomized. " +
+      "Results: Disease-free survival was improved with trastuzumab (HR 0.67; 95% CI, 0.55 to 0.81; P=0.001). " +
+      "Conclusion: Trastuzumab combined with chemotherapy provides clear clinical benefit.";
+
+    const mockPubMed = {
+      getArticleByDoi: vi.fn().mockResolvedValue({
+        found: true,
+        doi: TRIAL_DOI,
+        pmid: "16237213",
+        title: "NSABP Trial",
+        abstract: abstractConCifraEnOtroContexto
+      })
+    } as unknown as PubMedClient;
+
+    const mockSupabase = createMockSupabase();
+
+    // Ensayo que cita falsamente HR 0.48 con IC 0.39 a 0.59 (0.48 está en el texto pero como prevalencia, no como HR con ese IC)
+    const trialConCifraDispersa = {
+      id: 'trial-nsabp-fake',
+      acronym: "NSABP B-31",
+      title: "NSABP Trial",
+      doi: TRIAL_DOI,
+      ci_level: 95,
+      hr: 0.48,
+      ci_low: 0.39,
+      ci_high: 0.59,
+      p_value: "< 0.0001"
+    };
+
+    const res = await verifySingleTrial(trialConCifraDispersa, {
+      client: mockSupabase,
+      crossrefClient: mockCrossref,
+      pubmedClient: mockPubMed
+    });
+
+    const numCheck = res.checks.find((c) => c.check_name === "numbers_match_abstract");
+    expect(numCheck?.passed).toBe(false);
+    expect(numCheck?.severity).toBe("block");
+    expect(res.blockFailures[0]).toContain("no coexisten en la misma oración o ventana de texto");
+  });
+
+});
+
 });

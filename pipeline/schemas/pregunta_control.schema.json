@@ -64,6 +64,13 @@
           "explanation": {
             "type": "string",
             "description": "Justificación clínica detallada de por qué es la opción correcta o por qué falla."
+          },
+          "drugs_used": {
+            "type": "array",
+            "description": "Lista de fármacos o esquemas que esta opción prescribe o administra (vacío [] si no prescribe fármacos o es una conducta diagnóstica, quirúrgica, radioterápica exclusiva o de vigilancia).",
+            "items": {
+              "type": "string"
+            }
           }
         },
         "required": ["letter", "body", "hint", "is_correct", "explanation"]

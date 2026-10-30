@@ -56,6 +56,13 @@
       "type": "number",
       "description": "Límite superior del intervalo de confianza del 95 % (ej. 0.64)."
     },
+    "ci_level": {
+      "type": "integer",
+      "description": "Nivel de confianza del intervalo primario (porcentaje entero entre 80 y 99; por defecto 95 si se omite).",
+      "minimum": 80,
+      "maximum": 99,
+      "default": 95
+    },
     "p_value": {
       "type": "string",
       "description": "Valor de significancia estadística (ej. '< 0.001' o '= 0.023')."
