@@ -154,3 +154,75 @@
   font-weight: 600;
   font-size: 12px;
 }
+
+.queueTable {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: var(--surface-white);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-micro);
+  font-size: 13px;
+  text-align: left;
+}
+
+.queueTable th {
+  background-color: var(--surface-subtle);
+  padding: var(--space-2) var(--space-3);
+  font-weight: 700;
+  font-size: 12px;
+  text-transform: uppercase;
+  color: var(--ink-secondary);
+  border-bottom: 1px solid var(--surface-border);
+  letter-spacing: 0.04em;
+}
+
+.queueTable td {
+  padding: var(--space-2) var(--space-3);
+  border-bottom: 1px solid var(--surface-border);
+  color: var(--ink-primary);
+  vertical-align: middle;
+}
+
+.queueTable tr:hover td {
+  background-color: var(--surface-subtle);
+  cursor: pointer;
+}
+
+.queueTable tr.activeRow td {
+  background-color: var(--brand-light);
+  font-weight: 600;
+}
+
+.reviewerBadge {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: var(--radius-micro);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  border: 1px solid var(--surface-border);
+}
+
+.reviewerAiCoordinator {
+  color: var(--brand);
+  background-color: var(--brand-light);
+  border-color: var(--brand-line);
+}
+
+.reviewerSpecialist {
+  color: var(--tier-1);
+  background-color: var(--tier-1-tint);
+  border-color: var(--tier-1-line);
+}
+
+.reviewerAutomatic {
+  color: var(--ink-secondary);
+  background-color: var(--surface-subtle);
+  border-color: var(--surface-border);
+}
+
+.viewModeToggle {
+  display: flex;
+  gap: var(--space-2);
+  align-items: center;
+}

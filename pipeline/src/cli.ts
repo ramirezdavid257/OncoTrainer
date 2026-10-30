@@ -4,6 +4,8 @@ import { regenerateEntity, regeneratePending } from './generator/regenerator';
 import { purgeJob, purgeAllFixtures, failStaleRunningJobs, PurgeResult } from './purger/purger';
 import { verifyDraftAi } from './verify/verifier';
 import { reshuffleScenarioQuestions } from './utils/shuffleOptions';
+import { exportReviewBatch } from './review/exporter';
+import { applyVerdict } from './review/verdictApplier';
 import { createPipelineSupabaseClient } from './db/supabaseClient';
 
 function printHelp(): void {
@@ -35,6 +37,12 @@ Uso del CLI de OncoTrainer Pipeline:
 
   pipeline reshuffle --scenario <slug>
     Mezcla deterministamente las opciones de todas las preguntas de un escenario para balancear la posición de la respuesta correcta (máx. 40 % por letra).
+
+  pipeline export-review --scenario <slug> [--status auto_verified]
+    Exporta el lote de piezas para inspección clínica del Coordinador IA a docs/review/<slug>/<YYYY-MM-DD>-lote-<n>.md (máx. 20 piezas por archivo).
+
+  pipeline apply-verdict <archivo-veredicto.json> [--dry-run]
+    Aplica decisiones de revisión del Coordinador IA (approve, edit_and_approve, regen, reject) autenticado con su rol.
 
 Ejemplos:
   pipeline import fixtures/caso_clinico.valid.json --dry-run
@@ -374,6 +382,53 @@ async function main(): Promise<void> {
       console.log(`Balance de respuestas: ${report.balanceCheck.passed ? 'PASA (<= 40 %)' : 'FALLA (> 40 %)'}`);
       if (!report.balanceCheck.passed) {
         console.error(`Error: ${report.balanceCheck.reason}`);
+        process.exit(1);
+      }
+    } else if (command === 'export-review') {
+      const scIdx = args.indexOf('--scenario');
+      const scenarioSlug = scIdx !== -1 && args[scIdx + 1] ? args[scIdx + 1] : args[1];
+      if (!scenarioSlug || scenarioSlug.startsWith('--')) {
+        console.error('Error: Debes especificar el escenario con --scenario <slug>');
+        process.exit(1);
+      }
+
+      let statusFilter: string | undefined;
+      const stIdx = args.indexOf('--status');
+      if (stIdx !== -1 && args[stIdx + 1]) {
+        statusFilter = args[stIdx + 1];
+      }
+
+      console.log(`=== PIPELINE EXPORT-REVIEW: Exportando lote para escenario '${scenarioSlug}' (status: ${statusFilter || 'todos no publicados'}) ===`);
+      const result = await exportReviewBatch({
+        scenarioSlug,
+        status: statusFilter
+      });
+
+      console.log(`\nTotal piezas exportadas: ${result.totalPieces}`);
+      console.log(`Archivos generados:       ${result.files.length}`);
+      result.files.forEach((f) => console.log(`  - ${f}`));
+    } else if (command === 'apply-verdict') {
+      const targetFile = args[1];
+      if (!targetFile || targetFile.startsWith('--')) {
+        console.error('Error: Debes especificar la ruta del archivo de veredicto (ej. docs/review/her2-temprano/2026-10-30-calibracion-veredicto.json)');
+        process.exit(1);
+      }
+      const dryRun = args.includes('--dry-run');
+
+      console.log(`=== PIPELINE APPLY-VERDICT: Aplicando decisiones de veredicto (${targetFile}) ${dryRun ? '(--dry-run)' : ''} ===`);
+      const result = await applyVerdict(targetFile, { dryRun });
+
+      console.log(`\nTotal piezas evaluadas:       ${result.totalItems}`);
+      console.log(`  - Aprobadas (approve):        ${result.approvedCount}`);
+      console.log(`  - Editadas y aprobadas:       ${result.editedAndApprovedCount}`);
+      console.log(`  - Piden cambios (regen):      ${result.regenCount}`);
+      console.log(`  - Rechazadas (reject):        ${result.rejectedCount}`);
+      console.log(`\nArchivo de resultados:        ${result.resultMarkdownPath}`);
+
+      const failures = result.details.filter((d) => !d.success);
+      if (failures.length > 0) {
+        console.error(`\nALERTA: ${failures.length} piezas presentaron errores:`);
+        failures.forEach((f) => console.error(`  - [${f.shortId}] (${f.entityType}) ${f.action}: ${f.error}`));
         process.exit(1);
       }
     } else {

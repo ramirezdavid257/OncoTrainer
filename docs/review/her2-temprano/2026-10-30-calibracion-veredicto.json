@@ -1,0 +1,134 @@
+{
+  "scenario": "her2-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-10-30",
+  "note": "Aprobación y publicación de lote de calibración HER2 temprano (6 ensayos y 15 casos)",
+  "items": [
+    {
+      "id": "fa66f3d7-98fe-41b3-bfdf-f29e431df47d",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "5445145b-235c-484f-a8e8-9e00e0da5023",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "2a9269e0-bc2c-4aeb-a02c-d0d87392c384",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "f2a00901-6868-4e73-94a8-b00b8a7c969f",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "15c7c951-76b5-41e7-a70a-9b0961447308",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "2641ae80-a167-4e48-bbea-2438f6b5958c",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "7e895128-8318-4f62-83a4-11323dbb5495",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "714fdf1b-0ff7-4f9b-a2f1-b2a2ff694f6c",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "4c5cc088-d043-4943-9276-66234873ca0e",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "175d9e97-da0a-462c-b1e2-afe163a15b67",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "231549f1-b7ac-4950-bac5-fd37981e1948",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "8ed8af9b-1804-4bd0-933f-7cc27d5d856f",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "57a2ac12-a7d7-4d32-ba71-394dcd0260cc",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "41ecc803-29a5-4fb9-8dba-6a68326a66a6",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "1eaf50ce-12d6-4168-a3a6-6cd1f09b4d7f",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "3eb5ea42-18a9-4946-88ca-d5d6b3d4ebd3",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "cc230acf-a443-4801-a7cf-0608bc8469e7",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "e7731c91-a2c6-479d-9b4b-1b7f9e3d21e8",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "b868016b-02db-4422-860b-1b708b1664d8",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "2d377eec-67d0-4372-b4ff-9f617f2af23d",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "613d4587-9afd-417f-993f-89ffdaa20907",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    }
+  ]
+}

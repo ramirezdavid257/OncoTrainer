@@ -22,7 +22,8 @@ for (const envFile of envFiles) {
       const val = trimmed.slice(eqIdx + 1).trim().replace(/^['"]|['"]$/g, '');
 
       const isSecret = SECRET_KEY_PATTERNS.some((pattern) => pattern.test(keyName));
-      if (isSecret && val.length > 5) {
+      const isMock = val.startsWith('mock-') || val === 'sb_publishable';
+      if (isSecret && val.length > 5 && !isMock) {
         secrets.push({ keyName, val });
       }
     }

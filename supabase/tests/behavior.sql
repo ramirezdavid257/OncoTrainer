@@ -587,4 +587,133 @@ begin
 end $$;
 select 'ok  estado superseded asignable y excluido de review_queue';
 
+-- 6. Rol "Coordinador clínico IA" como revisor y publicador (F3.5 / 20261030000300)
+-- 6a. Ensayo y pregunta publicados con cuenta del coordinador IA
+insert into public.trials (id, acronym, title, year, doi, doi_verified, status) values
+  ('30000000-0000-0000-0000-000000000010', 'APHINITY', 'Adjuvant Pertuzumab and Trastuzumab in Early HER2-Positive Breast Cancer', 2017, '10.1056/nejmoa1703643', true, 'draft_ai');
+
+insert into public.questions (id, kind, scenario_id, tier, competency, vignette, stem, rationale, status)
+select '40000000-0000-0000-0000-000000000010', 'clinical_case', s.id, 1, 'treatment_selection',
+       'Paciente con ganglios axilares positivos post cirugía.',
+       '¿Qué esquema adyuvante con doble bloqueo anti-HER2 tiene evidencia?', 'APHINITY demostró beneficio.', 'draft_ai'
+from public.scenarios s where s.slug = 'her2-temprano';
+
+insert into public.question_options (question_id, letter, body, is_correct, explanation) values
+  ('40000000-0000-0000-0000-000000000010', 'A', 'Quimioterapia + trastuzumab + pertuzumab', true, 'APHINITY'),
+  ('40000000-0000-0000-0000-000000000010', 'B', 'Monoterapia con trastuzumab', false, 'Subóptimo en ganglios positivos'),
+  ('40000000-0000-0000-0000-000000000010', 'C', 'T-DM1 adyuvante', false, 'Solo residual post neo'),
+  ('40000000-0000-0000-0000-000000000010', 'D', 'Hormonoterapia sola', false, 'HER2+ requiere anti-HER2'),
+  ('40000000-0000-0000-0000-000000000010', 'E', 'Observación', false, 'Riesgo alto');
+
+insert into public.question_trials (question_id, trial_id) values
+  ('40000000-0000-0000-0000-000000000010', '30000000-0000-0000-0000-000000000010');
+
+-- Publicar como coordinador IA ('00000000-0000-0000-0000-0000000000ea')
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000ea', false);
+
+update public.trials set status = 'published' where id = '30000000-0000-0000-0000-000000000010';
+update public.questions set status = 'published' where id = '40000000-0000-0000-0000-000000000010';
+
+do $$
+declare
+  q_mode public.publication_mode;
+  q_actor text;
+  v_mode public.publication_mode;
+  t_actor text;
+  t_vmode public.publication_mode;
+begin
+  select publication_mode into q_mode from public.questions where id = '40000000-0000-0000-0000-000000000010';
+  assert q_mode = 'ai_coordinator', 'FALLO: publication_mode de pregunta por coordinador IA debe ser ai_coordinator (es ' || coalesce(q_mode::text, 'null') || ')';
+
+  select actor_type into q_actor from public.review_events where entity_id = '40000000-0000-0000-0000-000000000010' and to_status = 'published';
+  assert q_actor = 'ai_coordinator', 'FALLO: review_events.actor_type debe ser ai_coordinator';
+
+  select publication_mode into v_mode from public.content_versions where entity_id = '40000000-0000-0000-0000-000000000010' and version = 1;
+  assert v_mode = 'ai_coordinator', 'FALLO: content_versions.publication_mode debe ser ai_coordinator';
+
+  select actor_type into t_actor from public.review_events where entity_id = '30000000-0000-0000-0000-000000000010' and to_status = 'published';
+  assert t_actor = 'ai_coordinator', 'FALLO: ensayo review_events.actor_type debe ser ai_coordinator';
+
+  select publication_mode into t_vmode from public.content_versions where entity_id = '30000000-0000-0000-0000-000000000010' and version = 1;
+  assert t_vmode = 'ai_coordinator', 'FALLO: ensayo content_versions.publication_mode debe ser ai_coordinator';
+end $$;
+select 'ok  publicación por coordinador IA: registrado como ai_coordinator en tabla, versiones y eventos';
+
+-- 6b. Publicación con service_role sin sesión debe fallar
+select set_config('request.jwt.claim.sub', '', false);
+
+insert into public.trials (id, acronym, title, year, doi, doi_verified, status) values
+  ('30000000-0000-0000-0000-000000000011', 'ALTTO', 'Lapatinib Adjuvant', 2016, '10.1200/jco.2015.62.1797', true, 'draft_ai');
+
+do $$ begin
+  begin
+    update public.trials set status = 'published' where id = '30000000-0000-0000-0000-000000000011';
+    raise exception 'FALLO: se permitió publicar un ensayo sin sesión (auth.uid() = null)';
+  exception when others then
+    if sqlerrm not like '%nunca se autopublican%' then raise; end if;
+  end;
+end $$;
+select 'ok  publicación con service_role sin sesión falla';
+
+-- 6c. Publicación con editor humano queda como 'specialist'
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000e1', false);
+
+update public.trials set status = 'published' where id = '30000000-0000-0000-0000-000000000011';
+
+insert into public.questions (id, kind, scenario_id, tier, competency, vignette, stem, rationale, status)
+select '40000000-0000-0000-0000-000000000011', 'clinical_case', s.id, 1, 'treatment_selection',
+       'Caso revisado por especialista humano.',
+       '¿Pregunta especialista?', 'Razón especialista.', 'draft_ai'
+from public.scenarios s where s.slug = 'her2-temprano';
+
+insert into public.question_options (question_id, letter, body, is_correct, explanation) values
+  ('40000000-0000-0000-0000-000000000011', 'A', 'Opción 1', true, 'Correcta'),
+  ('40000000-0000-0000-0000-000000000011', 'B', 'Opción 2', false, 'No'),
+  ('40000000-0000-0000-0000-000000000011', 'C', 'Opción 3', false, 'No'),
+  ('40000000-0000-0000-0000-000000000011', 'D', 'Opción 4', false, 'No'),
+  ('40000000-0000-0000-0000-000000000011', 'E', 'Opción 5', false, 'No');
+
+insert into public.question_trials (question_id, trial_id) values
+  ('40000000-0000-0000-0000-000000000011', '30000000-0000-0000-0000-000000000011');
+
+update public.questions set status = 'published' where id = '40000000-0000-0000-0000-000000000011';
+
+do $$
+declare
+  q_mode public.publication_mode;
+  q_actor text;
+  t_actor text;
+  t_vmode public.publication_mode;
+begin
+  select publication_mode into q_mode from public.questions where id = '40000000-0000-0000-0000-000000000011';
+  assert q_mode = 'specialist', 'FALLO: publication_mode de editor humano debe ser specialist (es ' || coalesce(q_mode::text, 'null') || ')';
+
+  select actor_type into q_actor from public.review_events where entity_id = '40000000-0000-0000-0000-000000000011' and to_status = 'published';
+  assert q_actor = 'user', 'FALLO: review_events.actor_type para editor humano debe ser user';
+
+  select actor_type into t_actor from public.review_events where entity_id = '30000000-0000-0000-0000-000000000011' and to_status = 'published';
+  assert t_actor = 'user', 'FALLO: ensayo review_events.actor_type para editor humano debe ser user';
+
+  select publication_mode into t_vmode from public.content_versions where entity_id = '30000000-0000-0000-0000-000000000011' and version = 1;
+  assert t_vmode = 'specialist', 'FALLO: ensayo content_versions.publication_mode para editor humano debe ser specialist';
+end $$;
+select 'ok  publicación por editor humano: registrado como specialist y actor_type user';
+
+-- Limpieza de fixtures de prueba (regla 2: toda prueba purga sus fixtures al terminar)
+update public.questions set status = 'draft_ai' where id::text like '40000000-%';
+update public.trials set status = 'draft_ai' where id::text like '30000000-%';
+delete from public.verification_checks where entity_id::text like '40000000-%' or entity_id::text like '30000000-%';
+delete from public.review_events where entity_id::text like '40000000-%' or entity_id::text like '30000000-%';
+delete from public.content_versions where entity_id::text like '40000000-%' or entity_id::text like '30000000-%';
+delete from public.ai_reviews where entity_id::text like '40000000-%';
+delete from public.question_trials where question_id::text like '40000000-%' or trial_id::text like '30000000-%';
+delete from public.question_options where question_id::text like '40000000-%';
+delete from public.questions where id::text like '40000000-%';
+delete from public.trials where id::text like '30000000-%' or acronym in ('INVALID-CI', 'CI-TRIAL-90');
+delete from public.flashcards where id::text like '50000000-%';
+delete from public.drugs where id::text like '20000000-%' or generic_name = 'Inventado';
+delete from public.drug_families where id::text like '10000000-%';
+
+select set_config('request.jwt.claim.sub', '', false);
+
 select 'TODAS LAS PRUEBAS PASARON';

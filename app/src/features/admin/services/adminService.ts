@@ -131,6 +131,7 @@ export const adminService = {
     entityType?: string;
     scenarioId?: string;
     status?: string;
+    publicationMode?: string;
   }): Promise<ReviewQueueItem[]> {
     let query = supabase.from('review_queue').select('*');
 
@@ -142,6 +143,9 @@ export const adminService = {
     }
     if (filters.status && filters.status !== 'all') {
       query = query.eq('status', filters.status as Database['public']['Enums']['content_status']);
+    }
+    if (filters.publicationMode && filters.publicationMode !== 'all') {
+      query = query.eq('publication_mode', filters.publicationMode);
     }
 
     const { data, error } = await query.order('entity_sort', { ascending: true }).order('updated_at', { ascending: false });
@@ -178,7 +182,8 @@ export const adminService = {
               entity_label: 'Casos y preguntas',
               entity_sort: 1,
               blocking_checks: 0,
-              warnings: 0
+              warnings: 0,
+              publication_mode: null
             });
           }
         }
@@ -206,7 +211,8 @@ export const adminService = {
               entity_label: 'Ensayos clínicos',
               entity_sort: 3,
               blocking_checks: 0,
-              warnings: 0
+              warnings: 0,
+              publication_mode: null
             });
           }
         }

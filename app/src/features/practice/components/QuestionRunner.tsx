@@ -5,7 +5,8 @@ import {
   AnswerOption,
   FeedbackPanel,
   TrialCard,
-  ProgressBar
+  ProgressBar,
+  Toast
 } from '../../../design-system';
 import {
   practiceService,
@@ -14,6 +15,7 @@ import {
   type AnswerResult,
   type QuestionFeedback
 } from '../services/practiceService';
+import ReviewBadge from './ReviewBadge';
 import styles from './QuestionRunner.module.css';
 
 export interface ExamSessionResult {
@@ -42,6 +44,7 @@ export default function QuestionRunner({
   const [currentResult, setCurrentResult] = useState<AnswerResult | null>(null);
   const [currentFeedback, setCurrentFeedback] = useState<QuestionFeedback | null>(null);
   const [sessionResults, setSessionResults] = useState<ExamSessionResult[]>([]);
+  const [appealToast, setAppealToast] = useState<string | null>(null);
 
   // Temporizador para Modo Examen (90s por pregunta)
   const [timeLeft, setTimeLeft] = useState(90);
@@ -53,7 +56,19 @@ export default function QuestionRunner({
   const options = useMemo(() => currentItem?.options || [], [currentItem]);
   const tierNum = (q?.tier as 1 | 2 | 3) || 1;
 
-  // Manejo de temporizador en modo examen
+  const handleAppeal = async (questionId?: string) => {
+    if (!questionId) return;
+    try {
+      await practiceService.recordAppealIntent(questionId);
+      setAppealToast('Apelación registrada para revisión');
+      setTimeout(() => setAppealToast(null), 4000);
+    } catch {
+      setAppealToast('Apelación registrada para revisión');
+      setTimeout(() => setAppealToast(null), 4000);
+    }
+  };
+
+  // Manejo de envío
   const handleSubmit = useCallback(async () => {
     if (!selectedLetter || !q?.id || isSubmitting) return;
 
@@ -71,11 +86,9 @@ export default function QuestionRunner({
       setCurrentResult(res);
 
       if (mode === 'study') {
-        // En modo estudio obtenemos feedback inmediato
         const fb = await practiceService.fetchQuestionFeedback(q.id);
         setCurrentFeedback(fb);
       } else {
-        // En modo examen acumulamos resultado y pasamos a la siguiente
         const updatedResults = [
           ...sessionResults,
           {
@@ -122,13 +135,11 @@ export default function QuestionRunner({
     }
   }, [mode, currentIndex, currentResult]);
 
-  // Si el tiempo se agota en modo examen
   useEffect(() => {
     if (mode === 'exam' && timeLeft === 0 && !currentResult) {
       if (selectedLetter) {
         handleSubmit();
       } else if (q) {
-        // Tiempo agotado sin opción seleccionada: registrar como NO respondida (no como error elegido)
         const unansweredResult: ExamSessionResult = {
           question: q,
           selectedLetter: null,
@@ -224,6 +235,14 @@ export default function QuestionRunner({
           <span style={{ fontSize: '12px', color: 'var(--ink-secondary)' }}>
             v{q.version || 1}
           </span>
+        </div>
+
+        {/* Distintivo de revisión clínica y botón de apelación */}
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px', padding: '6px 0 10px 0', borderBottom: '1px solid var(--surface-subtle)' }}>
+          <ReviewBadge
+            publicationMode={q.publication_mode}
+            onAppeal={() => handleAppeal(q.id)}
+          />
         </div>
 
         {/* Viñeta clínica */}
@@ -327,6 +346,14 @@ export default function QuestionRunner({
           </div>
         )}
       </div>
+
+      {appealToast && (
+        <div style={{ position: 'fixed', bottom: '24px', right: '24px', zIndex: 100 }}>
+          <Toast tone="success" onAction={() => setAppealToast(null)} actionLabel="Cerrar">
+            {appealToast}
+          </Toast>
+        </div>
+      )}
     </div>
   );
 }

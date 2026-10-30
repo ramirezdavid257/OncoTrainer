@@ -14,6 +14,8 @@ export interface PipelineConfig {
   supabaseServiceRoleKey: string;
   contactEmail: string;
   ncbiApiKey?: string;
+  aiCoordinatorEmail?: string;
+  aiCoordinatorPassword?: string;
 }
 
 function parseEnvFile(filePath: string): Record<string, string> {
@@ -26,9 +28,9 @@ function parseEnvFile(filePath: string): Record<string, string> {
     if (!trimmed || trimmed.startsWith('#')) continue;
     const eqIdx = trimmed.indexOf('=');
     if (eqIdx !== -1) {
-      const key = trimmed.slice(0, eqIdx).trim();
+      const keyName = trimmed.slice(0, eqIdx).trim();
       const val = trimmed.slice(eqIdx + 1).trim().replace(/^['"]|['"]$/g, '');
-      vars[key] = val;
+      vars[keyName] = val;
     }
   }
   return vars;
@@ -109,6 +111,20 @@ export function loadPipelineConfig(overrides: Partial<PipelineConfig> = {}): Pip
     pipelineEnv.NCBI_API_KEY ||
     '';
 
+  const aiCoordinatorEmail =
+    overrides.aiCoordinatorEmail ||
+    process.env.AI_COORDINATOR_EMAIL ||
+    pipelineEnv.AI_COORDINATOR_EMAIL ||
+    appEnv.AI_COORDINATOR_EMAIL ||
+    'coordinador-ia@oncotrainer.local';
+
+  const aiCoordinatorPassword =
+    overrides.aiCoordinatorPassword ||
+    process.env.AI_COORDINATOR_PASSWORD ||
+    pipelineEnv.AI_COORDINATOR_PASSWORD ||
+    appEnv.AI_COORDINATOR_PASSWORD ||
+    '';
+
   return {
     llmBaseUrl,
     llmApiKey,
@@ -120,6 +136,8 @@ export function loadPipelineConfig(overrides: Partial<PipelineConfig> = {}): Pip
     supabaseUrl,
     supabaseServiceRoleKey,
     contactEmail,
-    ncbiApiKey
+    ncbiApiKey,
+    aiCoordinatorEmail,
+    aiCoordinatorPassword
   };
 }

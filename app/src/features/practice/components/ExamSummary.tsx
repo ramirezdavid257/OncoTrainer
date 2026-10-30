@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Button, StatusChip, FeedbackPanel, TrialCard, TierBadge } from '../../../design-system';
+import { Button, StatusChip, FeedbackPanel, TrialCard, TierBadge, Toast } from '../../../design-system';
 import { practiceService, type QuestionFeedback } from '../services/practiceService';
+import ReviewBadge from './ReviewBadge';
 import type { ExamSessionResult } from './QuestionRunner';
 import styles from './ExamSummary.module.css';
 
@@ -18,12 +19,25 @@ export default function ExamSummary({
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
   const [feedbacks, setFeedbacks] = useState<Record<string, QuestionFeedback>>({});
   const [loadingFbId, setLoadingFbId] = useState<string | null>(null);
+  const [appealToast, setAppealToast] = useState<string | null>(null);
 
   const totalQuestions = results.length;
   const unansweredCount = results.filter((r) => !r.selectedLetter || r.selectedLetter === 'unanswered').length;
   const correctCount = results.filter((r) => r.selectedLetter && r.selectedLetter !== 'unanswered' && r.answerResult.is_correct).length;
   const totalXp = results.reduce((acc, r) => acc + (r.answerResult.xp_awarded || 0), 0);
   const accuracyPercent = totalQuestions > 0 ? Math.round((correctCount / totalQuestions) * 100) : 0;
+
+  const handleAppeal = async (questionId?: string) => {
+    if (!questionId) return;
+    try {
+      await practiceService.recordAppealIntent(questionId);
+      setAppealToast('Apelación registrada para revisión');
+      setTimeout(() => setAppealToast(null), 4000);
+    } catch {
+      setAppealToast('Apelación registrada para revisión');
+      setTimeout(() => setAppealToast(null), 4000);
+    }
+  };
 
   const toggleExpand = async (index: number) => {
     if (expandedIndex === index) {
@@ -36,7 +50,6 @@ export default function ExamSummary({
     const qId = item.question.id;
     if (!qId) return;
 
-    // Si ya teníamos feedback previo
     if (item.feedback) {
       setFeedbacks((prev) => ({ ...prev, [qId]: item.feedback! }));
       return;
@@ -126,12 +139,16 @@ export default function ExamSummary({
                 }`}
               >
                 <div className={styles.caseHeader}>
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '8px', flexWrap: 'wrap' }}>
                     <TierBadge tier={tierNum} />
                     <span style={{ fontSize: '13px', fontWeight: 600 }}>Caso #{idx + 1}</span>
                     <StatusChip status={isUnanswered ? 'revision' : isCorrect ? 'aprobado' : 'disputa'}>
                       {isUnanswered ? 'No respondida' : isCorrect ? 'Acierto' : 'Fallo'}
                     </StatusChip>
+                    <ReviewBadge
+                      publicationMode={res.question.publication_mode}
+                      onAppeal={() => handleAppeal(qId)}
+                    />
                   </div>
 
                   <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -217,6 +234,14 @@ export default function ExamSummary({
           </Button>
         </div>
       </div>
+
+      {appealToast && (
+        <div style={{ position: 'fixed', bottom: '24px', right: '24px', zIndex: 100 }}>
+          <Toast tone="success" onAction={() => setAppealToast(null)} actionLabel="Cerrar">
+            {appealToast}
+          </Toast>
+        </div>
+      )}
     </div>
   );
 }

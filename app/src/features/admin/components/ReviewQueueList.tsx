@@ -1,5 +1,5 @@
-import React from 'react';
-import { StatusChip } from '../../../design-system';
+import React, { useState } from 'react';
+import { StatusChip, Button } from '../../../design-system';
 import type { ReviewQueueItem, ContentPipelineSummaryItem } from '../services/adminService';
 import styles from './ReviewQueueList.module.css';
 
@@ -13,9 +13,28 @@ interface ReviewQueueListProps {
     entityType: string;
     scenarioId: string;
     status: string;
+    publicationMode: string;
   };
-  onFilterChange: (filters: { entityType: string; scenarioId: string; status: string }) => void;
+  onFilterChange: (filters: {
+    entityType: string;
+    scenarioId: string;
+    status: string;
+    publicationMode: string;
+  }) => void;
   isLoading?: boolean;
+}
+
+function getReviewerBadge(mode?: string | null): { label: string; className: string } {
+  if (mode === 'ai_coordinator') {
+    return { label: 'Coordinador IA', className: styles.reviewerAiCoordinator };
+  }
+  if (mode === 'specialist') {
+    return { label: 'Especialista', className: styles.reviewerSpecialist };
+  }
+  if (mode === 'ai_verified') {
+    return { label: 'Automático', className: styles.reviewerAutomatic };
+  }
+  return { label: '—', className: '' };
 }
 
 export default function ReviewQueueList({
@@ -28,6 +47,8 @@ export default function ReviewQueueList({
   onFilterChange,
   isLoading
 }: ReviewQueueListProps): React.ReactElement {
+  const [displayMode, setDisplayMode] = useState<'table' | 'cards'>('table');
+
   // Calcular totales del pipeline
   const autoVerifiedCount = summary
     .filter((s) => s.status === 'auto_verified')
@@ -110,24 +131,118 @@ export default function ReviewQueueList({
           <option value="auto_verified">Auto-verificadas</option>
           <option value="changes_requested">Cambios pedidos</option>
           <option value="in_review">En revisión</option>
+          <option value="published">Publicadas</option>
         </select>
+
+        <select
+          aria-label="Filtrar por modo de publicación"
+          className={styles.filterSelect}
+          value={filters.publicationMode || 'all'}
+          onChange={(e) => onFilterChange({ ...filters, publicationMode: e.target.value })}
+        >
+          <option value="all">Todos los modos de revisión</option>
+          <option value="ai_coordinator">Coordinador IA</option>
+          <option value="specialist">Especialista</option>
+          <option value="ai_verified">Automático</option>
+        </select>
+
+        <div className={styles.viewModeToggle} style={{ marginLeft: 'auto' }}>
+          <Button
+            variant={displayMode === 'table' ? 'primary' : 'secondary'}
+            onClick={() => setDisplayMode('table')}
+            aria-label="Vista de tabla"
+          >
+            Tabla
+          </Button>
+          <Button
+            variant={displayMode === 'cards' ? 'primary' : 'secondary'}
+            onClick={() => setDisplayMode('cards')}
+            aria-label="Vista de tarjetas"
+          >
+            Tarjetas
+          </Button>
+        </div>
       </div>
 
-      {/* Lista de elementos */}
-      <div className={styles.queueList}>
-        {isLoading ? (
-          <div style={{ padding: '24px', textAlign: 'center', color: '#6b7280' }}>
-            Cargando cola de revisión...
-          </div>
-        ) : items.length === 0 ? (
-          <div style={{ padding: '24px', textAlign: 'center', color: '#6b7280' }}>
-            No hay piezas en cola con los filtros seleccionados.
-          </div>
-        ) : (
-          items.map((item) => {
+      {/* Contenido: Tabla o Lista de tarjetas */}
+      {isLoading ? (
+        <div style={{ padding: '24px', textAlign: 'center', color: '#6b7280' }}>
+          Cargando cola de revisión...
+        </div>
+      ) : items.length === 0 ? (
+        <div style={{ padding: '24px', textAlign: 'center', color: '#6b7280' }}>
+          No hay piezas en cola con los filtros seleccionados.
+        </div>
+      ) : displayMode === 'table' ? (
+        <table className={styles.queueTable} aria-label="Tabla de cola de revisión">
+          <thead>
+            <tr>
+              <th>Tipo</th>
+              <th>Título / Identificador</th>
+              <th>Estado</th>
+              <th>Revisado por</th>
+              <th>Versión</th>
+              <th>Checks</th>
+              <th>Acción</th>
+            </tr>
+          </thead>
+          <tbody>
+            {items.map((item) => {
+              const isSelected = item.id === selectedItemId;
+              const blocking = item.blocking_checks || 0;
+              const warnings = item.warnings || 0;
+              const reviewer = getReviewerBadge(item.publication_mode);
+
+              let statusTone: 'aprobado' | 'revision' | 'disputa' = 'revision';
+              if (item.status === 'published' || item.status === 'auto_verified') statusTone = 'aprobado';
+              else if (item.status === 'changes_requested' || item.status === 'rejected') statusTone = 'disputa';
+
+              return (
+                <tr
+                  key={`${item.entity_type}-${item.id}`}
+                  className={isSelected ? styles.activeRow : ''}
+                  onClick={() => onSelectItem(item)}
+                >
+                  <td>
+                    <span className={styles.entityTypeTag}>{item.entity_label || item.entity_type}</span>
+                  </td>
+                  <td style={{ fontWeight: 600 }}>{item.label || 'Sin título'}</td>
+                  <td>
+                    <StatusChip status={statusTone}>{item.status || 'draft'}</StatusChip>
+                  </td>
+                  <td>
+                    <span className={`${styles.reviewerBadge} ${reviewer.className}`}>
+                      {reviewer.label}
+                    </span>
+                  </td>
+                  <td style={{ fontVariantNumeric: 'tabular-nums' }}>v{item.version || 1}</td>
+                  <td>
+                    <div className={styles.checksBadges}>
+                      {blocking > 0 ? (
+                        <span className={styles.badgeBlock}>{blocking} block</span>
+                      ) : (
+                        <span className={styles.badgeClear}>0 block</span>
+                      )}
+                      {warnings > 0 && <span className={styles.badgeWarn}>{warnings} warn</span>}
+                    </div>
+                  </td>
+                  <td>
+                    <Button variant="secondary" onClick={() => onSelectItem(item)}>
+                      Revisar
+                    </Button>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      ) : (
+        <div className={styles.queueList}>
+          {items.map((item) => {
             const isSelected = item.id === selectedItemId;
             const blocking = item.blocking_checks || 0;
             const warnings = item.warnings || 0;
+            const reviewer = getReviewerBadge(item.publication_mode);
 
             let statusTone: 'aprobado' | 'revision' | 'disputa' = 'revision';
             if (item.status === 'published' || item.status === 'auto_verified') statusTone = 'aprobado';
@@ -145,6 +260,9 @@ export default function ReviewQueueList({
                   <div className={styles.itemMeta}>
                     <span className={styles.entityTypeTag}>{item.entity_label || item.entity_type}</span>
                     <span style={{ fontSize: '11px', color: '#6b7280' }}>v{item.version || 1}</span>
+                    <span className={`${styles.reviewerBadge} ${reviewer.className}`}>
+                      Revisado por: {reviewer.label}
+                    </span>
                   </div>
                   <StatusChip status={statusTone}>{item.status === 'draft_ai' ? 'Pendiente de verificar tras edición' : (item.status || 'draft')}</StatusChip>
                 </div>
@@ -166,9 +284,9 @@ export default function ReviewQueueList({
                 </div>
               </button>
             );
-          })
-        )}
-      </div>
+          })}
+        </div>
+      )}
     </div>
   );
 }

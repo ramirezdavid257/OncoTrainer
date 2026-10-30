@@ -1,4 +1,4 @@
-﻿
+
 export type Json = string | number | boolean | null | { [key: string]: Json | undefined } | Json[]
 
 export type Database = {
@@ -264,6 +264,68 @@ isOneToOne: false
     },{
       foreignKeyName: "appeals_resolved_by_fkey"
       columns: ["resolved_by"]
+isOneToOne: false
+      referencedRelation: "specialist_verification_queue"
+      referencedColumns: ["id"]
+    }
+                  ]
+                },"appeals_intent": {
+                  Row: {
+                    "created_at": string,"id": string,"note": string | null,"question_id": string,"user_id": string | null
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"id"?: string,"note"?: string | null,"question_id": string,"user_id"?: string | null
+                  }
+                  Update: {
+                    "created_at"?: string,"id"?: string,"note"?: string | null,"question_id"?: string,"user_id"?: string | null
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "appeals_intent_question_id_fkey"
+      columns: ["question_id"]
+isOneToOne: false
+      referencedRelation: "blind_review_exceptions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "appeals_intent_question_id_fkey"
+      columns: ["question_id"]
+isOneToOne: false
+      referencedRelation: "debates"
+      referencedColumns: ["question_id"]
+    },{
+      foreignKeyName: "appeals_intent_question_id_fkey"
+      columns: ["question_id"]
+isOneToOne: false
+      referencedRelation: "questions"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "appeals_intent_question_id_fkey"
+      columns: ["question_id"]
+isOneToOne: false
+      referencedRelation: "questions_public"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "appeals_intent_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "appeals_intent_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "public_profiles"
+      referencedColumns: ["id"]
+    },{
+      foreignKeyName: "appeals_intent_user_id_fkey"
+      columns: ["user_id"]
+isOneToOne: false
+      referencedRelation: "scenario_progress"
+      referencedColumns: ["user_id"]
+    },{
+      foreignKeyName: "appeals_intent_user_id_fkey"
+      columns: ["user_id"]
 isOneToOne: false
       referencedRelation: "specialist_verification_queue"
       referencedColumns: ["id"]
@@ -885,14 +947,14 @@ isOneToOne: false
                   ]
                 },"profiles": {
                   Row: {
-                    "avatar_url": string | null,"country": string | null,"created_at": string,"declared_role": string,"default_tier": number,"display_name": string | null,"full_name": string | null,"id": string,"institution": string | null,"interest_block_ids": (string)[],"linkedin_url": string | null,"locale": string,"onboarding_done": boolean,"orcid": string | null,"researchgate_url": string | null,"residency_year": number | null,"role": Database["public"]['Enums']["user_role"],"specialist_verified_at": string | null,"specialist_verified_by": string | null,"specialty": string | null,"updated_at": string,"x_handle": string | null,"years_experience": number | null
+                    "avatar_url": string | null,"country": string | null,"created_at": string,"declared_role": string,"default_tier": number,"display_name": string | null,"full_name": string | null,"id": string,"institution": string | null,"interest_block_ids": (string)[],"is_ai": boolean,"linkedin_url": string | null,"locale": string,"onboarding_done": boolean,"orcid": string | null,"researchgate_url": string | null,"residency_year": number | null,"role": Database["public"]['Enums']["user_role"],"specialist_verified_at": string | null,"specialist_verified_by": string | null,"specialty": string | null,"updated_at": string,"x_handle": string | null,"years_experience": number | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "avatar_url"?: string | null,"country"?: string | null,"created_at"?: string,"declared_role"?: string,"default_tier"?: number,"display_name"?: string | null,"full_name"?: string | null,"id": string,"institution"?: string | null,"interest_block_ids"?: (string)[],"linkedin_url"?: string | null,"locale"?: string,"onboarding_done"?: boolean,"orcid"?: string | null,"researchgate_url"?: string | null,"residency_year"?: number | null,"role"?: Database["public"]['Enums']["user_role"],"specialist_verified_at"?: string | null,"specialist_verified_by"?: string | null,"specialty"?: string | null,"updated_at"?: string,"x_handle"?: string | null,"years_experience"?: number | null
+                    "avatar_url"?: string | null,"country"?: string | null,"created_at"?: string,"declared_role"?: string,"default_tier"?: number,"display_name"?: string | null,"full_name"?: string | null,"id": string,"institution"?: string | null,"interest_block_ids"?: (string)[],"is_ai"?: boolean,"linkedin_url"?: string | null,"locale"?: string,"onboarding_done"?: boolean,"orcid"?: string | null,"researchgate_url"?: string | null,"residency_year"?: number | null,"role"?: Database["public"]['Enums']["user_role"],"specialist_verified_at"?: string | null,"specialist_verified_by"?: string | null,"specialty"?: string | null,"updated_at"?: string,"x_handle"?: string | null,"years_experience"?: number | null
                   }
                   Update: {
-                    "avatar_url"?: string | null,"country"?: string | null,"created_at"?: string,"declared_role"?: string,"default_tier"?: number,"display_name"?: string | null,"full_name"?: string | null,"id"?: string,"institution"?: string | null,"interest_block_ids"?: (string)[],"linkedin_url"?: string | null,"locale"?: string,"onboarding_done"?: boolean,"orcid"?: string | null,"researchgate_url"?: string | null,"residency_year"?: number | null,"role"?: Database["public"]['Enums']["user_role"],"specialist_verified_at"?: string | null,"specialist_verified_by"?: string | null,"specialty"?: string | null,"updated_at"?: string,"x_handle"?: string | null,"years_experience"?: number | null
+                    "avatar_url"?: string | null,"country"?: string | null,"created_at"?: string,"declared_role"?: string,"default_tier"?: number,"display_name"?: string | null,"full_name"?: string | null,"id"?: string,"institution"?: string | null,"interest_block_ids"?: (string)[],"is_ai"?: boolean,"linkedin_url"?: string | null,"locale"?: string,"onboarding_done"?: boolean,"orcid"?: string | null,"researchgate_url"?: string | null,"residency_year"?: number | null,"role"?: Database["public"]['Enums']["user_role"],"specialist_verified_at"?: string | null,"specialist_verified_by"?: string | null,"specialty"?: string | null,"updated_at"?: string,"x_handle"?: string | null,"years_experience"?: number | null
                   }
                   Relationships: [
                     {
@@ -2146,7 +2208,7 @@ isOneToOne: false
                   ]
                 },"review_queue": {
                   Row: {
-                    "blocking_checks": number | null,"entity_label": string,"entity_sort": number,"entity_type": string | null,"id": string | null,"label": string | null,"origin": Database["public"]['Enums']["content_origin"] | null,"review_note": string | null,"scenario_id": string | null,"status": Database["public"]['Enums']["content_status"] | null,"updated_at": string | null,"version": number | null,"warnings": number | null
+                    "blocking_checks": number | null,"entity_label": string,"entity_sort": number,"entity_type": string | null,"id": string | null,"label": string | null,"origin": Database["public"]['Enums']["content_origin"] | null,"publication_mode": string | null,"review_note": string | null,"scenario_id": string | null,"status": Database["public"]['Enums']["content_status"] | null,"updated_at": string | null,"version": number | null,"warnings": number | null
                   }
                   ComputedFields: never
                   Relationships: [
@@ -2267,7 +2329,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "competency": "treatment_selection"|"toxicity_management"|"dose_adjustment"|"progression_strategy"|"diagnosis_staging"|"pharmacology","content_origin": "ai"|"human"|"community","content_status": "draft_ai"|"auto_verified"|"in_review"|"changes_requested"|"approved"|"published"|"rejected"|"archived"|"superseded","publication_mode": "specialist"|"ai_verified","user_role": "resident"|"specialist"|"validator"|"editor"|"admin"
+            "competency": "treatment_selection"|"toxicity_management"|"dose_adjustment"|"progression_strategy"|"diagnosis_staging"|"pharmacology","content_origin": "ai"|"human"|"community","content_status": "draft_ai"|"auto_verified"|"in_review"|"changes_requested"|"approved"|"published"|"rejected"|"archived"|"superseded","publication_mode": "specialist"|"ai_verified"|"ai_coordinator","user_role": "resident"|"specialist"|"validator"|"editor"|"admin"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -2383,7 +2445,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "competency": ["treatment_selection", "toxicity_management", "dose_adjustment", "progression_strategy", "diagnosis_staging", "pharmacology"],"content_origin": ["ai", "human", "community"],"content_status": ["draft_ai", "auto_verified", "in_review", "changes_requested", "approved", "published", "rejected", "archived", "superseded"],"publication_mode": ["specialist", "ai_verified"],"user_role": ["resident", "specialist", "validator", "editor", "admin"]
+            "competency": ["treatment_selection", "toxicity_management", "dose_adjustment", "progression_strategy", "diagnosis_staging", "pharmacology"],"content_origin": ["ai", "human", "community"],"content_status": ["draft_ai", "auto_verified", "in_review", "changes_requested", "approved", "published", "rejected", "archived", "superseded"],"publication_mode": ["specialist", "ai_verified", "ai_coordinator"],"user_role": ["resident", "specialist", "validator", "editor", "admin"]
           }
         }
 } as const
