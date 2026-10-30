@@ -373,12 +373,12 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
     }));
     await supabase.from('question_options').insert(optionsToInsert);
 
-    // Marcar la pieza anterior como rejected con evento en review_events
-    const replaceNote = `Reemplazada por regeneración (${insertedQ.id}): ${combinedNotes}`;
+    // Marcar la pieza anterior como superseded con evento en review_events
+    const replaceNote = `Sustituida por regeneración (${insertedQ.id}): ${combinedNotes}`;
     await supabase
       .from('questions')
       .update({
-        status: 'rejected',
+        status: 'superseded',
         review_note: replaceNote
       })
       .eq('id', oldQuestion.id);
@@ -388,8 +388,8 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
       entity_id: oldQuestion.id,
       version: oldQuestion.version,
       from_status: oldQuestion.status,
-      to_status: 'rejected',
-      note: `Reemplazada por regeneración (${insertedQ.id}): ${combinedNotes}`
+      to_status: 'superseded',
+      note: replaceNote
     });
 
     await supabase

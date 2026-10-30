@@ -954,7 +954,7 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
     expect(dupCheck?.passed).toBe(true);
   });
 
-  it("near_duplicate: una regeneración casi idéntica a su predecesora en rejected/reemplazada NO dispara bloqueo", async () => {
+  it("near_duplicate: una regeneración casi idéntica a su predecesora en superseded/reemplazada NO dispara bloqueo", async () => {
     const mockCrossref = {
       getWork: vi.fn().mockResolvedValue({ exists: true, doi: KATHERINE_DOI, title: KATHERINE_TITLE })
     } as unknown as CrossrefClient;
@@ -964,14 +964,14 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
 
     const commonStem = "¿Cuál es la conducta adyuvante recomendada en carcinoma de mama HER2+ en recursos óptimos [Tier 1]?";
 
-    // Predecesora con status: rejected y nota de reemplazo
+    // Predecesora con status: superseded y nota de reemplazo
     const mockSupabase = createMockSupabase({
       siblingQuestions: [
         {
           id: 'q-predecessor-v1',
           stem: commonStem,
-          status: 'rejected',
-          review_note: 'Reemplazada por regeneración (q-v2-regen): error en cifras'
+          status: 'superseded',
+          review_note: 'Sustituida por regeneración (q-v2-regen): error en cifras'
         } as { id: string; stem: string; status: string; review_note: string }
       ]
     });

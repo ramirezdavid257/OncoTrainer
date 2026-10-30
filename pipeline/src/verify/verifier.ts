@@ -734,8 +734,8 @@ export async function verifySingleQuestion(
   for (const sibling of siblingQuestions || []) {
     // Excluir si pertenece a la cadena de regeneración (ancestros o descendientes identificados vía jobs)
     if (chainIds.has(sibling.id)) continue;
-    // Excluir piezas en rejected
-    if (sibling.status === 'rejected') continue;
+    // Excluir piezas en rejected o superseded
+    if (sibling.status === 'rejected' || sibling.status === 'superseded') continue;
 
     const siblingFullText = (sibling.vignette ? sibling.vignette + ' ' : '') + (sibling.stem || '');
     const siblingNormText = normalizeText(siblingFullText);
