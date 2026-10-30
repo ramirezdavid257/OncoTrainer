@@ -91,4 +91,4 @@ Terminada
 - En el futuro, se podría permitir que al pulsar el botón "Apelar", el residente no solo registre la intención básica sino que tenga la opción de abrir un modal opcional para redactar un comentario o citar un DOI específico si lo desea (actualmente se registra la intención limpia y automática en `appeals_intent`).
 
 ### Siguiente tarea que propongo
-- Fusión de `feat/coordinador-ia` en `main` y continuación con la siguiente patología o módulo del roadmap según las prioridades del coordinador y el Dr. Ramírez.
+- La rama `feat/coordinador-ia` fue integrada exitosamente en `main` mediante el merge commit `78d9277` (con el commit de endurecimiento de seguridad `232b4d6`). Se propone continuar con la siguiente patología o módulo del roadmap según las prioridades del coordinador y el Dr. Ramírez.
