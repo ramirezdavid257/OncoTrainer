@@ -14,6 +14,7 @@ import {
 import { checkTierCoherenceFromDrugsUsed } from './utils/tierCoherence';
 import { regenerateEntity } from '../generator/regenerator';
 import { normalizeDoi } from '../importer/importer';
+import { checkAnswerPositionBalance, reshuffleScenarioQuestions } from '../utils/shuffleOptions';
 
 export interface VerificationCheckItem {
   check_name: string;
@@ -711,19 +712,18 @@ export async function verifySingleQuestion(
 
   let siblingQuestions: Array<{ id: string; stem?: string; vignette?: string | null; status?: string; review_note?: string }> = [];
   try {
-    const { data } = await supabase
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    let qQuery: any = supabase
       .from('questions')
       .select('id, stem, vignette, status, review_note')
-      .eq('scenario_id', scenarioId)
-      .neq('id', questionId);
+      .eq('scenario_id', scenarioId);
+    if (qQuery && typeof qQuery.neq === 'function') {
+      qQuery = qQuery.neq('id', questionId);
+    }
+    const { data } = (await qQuery) || { data: null };
     siblingQuestions = (data as typeof siblingQuestions) || [];
   } catch {
-    const { data } = await supabase
-      .from('questions')
-      .select('id, stem, vignette')
-      .eq('scenario_id', scenarioId)
-      .neq('id', questionId);
-    siblingQuestions = (data as typeof siblingQuestions) || [];
+    siblingQuestions = [];
   }
 
   let maxSim = 0;
@@ -759,6 +759,63 @@ export async function verifySingleQuestion(
       `Posible duplicado detectado: similitud de caso clínico de ${(maxSim * 100).toFixed(1)}% (umbral: ${duplicateThreshold * 100}%) con pregunta '${duplicateOfId}'.`
     );
   }
+
+  // 8. Check: answer_position_balance (block)
+  let balancePassed = true;
+  let balanceDetail: Record<string, unknown> = {};
+
+  if (scenarioId) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const siblingQuestionsQuery: any = supabase
+      .from('questions')
+      .select('id, question_options(letter, is_correct)')
+      .eq('scenario_id', scenarioId);
+    const { data: siblingQuestionsData } = (await siblingQuestionsQuery) || { data: null };
+
+    const allPositions: Array<{ id: string; correctLetter?: string }> = [];
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    for (const sq of (siblingQuestionsData || []) as any[]) {
+      if (sq.id === questionId) continue;
+      const opts = sq.question_options || [];
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const corr = opts.find((o: any) => o.is_correct);
+      if (corr?.letter) {
+        allPositions.push({ id: sq.id, correctLetter: corr.letter });
+      }
+    }
+
+    const currentCorrect = correctOptions[0];
+    if (currentCorrect?.letter) {
+      allPositions.push({ id: questionId, correctLetter: String(currentCorrect.letter) });
+    }
+
+    if (allPositions.length >= 5) {
+      const balance = checkAnswerPositionBalance(allPositions);
+      balancePassed = balance.passed;
+      balanceDetail = {
+        total: balance.total,
+        letterCounts: balance.letterCounts,
+        dominantLetter: balance.dominantLetter,
+        dominantPercentage: balance.dominantPercentage,
+        reason: balance.reason
+      };
+      if (!balancePassed) {
+        blockFailures.push(
+          balance.reason ||
+            `Desbalance de posición: la letra '${balance.dominantLetter}' supera el 40 % de respuestas correctas en el lote/escenario.`
+        );
+      }
+    } else {
+      balanceDetail = { total: allPositions.length, note: 'Lote menor a 5 preguntas; balance de posición no evaluable aún.' };
+    }
+  }
+
+  checks.push({
+    check_name: 'answer_position_balance',
+    passed: balancePassed,
+    severity: 'block',
+    detail: balanceDetail
+  });
 
   return { checks, blockFailures, warnings };
 }
@@ -1007,6 +1064,44 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
         report.autoVerified++;
         console.log(`[pipeline verify] Pregunta ${currentQ.id} -> auto_verified`);
         break;
+      }
+
+      // Si el fallo es por 'answer_position_balance', se corrige volviendo a mezclar (sin regenerar con el LLM)
+      const hasOnlyBalanceFailure = blockFailures.every((f) => f.includes('Desbalance de posición'));
+      if (hasOnlyBalanceFailure && currentQ.scenario_id) {
+        console.log(`[pipeline verify] Pregunta ${currentQ.id} falló por 'answer_position_balance'. Corrigiendo mediante remezclado determinista sin LLM...`);
+        const { data: sc } = await supabase.from('scenarios').select('slug').eq('id', currentQ.scenario_id).maybeSingle();
+        if (sc?.slug) {
+          await reshuffleScenarioQuestions(supabase, sc.slug);
+          const { data: reloadedQ } = await supabase
+            .from('questions')
+            .select(`
+              id,
+              kind,
+              scenario_id,
+              chapter_id,
+              tier,
+              competency,
+              difficulty,
+              title,
+              vignette,
+              vignette_data,
+              stem,
+              rationale,
+              guideline_ref,
+              status,
+              version,
+              generation_job_id,
+              review_note,
+              question_options (letter, body, hint, is_correct, explanation)
+            `)
+            .eq('id', currentQ.id)
+            .single();
+          if (reloadedQ) {
+            currentQ = reloadedQ;
+            continue;
+          }
+        }
       }
 
       // Si falla algún control block: evaluar regeneración

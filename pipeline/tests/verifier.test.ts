@@ -1046,6 +1046,71 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
     expect(res.blockFailures[0]).toContain("no coexisten en la misma oración o ventana de texto");
   });
 
+  it("answer_position_balance: falla con severidad block cuando el lote/escenario concentra más del 40% en una misma letra", async () => {
+    const mockCrossref = {
+      getWork: vi.fn().mockResolvedValue({ exists: true, doi: KATHERINE_DOI, title: KATHERINE_TITLE })
+    } as unknown as CrossrefClient;
+    const mockPubMed = {
+      getArticleByDoi: vi.fn().mockResolvedValue({ found: true, doi: KATHERINE_DOI, pmid: "30516102", abstract: "Abstract." })
+    } as unknown as PubMedClient;
+
+    // Supabase con 4 preguntas hermanas cuyas opciones correctas son todas 'A'
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const mockSupabase: any = {
+      from: vi.fn((table: string) => {
+        if (table === 'questions') {
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          const mockQuery: any = {
+            eq: vi.fn().mockImplementation(() => mockQuery),
+            neq: vi.fn().mockImplementation(() => mockQuery),
+            in: vi.fn().mockImplementation(() => mockQuery),
+            not: vi.fn().mockImplementation(() => mockQuery),
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            then: (resolve: any) =>
+              resolve({
+                data: [
+                  { id: 'q-1', question_options: [{ letter: 'A', is_correct: true }] },
+                  { id: 'q-2', question_options: [{ letter: 'A', is_correct: true }] },
+                  { id: 'q-3', question_options: [{ letter: 'A', is_correct: true }] },
+                  { id: 'q-4', question_options: [{ letter: 'A', is_correct: true }] }
+                ],
+                error: null
+              })
+          };
+          return {
+            select: vi.fn().mockReturnValue(mockQuery)
+          };
+        }
+        return {
+          select: vi.fn().mockReturnThis(),
+          eq: vi.fn().mockReturnThis(),
+          maybeSingle: vi.fn().mockResolvedValue({ data: null })
+        };
+      })
+    };
+
+    const question = {
+      id: 'q-5',
+      scenario_id: 'sc-1',
+      tier: 1,
+      stem: "Paciente con cáncer de mama HER2+ en recursos óptimos [Tier 1]. ¿Conducta?",
+      rationale: `En KATHERINE (DOI: ${KATHERINE_DOI}).`,
+      question_options: [
+        { letter: 'A', body: 'T-DM1', is_correct: true, explanation: 'Estándar.', drugs_used: ['trastuzumab emtansina'] },
+        { letter: 'B', body: 'Trastuzumab', is_correct: false, explanation: 'Control.', drugs_used: [] },
+        { letter: 'C', body: 'Observación', is_correct: false, explanation: 'Malo.', drugs_used: [] },
+        { letter: 'D', body: 'Docetaxel', is_correct: false, explanation: 'Quimio.', drugs_used: [] },
+        { letter: 'E', body: 'Radioterapia', is_correct: false, explanation: 'Local.', drugs_used: [] }
+      ]
+    };
+
+    const res = await verifySingleQuestion(question, { client: mockSupabase, crossrefClient: mockCrossref, pubmedClient: mockPubMed });
+    const balanceCheck = res.checks.find((c) => c.check_name === 'answer_position_balance');
+    expect(balanceCheck?.passed).toBe(false);
+    expect(balanceCheck?.severity).toBe('block');
+    expect(res.blockFailures.some((f) => f.includes('Desbalance de posición'))).toBe(true);
+  });
+
 });
 
 });
