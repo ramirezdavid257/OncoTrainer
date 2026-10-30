@@ -13,13 +13,19 @@ const KNOWN_USERS = {
     role: 'editor'
   },
   'ramirezdavid257+editor@gmail.com': {
-    id: '00000000-0000-0000-0000-0000000000e2',
+    id: '00000000-0000-0000-0000-0000000000e1',
     email: 'ramirezdavid257+editor@gmail.com',
     full_name: 'Dr. David Ramírez (Editor)',
     role: 'editor'
   },
+  'ramirezdavid257+resident@gmail.com': {
+    id: '00000000-0000-0000-0000-0000000000a1',
+    email: 'ramirezdavid257+resident@gmail.com',
+    full_name: 'Residente Uno',
+    role: 'resident'
+  },
   'ramirezdavid257@gmail.com': {
-    id: '00000000-0000-0000-0000-0000000000e3',
+    id: '00000000-0000-0000-0000-0000000000e1',
     email: 'ramirezdavid257@gmail.com',
     full_name: 'Dr. David Ramírez',
     role: 'editor'
@@ -29,6 +35,12 @@ const KNOWN_USERS = {
     email: 'editor@test',
     full_name: 'Editor Local',
     role: 'editor'
+  },
+  'resident@test': {
+    id: '00000000-0000-0000-0000-0000000000a1',
+    email: 'resident@test',
+    full_name: 'Residente Local',
+    role: 'resident'
   }
 };
 

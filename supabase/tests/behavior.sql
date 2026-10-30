@@ -590,7 +590,7 @@ select 'ok  estado superseded asignable y excluido de review_queue';
 -- 6. Rol "Coordinador clínico IA" como revisor y publicador (F3.5 / 20261030000300)
 -- 6a. Ensayo y pregunta publicados con cuenta del coordinador IA
 insert into public.trials (id, acronym, title, year, doi, doi_verified, status) values
-  ('30000000-0000-0000-0000-000000000010', 'APHINITY', 'Pertuzumab Adjuvant', 2017, '10.1056/nejmoa1703643', true, 'draft_ai');
+  ('30000000-0000-0000-0000-000000000010', 'APHINITY', 'Adjuvant Pertuzumab and Trastuzumab in Early HER2-Positive Breast Cancer', 2017, '10.1056/nejmoa1703643', true, 'draft_ai');
 
 insert into public.questions (id, kind, scenario_id, tier, competency, vignette, stem, rationale, status)
 select '40000000-0000-0000-0000-000000000010', 'clinical_case', s.id, 1, 'treatment_selection',
@@ -698,6 +698,21 @@ begin
   assert t_vmode = 'specialist', 'FALLO: ensayo content_versions.publication_mode para editor humano debe ser specialist';
 end $$;
 select 'ok  publicación por editor humano: registrado como specialist y actor_type user';
+
+-- Limpieza de fixtures de prueba (regla 2: toda prueba purga sus fixtures al terminar)
+update public.questions set status = 'draft_ai' where id::text like '40000000-%';
+update public.trials set status = 'draft_ai' where id::text like '30000000-%';
+delete from public.verification_checks where entity_id::text like '40000000-%' or entity_id::text like '30000000-%';
+delete from public.review_events where entity_id::text like '40000000-%' or entity_id::text like '30000000-%';
+delete from public.content_versions where entity_id::text like '40000000-%' or entity_id::text like '30000000-%';
+delete from public.ai_reviews where entity_id::text like '40000000-%';
+delete from public.question_trials where question_id::text like '40000000-%' or trial_id::text like '30000000-%';
+delete from public.question_options where question_id::text like '40000000-%';
+delete from public.questions where id::text like '40000000-%';
+delete from public.trials where id::text like '30000000-%' or acronym in ('INVALID-CI', 'CI-TRIAL-90');
+delete from public.flashcards where id::text like '50000000-%';
+delete from public.drugs where id::text like '20000000-%' or generic_name = 'Inventado';
+delete from public.drug_families where id::text like '10000000-%';
 
 select set_config('request.jwt.claim.sub', '', false);
 
