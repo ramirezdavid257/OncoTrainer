@@ -87,7 +87,13 @@ export async function getAuthenticatedCoordinatorClient(
   });
 
   const email = config.aiCoordinatorEmail || 'coordinador-ia@oncotrainer.local';
-  const password = config.aiCoordinatorPassword || 'CoordinadorIA_pwd_2026_local';
+  const password = config.aiCoordinatorPassword || process.env.AI_COORDINATOR_PASSWORD || '';
+
+  if (!password) {
+    throw new Error(
+      `Falta la contraseña del Coordinador IA (AI_COORDINATOR_PASSWORD) en la configuración o .env.local`
+    );
+  }
 
   const { data, error } = await authClient.auth.signInWithPassword({
     email,

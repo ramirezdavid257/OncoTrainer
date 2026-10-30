@@ -7,6 +7,24 @@ if (!fs.existsSync(SCREENSHOT_DIR)) {
   fs.mkdirSync(SCREENSHOT_DIR, { recursive: true });
 }
 
+// Cargar credenciales desde app/.env.local
+const envPath = path.resolve('app/.env.local');
+const envVars = {};
+if (fs.existsSync(envPath)) {
+  for (const line of fs.readFileSync(envPath, 'utf8').split('\n')) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx !== -1) {
+      envVars[trimmed.slice(0, eqIdx).trim()] = trimmed.slice(eqIdx + 1).trim();
+    }
+  }
+}
+const resEmail = envVars.E2E_RESIDENT_EMAIL || 'ramirezdavid257+resident@gmail.com';
+const resPassword = envVars.E2E_RESIDENT_PASSWORD || '';
+const edEmail = envVars.E2E_EDITOR_EMAIL || 'ramirezdavid257+editor@gmail.com';
+const edPassword = envVars.E2E_EDITOR_PASSWORD || '';
+
 async function run() {
   console.log('[capture] Iniciando Chrome headless...');
   const browser = await chromium.launch({
@@ -25,8 +43,8 @@ async function run() {
   console.log('[capture] Iniciando sesión como residente...');
   await page.goto('http://localhost:3000/', { waitUntil: 'networkidle' });
   console.log('[capture] URL inicial:', page.url());
-  await page.fill('#test-email-input', 'ramirezdavid257+resident@gmail.com');
-  await page.fill('#test-password-input', 'LocalDevEditor2026!');
+  await page.fill('#test-email-input', resEmail);
+  await page.fill('#test-password-input', resPassword);
   await page.click('button[type="submit"]');
   await page.waitForTimeout(3000);
   console.log('[capture] URL tras submit:', page.url());
@@ -65,8 +83,8 @@ async function run() {
   await mobileContext.clearCookies();
   await page.evaluate(() => localStorage.clear());
   await page.goto('http://localhost:3000/', { waitUntil: 'networkidle' });
-  await page.fill('#test-email-input', 'ramirezdavid257+editor@gmail.com');
-  await page.fill('#test-password-input', 'LocalDevEditor2026!');
+  await page.fill('#test-email-input', edEmail);
+  await page.fill('#test-password-input', edPassword);
   await page.click('button[type="submit"]');
   await page.waitForTimeout(3000);
 
@@ -126,8 +144,8 @@ async function run() {
   });
   const desktopPage = await desktopContext.newPage();
   await desktopPage.goto('http://localhost:3000/', { waitUntil: 'networkidle' });
-  await desktopPage.fill('#test-email-input', 'ramirezdavid257+editor@gmail.com');
-  await desktopPage.fill('#test-password-input', 'LocalDevEditor2026!');
+  await desktopPage.fill('#test-email-input', edEmail);
+  await desktopPage.fill('#test-password-input', edPassword);
   await desktopPage.click('button[type="submit"]');
   await desktopPage.waitForTimeout(3000);
   await desktopPage.goto('http://localhost:3000/admin', { waitUntil: 'networkidle' });
