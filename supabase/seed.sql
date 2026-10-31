@@ -29,8 +29,8 @@ from public.pathologies p
 join (values
   ('her2-positivo',   'her2-temprano',        'HER2+ temprano: neoadyuvancia y adyuvancia', 'HER2+ (RH+ o RH−)', 'I–III',  'perioperative', 10),
   ('her2-positivo',   'her2-metastasico',     'HER2+ metastásico',                          'HER2+',             'IV',     'first_line',    20),
-  ('rh-positivo',     'rh-adyuvante',         'RH+ temprano: adyuvancia',                   'RH+ / HER2−',       'I–III',  'adjuvant',      10),
-  ('rh-positivo',     'rh-metastasico',       'RH+ metastásico',                            'RH+ / HER2−',       'IV',     'first_line',    20),
+  ('rh-positivo',     'rh-adyuvante',         'RH+/HER2− temprano',                         'RH+ / HER2−',       'I–III',  'adjuvant',      10),
+  ('rh-positivo',     'rh-metastasico',       'RH+/HER2− metastásico',                      'RH+ / HER2−',       'IV',     'first_line',    20),
   ('triple-negativo', 'tn-temprano',          'Triple negativo temprano',                   'RH− / HER2−',       'I–III',  'perioperative', 10),
   ('triple-negativo', 'tn-metastasico',       'Triple negativo metastásico',                'RH− / HER2−',       'IV',     'first_line',    20)
 ) as v(pslug, slug, name, subtype, stage, setting, sort) on v.pslug = p.slug;

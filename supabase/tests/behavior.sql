@@ -862,6 +862,60 @@ end $$;
 
 select 'ok  source_key único por escenario en questions y único global en trials';
 
+-- 9. Subtipos moleculares de mama
+do $$
+declare
+  v_rh_early text;
+  v_rh_meta text;
+  v_her2_early text;
+  v_count_subtypes int;
+  v_qp_has_subtypes boolean;
+begin
+  -- 9a. Escenarios renombrados
+  select name into v_rh_early from public.scenarios where slug = 'rh-adyuvante';
+  assert v_rh_early = 'RH+/HER2− temprano', 'FALLO: rh-adyuvante no fue renombrado a RH+/HER2− temprano';
+
+  select name into v_rh_meta from public.scenarios where slug = 'rh-metastasico';
+  assert v_rh_meta = 'RH+/HER2− metastásico', 'FALLO: rh-metastasico no fue renombrado a RH+/HER2− metastásico';
+
+  -- 9b. Subtipos en her2-temprano
+  select array_to_string(molecular_subtypes, ',') into v_her2_early
+  from public.scenarios where slug = 'her2-temprano';
+  assert v_her2_early = 'luminal_b_her2pos,her2_enriquecido', 'FALLO: subtipos de her2-temprano incorrectos';
+
+  -- 9c. scenario_molecular_subtypes poblado
+  select count(*) into v_count_subtypes from public.scenario_molecular_subtypes;
+  assert v_count_subtypes >= 10, 'FALLO: scenario_molecular_subtypes debió tener al menos 10 relaciones';
+
+  -- 9d. questions_public expone molecular_subtypes
+  select exists (
+    select 1 from information_schema.columns
+    where table_name = 'questions_public' and column_name = 'molecular_subtypes'
+  ) into v_qp_has_subtypes;
+  assert v_qp_has_subtypes, 'FALLO: questions_public no expone molecular_subtypes';
+
+  -- 9e. Trigger de validación de subtipos por escenario
+  -- Caso inválido: subtipo ajeno al escenario (triple_negativo en her2-temprano)
+  begin
+    insert into public.questions (id, kind, scenario_id, tier, competency, vignette, stem, rationale, status, molecular_subtypes)
+    select '40000000-0000-0000-0000-000000000095', 'clinical_case', s.id, 1, 'treatment_selection',
+           'Viñeta test trigger', 'Stem trigger', 'Rationale', 'draft_ai', ARRAY['triple_negativo'::public.molecular_subtype]
+    from public.scenarios s where s.slug = 'her2-temprano';
+    raise exception 'FALLO: debió rechazar subtipo ajeno al escenario';
+  exception when others then
+    if sqlerrm like 'FALLO%' then raise; end if;
+  end;
+
+  -- Caso válido: subtipo permitido en her2-temprano (luminal_b_her2pos)
+  insert into public.questions (id, kind, scenario_id, tier, competency, vignette, stem, rationale, status, molecular_subtypes)
+  select '40000000-0000-0000-0000-000000000095', 'clinical_case', s.id, 1, 'treatment_selection',
+         'Viñeta test trigger', 'Stem trigger', 'Rationale', 'draft_ai', ARRAY['luminal_b_her2pos'::public.molecular_subtype]
+  from public.scenarios s where s.slug = 'her2-temprano';
+  delete from public.questions where id = '40000000-0000-0000-0000-000000000095';
+end $$;
+
+select 'ok  subtipos moleculares de mama: enum, escenarios, junction, vista publica y trigger';
+
 -- Limpieza de fixtures de prueba (regla 2: toda prueba purga sus fixtures al terminar)
 update public.questions set status = 'draft_ai' where id::text like '40000000-%';
 update public.trials set status = 'draft_ai' where id::text like '30000000-%';
