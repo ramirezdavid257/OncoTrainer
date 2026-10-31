@@ -1,0 +1,93 @@
+{
+  "scenario": "her2-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-10-31",
+  "note": "Revisión de las 12 piezas regeneradas",
+  "items": [
+    {
+      "id": "a08501d2",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: se retira la afirmación de eficacia equivalente no sustentada en el catálogo y se precisa la guía.",
+      "changes": {
+        "guideline_ref": "ESMO Early Breast Cancer CPG 2024 (Loibl et al., Ann Oncol 2024); NCCN Breast Cancer v4.2026: doble bloqueo adyuvante en ganglios positivos; esquemas con o sin antraciclina aceptados",
+        "options": [
+          {
+            "match_body": "Administrar doxorrubicina y ciclofosfamida seguidas de paclitaxel con trastuzumab y pertuzumab",
+            "explanation": "Incorrecta en esta paciente. Incorpora el doble bloqueo, pero añade antraciclina con FEVI basal limítrofe (52 %); en B-31 y N9831 la insuficiencia cardíaca clase III/IV o muerte cardíaca con antraciclina seguida de trastuzumab fue de 4.1 % y 2.9 %. Las guías aceptan esquemas sin antraciclina con doble bloqueo, que aquí evitan ese riesgo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "60130ac5",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "01dd29a7",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "7df44643",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "7ec6d34e",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "2b939e82",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "940267bf",
+      "entity_type": "route_chapters",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "488f8e50",
+      "entity_type": "route_chapters",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "6cbe2a0c",
+      "entity_type": "flashcards",
+      "action": "regen",
+      "review_note": "Etiqueta incorrecta de un desenlace.",
+      "regen_instructions": "Regla: toda cifra de un ensayo debe figurar literalmente en el abstract_snapshot de ese ensayo. Mantener todo igual excepto: '19 % vs 24 %' corresponde a eventos adversos GRAVES (serious adverse events, p = 0.0002), no a eventos de grado 3-4. Escribir 'eventos adversos graves (19 % vs 24 %; p = 0.0002)'."
+    },
+    {
+      "id": "f7b5ff01",
+      "entity_type": "route_chapters",
+      "action": "regen",
+      "review_note": "Dato histórico inexacto.",
+      "regen_instructions": "Regla: toda cifra de un ensayo debe figurar literalmente en el abstract_snapshot de ese ensayo. Mantener todo igual excepto la primera oración: Slamon no descubrió el protooncogén. Escribir: 'En 1987, Slamon y colaboradores demostraron que la amplificación del gen HER2 (ERBB2) en el cáncer de mama se asociaba a menor supervivencia y mayor recurrencia, lo que lo convirtió en un marcador pronóstico y, después, en una diana terapéutica.' Sin cifras."
+    },
+    {
+      "id": "1a9a3f31",
+      "entity_type": "route_chapters",
+      "action": "regen",
+      "review_note": "Afirmación incorrecta en paradigm_shift.",
+      "regen_instructions": "Regla: toda cifra de un ensayo debe figurar literalmente en el abstract_snapshot de ese ensayo. Mantener la narrativa igual. Reescribir paradigm_shift así: 'La desescalada demostró que un régimen sin antraciclinas en tumores pequeños sin ganglios (APT) y una duración más corta de trastuzumab en contextos seleccionados (PERSEPHONE, no inferior a 12 meses) mantienen un control oncológico excelente con menos toxicidad.' No usar la palabra 'superior'."
+    },
+    {
+      "id": "f3597c1f",
+      "entity_type": "route_chapters",
+      "action": "regen",
+      "review_note": "paradigm_shift incompleto respecto del algoritmo vigente.",
+      "regen_instructions": "Regla: toda cifra de un ensayo debe figurar literalmente en el abstract_snapshot de ese ensayo. Mantener la narrativa igual. Reescribir paradigm_shift así: 'La respuesta patológica tras la neoadyuvancia define la conducta adyuvante: completar el bloqueo anti-HER2 en la respuesta completa, T-DM1 en la enfermedad residual (KATHERINE) y trastuzumab deruxtecan en la residual de alto riesgo cuando está disponible (DESTINY-Breast05).'"
+    }
+  ]
+}

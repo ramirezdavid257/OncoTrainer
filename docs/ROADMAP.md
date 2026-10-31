@@ -171,10 +171,11 @@ Especificación completa en `docs/CONTENT_PIPELINE.md`.
 ## F10 · Contenido piloto: mama `[DR]`
 
 Empieza cuando F3 y F4 estén listos y corre en paralelo a F5–F9.
-1. El Dr. confirma la estructura de mama (3 patologías, 6 escenarios), autoriza fuentes y llena la tabla de Tiers.
-2. Generación por capas: ensayos → fármacos y familias → esquemas → nodos del algoritmo → capítulos → casos (meta: 60 pareados por Tier) → preguntas de control → flashcards → toxicidades relevantes.
-3. El Dr. revisa y publica. Prioridad: escenario HER2+ temprano completo primero.
-- Aceptación: HER2+ temprano completo publicado; los otros 5 escenarios con al menos su Ruta y 10 casos.
+1. El Dr. confirma la estructura de mama (5 subtipos moleculares deterministas, 9 rutas de decisión clínica sobre 6 escenarios: `her2-temprano`, `her2-metastasico`, `rh-adyuvante`, `rh-metastasico` compartido por Luminal A y B HER2−, `tn-temprano`, `tn-metastasico`), autoriza fuentes y llena la tabla de Tiers.
+2. Taxonomía por subtipo: enum `molecular_subtype`, columna `questions.molecular_subtypes`, tabla `scenario_molecular_subtypes`, trigger de integridad y clasificador determinista en pipeline.
+3. Generación por capas: ensayos → fármacos y familias → esquemas → nodos del algoritmo → capítulos → casos (meta: 60 pareados por Tier) → preguntas de control → flashcards → toxicidades relevantes.
+4. El Dr. revisa y publica. Prioridad: escenario HER2+ temprano completo primero.
+- Aceptación: HER2+ temprano completo publicado (25 casos con subtipos moleculares, 8 ensayos, 6 flashcards, 5 capítulos); los otros 5 escenarios con al menos su Ruta y 10 casos. Selector de práctica adaptado a 5 subtipos y 9 rutas.
 
 ---
 

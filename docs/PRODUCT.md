@@ -22,6 +22,27 @@ OncoTrainer enseña oncología médica como un buen seminario: cada tema se apre
 
 **Taxonomía:** bloque → patología → escenario (subtipo, estadio, línea) → competencia (selección de tratamiento, toxicidad, ajuste de dosis, progresión, estadificación, farmacología).
 
+### Taxonomía de Cáncer de Mama por Subtipo Molecular (Decisión Dr. Ramírez)
+El aprendizaje y entrenamiento de cáncer de mama se organiza por **5 subtipos biológicos/moleculares** deterministas (consenso St. Gallen / ASCO-CAP), estructurados en **9 rutas de decisión clínica** sobre **6 escenarios clínicos**:
+1. **Luminal A** (`luminal_a`):
+   - Temprano: `rh-adyuvante` ("RH+/HER2− temprano")
+   - Metastásico: `rh-metastasico` ("RH+/HER2− metastásico")
+2. **Luminal B HER2 negativo** (`luminal_b_her2neg`):
+   - Temprano: `rh-adyuvante` ("RH+/HER2− temprano")
+   - Metastásico: `rh-metastasico` ("RH+/HER2− metastásico") *(escenario metastásico compartido con Luminal A)*
+3. **Luminal B HER2 positivo** (`luminal_b_her2pos`):
+   - Temprano: `her2-temprano` ("HER2+ temprano: neoadyuvancia y adyuvancia")
+   - Metastásico: `her2-metastasico` ("HER2+ metastásico")
+4. **HER2 enriquecido** (`her2_enriquecido`):
+   - Temprano: `her2-temprano` ("HER2+ temprano: neoadyuvancia y adyuvancia")
+   - Metastásico: `her2-metastasico` ("HER2+ metastásico")
+5. **Triple negativo** (`triple_negativo`):
+   - Temprano: `tn-temprano` ("Triple negativo temprano")
+   - Metastásico: `tn-metastasico` ("Triple negativo metastásico")
+
+- **Reglas de contenido**: los casos clínicos portan `molecular_subtypes molecular_subtype[]`, clasificados deterministamente a partir de sus biomarcadores (`re_pct`, `rp_pct`, `ki67_pct`, `her2_status`). Los ensayos, flashcards y capítulos no llevan subtipos: se asocian al escenario clínico y se heredan a todos sus subtipos.
+- **Visualización**: distintivo (badge) sobrio del subtipo biológico en la vista de resolución del caso y selector de subtipo en el configurador de práctica.
+
 **Ecosistema:** OncoTrainer es la puerta de entrada de OncoTactic (copiloto en consulta) y Rosetta Onco (síntomas del paciente traducidos a CTCAE v5.0). No construyas nada de esos dos productos aquí.
 
 **Contenido:** lo genera la IA a partir de fuentes autorizadas, lo verifica un proceso automático y lo aprueba el Dr. Ramírez pieza por pieza antes de publicarse.
