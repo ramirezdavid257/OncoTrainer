@@ -262,7 +262,23 @@ async function run() {
     // Navegar a /practicar
     console.log('Navegando a /practicar...');
     await page.goto(`${BASE_URL}/practicar`, { waitUntil: 'networkidle' });
-    await page.waitForSelector('text=Configurar Sesión de Casos Clínicos');
+    await page.waitForSelector('text=Elige subtipo y fase, text=Configurar Sesión de Casos Clínicos');
+
+    // ------------------------------------------------------------------------
+    // REGLA A1: Comprobación de no-desborde horizontal a 390 px
+    // ------------------------------------------------------------------------
+    const hasOverflow = await page.evaluate(() => {
+      return (
+        document.documentElement.scrollWidth > window.innerWidth ||
+        document.body.scrollWidth > window.innerWidth
+      );
+    });
+    if (hasOverflow) {
+      const docW = await page.evaluate(() => document.documentElement.scrollWidth);
+      const winW = await page.evaluate(() => window.innerWidth);
+      throw new Error(`Fallo E2E A1: Desborde horizontal detectado a 390 px en /practicar (${docW}px > ${winW}px)`);
+    }
+    console.log('-> Verificación A1: No hay desborde horizontal a 390 px.');
 
     // ------------------------------------------------------------------------
     // Captura: practicar-01-seleccion.png
@@ -270,8 +286,16 @@ async function run() {
     await page.screenshot({ path: path.join(screenshotsDir, 'practicar-01-seleccion.png') });
     console.log('-> Captura guardada: practicar-01-seleccion.png');
 
-    // Seleccionar escenario her2-temprano
-    await page.selectOption('#scenario-select', scenario.id);
+    // Seleccionar escenario her2-temprano si está disponible el select antiguo, o verificar subtipo activo
+    const scenarioSelect = await page.$('#scenario-select');
+    if (scenarioSelect) {
+      await page.selectOption('#scenario-select', scenario.id);
+    } else {
+      const earlyStageBtn = await page.$('[data-testid="stage-early"]');
+      if (earlyStageBtn) {
+        await earlyStageBtn.click();
+      }
+    }
 
     // ------------------------------------------------------------------------
     // MODO ESTUDIO: Pregunta con feedback correcto

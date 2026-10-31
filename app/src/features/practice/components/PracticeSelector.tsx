@@ -49,7 +49,9 @@ export default function PracticeSelector({
 
   // Determinar si el bloque actual es Mama
   const activeBlock = taxonomy.find((b) => b.id === selectedBlockId);
-  const isBreastActive = selectedBlockId === 'all' || activeBlock?.slug === 'mama';
+  const isBreastActive = selectedBlockId === 'all'
+    ? (!activeBlock || activeBlock.slug === 'mama' || taxonomy[0]?.slug === 'mama')
+    : activeBlock?.slug === 'mama';
 
   // Configuración del subtipo molecular activo
   const activeSubtypeConfig = MOLECULAR_SUBTYPE_CONFIG.find(
@@ -59,6 +61,26 @@ export default function PracticeSelector({
   // Escenarios correspondientes al subtipo activo
   const earlyScenario = allScenarios.find((s) => s.slug === activeSubtypeConfig.earlySlug);
   const metaScenario = allScenarios.find((s) => s.slug === activeSubtypeConfig.metastaticSlug);
+
+  // Contadores de casos por fase filtrados por subtipo molecular (A3)
+  const getSubtypeCount = (
+    scenario?: ScenarioWithCounts,
+    subtype?: MolecularSubtypeKey
+  ): number => {
+    if (!scenario) return 0;
+    if (!subtype) return scenario.publishedQuestionsCount;
+    if (scenario.publishedCountBySubtype && scenario.publishedCountBySubtype[subtype] !== undefined) {
+      return scenario.publishedCountBySubtype[subtype];
+    }
+    if (scenario.molecular_subtypes && !scenario.molecular_subtypes.includes(subtype)) {
+      return 0;
+    }
+    return scenario.publishedQuestionsCount;
+  };
+
+  const earlyCount = getSubtypeCount(earlyScenario, activeSubtypeKey);
+  const metaCount = getSubtypeCount(metaScenario, activeSubtypeKey);
+  const activeCount = selectedStage === 'early' ? earlyCount : metaCount;
 
   const handleSubtypeClick = (key: MolecularSubtypeKey) => {
     setActiveSubtypeKey(key);
@@ -110,15 +132,43 @@ export default function PracticeSelector({
     <div className={styles.container}>
       <div className={styles.selectorCard}>
         <div className={styles.cardHeader}>
-          <h2 className={styles.title}>Configurar Sesión de Casos Clínicos</h2>
+          <h2 className={styles.title}>
+            {isBreastActive ? 'Elige subtipo y fase' : 'Configurar Sesión de Casos Clínicos'}
+          </h2>
           <p className={styles.subtitle}>
-            El entrenamiento clínico de cáncer de mama se organiza por 5 subtipos biológicos deterministas
-            y 9 rutas de decisión clínica (enfermedad temprana y metastásica).
+            {isBreastActive
+              ? 'Casos de cáncer de mama por subtipo molecular y estadio'
+              : 'Selecciona patología y escenario para iniciar tu entrenamiento clínico'}
           </p>
         </div>
 
-        {/* NAVEGACIÓN PRINCIPAL: SUBTIPOS MOLECULARES DE MAMA (DECISIÓN DR. RAMÍREZ) */}
-        {isBreastActive && (
+        {/* Selector de bloque anatómico solo si existen múltiples bloques configurados */}
+        {taxonomy.length > 1 && (
+          <div style={{ display: 'flex', alignItems: 'center', gap: '8px', maxWidth: '100%', boxSizing: 'border-box' }}>
+            <label htmlFor="block-switch" className={styles.label} style={{ margin: 0, whiteSpace: 'nowrap' }}>
+              Bloque:
+            </label>
+            <select
+              id="block-switch"
+              className={styles.select}
+              style={{ maxWidth: '240px' }}
+              value={selectedBlockId}
+              onChange={(e) => {
+                setSelectedBlockId(e.target.value);
+                setSelectedPathologyId('all');
+              }}
+            >
+              {taxonomy.map((b) => (
+                <option key={b.id} value={b.id}>
+                  {b.name}
+                </option>
+              ))}
+            </select>
+          </div>
+        )}
+
+        {/* NAVEGACIÓN PRINCIPAL: SUBTIPOS MOLECULARES DE MAMA (REEMPLAZA AL SELECTOR ANTIGUO PARA MAMA) */}
+        {isBreastActive ? (
           <div className={styles.subtypeSection} data-testid="breast-subtype-section">
             <div className={styles.sectionTitle}>
               <span>1. Subtipo Molecular de Mama (5)</span>
@@ -148,7 +198,7 @@ export default function PracticeSelector({
             </div>
 
             {/* Descripción biológica y clínica del subtipo seleccionado */}
-            <div style={{ padding: '8px 12px', backgroundColor: 'var(--surface-white)', border: '1px solid var(--surface-border)', borderRadius: 'var(--radius-micro)' }}>
+            <div style={{ padding: '8px 12px', backgroundColor: 'var(--surface-white)', border: '1px solid var(--surface-border)', borderRadius: 'var(--radius-micro)', maxWidth: '100%', boxSizing: 'border-box' }}>
               <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--ink-primary)', marginBottom: '2px' }}>
                 Perfil biológico: {activeSubtypeConfig.biomarkers}
               </div>
@@ -158,7 +208,7 @@ export default function PracticeSelector({
             </div>
 
             {/* Selector de Estadio / Fase de Enfermedad (Temprano vs Metastásico) */}
-            <div style={{ marginTop: '4px' }}>
+            <div style={{ marginTop: '4px', maxWidth: '100%', boxSizing: 'border-box' }}>
               <div className={styles.sectionTitle}>
                 <span>2. Fase de la Enfermedad</span>
                 <span style={{ fontSize: '11px', color: 'var(--ink-secondary)', fontWeight: 'normal' }}>
@@ -179,7 +229,7 @@ export default function PracticeSelector({
                   <div className={styles.stageHeader}>
                     <span className={styles.stageTitle}>Enfermedad Temprana</span>
                     <span className={styles.stageCount}>
-                      {earlyScenario ? `${earlyScenario.publishedQuestionsCount} casos` : '0 casos'}
+                      {earlyScenario ? `${earlyCount} ${earlyCount === 1 ? 'caso' : 'casos'}` : '0 casos'}
                     </span>
                   </div>
                   <span className={styles.stageScenarioName}>
@@ -197,7 +247,7 @@ export default function PracticeSelector({
                   <div className={styles.stageHeader}>
                     <span className={styles.stageTitle}>Enfermedad Metastásica</span>
                     <span className={styles.stageCount}>
-                      {metaScenario ? `${metaScenario.publishedQuestionsCount} casos` : '0 casos'}
+                      {metaScenario ? `${metaCount} ${metaCount === 1 ? 'caso' : 'casos'}` : '0 casos'}
                     </span>
                   </div>
                   <span className={styles.stageScenarioName}>
@@ -207,76 +257,76 @@ export default function PracticeSelector({
               </div>
             </div>
           </div>
+        ) : (
+          /* NAVEGACIÓN SECUNDARIA / SELECTORES DE CATÁLOGO GENERAL (SOLO PARA OTROS BLOQUES) */
+          <div className={styles.formGrid}>
+            {/* Bloque */}
+            <div className={styles.formGroup}>
+              <label htmlFor="block-select" className={styles.label}>
+                Bloque Anatómico
+              </label>
+              <select
+                id="block-select"
+                aria-label="Seleccionar bloque anatómico"
+                className={styles.select}
+                value={selectedBlockId}
+                onChange={(e) => {
+                  setSelectedBlockId(e.target.value);
+                  setSelectedPathologyId('all');
+                }}
+              >
+                <option value="all">Todos los bloques ({taxonomy.length})</option>
+                {taxonomy.map((b) => (
+                  <option key={b.id} value={b.id}>
+                    {b.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Patología */}
+            <div className={styles.formGroup}>
+              <label htmlFor="pathology-select" className={styles.label}>
+                Patología
+              </label>
+              <select
+                id="pathology-select"
+                aria-label="Seleccionar patología"
+                className={styles.select}
+                value={selectedPathologyId}
+                onChange={(e) => setSelectedPathologyId(e.target.value)}
+              >
+                <option value="all">Todas las patologías ({availablePathologies.length})</option>
+                {availablePathologies.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Escenario */}
+            <div className={styles.formGroup}>
+              <label htmlFor="scenario-select" className={styles.label}>
+                Escenario Clínico
+              </label>
+              <select
+                id="scenario-select"
+                aria-label="Seleccionar escenario clínico"
+                className={styles.select}
+                value={selectedScenarioId || ''}
+                onChange={(e) => onSelectScenario(e.target.value)}
+              >
+                <option value="">Selecciona un escenario...</option>
+                {availableScenarios.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name} ({s.publishedQuestionsCount} casos)
+                  </option>
+                ))}
+              </select>
+            </div>
+          </div>
         )}
-
-        {/* NAVEGACIÓN SECUNDARIA / SELECTORES DE CATÁLOGO GENERAL */}
-        <div className={styles.formGrid}>
-          {/* Bloque */}
-          <div className={styles.formGroup}>
-            <label htmlFor="block-select" className={styles.label}>
-              Bloque Anatómico
-            </label>
-            <select
-              id="block-select"
-              aria-label="Seleccionar bloque anatómico"
-              className={styles.select}
-              value={selectedBlockId}
-              onChange={(e) => {
-                setSelectedBlockId(e.target.value);
-                setSelectedPathologyId('all');
-              }}
-            >
-              <option value="all">Todos los bloques ({taxonomy.length})</option>
-              {taxonomy.map((b) => (
-                <option key={b.id} value={b.id}>
-                  {b.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Patología */}
-          <div className={styles.formGroup}>
-            <label htmlFor="pathology-select" className={styles.label}>
-              Patología
-            </label>
-            <select
-              id="pathology-select"
-              aria-label="Seleccionar patología"
-              className={styles.select}
-              value={selectedPathologyId}
-              onChange={(e) => setSelectedPathologyId(e.target.value)}
-            >
-              <option value="all">Todas las patologías ({availablePathologies.length})</option>
-              {availablePathologies.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          {/* Escenario */}
-          <div className={styles.formGroup}>
-            <label htmlFor="scenario-select" className={styles.label}>
-              Escenario Clínico
-            </label>
-            <select
-              id="scenario-select"
-              aria-label="Seleccionar escenario clínico"
-              className={styles.select}
-              value={selectedScenarioId || ''}
-              onChange={(e) => onSelectScenario(e.target.value)}
-            >
-              <option value="">Selecciona un escenario...</option>
-              {availableScenarios.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name} ({s.publishedQuestionsCount} casos)
-                </option>
-              ))}
-            </select>
-          </div>
-        </div>
 
         {/* Modalidad de entrenamiento */}
         <div className={styles.modeSelection}>
@@ -329,10 +379,14 @@ export default function PracticeSelector({
           <Button
             variant="primary"
             onClick={onStartPractice}
-            disabled={!selectedScenarioId || isLoading}
+            disabled={!selectedScenarioId || isLoading || (isBreastActive && activeCount === 0)}
           >
             {isLoading
               ? 'Cargando casos...'
+              : isBreastActive
+              ? activeCount > 0
+                ? `Comenzar práctica (${activeCount} disponibles)`
+                : 'Sin casos publicados para este subtipo'
               : currentScenario
               ? `Comenzar práctica (${currentScenario.publishedQuestionsCount} disponibles)`
               : 'Selecciona un escenario para comenzar'}

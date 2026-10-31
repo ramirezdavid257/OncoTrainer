@@ -4,6 +4,7 @@ import { render, screen, fireEvent, waitFor, act } from '@testing-library/react'
 import { MemoryRouter } from 'react-router-dom';
 import PracticePage from './PracticePage';
 import { practiceService } from './services/practiceService';
+import type { BlockTaxonomy } from './services/practiceService';
 
 // Mock de practiceService
 vi.mock('./services/practiceService', async () => {
@@ -19,7 +20,7 @@ vi.mock('./services/practiceService', async () => {
   };
 });
 
-const mockTaxonomy = [
+const mockTaxonomy: BlockTaxonomy[] = [
   {
     id: 'blk-1',
     name: 'Mama',
@@ -39,7 +40,11 @@ const mockTaxonomy = [
             blockId: 'blk-1',
             blockName: 'Mama',
             publishedQuestionsCount: 4,
-            molecular_subtypes: ['luminal_b_her2pos', 'her2_enriquecido']
+            molecular_subtypes: ['luminal_b_her2pos', 'her2_enriquecido'],
+            publishedCountBySubtype: {
+              luminal_b_her2pos: 3,
+              her2_enriquecido: 2
+            }
           },
           {
             id: 'scen-her2-met',
@@ -61,7 +66,11 @@ const mockTaxonomy = [
             blockId: 'blk-1',
             blockName: 'Mama',
             publishedQuestionsCount: 2,
-            molecular_subtypes: ['luminal_a', 'luminal_b_her2neg']
+            molecular_subtypes: ['luminal_a', 'luminal_b_her2neg'],
+            publishedCountBySubtype: {
+              luminal_a: 1,
+              luminal_b_her2neg: 1
+            }
           },
           {
             id: 'scen-rh-met',
@@ -72,7 +81,11 @@ const mockTaxonomy = [
             blockId: 'blk-1',
             blockName: 'Mama',
             publishedQuestionsCount: 3,
-            molecular_subtypes: ['luminal_a', 'luminal_b_her2neg']
+            molecular_subtypes: ['luminal_a', 'luminal_b_her2neg'],
+            publishedCountBySubtype: {
+              luminal_a: 2,
+              luminal_b_her2neg: 1
+            }
           },
           {
             id: 'scen-tn-temp',
@@ -82,8 +95,11 @@ const mockTaxonomy = [
             pathologyName: 'Cáncer de Mama',
             blockId: 'blk-1',
             blockName: 'Mama',
-            publishedQuestionsCount: 1,
-            molecular_subtypes: ['triple_negativo']
+            publishedQuestionsCount: 0,
+            molecular_subtypes: ['triple_negativo'],
+            publishedCountBySubtype: {
+              triple_negativo: 0
+            }
           },
           {
             id: 'scen-tn-met',
@@ -94,7 +110,34 @@ const mockTaxonomy = [
             blockId: 'blk-1',
             blockName: 'Mama',
             publishedQuestionsCount: 0,
-            molecular_subtypes: ['triple_negativo']
+            molecular_subtypes: ['triple_negativo'],
+            publishedCountBySubtype: {
+              triple_negativo: 0
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    id: 'blk-2',
+    name: 'Ginecológico',
+    slug: 'ginecologico',
+    pathologies: [
+      {
+        id: 'path-2',
+        name: 'Cáncer de Ovario',
+        slug: 'ovario',
+        scenarios: [
+          {
+            id: 'scen-201',
+            slug: 'ovario-avanzado',
+            name: 'Ovario avanzado de alto grado',
+            pathologyId: 'path-2',
+            pathologyName: 'Cáncer de Ovario',
+            blockId: 'blk-2',
+            blockName: 'Ginecológico',
+            publishedQuestionsCount: 5
           }
         ]
       }
@@ -203,19 +246,60 @@ describe('F6.1 Practicar - Casos Clínicos y Sesión de Entrenamiento', () => {
       </MemoryRouter>
     );
 
-    // Encabezado
-    expect(await screen.findByText('Configurar Sesión de Casos Clínicos')).toBeInTheDocument();
+    // Encabezado actualizado según A4
+    expect(await screen.findByText('Elige subtipo y fase')).toBeInTheDocument();
+    expect(screen.getByText('Casos de cáncer de mama por subtipo molecular y estadio')).toBeInTheDocument();
 
-    // Filtros de taxonomía
-    expect(screen.getByLabelText('Seleccionar bloque anatómico')).toBeInTheDocument();
-    expect(screen.getByLabelText('Seleccionar patología')).toBeInTheDocument();
-    expect(screen.getByLabelText('Seleccionar escenario clínico')).toBeInTheDocument();
-
-    // Comprobar recuento de casos disponibles
-    expect(screen.getByText(/4 disponibles/)).toBeInTheDocument();
+    // Comprobar que los subtipos moleculares reemplazan al selector antiguo (A2)
+    expect(screen.getByTestId('breast-subtype-section')).toBeInTheDocument();
+    expect(screen.queryByLabelText('Seleccionar patología')).not.toBeInTheDocument();
+    expect(screen.queryByLabelText('Seleccionar escenario clínico')).not.toBeInTheDocument();
 
     // Confirmar aviso de que los casos mezclan Tiers
     expect(screen.getByText(/Sin filtro por recursos/)).toBeInTheDocument();
+  });
+
+  it('A3: filtra el contador de casos de cada fase por el subtipo molecular seleccionado', async () => {
+    render(
+      <MemoryRouter>
+        <PracticePage />
+      </MemoryRouter>
+    );
+
+    // Esperar a que cargue la taxonomía
+    expect(await screen.findByText('Elige subtipo y fase')).toBeInTheDocument();
+
+    // Por defecto está en HER2 enriquecido -> earlyScenario tiene 2 casos según mockTaxonomy
+    const earlyCard = screen.getByTestId('stage-early');
+    expect(earlyCard).toHaveTextContent('2 casos');
+
+    // Cambiar a Luminal B HER2+ -> earlyScenario tiene 3 casos
+    fireEvent.click(screen.getByRole('tab', { name: /Luminal B HER2\+/i }));
+    expect(earlyCard).toHaveTextContent('3 casos');
+
+    // Cambiar a Triple negativo -> earlyScenario tiene 0 casos
+    fireEvent.click(screen.getByRole('tab', { name: /Triple negativo/i }));
+    expect(earlyCard).toHaveTextContent('0 casos');
+  });
+
+  it('A2: cuando se cambia a un bloque distinto de Mama, muestra el selector antiguo con los tres dropdowns', async () => {
+    render(
+      <MemoryRouter>
+        <PracticePage />
+      </MemoryRouter>
+    );
+
+    expect(await screen.findByText('Elige subtipo y fase')).toBeInTheDocument();
+
+    // Cambiar al bloque Ginecológico mediante el selector de bloque
+    const blockSelect = screen.getByLabelText('Bloque:');
+    fireEvent.change(blockSelect, { target: { value: 'blk-2' } });
+
+    // Para bloques que no son Mama, debe aparecer el selector antiguo (A2)
+    expect(screen.getByText('Configurar Sesión de Casos Clínicos')).toBeInTheDocument();
+    expect(screen.queryByTestId('breast-subtype-section')).not.toBeInTheDocument();
+    expect(screen.getByLabelText('Seleccionar patología')).toBeInTheDocument();
+    expect(screen.getByLabelText('Seleccionar escenario clínico')).toBeInTheDocument();
   });
 
   it('runs complete flow of a question in Modo Estudio (feedback inmediato con justificación y ensayos)', async () => {

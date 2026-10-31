@@ -47,6 +47,7 @@ export interface ScenarioWithCounts {
   blockName: string;
   molecular_subtypes?: string[];
   publishedQuestionsCount: number;
+  publishedCountBySubtype?: Record<string, number | undefined>;
 }
 
 export interface BlockTaxonomy {
@@ -67,17 +68,29 @@ export const practiceService = {
    * de preguntas publicadas disponibles (solo status = 'published' vía questions_public).
    */
   async fetchTaxonomyWithQuestionCounts(): Promise<BlockTaxonomy[]> {
-    // 1. Obtener todas las preguntas públicas para contar por escenario
+    // 1. Obtener todas las preguntas públicas para contar por escenario y por subtipo molecular
     const { data: questions, error: qErr } = await supabase
       .from('questions_public')
-      .select('id, scenario_id');
+      .select('id, scenario_id, molecular_subtypes');
 
     if (qErr) throw new Error(`Error cargando preguntas públicas: ${qErr.message}`);
 
     const countsByScenario = new Map<string, number>();
+    const countsByScenarioSubtype = new Map<string, Map<string, number>>();
+
     (questions || []).forEach((q) => {
       if (q.scenario_id) {
         countsByScenario.set(q.scenario_id, (countsByScenario.get(q.scenario_id) || 0) + 1);
+
+        if (Array.isArray(q.molecular_subtypes)) {
+          if (!countsByScenarioSubtype.has(q.scenario_id)) {
+            countsByScenarioSubtype.set(q.scenario_id, new Map());
+          }
+          const subMap = countsByScenarioSubtype.get(q.scenario_id)!;
+          for (const st of q.molecular_subtypes) {
+            subMap.set(st, (subMap.get(st) || 0) + 1);
+          }
+        }
       }
     });
 
@@ -109,17 +122,28 @@ export const practiceService = {
             id: p.id,
             name: p.name,
             slug: p.slug,
-            scenarios: pathScens.map((s) => ({
-              id: s.id,
-              slug: s.slug,
-              name: s.name,
-              pathologyId: p.id,
-              pathologyName: p.name,
-              blockId: b.id,
-              blockName: b.name,
-              molecular_subtypes: (s.molecular_subtypes as string[]) || [],
-              publishedQuestionsCount: countsByScenario.get(s.id) || 0
-            }))
+            scenarios: pathScens.map((s) => {
+              const subMap = countsByScenarioSubtype.get(s.id);
+              const publishedCountBySubtype: Record<string, number> = {};
+              if (subMap) {
+                for (const [st, cnt] of subMap.entries()) {
+                  publishedCountBySubtype[st] = cnt;
+                }
+              }
+
+              return {
+                id: s.id,
+                slug: s.slug,
+                name: s.name,
+                pathologyId: p.id,
+                pathologyName: p.name,
+                blockId: b.id,
+                blockName: b.name,
+                molecular_subtypes: (s.molecular_subtypes as string[]) || [],
+                publishedQuestionsCount: countsByScenario.get(s.id) || 0,
+                publishedCountBySubtype
+              };
+            })
           };
         })
       };
