@@ -6,6 +6,7 @@ import { detectEntityType, validateEntity } from '../validate/entityValidator';
 import { createPipelineSupabaseClient } from '../db/supabaseClient';
 import { shuffleOptionsDeterministically, type OptionItem } from '../utils/shuffleOptions';
 import { classifyMolecularSubtypes } from '../utils/molecularSubtype';
+import { resolveDbScenarioSlug } from '../utils/scenarioSlug';
 
 export interface ImportItemError {
   file: string;
@@ -121,21 +122,36 @@ function areOptionsEqual(
   return true;
 }
 
+function areStringArraysEqual(a: string[] = [], b: string[] = []): boolean {
+  if (a.length !== b.length) return false;
+  const sA = [...a].sort();
+  const sB = [...b].sort();
+  return sA.every((v, i) => v === sB[i]);
+}
+
 function isQuestionContentEqual(
   existing: Record<string, unknown>,
   incoming: Record<string, unknown>,
   dbCompetency: string,
   existingOpts: Array<{ letter: string; body: string; hint: string | null; is_correct: boolean; explanation: string }>,
-  incomingOpts: OptionItem[]
+  incomingOpts: OptionItem[],
+  existingTrialDois: string[] = []
 ): boolean {
   if (Number(incoming.tier || 1) !== Number(existing.tier)) return false;
   if (dbCompetency !== String(existing.competency || '')) return false;
   if (Number(incoming.difficulty || 2) !== Number(existing.difficulty)) return false;
-  if (((incoming.title as string) || null) !== (existing.title as string || null)) return false;
-  if (((incoming.vignette as string) || null) !== (existing.vignette as string || null)) return false;
+  if (((incoming.title as string) || null) !== ((existing.title as string) || null)) return false;
+  if (((incoming.vignette as string) || null) !== ((existing.vignette as string) || null)) return false;
   if (String(incoming.stem || '').trim() !== String(existing.stem || '').trim()) return false;
   if (String(incoming.rationale || '').trim() !== String(existing.rationale || '').trim()) return false;
-  if (((incoming.guideline_ref as string) || null) !== (existing.guideline_ref as string || null)) return false;
+  if (((incoming.guideline_ref as string) || null) !== ((existing.guideline_ref as string) || null)) return false;
+
+  const existingSubtypes = Array.isArray(existing.molecular_subtypes) ? (existing.molecular_subtypes as string[]) : [];
+  const incomingSubtypes = Array.isArray(incoming.molecular_subtypes) ? (incoming.molecular_subtypes as string[]) : [];
+  if (!areStringArraysEqual(existingSubtypes, incomingSubtypes)) return false;
+
+  const incomingDois = Array.isArray(incoming.trial_dois) ? (incoming.trial_dois as string[]).map(normalizeDoi) : [];
+  if (!areStringArraysEqual(existingTrialDois.map(normalizeDoi), incomingDois)) return false;
 
   if (!areOptionsEqual(existingOpts, incomingOpts)) return false;
 
@@ -303,10 +319,11 @@ export async function importFromPath(
       throw new Error('El parámetro --scenario <slug> es obligatorio para importar casos y preguntas.');
     }
 
+    const dbSlug = resolveDbScenarioSlug(options.scenarioSlug);
     const { data: scData, error: scErr } = await supabase
       .from('scenarios')
       .select('id, slug')
-      .eq('slug', options.scenarioSlug)
+      .eq('slug', dbSlug)
       .maybeSingle();
 
     if (scErr || !scData) {
@@ -454,6 +471,7 @@ export async function importFromPath(
             key_results: (item.data.key_results as string) || null,
             practice_change: (item.data.practice_change as string) || null,
             citation: (item.data.citation as string) || null,
+            doi,
             pmid: (item.data.pmid as string) || null,
             source_key: item.sourceKey,
             status: newStatus,
@@ -682,13 +700,29 @@ export async function importFromPath(
       const rawOptions = (item.data.options as OptionItem[]) || [];
 
       if (matchedQ) {
-        // Fetch existing options
+        // Fetch existing options and trials
         const { data: existingOpts } = await supabase
           .from('question_options')
           .select('letter, body, hint, is_correct, explanation')
           .eq('question_id', matchedQ.id);
 
-        const isSame = isQuestionContentEqual(matchedQ, item.data, dbCompetency, existingOpts || [], rawOptions);
+        const { data: existingQt } = await supabase
+          .from('question_trials')
+          .select('trials(doi)')
+          .eq('question_id', matchedQ.id);
+        const existingTrialDois = (existingQt || [])
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
+          .map((row: any) => row.trials?.doi)
+          .filter(Boolean);
+
+        const isSame = isQuestionContentEqual(
+          matchedQ,
+          item.data,
+          dbCompetency,
+          existingOpts || [],
+          rawOptions,
+          existingTrialDois
+        );
         if (isSame) {
           report.skippedCount++;
           continue;

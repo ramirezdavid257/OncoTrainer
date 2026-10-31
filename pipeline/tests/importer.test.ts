@@ -270,6 +270,16 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
 
         if (table === 'question_trials') {
           return {
+            select: vi.fn(() => ({
+              eq: vi.fn((_col: string, val: unknown) => {
+                const links = insertedQuestionTrials.filter((qt) => qt.question_id === val);
+                const data = links.map((link) => {
+                  const trial = insertedTrials.find((t) => t.id === link.trial_id);
+                  return { trials: { doi: trial ? (trial.doi as string) : null } };
+                });
+                return Promise.resolve({ data, error: null });
+              })
+            })),
             insert: vi.fn((links: Array<{ question_id: string; trial_id: string }>) => {
               insertedQuestionTrials.push(...links);
               return Promise.resolve({ data: links, error: null });

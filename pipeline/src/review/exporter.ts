@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { SupabaseClient } from '@supabase/supabase-js';
+import { resolveDbScenarioSlug, resolveCanonicalScenarioFolder } from '../utils/scenarioSlug';
 import { createPipelineSupabaseClient } from '../db/supabaseClient';
 import { getRepoRoot } from '../prompts/promptLoader';
 
@@ -166,20 +167,22 @@ function formatCheckReason(detail: unknown, passed: boolean): string {
 export async function exportReviewBatch(options: ExportReviewOptions): Promise<ExportReviewResult> {
   const root = getRepoRoot();
   const supabase = options.supabase || createPipelineSupabaseClient();
-  const scenarioSlug = options.scenarioSlug;
+  const rawScenarioSlug = options.scenarioSlug;
+  const dbScenarioSlug = resolveDbScenarioSlug(rawScenarioSlug);
+  const outFolder = resolveCanonicalScenarioFolder(rawScenarioSlug);
   const maxPerBatch = options.maxPerBatch || 20;
   const dateStr = options.date || new Date().toISOString().slice(0, 10);
-  const outDir = options.outputDir || path.resolve(root, `docs/review/${scenarioSlug}`);
+  const outDir = options.outputDir || path.resolve(root, `docs/review/${outFolder}`);
 
   // 1. Obtener escenario
   const { data: scenario, error: scErr } = await supabase
     .from('scenarios')
     .select('id, slug, name')
-    .eq('slug', scenarioSlug)
+    .eq('slug', dbScenarioSlug)
     .single();
 
   if (scErr || !scenario) {
-    throw new Error(`Escenario no encontrado: ${scenarioSlug}`);
+    throw new Error(`Escenario no encontrado: ${rawScenarioSlug}`);
   }
 
   // 2. Obtener preguntas no publicadas (ni superseded)
@@ -191,7 +194,8 @@ export async function exportReviewBatch(options: ExportReviewOptions): Promise<E
     `)
     .eq('scenario_id', scenario.id)
     .neq('status', 'published')
-    .neq('status', 'superseded');
+    .neq('status', 'superseded')
+    .neq('status', 'rejected');
 
   if (options.status) {
     qQuery = qQuery.eq('status', options.status);
@@ -300,7 +304,9 @@ export async function exportReviewBatch(options: ExportReviewOptions): Promise<E
         citation, doi, pmid, doi_verified, abstract_snapshot, status, version, generation_job_id, source_key
       `)
       .in('id', trialIdList)
-      .neq('status', 'published');
+      .neq('status', 'published')
+      .neq('status', 'superseded')
+      .neq('status', 'rejected');
 
     if (options.status) {
       tQuery = tQuery.eq('status', options.status);
@@ -372,7 +378,9 @@ export async function exportReviewBatch(options: ExportReviewOptions): Promise<E
           trials(id, acronym, doi)
         `)
         .eq('scenario_id', scenario.id)
-        .neq('status', 'published');
+        .neq('status', 'published')
+        .neq('status', 'superseded')
+        .neq('status', 'rejected');
 
       if (options.status) {
         fcQuery = fcQuery.eq('status', options.status);
@@ -438,6 +446,8 @@ export async function exportReviewBatch(options: ExportReviewOptions): Promise<E
         `)
         .eq('scenario_id', scenario.id)
         .neq('status', 'published')
+        .neq('status', 'superseded')
+        .neq('status', 'rejected')
         .order('position', { ascending: true });
 
       if (options.status) {
@@ -525,7 +535,7 @@ export async function exportReviewBatch(options: ExportReviewOptions): Promise<E
 
   if (allPieces.length === 0) {
     return {
-      scenarioSlug,
+      scenarioSlug: rawScenarioSlug,
       totalPieces: 0,
       files: []
     };
@@ -556,7 +566,7 @@ export async function exportReviewBatch(options: ExportReviewOptions): Promise<E
   }
 
   return {
-    scenarioSlug,
+    scenarioSlug: rawScenarioSlug,
     totalPieces: allPieces.length,
     files: generatedFiles
   };

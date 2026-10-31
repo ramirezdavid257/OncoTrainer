@@ -22,6 +22,7 @@ import { checkAnswerPositionBalance, reshuffleScenarioQuestions } from '../utils
 import { validateAgainstSchema } from '../validate/schemaValidator';
 import { getRepoRoot } from '../prompts/promptLoader';
 import { classifyMolecularSubtypes, MolecularSubtype } from '../utils/molecularSubtype';
+import { resolveDbScenarioSlug } from '../utils/scenarioSlug';
 
 export interface VerificationCheckItem {
   check_name: string;
@@ -1361,10 +1362,11 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
 
   let targetScenarioId: string | undefined;
   if (options.scenarioSlug) {
+    const dbSlug = resolveDbScenarioSlug(options.scenarioSlug);
     const { data: sc } = await supabase
       .from('scenarios')
       .select('id')
-      .eq('slug', options.scenarioSlug)
+      .eq('slug', dbSlug)
       .maybeSingle();
     if (sc) {
       targetScenarioId = sc.id;
