@@ -168,7 +168,7 @@ export const casesHer2Temprano = [
         "drugs_used": []
       }
     ],
-    "rationale": "En entornos con recursos limitados (Tier 3), la neoadyuvancia en tumores HER2+ ≥2 cm debe administrarse con quimioterapia basada en taxanos y trastuzumab intravenoso (biosimilar de la lista OMS). En el ensayo BCIRG-006, la adición de trastuzumab a la quimioterapia adyuvante con AC-T redujo un el riesgo de recurrencia ( ; p < 0.001).",
+    "rationale": "En entornos con recursos limitados (Tier 3), la neoadyuvancia en tumores HER2+ ≥2 cm debe administrarse con quimioterapia basada en taxanos y trastuzumab intravenoso (biosimilar de la lista OMS). En el ensayo BCIRG-006, la adición de trastuzumab a la quimioterapia redujo significativamente el riesgo de recurrencia (DFS a 5 años del 84 % con AC-TH vs 75 % con AC-T; p < 0.001).",
     "guideline_ref": "ESMO Early Breast Cancer CPG 2024: Sec 4.1; NCCN v4.2026: BINV-11",
     "trial_dois": [
       "10.1056/NEJMoa0910383"
@@ -359,7 +359,7 @@ export const casesHer2Temprano = [
         ]
       }
     ],
-    "rationale": "El ensayo BCIRG-006 demostró que el régimen sin antraciclinas TCH (docetaxel, carboplatino y trastuzumab) proporciona una DFS a 5 años del 81 % ( ), comparable a AC-TH (84 %; p < 0.001), pero con una tasa significativamente inferior de cardiotoxicidad y disfunción ventricular izquierda.",
+    "rationale": "El ensayo BCIRG-006 demostró que el régimen sin antraciclinas TCH (docetaxel, carboplatino y trastuzumab) proporciona una SLE a 5 años 81 % con TCH, 84 % con AC seguido de docetaxel y trastuzumab, 75 % con AC seguido de docetaxel; más insuficiencia y disfunción cardíaca con el esquema con antraciclina.",
     "guideline_ref": "ESMO Early Breast Cancer CPG 2024: Sec 4.1.2; NCCN v4.2026: BINV-K",
     "trial_dois": [
       "10.1056/NEJMoa0910383"
@@ -539,7 +539,7 @@ export const casesHer2Temprano = [
         ]
       }
     ],
-    "rationale": "Las pacientes con cáncer de mama HER2+ y afectación ganglionar inicial que alcanzan respuesta patológica completa (ypT0 ypN0) tras neoadyuvancia deben completar 1 año de bloqueo anti-HER2 con trastuzumab y pertuzumab. En APHINITY, la adición de pertuzumab a trastuzumab redujo significativamente la recurrencia invasiva en pacientes con ganglios positivos ( ). En ausencia de tumor residual invasivo, T-DM1 no está indicado.",
+    "rationale": "Las pacientes con cáncer de mama HER2+ y afectación ganglionar inicial que alcanzan respuesta patológica completa (ypT0 ypN0) tras neoadyuvancia deben completar 1 año de bloqueo anti-HER2 con trastuzumab y pertuzumab. En APHINITY, la adición de pertuzumab a trastuzumab redujo significativamente la recurrencia invasiva en pacientes con ganglios positivos (HR 0.77; IC 95 % 0.62–0.96). En ausencia de tumor residual invasivo, T-DM1 no está indicado.",
     "guideline_ref": "NCCN Guidelines v4.2026: BINV-12; ESMO Early Breast Cancer 2024: Sec 4.2",
     "trial_dois": [
       "10.1056/NEJMoa1703643",
@@ -971,7 +971,7 @@ export const casesHer2Temprano = [
         ]
       }
     ],
-    "rationale": "En entornos donde los anticuerpos conjugados no están disponibles (Tier 2), completar 1 año de trastuzumab (vía intravenosa o subcutánea, demostrada equivalente en el ensayo HannaH con pCR de vs ) es la conducta estándar curativa de referencia según los ensayos HERA y KATHERINE.",
+    "rationale": "En entornos donde los anticuerpos conjugados no están disponibles (Tier 2), completar 1 año de trastuzumab (vía intravenosa o subcutánea, demostrada equivalente en el ensayo HannaH con pCR de 40.7 % en ambos brazos) es la conducta estándar curativa de referencia según los ensayos HERA y KATHERINE.",
     "guideline_ref": "ESMO Early Breast Cancer CPG 2024: Sec 4.2; NCCN v4.2026: BINV-12",
     "trial_dois": [
       "10.1016/S1470-2045(12)70329-7",
@@ -1341,7 +1341,7 @@ export const casesHer2Temprano = [
         ]
       }
     ],
-    "rationale": "El ensayo APT demostró que el régimen desescalado con paclitaxel semanal y trastuzumab es sumamente seguro y altamente efectivo en tumores HER2+ tempranos con ganglios negativos (iDFS a 7 años ), siendo el esquema de preferencia en adultas mayores y en pacientes donde se desea minimizar la cardiotoxicidad.",
+    "rationale": "El ensayo APT demostró que el régimen desescalado con paclitaxel semanal y trastuzumab es sumamente seguro y altamente efectivo en tumores HER2+ tempranos con ganglios negativos (iDFS a 7 años del 93.3 %), siendo el esquema de preferencia en adultas mayores y en pacientes donde se desea minimizar la cardiotoxicidad.",
     "guideline_ref": "ESMO Early Breast Cancer CPG 2024: Sec 4.2.1; NCCN v4.2026: BINV-11",
     "trial_dois": [
       "10.1056/NEJMoa1406281"
@@ -1427,7 +1427,7 @@ export const casesHer2Temprano = [
         ]
       }
     ],
-    "rationale": "El ensayo de fase III HannaH demostró la no inferioridad farmacocinética y clínica de trastuzumab subcutáneo de dosis fija (600 mg cada 3 semanas) frente a la vía intravenosa ajustada por peso, con tasas de pCR idénticas (40.7 % vs ) y similar perfil de seguridad cardíaca, permitiendo una administración rápida y segura.",
+    "rationale": "El ensayo de fase III HannaH demostró la no inferioridad farmacocinética y clínica de trastuzumab subcutáneo de dosis fija (600 mg cada 3 semanas) frente a la vía intravenosa ajustada por peso, con tasas de pCR equivalentes (40.7 % vs 40.7 %) y similar perfil de seguridad cardíaca, permitiendo una administración rápida y segura.",
     "guideline_ref": "ESMO Early Breast Cancer CPG 2024: Sec 4.2; NCCN v4.2026: BINV-12",
     "trial_dois": [
       "10.1016/S1470-2045(12)70329-7"
@@ -1648,7 +1648,7 @@ export const casesHer2Temprano = [
       },
       {
         "letter": "C",
-        "body": "Cambiar de quimioterapia y administrar 6 ciclos de doxorrubicina.",
+        "body": "Reanudar trastuzumab sin repetir la ecocardiografía hasta terminar el año.",
         "hint": "Re-exposición a antraciclina cardiotóxica",
         "is_correct": false,
         "explanation": "Incorrecta. La doxorrubicina es un potente cardiotóxico y está absolutamente contraindicada tras disfunción ventricular reciente.",
@@ -1675,7 +1675,7 @@ export const casesHer2Temprano = [
         "drugs_used": []
       }
     ],
-    "rationale": "En los ensayos pivotales adyuvantes (HERA, NSABP B-31), más del de las pacientes que experimentaron una suspensión temporal por caída asintomática de la FEVI lograron normalizar la función ventricular (FEVI ≥) y completaron el año planificado de tratamiento sin complicaciones cardíacas a largo plazo.",
+    "rationale": "En los ensayos pivotales adyuvantes (HERA, NSABP B-31), la mayoría de las pacientes que experimentaron una suspensión temporal por caída asintomática de la FEVI lograron normalizar la función ventricular (FEVI ≥50 %) y completaron el año planificado de tratamiento sin complicaciones cardíacas a largo plazo.",
     "guideline_ref": "ESMO Consensus Recommendations on Cardiotoxicity 2024; NCCN Guidelines v4.2026: BINV-K",
     "trial_dois": [
       "10.1056/NEJMoa052306",

@@ -457,7 +457,7 @@ export const casesRhMetastasico = [
     "competency": "treatment_selection",
     "difficulty": 2,
     "title": "Progresión a inhibidor de aromatasa no esteroideo en Tier 3: combinación de everolimus más exemestano",
-    "vignette": "Paciente de 62 años con cáncer de mama años posmenopáusica con metástasis óseas y ganglionares en tratamiento de primera línea con letrozol presenta progresión radiológica con tres nuevas lesiones óseas sintomáticas y aumento de adenopatías retroperitoneales. En el hospital provincial de Tier 3 no se dispone de inhibidores de CDK4/6 ni de secuenciación génica, pero la farmacia dispone de exemestano, fulvestrant y everolimus (inhibidor de mTOR). Contexto: recursos restringidos [Tier 3].",
+    "vignette": "Paciente de 62 años posmenopáusica con cáncer de mama metastásico RH+/HER2− con metástasis óseas y ganglionares en tratamiento de primera línea con letrozol presenta progresión radiológica con tres nuevas lesiones óseas sintomáticas y aumento de adenopatías retroperitoneales. En el hospital provincial de Tier 3 no se dispone de inhibidores de CDK4/6 ni de secuenciación génica, pero la farmacia dispone de exemestano, fulvestrant y everolimus (inhibidor de mTOR). Contexto: recursos restringidos [Tier 3].",
     "vignette_data": [
       {
         "label": "Progresión",
@@ -565,7 +565,7 @@ export const casesRhMetastasico = [
     "options": [
       {
         "letter": "A",
-        "body": "Ribociclib combinado con terapia endocrina (inhibidor de aromatasa y análogo de GnRH); el ensayo RIGHT Choice demostró duplicar la supervivencia libre de progresión frente a poliquimioterapia combinada en pacientes premenopáusicas con enfermedad clínicamente agresiva.",
+        "body": "Ribociclib combinado con terapia endocrina (inhibidor de aromatasa y análogo de GnRH); el ensayo RIGHT Choice demostró prolongar significativamente la supervivencia libre de progresión frente a poliquimioterapia combinada en pacientes premenopáusicas con enfermedad clínicamente agresiva.",
         "hint": "Evidencia comparativa directa de RIGHT Choice",
         "is_correct": true,
         "explanation": "Correcta. El ensayo aleatorizado fase II RIGHT Choice comparó cara a cara ribociclib + terapia endocrina (letrozol/anastrozol + goserelina) frente a poliquimioterapia combinada (docetaxel + capecitabina, paclitaxel + gemcitabina o capecitabina + vinorelbina) en pacientes premenopáusicas con cáncer luminal agresivo sin crisis visceral. La combinación endocrina con ribociclib prolongó de forma estadísticamente significativa la mediana de PFS a casi el doble (24.0 meses vs 12.3 meses; HR 0.54; p = 0.0007) con mucho menor toxicidad.",
@@ -615,7 +615,7 @@ export const casesRhMetastasico = [
         ]
       }
     ],
-    "rationale": "En el ensayo clínico aleatorizado de fase II RIGHT Choice, en pacientes pre/perimenopáusicas con cáncer de mama avanzado RH+/HER2− con características de enfermedad agresiva (crisis visceral inminente, afectación visceral sintomática o rápida progresión), ribociclib más terapia endocrina mejoró de forma estadísticamente significativa la supervivencia libre de progresión frente a poliquimioterapia combinada ( meses vs 12.3 meses; ).",
+    "rationale": "En el ensayo clínico aleatorizado de fase II RIGHT Choice, en pacientes pre/perimenopáusicas con cáncer de mama avanzado RH+/HER2− con características de enfermedad agresiva (crisis visceral inminente, afectación visceral sintomática o rápida progresión), ribociclib más terapia endocrina mejoró de forma estadísticamente significativa la supervivencia libre de progresión frente a poliquimioterapia combinada (24.0 meses vs 12.3 meses; HR 0.54; IC 95 % 0.36 a 0.79; p = 0.0007).",
     "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.1; NCCN Breast Cancer Guidelines v4.2026: BINV-17",
     "trial_dois": [
       "10.1200/JCO.24.00144"
@@ -892,7 +892,7 @@ export const casesRhMetastasico = [
     "competency": "treatment_selection",
     "difficulty": 2,
     "title": "Progresión a CDK4/6 en Tier 2 con mutación en PIK3CA: empleo de everolimus más exemestano",
-    "vignette": "Paciente de 65 años con cáncer de mama años posmenopáusica con metástasis óseas y pleurales en progresión a letrozol y ribociclib. El estudio molecular por biopsia líquida confirma mutación patogénica en PIK3CA (E542K). En el hospital de Tier 2 se cuenta con everolimus, exemestano, fulvestrant y quimioterapia citotóxica, pero el sistema no financia inhibidores de PI3K (alpelisib, inavolisib) ni inhibidores de AKT (capivasertib). Contexto: recursos intermedios [Tier 2].",
+    "vignette": "Paciente de 65 años posmenopáusica con cáncer de mama metastásico RH+/HER2− con metástasis óseas y pleurales en progresión a letrozol y ribociclib. El estudio molecular por biopsia líquida confirma mutación patogénica en PIK3CA (E542K). En el hospital de Tier 2 se cuenta con everolimus, exemestano, fulvestrant y quimioterapia citotóxica, pero el sistema no financia inhibidores de PI3K (alpelisib, inavolisib) ni inhibidores de AKT (capivasertib). Contexto: recursos intermedios [Tier 2].",
     "vignette_data": [
       {
         "label": "Progresión",
@@ -979,7 +979,7 @@ export const casesRhMetastasico = [
     "competency": "treatment_selection",
     "difficulty": 2,
     "title": "Metastásico RH+/HER2− con mutación germinal en BRCA2: terapia dirigida con olaparib (OlympiAD)",
-    "vignette": "Paciente de 48 años con cáncer de mama años premenopáusica portadora de una variante patogénica germinal en BRCA2 (c.5946delT) tratada previamente con supresión ovárica, letrozol y palbociclib en primera línea y fulvestrant en segunda línea. Presenta progresión con dolor óseo y nuevas lesiones hepáticas milimétricas. Conserva excelente estado general (ECOG 0) y función hematopoyética normal (Hb 12.1 g/dL, plaquetas 210.000/mm3). Contexto: recursos óptimos [Tier 1].",
+    "vignette": "Paciente de 48 años premenopáusica con cáncer de mama metastásico RH+/HER2− portadora de una variante patogénica germinal en BRCA2 (c.5946delT) tratada previamente con supresión ovárica, letrozol y palbociclib en primera línea y fulvestrant en segunda línea. Presenta progresión con dolor óseo y nuevas lesiones hepáticas milimétricas. Conserva excelente estado general (ECOG 0) y función hematopoyética normal (Hb 12.1 g/dL, plaquetas 210.000/mm3). Contexto: recursos óptimos [Tier 1].",
     "vignette_data": [
       {
         "label": "Mutación germinal",
@@ -1307,7 +1307,7 @@ export const casesRhMetastasico = [
         ]
       }
     ],
-    "rationale": "En el ensayo clínico de fase III TROPiCS-02, en pacientes con cáncer de mama avanzado RH+/HER2− previamente tratadas con terapia endocrina, inhibidores de CDK4/6 y al menos dos líneas de quimioterapia metastásica, sacituzumab govitecan mejoró significativamente la supervivencia libre de progresión (mediana de 5.5 meses vs 4.0 meses; HR 0.66; IC 95 % 0.53 a 0.83) y la supervivencia global frente a la quimioterapia a elección del médico (14.4 meses vs 11.2 meses; ).",
+    "rationale": "En el ensayo clínico de fase III TROPiCS-02, en pacientes con cáncer de mama avanzado RH+/HER2− previamente tratadas con terapia endocrina, inhibidores de CDK4/6 y al menos dos líneas de quimioterapia metastásica, sacituzumab govitecan mejoró significativamente la supervivencia libre de progresión (mediana de 5.5 meses vs 4.0 meses; HR 0.66; IC 95 % 0.53 a 0.83; p = 0.0003) y la supervivencia global frente a la quimioterapia a elección del médico (14.4 meses vs 11.2 meses; HR 0.79; IC 95 % 0.65 a 0.96; p = 0.02).",
     "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.3; NCCN Breast Cancer Guidelines v4.2026: BINV-19",
     "trial_dois": [
       "10.1200/JCO.22.01002"
@@ -1492,7 +1492,7 @@ export const casesRhMetastasico = [
     "competency": "adverse_event_management",
     "difficulty": 1,
     "title": "Manejo de toxicidad por abemaciclib: diarrea aguda grado 2 e inicio precoz de loperamida",
-    "vignette": "Paciente de 54 años con cáncer de mama años inició tratamiento con fulvestrant y abemaciclib (150 mg cada 12 horas). Al 6.º día de tratamiento presenta diarrea con 5 deposiciones líquidas al día (aumento de 4 sobre su ritmo basal habitual, grado 2 según CTCAE), acompañada de retortijones cólicos leves. No presenta fiebre, mareo ni signos de deshidratación. Contexto: recursos intermedios [Tier 2].",
+    "vignette": "Paciente de 54 años con cáncer de mama metastásico RH+/HER2− inició tratamiento con fulvestrant y abemaciclib (150 mg cada 12 horas). Al 6.º día de tratamiento presenta diarrea con 5 deposiciones líquidas al día (aumento de 4 sobre su ritmo basal habitual, grado 2 según CTCAE), acompañada de retortijones cólicos leves. No presenta fiebre, mareo ni signos de deshidratación. Contexto: recursos intermedios [Tier 2].",
     "vignette_data": [
       {
         "label": "Fármaco",
@@ -1574,7 +1574,7 @@ export const casesRhMetastasico = [
     "competency": "adverse_event_management",
     "difficulty": 2,
     "title": "Manejo de toxicidad metabólica: hiperglucemia grado 3 inducida por inhibidores de PI3K",
-    "vignette": "Paciente de 58 años con cáncer de mama años en su segundo ciclo de fulvestrant más alpelisib (300 mg/día) acude a revisión rutinaria. Refiere polidipsia y poliuria moderadas en la última semana. La glucemia plasmática en ayunas de control reporta 285 mg/dL (grado 3 CTCAE, >250 mg/dL a 500 mg/dL). No presenta cetonuria ni acidosis metabólica (cetoacidosis descartada). Su glucemia basal antes de iniciar el tratamiento era de 98 mg/dL. Contexto: recursos óptimos [Tier 1].",
+    "vignette": "Paciente de 58 años con cáncer de mama metastásico RH+/HER2− en su segundo ciclo de fulvestrant más alpelisib (300 mg/día) acude a revisión rutinaria. Refiere polidipsia y poliuria moderadas en la última semana. La glucemia plasmática en ayunas de control reporta 285 mg/dL (grado 3 CTCAE, >250 mg/dL a 500 mg/dL). No presenta cetonuria ni acidosis metabólica (cetoacidosis descartada). Su glucemia basal antes de iniciar el tratamiento era de 98 mg/dL. Contexto: recursos óptimos [Tier 1].",
     "vignette_data": [
       {
         "label": "Fármaco",

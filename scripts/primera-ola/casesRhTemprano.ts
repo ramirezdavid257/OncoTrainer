@@ -526,7 +526,7 @@ export const casesRhTemprano = [
         "drugs_used": []
       }
     ],
-    "rationale": "El análisis conjunto de los ensayos SOFT y TEXT demostró que en mujeres premenopáusicas con cáncer de mama RH+ que permanecen con función ovárica tras quimioterapia, la supresión de la función ovárica combinada con exemestano reduce en un el riesgo de recurrencia en comparación con tamoxifeno más supresión ovárica (DFS vs ; ), consolidando la recomendación #3 de ASCO.",
+    "rationale": "El análisis conjunto de los ensayos SOFT y TEXT demostró que en mujeres premenopáusicas con cáncer de mama RH+ que permanecen con función ovárica tras quimioterapia, la supresión de la función ovárica combinada con exemestano reduce en un 23 % el riesgo de recurrencia en comparación con tamoxifeno más supresión ovárica (DFS a 8 años 86.8 % vs 82.8 %; HR 0.77; IC 95 % 0.67–0.90), consolidando la recomendación #3 de ASCO.",
     "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #3; ESMO Early Breast Cancer 2024: Sec 4.2.2",
     "trial_dois": [
       "10.1056/NEJMoa1404037",
@@ -613,7 +613,7 @@ export const casesRhTemprano = [
         ]
       }
     ],
-    "rationale": "El ensayo SOFT demostró que en mujeres premenopáusicas con riesgo clínico elevado que recibieron quimioterapia previa, la adición de supresión de la función ovárica a tamoxifeno o inhibidor de aromatasa redujo significativamente la recurrencia tumoral ( ; p = 0.009). La disponibilidad de agonistas de GnRH en Tier 3 permite aplicar esta recomendación de forma prioritaria.",
+    "rationale": "El ensayo SOFT demostró que en mujeres premenopáusicas con riesgo clínico elevado que recibieron quimioterapia previa, la adición de supresión de la función ovárica a tamoxifeno o inhibidor de aromatasa redujo significativamente la recurrencia tumoral (DFS a 8 años 83.2 % vs 78.9 %; HR 0.76; p = 0.009). La disponibilidad de agonistas de GnRH en Tier 3 permite aplicar esta recomendación de forma prioritaria.",
     "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #3; ESMO Early Breast Cancer 2024: Sec 4.2.2",
     "trial_dois": [
       "10.1056/NEJMoa1803164"
@@ -700,7 +700,7 @@ export const casesRhTemprano = [
         "drugs_used": []
       }
     ],
-    "rationale": "En el ensayo SOFT, las mujeres premenopáusicas con tumores de bajo riesgo que no requirieron quimioterapia presentaron una supervivencia libre de enfermedad a 8 años de con tamoxifeno solo (frente a 98.0 % con exemestano + OFS; diferencia no estadísticamente significativa), demostrando que el tamoxifeno en monoterapia es el estándar adecuado y bien tolerado en bajo riesgo.",
+    "rationale": "En el ensayo SOFT, las mujeres premenopáusicas con tumores de bajo riesgo que no requirieron quimioterapia presentaron una supervivencia libre de enfermedad a 8 años del 95.8 % con tamoxifeno solo (frente a 98.0 % con exemestano + OFS; diferencia no estadísticamente significativa), demostrando que el tamoxifeno en monoterapia es el estándar adecuado y bien tolerado en bajo riesgo.",
     "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #3; ESMO Early Breast Cancer 2024: Sec 4.2.2",
     "trial_dois": [
       "10.1056/NEJMoa1803164"
@@ -872,7 +872,7 @@ export const casesRhTemprano = [
         "drugs_used": []
       }
     ],
-    "rationale": "En entornos de recursos limitados (Tier 3), las pacientes con ganglios positivos sin acceso a inhibidores de CDK4/6 deben recibir un tratamiento endocrino óptimo con inhibidores de aromatasa (letrozol) según BIG 1-98, complementado con ácido zoledrónico adyuvante (metaanálisis EBCTCG: ) y valoración de extensión endocrina.",
+    "rationale": "En entornos de recursos limitados (Tier 3), las pacientes con ganglios positivos sin acceso a inhibidores de CDK4/6 deben recibir un tratamiento endocrino óptimo con inhibidores de aromatasa (letrozol) según BIG 1-98, complementado con ácido zoledrónico adyuvante (metaanálisis EBCTCG: reducción del riesgo de recurrencia ósea y de mortalidad) y valoración de extensión endocrina.",
     "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #4, #5; ESMO Early Breast Cancer 2024: Sec 4.2.1",
     "trial_dois": [
       "10.1056/NEJMoa052258",
@@ -1660,7 +1660,7 @@ export const casesRhTemprano = [
         "drugs_used": []
       }
     ],
-    "rationale": "Las recomendaciones #2 y #9 de la guía ASCO especifican que los carcinomas de mama con expresión de receptores de estrógeno baja (1–) presentan características genómicas del subtipo basal y tasas de pCR similares al cáncer triple negativo, aconsejando regímenes neoadyuvantes tipo triple negativo (antraciclinas, taxanos, carboplatino y pembrolizumab según KEYNOTE-522).",
+    "rationale": "Las recomendaciones #2 y #9 de la guía ASCO especifican que los carcinomas de mama con expresión de receptores de estrógeno baja (1–10 %) presentan características genómicas del subtipo basal y tasas de pCR similares al cáncer triple negativo, aconsejando regímenes neoadyuvantes tipo triple negativo (antraciclinas, taxanos, carboplatino y pembrolizumab según KEYNOTE-522).",
     "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #2, #9; ESMO Early Breast Cancer 2024: Sec 4.1",
     "trial_dois": [
       "10.1056/NEJMoa1910549"
@@ -1749,7 +1749,7 @@ export const casesRhTemprano = [
         ]
       }
     ],
-    "rationale": "En el ensayo monarchE, la diarrea fue el evento adverso más frecuente (, grado 3 en el ), presentándose típicamente durante el primer mes. El protocolo demostró que la suspensión temporal hasta grado ≤1 junto con la reducción escalonada de dosis a 100 mg dos veces al día permite mantener la adherencia y el beneficio oncológico sin comprometer la eficacia de iDFS.",
+    "rationale": "En el ensayo monarchE, la diarrea fue el evento adverso más frecuente (82.2 %, grado 3 en el 9.8 %), presentándose típicamente durante el primer mes. El protocolo demostró que la suspensión temporal hasta grado ≤1 junto con la reducción escalonada de dosis a 100 mg dos veces al día permite mantener la adherencia y el beneficio oncológico sin comprometer la eficacia de iDFS.",
     "guideline_ref": "ASCO Living Guideline v2026.1.0; monarchE Protocol Dose Modification Guidelines",
     "trial_dois": [
       "10.1200/JCO.20.02514"

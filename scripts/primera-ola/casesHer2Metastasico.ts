@@ -520,7 +520,7 @@ export const casesHer2Metastasico = [
         ]
       }
     ],
-    "rationale": "En el ensayo clínico de fase III DESTINY-Breast03, en pacientes con cáncer de mama metastásico HER2 positivo previamente tratadas con trastuzumab y un taxano, trastuzumab deruxtecan demostró una reducción del en el riesgo de progresión de la enfermedad o muerte frente a T-DM1 (tasa de PFS a 12 meses del vs ; ) y prolongó significativamente la supervivencia global (hazard ratio para muerte 0.64).",
+    "rationale": "En el ensayo clínico de fase III DESTINY-Breast03, en pacientes con cáncer de mama metastásico HER2 positivo previamente tratadas con trastuzumab y un taxano, trastuzumab deruxtecan demostró una reducción del 72 % en el riesgo de progresión de la enfermedad o muerte frente a T-DM1 (tasa de PFS a 12 meses del 75.8 % vs 34.1 %; HR 0.28; IC 95 % 0.22 a 0.37; p < 0.001) y prolongó significativamente la supervivencia global (hazard ratio para muerte 0.64).",
     "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16",
     "trial_dois": [
       "10.1056/NEJMoa2115022",
@@ -1133,7 +1133,7 @@ export const casesHer2Metastasico = [
     "competency": "treatment_selection",
     "difficulty": 3,
     "title": "Cuarta línea HER2+ metastásica politratada: neratinib más capecitabina (NALA)",
-    "vignette": "Paciente de 55 años con cáncer de mama años que ha recibido secuencialmente primera línea con docetaxel/trastuzumab/pertuzumab, segunda línea con trastuzumab deruxtecan y tercera línea con trastuzumab emtansina (T-DM1). Presenta nueva progresión hepática y ósea. Conserva ECOG 1 y desea recibir una opción activa. En el centro se cuenta con neratinib oral y capecitabina. Contexto: recursos óptimos [Tier 1].",
+    "vignette": "Paciente de 55 años con cáncer de mama metastásico HER2 positivo que ha recibido secuencialmente primera línea con docetaxel/trastuzumab/pertuzumab, segunda línea con trastuzumab deruxtecan y tercera línea con trastuzumab emtansina (T-DM1). Presenta nueva progresión hepática y ósea. Conserva ECOG 1 y desea recibir una opción activa. En el centro se cuenta con neratinib oral y capecitabina. Contexto: recursos óptimos [Tier 1].",
     "vignette_data": [
       {
         "label": "Líneas previas",

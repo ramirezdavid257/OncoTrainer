@@ -1268,7 +1268,7 @@ export const casesTnMetastasico = [
     "competency": "adverse_event_management",
     "difficulty": 2,
     "title": "Manejo de toxicidad por sacituzumab govitecan: neutropenia grado 4 y diarrea grado 3",
-    "vignette": "Paciente de 52 años con cáncer de mama años en su 2.º ciclo de sacituzumab govitecan (10 mg/kg días 1 y 8 cada 21 días) acude a urgencias el día 12 del ciclo por diarrea severa con 7 deposiciones líquidas al día (grado 3 CTCAE) acompañada de febrícula (38.1 °C). El hemograma urgente informa: neutrófilos totales 420/mm3 (grado 4 CTCAE, <500/mm3), hemoglobina 9.8 g/dL y plaquetas 110.000/mm3 (neutropenia febril grado 4). Se sospecha susceptibilidad farmacogenética por polimorfismo de UGT1A1. Contexto: recursos óptimos [Tier 1].",
+    "vignette": "Paciente de 52 años con cáncer de mama metastásico triple negativo en su 2.º ciclo de sacituzumab govitecan (10 mg/kg días 1 y 8 cada 21 días) acude a urgencias el día 12 del ciclo por diarrea severa con 7 deposiciones líquidas al día (grado 3 CTCAE) acompañada de febrícula (38.1 °C). El hemograma urgente informa: neutrófilos totales 420/mm3 (grado 4 CTCAE, <500/mm3), hemoglobina 9.8 g/dL y plaquetas 110.000/mm3 (neutropenia febril grado 4). Se sospecha susceptibilidad farmacogenética por polimorfismo de UGT1A1. Contexto: recursos óptimos [Tier 1].",
     "vignette_data": [
       {
         "label": "Tratamiento",
@@ -1334,7 +1334,7 @@ export const casesTnMetastasico = [
         ]
       }
     ],
-    "rationale": "En el ensayo clínico de fase III ASCENT, las toxicidades de grado 3 o superior más frecuentes con sacituzumab govitecan fueron la neutropenia (51 %) y la diarrea (10 %). El protocolo de modificación de dosis estipula que tras la aparición de neutropenia de grado 4 o diarrea de grado 3, se debe diferir el tratamiento hasta la recuperación a grado ≤1 y reanudar con una reducción de dosis del (a 7.5 mg/kg), implementando soporte rutinario con factores estimulantes de colonias (G-CSF).",
+    "rationale": "En el ensayo clínico de fase III ASCENT, las toxicidades de grado 3 o superior más frecuentes con sacituzumab govitecan fueron la neutropenia (51 %) y la diarrea (10 %). El protocolo de modificación de dosis estipula que tras la aparición de neutropenia de grado 4 o diarrea de grado 3, se debe diferir el tratamiento hasta la recuperación a grado ≤1 y reanudar con una reducción de dosis del 25 % (a 7.5 mg/kg), implementando soporte rutinario con factores estimulantes de colonias (G-CSF).",
     "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.3; Ficha técnica de Sacituzumab govitecan EMA/FDA",
     "trial_dois": [
       "10.1056/NEJMoa2028485"
@@ -1354,7 +1354,7 @@ export const casesTnMetastasico = [
     "competency": "adverse_event_management",
     "difficulty": 2,
     "title": "Pembrolizumab más quimioterapia: manejo de neumonitis inmunomediada sintomática grado 2",
-    "vignette": "Paciente de 49 años con cáncer de mama años en tratamiento de primera línea con paclitaxel y pembrolizumab (ciclo 4) acude por tos seca irritativa de 10 días de evolución, febrícula (37.7 °C) y disnea de esfuerzo moderado (grado 2 según CTCAE). La saturación de oxígeno basal es de 95 % en aire ambiente. La tomografía torácica revela nuevas áreas de consolidación y opacidades multifocales en vidrio deslustrado bilaterales. Se descarta infección por panel microbiológico y PCR respiratoria viral. Contexto: recursos óptimos [Tier 1].",
+    "vignette": "Paciente de 49 años con cáncer de mama metastásico triple negativo en tratamiento de primera línea con paclitaxel y pembrolizumab (ciclo 4) acude por tos seca irritativa de 10 días de evolución, febrícula (37.7 °C) y disnea de esfuerzo moderado (grado 2 según CTCAE). La saturación de oxígeno basal es de 95 % en aire ambiente. La tomografía torácica revela nuevas áreas de consolidación y opacidades multifocales en vidrio deslustrado bilaterales. Se descarta infección por panel microbiológico y PCR respiratoria viral. Contexto: recursos óptimos [Tier 1].",
     "vignette_data": [
       {
         "label": "Tratamiento",

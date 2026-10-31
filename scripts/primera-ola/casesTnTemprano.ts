@@ -78,7 +78,7 @@ export const casesTnTemprano = [
         ]
       }
     ],
-    "rationale": "En el ensayo KEYNOTE-522, la adición de pembrolizumab a la quimioterapia neoadyuvante basada en carboplatino, paclitaxel, doxorrubicina y ciclofosfamida demostró un incremento estadísticamente significativo en la respuesta patológica completa ( vs 51.2 %; diferencia estimada 13.6 puntos porcentuales; p < 0.001) y en la supervivencia libre de eventos (HR 0.63; p < 0.001) en comparación con placebo más quimioterapia.",
+    "rationale": "En el ensayo KEYNOTE-522, la adición de pembrolizumab a la quimioterapia neoadyuvante basada en carboplatino, paclitaxel, doxorrubicina y ciclofosfamida demostró un incremento estadísticamente significativo en la respuesta patológica completa (64.8 % vs 51.2 %; diferencia estimada 13.6 puntos porcentuales; p < 0.001) y en la supervivencia libre de eventos (HR 0.63; p < 0.001) en comparación con placebo más quimioterapia.",
     "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-2; ESMO Early Breast Cancer CPG 2024: Sec 4.2",
     "trial_dois": [
       "10.1056/NEJMoa1910549",
@@ -257,7 +257,7 @@ export const casesTnTemprano = [
         ]
       }
     ],
-    "rationale": "En el ensayo KEYNOTE-522, el protocolo especificaba continuar pembrolizumab adyuvante (hasta 9 ciclos posoperatorios) tanto en quienes obtuvieron pCR como en aquellos con enfermedad invasiva residual. El tratamiento completo produjo una reducción significativa de eventos en la población global ( ).",
+    "rationale": "En el ensayo KEYNOTE-522, el protocolo especificaba continuar pembrolizumab adyuvante (hasta 9 ciclos posoperatorios) tanto en quienes obtuvieron pCR como en aquellos con enfermedad invasiva residual. El tratamiento completo produjo una reducción significativa de eventos en la población global (EFS HR 0.63; IC 95 % 0.48–0.82; p < 0.001).",
     "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-3; ESMO Early Breast Cancer CPG 2024: Sec 4.2",
     "trial_dois": [
       "10.1056/NEJMoa2112651",
@@ -594,7 +594,7 @@ export const casesTnTemprano = [
         ]
       }
     ],
-    "rationale": "En el ensayo KEYNOTE-522, la intervención evaluada consistió en la administración combinada neoadyuvante y la continuación con pembrolizumab adyuvante durante 9 ciclos. Este enfoque integral logró una reducción del en eventos de recurrencia o muerte ( ) y una reducción significativa de la mortalidad global.",
+    "rationale": "En el ensayo KEYNOTE-522, la intervención evaluada consistió en la administración combinada neoadyuvante y la continuación con pembrolizumab adyuvante durante 9 ciclos. Este enfoque integral logró una reducción del 37 % en eventos de recurrencia o muerte (HR 0.63; IC 95 % 0.48–0.82; p < 0.001) y una reducción significativa de la mortalidad global.",
     "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-2; ESMO Early Breast Cancer CPG 2024: Sec 4.2",
     "trial_dois": [
       "10.1056/NEJMoa2112651",
@@ -1133,7 +1133,7 @@ export const casesTnTemprano = [
     "competency": "adverse_event_management",
     "difficulty": 2,
     "title": "Capecitabina adyuvante: manejo de síndrome mano-pie (eritrodisestesia palmo-plantar) grado 3",
-    "vignette": "Paciente de 51 años con cáncer de mama años en su tercer ciclo de capecitabina adyuvante posquirúrgica (1250 mg/m2 cada 12 horas, días 1-14 cada 21 días) acude a consulta urgente el día 10 del ciclo por intenso dolor en manos y pies. A la exploración física se observan eritema severo, edema, ampollas dolorosas y descamación en palmas y plantas, lo que le impide caminar, vestirse y cocinar por sí misma (grado 3 según CTCAE). Contexto: recursos restringidos [Tier 3].",
+    "vignette": "Paciente de 51 años con cáncer de mama triple negativo en su tercer ciclo de capecitabina adyuvante posquirúrgica (1250 mg/m2 cada 12 horas, días 1-14 cada 21 días) acude a consulta urgente el día 10 del ciclo por intenso dolor en manos y pies. A la exploración física se observan eritema severo, edema, ampollas dolorosas y descamación en palmas y plantas, lo que le impide caminar, vestirse y cocinar por sí misma (grado 3 según CTCAE). Contexto: recursos restringidos [Tier 3].",
     "vignette_data": [
       {
         "label": "Fármaco",
@@ -1197,7 +1197,7 @@ export const casesTnTemprano = [
         ]
       }
     ],
-    "rationale": "El manejo del síndrome mano-pie de grado 3 por capecitabina requiere la interrupción inmediata de la medicación hasta que los síntomas remitan a grado 0 o 1, seguido de un reinicio con un escalón de reducción de dosis del (al de la dosis original). La administración de cuidados locales con emolientes y analgésicos optimiza la recuperación dérmica.",
+    "rationale": "El manejo del síndrome mano-pie de grado 3 por capecitabina requiere la interrupción inmediata de la medicación hasta que los síntomas remitan a grado 0 o 1, seguido de un reinicio con un escalón de reducción de dosis del 25 % (al 75 % de la dosis original). La administración de cuidados locales con emolientes y analgésicos optimiza la recuperación dérmica.",
     "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-3; Ficha técnica de Capecitabina EMA/FDA",
     "trial_dois": [
       "10.1056/NEJMoa1612645"
@@ -1381,7 +1381,7 @@ export const casesTnTemprano = [
     "competency": "adverse_event_management",
     "difficulty": 2,
     "title": "Pembrolizumab adyuvante: sospecha de hipofisitis / insuficiencia suprarrenal secundaria",
-    "vignette": "Paciente de 46 años con cáncer de mama años en su 6.º ciclo de pembrolizumab adyuvante acude a urgencias por astenia severa e incapacitante (grado 3), mareo ortostático pronunciado, náuseas y cefalea holocraneal de 10 días de evolución. A la exploración presenta tensión arterial de 85/50 mmHg y frecuencia cardíaca de 98 lpm. La bioquímica revela hiponatremia (Na 127 mEq/L) con potasio en 4.2 mEq/L y glucemia de 68 mg/dL. Se sospecha una endocrinopatía autoinmune secundaria a la inmunoterapia. Contexto: recursos intermedios [Tier 2].",
+    "vignette": "Paciente de 46 años con cáncer de mama triple negativo en su 6.º ciclo de pembrolizumab adyuvante acude a urgencias por astenia severa e incapacitante (grado 3), mareo ortostático pronunciado, náuseas y cefalea holocraneal de 10 días de evolución. A la exploración presenta tensión arterial de 85/50 mmHg y frecuencia cardíaca de 98 lpm. La bioquímica revela hiponatremia (Na 127 mEq/L) con potasio en 4.2 mEq/L y glucemia de 68 mg/dL. Se sospecha una endocrinopatía autoinmune secundaria a la inmunoterapia. Contexto: recursos intermedios [Tier 2].",
     "vignette_data": [
       {
         "label": "Tratamiento",
@@ -1467,7 +1467,7 @@ export const casesTnTemprano = [
     "competency": "adverse_event_management",
     "difficulty": 2,
     "title": "Pembrolizumab neoadyuvante: diarrea y colitis inmunomediada grado 3",
-    "vignette": "Paciente de 39 años con cáncer de mama años en la semana 8 de quimioterapia neoadyuvante con paclitaxel/carboplatino y pembrolizumab presenta cuadro de 4 días de evolución con 8 a 9 deposiciones diarreicas acuosas diarias (más de 6 sobre el hábito basal), dolor abdominal cólico difuso y febrícula (37.8 °C). La colonoscopia muestra eritema mucoso difuso con pérdida de patrón vascular y ulceraciones superficiales. Se descarta infección por Clostridioides difficile, parásitos y patógenos entéricos habituales. Contexto: recursos óptimos [Tier 1].",
+    "vignette": "Paciente de 39 años con cáncer de mama triple negativo en la semana 8 de quimioterapia neoadyuvante con paclitaxel/carboplatino y pembrolizumab presenta cuadro de 4 días de evolución con 8 a 9 deposiciones diarreicas acuosas diarias (más de 6 sobre el hábito basal), dolor abdominal cólico difuso y febrícula (37.8 °C). La colonoscopia muestra eritema mucoso difuso con pérdida de patrón vascular y ulceraciones superficiales. Se descarta infección por Clostridioides difficile, parásitos y patógenos entéricos habituales. Contexto: recursos óptimos [Tier 1].",
     "vignette_data": [
       {
         "label": "Síntomas",
