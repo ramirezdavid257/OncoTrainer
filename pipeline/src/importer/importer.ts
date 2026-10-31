@@ -393,27 +393,21 @@ export async function importFromPath(
       const rawDoi = String(item.data.doi || '');
       const doi = normalizeDoi(rawDoi);
 
-      // Buscar si ya existe por source_key o por doi
-      const { data: existingTrial } = await supabase
+      // Buscar primero por DOI (identificador único canónico del ensayo) para reconciliación
+      const { data: byDoi } = await supabase
         .from('trials')
         .select('*')
-        .eq('source_key', item.sourceKey)
+        .eq('doi', doi)
         .maybeSingle();
 
-      let matchedTrial = existingTrial;
-      if (!matchedTrial) {
-        const { data: byDoi } = await supabase
+      let matchedTrial = byDoi;
+      if (!matchedTrial && item.sourceKey) {
+        const { data: bySourceKey } = await supabase
           .from('trials')
           .select('*')
-          .eq('doi', doi)
+          .eq('source_key', item.sourceKey)
           .maybeSingle();
-        if (byDoi) {
-          matchedTrial = byDoi;
-          if (!matchedTrial.source_key) {
-            await supabase.from('trials').update({ source_key: item.sourceKey }).eq('id', matchedTrial.id);
-            matchedTrial.source_key = item.sourceKey;
-          }
-        }
+        matchedTrial = bySourceKey;
       }
 
       if (matchedTrial) {
@@ -421,6 +415,11 @@ export async function importFromPath(
 
         const isSame = isTrialContentEqual(matchedTrial, item.data, doi);
         if (isSame) {
+          // Reconciliar source_key si cambió o faltaba, sin crear versión ni despublicar
+          if (item.sourceKey && matchedTrial.source_key !== item.sourceKey) {
+            await supabase.from('trials').update({ source_key: item.sourceKey }).eq('id', matchedTrial.id);
+            matchedTrial.source_key = item.sourceKey;
+          }
           report.skippedCount++;
           continue;
         }
@@ -724,6 +723,10 @@ export async function importFromPath(
           existingTrialDois
         );
         if (isSame) {
+          if (item.sourceKey && matchedQ.source_key !== item.sourceKey) {
+            await supabase.from('questions').update({ source_key: item.sourceKey }).eq('id', matchedQ.id);
+            matchedQ.source_key = item.sourceKey;
+          }
           report.skippedCount++;
           continue;
         }

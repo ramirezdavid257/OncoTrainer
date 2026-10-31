@@ -757,6 +757,87 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
     expect(insertedReviewEvents).toHaveLength(0);
   });
 
+  it('una clave nueva para un ensayo que ya existe se reconcilia por DOI sin crear versión ni despublicar', async () => {
+    const trial = {
+      acronym: 'KATHERINE',
+      title: 'Trastuzumab Emtansine for Residual Invasive HER2-Positive Breast Cancer',
+      year: 2019,
+      phase: 'III',
+      n: 1486,
+      population: 'HER2+ con enfermedad residual post neoadyuvancia',
+      design: 'Aleatorizado, fase 3',
+      primary_endpoint: 'IDFS',
+      hr: 0.5,
+      ci_low: 0.39,
+      ci_high: 0.64,
+      ci_level: 95,
+      p_value: '<0.001',
+      key_results: 'T-DM1 redujo un 50% el riesgo de recurrencia.',
+      practice_change: 'Estándar en enfermedad residual.',
+      citation: 'von Minckwitz G, et al. N Engl J Med. 2019.',
+      doi: '10.1056/NEJMoa1814017',
+      pmid: '30516102',
+      arms: [
+        { label: 'T-DM1', description: 'T-DM1 cada 3 semanas x14 ciclos.', is_control: false },
+        { label: 'Trastuzumab', description: 'Trastuzumab cada 3 semanas x14 ciclos.', is_control: true }
+      ]
+    };
+
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'importer-reconcile-'));
+    const batchFile1 = path.join(tmpDir, 'batch-1.json');
+    fs.writeFileSync(batchFile1, JSON.stringify([trial]), 'utf8');
+
+    const {
+      mockClient,
+      insertedTrials,
+      insertedContentVersions,
+      insertedReviewEvents
+    } = createMockImporterSupabase();
+
+    // 1. Primera importación con source_key batch-1.json#0
+    const report1 = await importFromPath(batchFile1, {
+      scenarioSlug: 'her2-temprano',
+      client: mockClient
+    });
+
+    expect(report1.createdCount).toBe(1);
+    expect(insertedTrials[0].source_key).toBe('her2-temprano/batch-1.json#0');
+
+    // Publicamos el ensayo
+    insertedTrials[0].status = 'published';
+    insertedTrials[0].version = 1;
+
+    // 2. Segunda importación desde otro lote con una clave nueva (her2-temprano/batch-2.json#1)
+    const batchFile2 = path.join(tmpDir, 'batch-2.json');
+    const dummyTrial = {
+      ...trial,
+      acronym: 'DUMMY-0',
+      doi: '10.1000/dummy-0'
+    };
+    fs.writeFileSync(batchFile2, JSON.stringify([dummyTrial, trial]), 'utf8');
+
+    const report2 = await importFromPath(batchFile2, {
+      scenarioSlug: 'her2-temprano',
+      client: mockClient
+    });
+
+    expect(report2.createdCount).toBe(1); // el dummy
+    expect(report2.skippedCount).toBe(1); // KATHERINE fue reconciliado y omitido
+
+    // KATHERINE debe seguir publicado, en versión 1 y con su nueva source_key reconciliada
+    const katherine = insertedTrials.find((t) => t.doi === '10.1056/nejmoa1814017');
+    expect(katherine).toBeDefined();
+    expect(katherine!.status).toBe('published');
+    expect(katherine!.version).toBe(1);
+    expect(katherine!.source_key).toBe('her2-temprano/batch-2.json#1');
+
+    // No se crearon versiones ni eventos de despublicación
+    expect(insertedContentVersions).toHaveLength(0);
+    expect(insertedReviewEvents).toHaveLength(0);
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
   it('si el contenido cambió, crea una nueva versión en content_versions y devuelve la pieza a draft_ai con evento de despublicación', async () => {
     const caseItem = {
       tier: 1,

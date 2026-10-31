@@ -65,6 +65,7 @@ Lee `docs/PRODUCT.md` para el concepto completo y la estructura de la UX.
 19. Nunca reimportes un lote ya publicado desde cero.
 20. Nunca ejecutar pruebas que borren o recreen la base ot. Las pruebas automatizadas del esquema de base de datos (`supabase/tests/run.sh`) deben ejecutarse sobre una base temporal separada (`ot_test`), nunca sobre `ot`.
 21. `guideline_ref` obligatorio: todo caso clínico debe estar anclado a una guía clínica formal (ASCO, ESMO, NCCN, etc.) indicando versión y número o acápite de recomendación específica. La respuesta correcta y las cifras estadísticas citadas deben sustentarse exclusivamente en el ensayo clínico y abstract oficial correspondiente.
+22. Nunca despublicar contenido aprobado sin listarlo en el reporte.
 
 ## 5. Definición de terminado (para cada tarea)
 
