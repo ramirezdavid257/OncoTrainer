@@ -26,7 +26,7 @@ export interface VerdictChanges {
 
 export interface VerdictItem {
   id: string;
-  entity_type?: 'questions' | 'trials' | string;
+  entity_type?: 'questions' | 'trials' | 'flashcards' | 'route_chapters' | string;
   action: 'approve' | 'edit_and_approve' | 'regen' | 'reject';
   review_note: string;
   changes?: VerdictChanges;
@@ -49,7 +49,7 @@ export interface ApplyVerdictOptions {
 export interface ApplyVerdictDetail {
   id: string;
   shortId: string;
-  entityType: 'questions' | 'trials';
+  entityType: 'questions' | 'trials' | 'flashcards' | 'route_chapters';
   action: string;
   success: boolean;
   finalStatus?: string;
@@ -71,7 +71,7 @@ export interface ApplyVerdictResult {
 interface ResolvedEntity {
   id: string;
   shortId: string;
-  entityType: 'questions' | 'trials';
+  entityType: 'questions' | 'trials' | 'flashcards' | 'route_chapters';
   version: number;
   status: string;
   titleOrLabel: string;
@@ -165,7 +165,7 @@ export async function applyVerdict(
     try {
       const resolved = await resolveEntity(supabase, item);
       if (!resolved) {
-        preValidationErrors.push(`${itemPrefix}: No encontrada en questions ni en trials.`);
+        preValidationErrors.push(`${itemPrefix}: No encontrada en base de datos.`);
         continue;
       }
 
@@ -286,27 +286,16 @@ export async function applyVerdict(
     const item = re.item;
     try {
       if (item.action === 'approve') {
-        if (re.entityType === 'trials') {
-          const { error } = await supabase
-            .from('trials')
-            .update({
-              status: 'published',
-              review_note: item.review_note
-            })
-            .eq('id', re.id);
+        const table = re.entityType;
+        const { error } = await supabase
+          .from(table)
+          .update({
+            status: 'published',
+            review_note: item.review_note
+          })
+          .eq('id', re.id);
 
-          if (error) throw new Error(`Error aprobando ensayo ${re.id}: ${error.message}`);
-        } else {
-          const { error } = await supabase
-            .from('questions')
-            .update({
-              status: 'published',
-              review_note: item.review_note
-            })
-            .eq('id', re.id);
-
-          if (error) throw new Error(`Error aprobando caso ${re.id}: ${error.message}`);
-        }
+        if (error) throw new Error(`Error aprobando ${table} ${re.id}: ${error.message}`);
 
         executionDetails.push({
           id: re.id,
@@ -523,7 +512,35 @@ async function resolveEntity(
     };
   }
 
-  // Si no especifica entity_type, buscar primero en questions, luego en trials
+  if (item.entity_type === 'flashcards') {
+    const fc = await findFlashcard(supabase, cleanId);
+    if (!fc) return null;
+    return {
+      id: fc.id,
+      shortId: fc.id.slice(0, 8),
+      entityType: 'flashcards',
+      version: fc.version,
+      status: fc.status,
+      titleOrLabel: fc.front.slice(0, 50),
+      item
+    };
+  }
+
+  if (item.entity_type === 'route_chapters') {
+    const rc = await findRouteChapter(supabase, cleanId);
+    if (!rc) return null;
+    return {
+      id: rc.id,
+      shortId: rc.id.slice(0, 8),
+      entityType: 'route_chapters',
+      version: rc.version,
+      status: rc.status,
+      titleOrLabel: rc.title.slice(0, 50),
+      item
+    };
+  }
+
+  // Si no especifica entity_type, buscar en orden: questions, trials, flashcards, route_chapters
   const q = await findQuestion(supabase, cleanId);
   if (q) {
     return {
@@ -546,6 +563,32 @@ async function resolveEntity(
       version: t.version,
       status: t.status,
       titleOrLabel: `${t.acronym} (${t.year})`,
+      item
+    };
+  }
+
+  const fc = await findFlashcard(supabase, cleanId);
+  if (fc) {
+    return {
+      id: fc.id,
+      shortId: fc.id.slice(0, 8),
+      entityType: 'flashcards',
+      version: fc.version,
+      status: fc.status,
+      titleOrLabel: fc.front.slice(0, 50),
+      item
+    };
+  }
+
+  const rc = await findRouteChapter(supabase, cleanId);
+  if (rc) {
+    return {
+      id: rc.id,
+      shortId: rc.id.slice(0, 8),
+      entityType: 'route_chapters',
+      version: rc.version,
+      status: rc.status,
+      titleOrLabel: rc.title.slice(0, 50),
       item
     };
   }
@@ -623,6 +666,54 @@ async function findTrial(
   if (error || !data || data.length === 0) return null;
   if (data.length > 1) {
     throw new Error(`Prefijo corto '${cleanId}' ambiguo: coincide con ${data.length} ensayos.`);
+  }
+  return data[0];
+}
+
+async function findFlashcard(
+  supabase: SupabaseClient,
+  cleanId: string
+): Promise<{ id: string; version: number; status: string; front: string } | null> {
+  let query = supabase.from('flashcards').select('id, version, status, front');
+
+  if (cleanId.length === 36) {
+    query = query.eq('id', cleanId);
+  } else if (/^[0-9a-f]{8}$/i.test(cleanId)) {
+    const minUuid = `${cleanId}-0000-0000-0000-000000000000`;
+    const maxUuid = `${cleanId}-ffff-ffff-ffff-ffffffffffff`;
+    query = query.gte('id', minUuid).lte('id', maxUuid);
+  } else {
+    return null;
+  }
+
+  const { data, error } = await query;
+  if (error || !data || data.length === 0) return null;
+  if (data.length > 1) {
+    throw new Error(`Prefijo corto '${cleanId}' ambiguo: coincide con ${data.length} flashcards.`);
+  }
+  return data[0];
+}
+
+async function findRouteChapter(
+  supabase: SupabaseClient,
+  cleanId: string
+): Promise<{ id: string; version: number; status: string; title: string } | null> {
+  let query = supabase.from('route_chapters').select('id, version, status, title');
+
+  if (cleanId.length === 36) {
+    query = query.eq('id', cleanId);
+  } else if (/^[0-9a-f]{8}$/i.test(cleanId)) {
+    const minUuid = `${cleanId}-0000-0000-0000-000000000000`;
+    const maxUuid = `${cleanId}-ffff-ffff-ffff-ffffffffffff`;
+    query = query.gte('id', minUuid).lte('id', maxUuid);
+  } else {
+    return null;
+  }
+
+  const { data, error } = await query;
+  if (error || !data || data.length === 0) return null;
+  if (data.length > 1) {
+    throw new Error(`Prefijo corto '${cleanId}' ambiguo: coincide con ${data.length} capítulos de ruta.`);
   }
   return data[0];
 }

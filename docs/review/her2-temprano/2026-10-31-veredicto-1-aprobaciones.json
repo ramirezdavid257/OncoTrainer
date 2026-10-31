@@ -1,0 +1,290 @@
+{
+  "scenario": "her2-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-10-31",
+  "note": "Aprobaciones",
+  "items": [
+    {
+      "id": "061321b4",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "98c97713",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "b95812de",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "926ca797",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "a1020110",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "f22b5d66",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "d958170e",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "d96a17ee",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "f2c6ae48",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "5c04e125",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "44f4eb45",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "b5447cfc",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "89d94d8a",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "fc67da34",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "920f72e1",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "ddf6d573",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "e7585a57",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "92456bfe",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "a1b11916",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "5a7571bd",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "d4eca6e8",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación)."
+    },
+    {
+      "id": "27fbc284",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "8b533c24",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "2cc67560",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "70375050",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "d1f67eaa",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "84f03b1a",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "b18cf759",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "29f70332",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "465b841c",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "4d3edeb3",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "debd9462",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "b7d9b38b",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "a83e7817",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "78739ca9",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "4a6ec20d",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "8ec63b80",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "bf8d0d31",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "7f93f383",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "452ee787",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "b5c7abbe",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "b850a7e9",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "d1767dc8",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "c0f97d89",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "f91e1a85",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "681d3e67",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "09c9b9b1",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto y sustentado en el catálogo."
+    }
+  ]
+}
