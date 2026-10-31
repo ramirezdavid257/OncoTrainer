@@ -195,6 +195,30 @@ describe('pipeline apply-verdict (F3.5)', () => {
           };
         }
 
+        if (table === 'verification_checks') {
+          return {
+            select: () => ({
+              eq: () => ({
+                eq: () => ({
+                  eq: () => {
+                    const ret = {
+                      data: [
+                        { check_name: 'numbers_match_abstract', severity: 'block', passed: true, checked_at: '2026-10-30T10:00:00Z' },
+                        { check_name: 'doi_exists', severity: 'block', passed: true, checked_at: '2026-10-30T10:00:00Z' }
+                      ],
+                      error: null
+                    };
+                    return {
+                      ...ret,
+                      order: () => Promise.resolve(ret)
+                    };
+                  }
+                })
+              })
+            })
+          };
+        }
+
         return {};
       }
     };
@@ -239,6 +263,237 @@ describe('pipeline apply-verdict (F3.5)', () => {
     expect(mdContent).toContain('coordinador-ia@oncotrainer.local');
     expect(mdContent).toContain('30000000');
     expect(mdContent).toContain('published');
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it('rechaza approve si la pieza se encuentra en changes_requested (no se modifica nada)', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verdict-not-auto-'));
+    const verdictPath = path.join(tmpDir, 'veredicto-changes-requested.json');
+
+    fs.writeFileSync(
+      verdictPath,
+      JSON.stringify({
+        scenario: 'her2-temprano',
+        items: [
+          {
+            id: '30000000-0000-0000-0000-000000000001',
+            entity_type: 'trials',
+            action: 'approve',
+            review_note: 'Aprobación indebida de pieza en changes_requested'
+          }
+        ]
+      }),
+      'utf8'
+    );
+
+    const updateSpy = vi.fn();
+    const mockSupabase = {
+      from: (table: string) => {
+        if (table === 'trials') {
+          return {
+            select: () => ({
+              eq: (_col: string, val: string) => ({
+                data: [
+                  {
+                    id: val,
+                    version: 1,
+                    status: 'changes_requested',
+                    acronym: 'NSABP B-31',
+                    year: 2005
+                  }
+                ],
+                error: null
+              })
+            }),
+            update: updateSpy
+          };
+        }
+        return {};
+      }
+    };
+
+    await expect(applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient })).rejects.toThrow(
+      /La acción 'approve' solo procede si la pieza está en estado 'auto_verified' \(estado actual: 'changes_requested'\)/
+    );
+    expect(updateSpy).not.toHaveBeenCalled();
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it('rechaza approve si la pieza tiene un check block fallado en su versión actual (todo o nada)', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verdict-block-fail-'));
+    const verdictPath = path.join(tmpDir, 'veredicto-block-fail.json');
+
+    fs.writeFileSync(
+      verdictPath,
+      JSON.stringify({
+        scenario: 'her2-temprano',
+        items: [
+          {
+            id: '30000000-0000-0000-0000-000000000001',
+            entity_type: 'trials',
+            action: 'approve',
+            review_note: 'Aprobar ensayo con check block fallado'
+          }
+        ]
+      }),
+      'utf8'
+    );
+
+    const updateSpy = vi.fn();
+    const mockSupabase = {
+      from: (table: string) => {
+        if (table === 'trials') {
+          return {
+            select: () => ({
+              eq: (_col: string, val: string) => ({
+                data: [
+                  {
+                    id: val,
+                    version: 1,
+                    status: 'auto_verified',
+                    acronym: 'NSABP B-31',
+                    year: 2005
+                  }
+                ],
+                error: null
+              })
+            }),
+            update: updateSpy
+          };
+        }
+        if (table === 'verification_checks') {
+          return {
+            select: () => ({
+              eq: () => ({
+                eq: () => ({
+                  eq: () => {
+                    const ret = {
+                      data: [
+                        { check_name: 'numbers_match_abstract', severity: 'block', passed: false, checked_at: '2026-10-30T10:00:00Z' }
+                      ],
+                      error: null
+                    };
+                    return {
+                      ...ret,
+                      order: () => Promise.resolve(ret)
+                    };
+                  }
+                })
+              })
+            })
+          };
+        }
+        return {};
+      }
+    };
+
+    await expect(applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient })).rejects.toThrow(
+      /Tiene controles de verificación 'block' fallados \(numbers_match_abstract\) en su versión actual v1/
+    );
+    expect(updateSpy).not.toHaveBeenCalled();
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it('edit_and_approve: re-verifica y no publica si fallan controles bloqueantes tras edición', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verdict-edit-block-'));
+    const verdictPath = path.join(tmpDir, 'veredicto-edit-block.json');
+
+    fs.writeFileSync(
+      verdictPath,
+      JSON.stringify({
+        scenario: 'her2-temprano',
+        items: [
+          {
+            id: '40000000-0000-0000-0000-000000000001',
+            entity_type: 'questions',
+            action: 'edit_and_approve',
+            review_note: 'Edición con error clínico que no pasará verify',
+            changes: {
+              stem: 'Nuevo stem editado'
+            }
+          }
+        ]
+      }),
+      'utf8'
+    );
+
+    const publishSpy = vi.fn();
+    const mockSupabase = {
+      from: (table: string) => {
+        if (table === 'questions') {
+          return {
+            select: () => ({
+              eq: (_col: string, val: string) => {
+                const row = {
+                  id: val,
+                  version: 1,
+                  status: 'auto_verified',
+                  stem: 'Stem editado',
+                  competency: 'treatment_selection',
+                  tier: 1,
+                  scenario_id: '17247d50-3332-467a-8a91-96462017ac20'
+                };
+                return {
+                  data: [row],
+                  single: () => Promise.resolve({ data: row, error: null }),
+                  error: null
+                };
+              }
+            }),
+            update: (payload: Record<string, unknown>) => ({
+              eq: (_col: string, _val: string) => {
+                if (payload.status === 'published') {
+                  publishSpy();
+                }
+                return { error: null };
+              }
+            })
+          };
+        }
+        if (table === 'question_options') {
+          return {
+            select: () => ({
+              eq: () => ({
+                data: [], // Sin opciones: causará falla de verifySingleQuestion
+                error: null
+              })
+            })
+          };
+        }
+        if (table === 'question_trials') {
+          return {
+            select: () => ({
+              eq: () => ({ data: [], error: null })
+            })
+          };
+        }
+        if (table === 'verification_checks') {
+          return {
+            insert: () => Promise.resolve({ error: null })
+          };
+        }
+        return {
+          select: vi.fn().mockReturnThis(),
+          insert: vi.fn().mockResolvedValue({ data: null, error: null }),
+          update: vi.fn().mockReturnThis(),
+          eq: vi.fn().mockReturnThis(),
+          in: vi.fn().mockResolvedValue({ data: [], error: null }),
+          neq: vi.fn().mockResolvedValue({ data: [], error: null }),
+          single: vi.fn().mockResolvedValue({ data: null, error: null }),
+          maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null })
+        };
+      }
+    };
+
+    const res = await applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient });
+    expect(res.approvedCount).toBe(0);
+    expect(res.editedAndApprovedCount).toBe(0);
+    expect(res.details[0].success).toBe(false);
+    expect(res.details[0].error).toMatch(/Fallo de verificación tras edición \(bloqueante\)/);
+    expect(publishSpy).not.toHaveBeenCalled();
 
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });

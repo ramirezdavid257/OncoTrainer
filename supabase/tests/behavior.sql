@@ -699,6 +699,96 @@ begin
 end $$;
 select 'ok  publicación por editor humano: registrado como specialist y actor_type user';
 
+-- 7. Trigger de publicación rechaza piezas con checks block fallados en su versión actual
+reset role;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000e1', false);
+set role authenticated;
+
+-- 7a. Ensayo con check block fallado
+insert into public.trials (
+  id, acronym, title, year, phase, n, population, design, primary_endpoint,
+  hr, ci_low, ci_high, ci_level, p_value, citation, doi, doi_verified, status, version
+) values (
+  '30000000-0000-0000-0000-000000000088', 'BLOCK-TEST-TRIAL', 'Trial con check block',
+  2024, 'III', 500, 'Población', 'Diseño', 'DFS',
+  0.75, 0.60, 0.90, 95, '< 0.05', 'Lancet 2024', '10.1016/block-test-trial', true, 'auto_verified', 1
+);
+
+insert into public.verification_checks (entity_type, entity_id, version, check_name, passed, severity)
+values ('trials', '30000000-0000-0000-0000-000000000088', 1, 'numbers_match_abstract', false, 'block');
+
+do $$
+declare
+  failed boolean := false;
+begin
+  begin
+    update public.trials set status = 'published' where id = '30000000-0000-0000-0000-000000000088';
+  exception when others then
+    if sqlerrm ilike '%controles de verificación bloqueantes fallidos%' then
+      failed := true;
+    else
+      raise;
+    end if;
+  end;
+  assert failed, 'FALLO: publicar un ensayo con check block fallado debió lanzar excepción';
+end $$;
+
+-- 7b. Pregunta con check block fallado
+insert into public.questions (
+  id, scenario_id, kind, tier, competency, difficulty, title, vignette, stem, rationale, status, version
+)
+select
+  '40000000-0000-0000-0000-000000000088', s.id, 'clinical_case', 1, 'treatment_selection', 1,
+  'Caso con check block', 'Viñeta', 'Pregunta', 'Justificación', 'auto_verified', 1
+from public.scenarios s where s.slug = 'her2-temprano';
+
+insert into public.question_options (question_id, letter, body, is_correct, explanation) values
+  ('40000000-0000-0000-0000-000000000088', 'A', 'Op A', true, 'Just A'),
+  ('40000000-0000-0000-0000-000000000088', 'B', 'Op B', false, 'Just B'),
+  ('40000000-0000-0000-0000-000000000088', 'C', 'Op C', false, 'Just C'),
+  ('40000000-0000-0000-0000-000000000088', 'D', 'Op D', false, 'Just D'),
+  ('40000000-0000-0000-0000-000000000088', 'E', 'Op E', false, 'Just E');
+
+insert into public.question_trials (question_id, trial_id) values
+  ('40000000-0000-0000-0000-000000000088', '30000000-0000-0000-0000-000000000011');
+
+insert into public.verification_checks (entity_type, entity_id, version, check_name, passed, severity)
+values ('questions', '40000000-0000-0000-0000-000000000088', 1, 'near_duplicate', false, 'block');
+
+do $$
+declare
+  failed boolean := false;
+begin
+  begin
+    update public.questions set status = 'published' where id = '40000000-0000-0000-0000-000000000088';
+  exception when others then
+    if sqlerrm ilike '%controles de verificación bloqueantes fallidos%' then
+      failed := true;
+    else
+      raise;
+    end if;
+  end;
+  assert failed, 'FALLO: publicar una pregunta con check block fallado debió lanzar excepción';
+end $$;
+
+-- 7c. Si el check fallado es solo 'warn', sí permite publicar
+update public.verification_checks
+   set severity = 'warn'
+ where entity_type = 'trials' and entity_id = '30000000-0000-0000-0000-000000000088';
+
+update public.trials set status = 'published' where id = '30000000-0000-0000-0000-000000000088';
+
+do $$
+declare
+  t_status public.content_status;
+begin
+  select status into t_status from public.trials where id = '30000000-0000-0000-0000-000000000088';
+  assert t_status = 'published', 'FALLO: ensayo con solo checks warn debió publicarse con éxito';
+end $$;
+
+reset role;
+select 'ok  trigger de publicación rechaza piezas con checks block fallados en su versión actual';
+
 -- Limpieza de fixtures de prueba (regla 2: toda prueba purga sus fixtures al terminar)
 update public.questions set status = 'draft_ai' where id::text like '40000000-%';
 update public.trials set status = 'draft_ai' where id::text like '30000000-%';

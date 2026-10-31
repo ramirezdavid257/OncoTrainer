@@ -610,6 +610,70 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
       expect(numbersCheck?.detail.missingNumbers).toHaveLength(0);
     });
 
+    it('permite HR sin IC en ensayo clínico (ci_low: null, ci_high: null) pasando numbers_match_abstract en lugar de inventar valores (ej. NSABP B-31)', async () => {
+      const mockCrossref = {
+        getWork: vi.fn().mockResolvedValue({
+          exists: true,
+          doi: '10.1056/nejmoa052122',
+          title: 'Trastuzumab plus Adjuvant Chemotherapy for Operable HER2-Positive Breast Cancer'
+        })
+      } as unknown as CrossrefClient;
+
+      const mockPubMed = {
+        getArticleByDoi: vi.fn().mockResolvedValue({
+          found: true,
+          doi: '10.1056/nejmoa052122',
+          pmid: '16236738',
+          abstract:
+            'By March 15, 2005, 394 events had been reported, triggering the first scheduled interim analysis. ' +
+            'Of these, 133 were in the trastuzumab group and 261 in the control group (hazard ratio, 0.48; P<0.0001). ' +
+            'The absolute difference in disease-free survival between the trastuzumab group and the control group was 12 percent at three years. ' +
+            'Trastuzumab therapy was associated with a 33 percent reduction in the risk of death (P=0.015). ' +
+            'The three-year cumulative incidence of class III or IV congestive heart failure or death from cardiac causes in the trastuzumab group was 4.1 percent in trial B-31 and 2.9 percent in trial N9831.'
+        })
+      } as unknown as PubMedClient;
+
+      const mockSupabase = createMockSupabase();
+
+      const trialSinIC = {
+        id: 'trial-b31',
+        acronym: 'NSABP B-31 / NCCTG N9831',
+        title: 'Trastuzumab plus Adjuvant Chemotherapy for Operable HER2-Positive Breast Cancer',
+        year: 2005,
+        phase: 'III',
+        n: 3351,
+        population: 'Cáncer de mama HER2+ operado.',
+        design: 'Análisis conjunto de dos ensayos fase III aleatorizados',
+        primary_endpoint: 'Supervivencia libre de enfermedad (DFS)',
+        hr: 0.48,
+        ci_low: null, // Sin IC inventado
+        ci_high: null,
+        ci_level: 95,
+        p_value: '< 0.0001',
+        key_results: '394 eventos (133 vs 261, hazard ratio 0.48; P<0.0001). Diferencia absoluta en DFS a 3 años de 12 puntos porcentuales. Reducción del riesgo de muerte del 33 % (p = 0.015). Insuficiencia cardíaca clase III/IV o muerte cardíaca a 3 años: 4.1 % (B-31) y 2.9 % (N9831).',
+        practice_change: 'AC seguido de paclitaxel con trastuzumab adyuvante',
+        citation: 'N Engl J Med 2005; 353:1673-1684',
+        doi: '10.1056/nejmoa052122',
+        pmid: '16236738',
+        arms: [
+          { label: 'AC -> T + H', description: 'Trastuzumab concurrente', is_control: false },
+          { label: 'AC -> T', description: 'Control sin trastuzumab', is_control: true }
+        ]
+      };
+
+      const result = await verifySingleTrial(trialSinIC, {
+        client: mockSupabase,
+        crossrefClient: mockCrossref,
+        pubmedClient: mockPubMed
+      });
+
+      expect(result.blockFailures).toHaveLength(0);
+      const numbersCheck = result.checks.find((c) => c.check_name === 'numbers_match_abstract');
+      expect(numbersCheck?.passed).toBe(true);
+      expect(numbersCheck?.severity).toBe('block');
+      expect(numbersCheck?.detail.missingNumbers).toHaveLength(0);
+    });
+
     it('normaliza títulos de Crossref con etiquetas HTML (ej. <i>Trastuzumab Emtansine</i>) superando el umbral de similitud', async () => {
       const mockCrossref = {
         getWork: vi.fn().mockResolvedValue({

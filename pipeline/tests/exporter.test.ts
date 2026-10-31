@@ -234,6 +234,7 @@ describe('pipeline export-review (F3.5)', () => {
     expect(content).toContain('ID corto: `40000000`');
     expect(content).toContain('Viñeta clínica:');
     expect(content).toContain('NCCN 2024 Breast Cancer');
+    expect(content).toContain('⚠️ **SIN VERIFICAR**');
 
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });

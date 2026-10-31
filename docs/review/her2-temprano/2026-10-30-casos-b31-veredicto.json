@@ -1,0 +1,20 @@
+{
+  "scenario": "her2-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-10-30",
+  "note": "Aprobación de los 2 casos clínicos que respaldan con el ensayo NSABP B-31 / NCCTG N9831",
+  "items": [
+    {
+      "id": "57a2ac12-a7d7-4d32-ba71-394dcd0260cc",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    },
+    {
+      "id": "41ecc803-29a5-4fb9-8dba-6a68326a66a6",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
+    }
+  ]
+}

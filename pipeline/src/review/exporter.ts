@@ -97,6 +97,23 @@ type ExportPiece =
   | { type: 'trial'; data: TrialExportRow }
   | { type: 'question'; data: QuestionExportRow };
 
+function formatCheckReason(detail: unknown, passed: boolean): string {
+  if (detail && typeof detail === 'object') {
+    const d = detail as Record<string, unknown>;
+    if (Array.isArray(d.missingNumbers) && d.missingNumbers.length > 0) {
+      return d.missingNumbers.join('; ');
+    }
+    if (typeof d.reason === 'string' && d.reason.trim()) return d.reason;
+    if (typeof d.error === 'string' && d.error.trim()) return d.error;
+    if (typeof d.message === 'string' && d.message.trim()) return d.message;
+    if (!passed) {
+      const keys = Object.keys(d);
+      if (keys.length > 0) return JSON.stringify(d);
+    }
+  }
+  return passed ? 'OK' : 'Fallo de verificación';
+}
+
 export async function exportReviewBatch(options: ExportReviewOptions): Promise<ExportReviewResult> {
   const root = getRepoRoot();
   const supabase = options.supabase || createPipelineSupabaseClient();
@@ -156,7 +173,7 @@ export async function exportReviewBatch(options: ExportReviewOptions): Promise<E
 
     const { data: qChecksData } = await supabase
       .from('verification_checks')
-      .select('entity_id, version, check_name, severity, passed, reason')
+      .select('entity_id, version, check_name, severity, passed, detail')
       .eq('entity_type', 'questions')
       .in('entity_id', questionIds);
 
@@ -200,11 +217,12 @@ export async function exportReviewBatch(options: ExportReviewOptions): Promise<E
     (qChecksData || []).forEach((c) => {
       const key = `${c.entity_id}:${c.version}`;
       if (!checksByQ[key]) checksByQ[key] = [];
+      const reason = (c as { reason?: string }).reason || formatCheckReason((c as { detail?: unknown }).detail, c.passed);
       checksByQ[key].push({
         check_name: c.check_name,
         severity: c.severity,
         passed: c.passed,
-        reason: c.reason
+        reason
       });
     });
 
@@ -254,7 +272,7 @@ export async function exportReviewBatch(options: ExportReviewOptions): Promise<E
 
       const { data: tChecksData } = await supabase
         .from('verification_checks')
-        .select('entity_id, version, check_name, severity, passed, reason')
+        .select('entity_id, version, check_name, severity, passed, detail')
         .eq('entity_type', 'trials')
         .in('entity_id', tIds);
 
@@ -273,11 +291,12 @@ export async function exportReviewBatch(options: ExportReviewOptions): Promise<E
       (tChecksData || []).forEach((c) => {
         const key = `${c.entity_id}:${c.version}`;
         if (!checksByT[key]) checksByT[key] = [];
+        const reason = (c as { reason?: string }).reason || formatCheckReason((c as { detail?: unknown }).detail, c.passed);
         checksByT[key].push({
           check_name: c.check_name,
           severity: c.severity,
           passed: c.passed,
-          reason: c.reason
+          reason
         });
       });
 
@@ -364,6 +383,10 @@ function renderBatchMarkdown(params: {
       const t = piece.data;
       const shortId = t.id.slice(0, 8);
       lines.push(`## ${itemNum}. [ENSAYO] ${t.acronym} (${t.year}) · ID corto: \`${shortId}\``);
+      if (t.checks.length === 0) {
+        lines.push('');
+        lines.push('> ⚠️ **SIN VERIFICAR** — Esta ficha no tiene checks de verificación registrados.');
+      }
       lines.push(`- **UUID:** \`${t.id}\` | **Versión:** v${t.version} | **Estado:** \`${t.status}\``);
       lines.push(`- **Título:** ${t.title}`);
       lines.push(`- **DOI:** [${t.doi}](https://doi.org/${t.doi}) (${t.doi_verified ? 'DOI Verificado' : 'DOI NO verificado'}) | **PMID:** ${t.pmid || 'N/A'}`);
@@ -391,7 +414,7 @@ function renderBatchMarkdown(params: {
       lines.push('');
       lines.push('**Checks de verificación:**');
       if (t.checks.length === 0) {
-        lines.push('- *Sin checks registrados*');
+        lines.push('- ⚠️ **SIN VERIFICAR**: Sin checks registrados');
       } else {
         t.checks.forEach((c) => {
           const icon = c.passed ? '✅' : c.severity === 'block' ? '❌ [BLOCK]' : '⚠️ [WARN]';
@@ -402,6 +425,10 @@ function renderBatchMarkdown(params: {
       const q = piece.data;
       const shortId = q.id.slice(0, 8);
       lines.push(`## ${itemNum}. [CASO CLÍNICO] ${q.title || shortId} · ID corto: \`${shortId}\``);
+      if (q.checks.length === 0) {
+        lines.push('');
+        lines.push('> ⚠️ **SIN VERIFICAR** — Esta pieza no tiene checks de verificación registrados.');
+      }
       lines.push(`- **UUID:** \`${q.id}\` | **Tipo:** \`${q.kind}\` | **Tier:** ${q.tier} | **Competencia:** \`${q.competency}\``);
       lines.push(`- **Dificultad:** ${q.difficulty}/3 | **Versión:** v${q.version} | **Prompt:** \`${q.prompt_version || 'v2'}\` | **Estado:** \`${q.status}\``);
       lines.push(`- **Guía clínica:** ${q.guideline_ref || 'N/A'}`);
@@ -432,7 +459,7 @@ function renderBatchMarkdown(params: {
       lines.push('');
       lines.push('**Checks de verificación:**');
       if (q.checks.length === 0) {
-        lines.push('- *Sin checks registrados*');
+        lines.push('- ⚠️ **SIN VERIFICAR**: Sin checks registrados');
       } else {
         q.checks.forEach((c) => {
           const icon = c.passed ? '✅' : c.severity === 'block' ? '❌ [BLOCK]' : '⚠️ [WARN]';
