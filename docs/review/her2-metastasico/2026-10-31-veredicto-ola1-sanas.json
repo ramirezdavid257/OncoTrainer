@@ -1,0 +1,134 @@
+{
+  "scenario": "her2-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-10-31",
+  "note": "Primera ola: piezas sin texto roto (las 50 piezas con texto roto se revisan tras su reparación)",
+  "items": [
+    {
+      "id": "98c2d14c",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "b5281337",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "4788a628",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "b11bddea",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "d893726f",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "6618ab2d",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "f90913f5",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "eb0b525c",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "8db98c95",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "d517bf7b",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "c80eab38",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "c53b0c10",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "13822153",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "c4c55091",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "ed95bd28",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "9df3f57a",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "7b5a0e19",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador. Distractor implausible.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Tratar exclusivamente con metformina oral",
+            "body": "Cambiar de línea sistémica a trastuzumab deruxtecan sin tratamiento local.",
+            "explanation": "Incorrecta. Con enfermedad extracraneal controlada y una lesión cerebral única sintomática, la prioridad es el tratamiento local con radiocirugía; cambiar de línea no está indicado."
+          }
+        ]
+      }
+    },
+    {
+      "id": "5a637cab",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador. Distractor implausible.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Radioterapia holocraneal profiláctica",
+            "body": "Trastuzumab deruxtecan en primera línea.",
+            "explanation": "Incorrecta. Trastuzumab deruxtecan es la segunda línea preferida; en primera línea el estándar es el doble bloqueo con un taxano, adaptado a la fragilidad."
+          }
+        ]
+      }
+    }
+  ]
+}

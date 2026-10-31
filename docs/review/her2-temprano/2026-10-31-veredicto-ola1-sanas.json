@@ -1,0 +1,98 @@
+{
+  "scenario": "her2-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-10-31",
+  "note": "Primera ola: piezas sin texto roto (las 50 piezas con texto roto se revisan tras su reparación)",
+  "items": [
+    {
+      "id": "628d7cc6",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "656c512d",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "9036c728",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "88895082",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "6d030d9e",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "371e614b",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "667bdf1b",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "12211705",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "ac7a1411",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador. El carboplatino está disponible en Tier 3 según la tabla de Tiers; la viñeta y la explicación no pueden contradecirla.",
+      "changes": {
+        "vignette": "Mujer de 38 años premenopáusica, previamente sana y deportista (ECOG 0, FEVI basal 68 %), presenta carcinoma ductal infiltrante de mama derecha de 3.0 cm con axila clínicamente negativa (cT2 cN0 M0). Biopsia: RE 0 %, RP 0 %, HER2 3+, Ki-67 65 %. El hospital distrital cuenta con quimioterapia convencional y biosimilar de trastuzumab intravenoso, sin pertuzumab. Contexto: recursos restringidos [Tier 3].",
+        "options": [
+          {
+            "match_body": "Docetaxel más carboplatino y pertuzumab intravenoso",
+            "explanation": "Incorrecta. Pertuzumab no está disponible en Tier 3 y, además, nunca se administra sin trastuzumab; el esquema propuesto omite el anti-HER2 esencial."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cb0eae72",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador. La justificación atribuía al ensayo B-31/N9831 el efecto de la hormonoterapia, que ese ensayo no evaluó.",
+      "changes": {
+        "rationale": "En el análisis conjunto NSABP B-31 / NCCTG N9831, añadir trastuzumab a doxorrubicina y ciclofosfamida seguidas de paclitaxel redujo el riesgo de recurrencia (HR 0.48; p < 0.0001). En un tumor con receptores hormonales positivos, la hormonoterapia con inhibidor de aromatasa se agrega al terminar la quimioterapia."
+      }
+    },
+    {
+      "id": "b77f98df",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Rechazado: en residual de alto riesgo (ypN2) la conducta vigente en Tier 1 es trastuzumab deruxtecan (DESTINY-Breast05, aprobado por FDA y EMA en 2026); marcar T-DM1 como correcta enseñaría una conducta desactualizada. Rehacer cuando DESTINY-Breast05 esté en el catálogo."
+    },
+    {
+      "id": "f0ffc989",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Rechazado: duplica el caso publicado e7585a57 (PERSEPHONE, Tier 3, pT1c pN0 RE+, desabastecimiento tras 6 meses) y tiene distractores implausibles (radioterapia torácica preventiva, lapatinib en dosis doble)."
+    },
+    {
+      "id": "4e289f62",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Rechazado: duplica el caso publicado d4eca6e8 (caída asintomática de FEVI por debajo de 50 % durante trastuzumab adyuvante, misma conducta)."
+    }
+  ]
+}

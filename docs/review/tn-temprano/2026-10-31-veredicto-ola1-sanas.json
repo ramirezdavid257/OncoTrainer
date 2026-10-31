@@ -1,0 +1,100 @@
+{
+  "scenario": "tn-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-10-31",
+  "note": "Primera ola: piezas sin texto roto (las 50 piezas con texto roto se revisan tras su reparación)",
+  "items": [
+    {
+      "id": "3eca99be",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "3f16af81",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "a5b7a7c8",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "79cf91cd",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "399229b5",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "a4d79395",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "8be3e676",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "bef25c8f",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "62db5a11",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "fe74560a",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "69a8317a",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "12af9165",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "5837a04f",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "ab69fac2",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador. Cifra derivada, no literal del abstract.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Descartar pembrolizumab y administrar solo quimioterapia",
+            "explanation": "Incorrecta. En KEYNOTE-522 el beneficio de pembrolizumab en respuesta patológica completa y supervivencia libre de eventos se observó independientemente del PD-L1; no se debe omitir por no tener la prueba."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -968,8 +968,8 @@ export async function verifySingleQuestion(
     question.vignette as string,
     question.stem as string,
     question.rationale as string,
-    ...(options || []).map((o: Record<string, unknown>) => o.body as string),
-    ...(options || []).map((o: Record<string, unknown>) => o.explanation as string)
+    ...(questionOpts || []).map((o) => (o.body as string) || ''),
+    ...(questionOpts || []).map((o) => (o.explanation as string) || '')
   ];
   const qIntegrity = checkTextIntegrity(questionTexts);
   checks.push({
