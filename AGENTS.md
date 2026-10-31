@@ -63,6 +63,7 @@ Lee `docs/PRODUCT.md` para el concepto completo y la estructura de la UX.
 17. Los archivos `*-veredicto.json` los redacta SOLO el coordinador. Tú nunca creas ni editas un veredicto; si una pieza necesita aprobación, exportas el lote con `export-review` y te detienes.
 18. Nunca modifiques ids (UUID) de filas existentes con SQL manual. Si un veredicto no coincide con los ids de la base, reporta la discrepancia y detente.
 19. Nunca reimportes un lote ya publicado desde cero.
+20. Nunca ejecutar pruebas que borren o recreen la base ot. Las pruebas automatizadas del esquema de base de datos (`supabase/tests/run.sh`) deben ejecutarse sobre una base temporal separada (`ot_test`), nunca sobre `ot`.
 
 ## 5. Definición de terminado (para cada tarea)
 
