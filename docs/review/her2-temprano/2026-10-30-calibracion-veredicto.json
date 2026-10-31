@@ -23,12 +23,6 @@
       "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
     },
     {
-      "id": "f2a00901-6868-4e73-94a8-b00b8a7c969f",
-      "entity_type": "trials",
-      "action": "approve",
-      "review_note": "Revisión clínica completa del coordinador (lote de calibración)"
-    },
-    {
       "id": "15c7c951-76b5-41e7-a70a-9b0961447308",
       "entity_type": "trials",
       "action": "approve",

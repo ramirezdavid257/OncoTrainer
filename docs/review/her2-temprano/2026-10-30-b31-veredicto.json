@@ -1,0 +1,14 @@
+{
+  "scenario": "her2-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-10-30",
+  "note": "Aprobación de NSABP B-31 / NCCTG N9831 tras retirar IC no presente en abstract",
+  "items": [
+    {
+      "id": "f2a00901-6868-4e73-94a8-b00b8a7c969f",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "IC retirado; cifras restantes coinciden con el abstract"
+    }
+  ]
+}

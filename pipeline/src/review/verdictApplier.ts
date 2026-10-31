@@ -170,6 +170,55 @@ export async function applyVerdict(
       }
 
       // Validaciones específicas por acción
+      if (item.action === 'approve') {
+        // 1.1 approve solo procede si la pieza está en auto_verified
+        if (resolved.status !== 'auto_verified') {
+          preValidationErrors.push(
+            `${itemPrefix}: La acción 'approve' solo procede si la pieza está en estado 'auto_verified' (estado actual: '${resolved.status}').`
+          );
+        }
+
+        // 1.1 Y su última corrida de verify no tiene ningún control block fallado
+        const query = supabase
+          .from('verification_checks')
+          .select('check_name, severity, passed, checked_at')
+          .eq('entity_type', resolved.entityType)
+          .eq('entity_id', resolved.id)
+          .eq('version', resolved.version);
+
+        let chkRes: { data: Array<{ check_name: string; severity: string; passed: boolean; checked_at?: string }> | null; error: { message: string } | null };
+        if (typeof (query as unknown as Record<string, unknown>).order === 'function') {
+          chkRes = await (query as unknown as { order: (col: string, opt: Record<string, unknown>) => Promise<typeof chkRes> }).order('checked_at', { ascending: false });
+        } else {
+          chkRes = await (query as unknown as Promise<typeof chkRes>);
+        }
+
+        if (chkRes.error) {
+          preValidationErrors.push(`${itemPrefix}: Error consultando checks de verificación: ${chkRes.error.message}`);
+        } else if (!chkRes.data || chkRes.data.length === 0) {
+          preValidationErrors.push(
+            `${itemPrefix}: La pieza no tiene checks de verificación registrados para su versión actual (v${resolved.version}).`
+          );
+        } else {
+          // Tomar el registro más reciente de cada control
+          const latestByName = new Map<string, { check_name: string; severity: string; passed: boolean }>();
+          for (const c of chkRes.data) {
+            if (!latestByName.has(c.check_name)) {
+              latestByName.set(c.check_name, c);
+            }
+          }
+          const failedBlocks = Array.from(latestByName.values()).filter(
+            (c) => c.severity === 'block' && !c.passed
+          );
+          if (failedBlocks.length > 0) {
+            const names = failedBlocks.map((c) => c.check_name).join(', ');
+            preValidationErrors.push(
+              `${itemPrefix}: Tiene controles de verificación 'block' fallados (${names}) en su versión actual v${resolved.version}.`
+            );
+          }
+        }
+      }
+
       if (item.action === 'edit_and_approve') {
         if (resolved.entityType !== 'questions') {
           preValidationErrors.push(`${itemPrefix}: edit_and_approve solo está soportado para questions.`);
