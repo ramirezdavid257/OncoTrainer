@@ -3,7 +3,11 @@ import path from 'node:path';
 import { createClient, SupabaseClient } from '@supabase/supabase-js';
 import { loadPipelineConfig, PipelineConfig } from '../config/env';
 import { validateAgainstSchema } from '../validate/schemaValidator';
-import { verifySingleQuestion } from '../verify/verifier';
+import {
+  verifySingleQuestion,
+  verifySingleFlashcard,
+  verifySingleRouteChapter
+} from '../verify/verifier';
 import { CrossrefClient } from '../verify/clients/crossrefClient';
 import { PubMedClient } from '../verify/clients/pubmedClient';
 import { getRepoRoot } from '../prompts/promptLoader';
@@ -21,6 +25,10 @@ export interface VerdictChanges {
   rationale?: string;
   guideline_ref?: string;
   title?: string;
+  front?: string;
+  back?: string;
+  narrative?: string;
+  paradigm_shift?: string;
   options?: VerdictOptionChange[];
 }
 
@@ -220,24 +228,42 @@ export async function applyVerdict(
       }
 
       if (item.action === 'edit_and_approve') {
-        if (resolved.entityType !== 'questions') {
-          preValidationErrors.push(`${itemPrefix}: edit_and_approve solo está soportado para questions.`);
+        const supported = ['questions', 'flashcards', 'route_chapters'];
+        if (!supported.includes(resolved.entityType)) {
+          preValidationErrors.push(
+            `${itemPrefix}: edit_and_approve solo está soportado para questions, flashcards y route_chapters.`
+          );
         }
-        if (item.changes?.options && item.changes.options.length > 0) {
-          const { data: dbOptions } = await supabase
-            .from('question_options')
-            .select('letter, body')
-            .eq('question_id', resolved.id);
 
-          for (const optChange of item.changes.options) {
-            const match = (dbOptions || []).find((o) =>
-              normalizeOptionBody(o.body).includes(normalizeOptionBody(optChange.match_body))
-            );
-            if (!match) {
-              preValidationErrors.push(
-                `${itemPrefix}: No se encontró opción con match_body "${optChange.match_body}"`
+        if (resolved.entityType === 'questions') {
+          if (item.changes?.options && item.changes.options.length > 0) {
+            const { data: dbOptions } = await supabase
+              .from('question_options')
+              .select('letter, body')
+              .eq('question_id', resolved.id);
+
+            for (const optChange of item.changes.options) {
+              const match = (dbOptions || []).find((o) =>
+                normalizeOptionBody(o.body).includes(normalizeOptionBody(optChange.match_body))
               );
+              if (!match) {
+                preValidationErrors.push(
+                  `${itemPrefix}: No se encontró opción con match_body "${optChange.match_body}"`
+                );
+              }
             }
+          }
+        } else if (resolved.entityType === 'flashcards') {
+          if (!item.changes?.front && !item.changes?.back) {
+            preValidationErrors.push(
+              `${itemPrefix}: edit_and_approve para flashcards requiere cambios en 'front' o 'back'.`
+            );
+          }
+        } else if (resolved.entityType === 'route_chapters') {
+          if (!item.changes?.narrative && !item.changes?.paradigm_shift && !item.changes?.title) {
+            preValidationErrors.push(
+              `${itemPrefix}: edit_and_approve para route_chapters requiere cambios en 'narrative', 'paradigm_shift' o 'title'.`
+            );
           }
         }
       }
@@ -353,98 +379,237 @@ export async function applyVerdict(
           titleOrLabel: re.titleOrLabel
         });
       } else if (item.action === 'edit_and_approve') {
-        // Aplicar cambios en question y sus opciones
         const changes = item.changes!;
-        const updatePayload: Record<string, unknown> = {};
-        if (changes.vignette !== undefined) updatePayload.vignette = changes.vignette;
-        if (changes.stem !== undefined) updatePayload.stem = changes.stem;
-        if (changes.rationale !== undefined) updatePayload.rationale = changes.rationale;
-        if (changes.guideline_ref !== undefined) updatePayload.guideline_ref = changes.guideline_ref;
-        if (changes.title !== undefined) updatePayload.title = changes.title;
 
-        if (Object.keys(updatePayload).length > 0) {
-          const { error: updErr } = await supabase
+        if (re.entityType === 'questions') {
+          const updatePayload: Record<string, unknown> = {};
+          if (changes.vignette !== undefined) updatePayload.vignette = changes.vignette;
+          if (changes.stem !== undefined) updatePayload.stem = changes.stem;
+          if (changes.rationale !== undefined) updatePayload.rationale = changes.rationale;
+          if (changes.guideline_ref !== undefined) updatePayload.guideline_ref = changes.guideline_ref;
+          if (changes.title !== undefined) updatePayload.title = changes.title;
+
+          if (Object.keys(updatePayload).length > 0) {
+            const { error: updErr } = await supabase
+              .from('questions')
+              .update(updatePayload)
+              .eq('id', re.id);
+            if (updErr) throw new Error(`Error actualizando campos del caso ${re.id}: ${updErr.message}`);
+          }
+
+          if (changes.options && changes.options.length > 0) {
+            const { data: dbOptions } = await supabase
+              .from('question_options')
+              .select('*')
+              .eq('question_id', re.id);
+
+            for (const optChange of changes.options) {
+              const match = (dbOptions || []).find((o) =>
+                normalizeOptionBody(o.body).includes(normalizeOptionBody(optChange.match_body))
+              );
+              if (!match) {
+                throw new Error(`Opción no encontrada para match_body "${optChange.match_body}"`);
+              }
+
+              const optUpdate: Record<string, unknown> = {};
+              if (optChange.body !== undefined) optUpdate.body = optChange.body;
+              if (optChange.is_correct !== undefined) optUpdate.is_correct = optChange.is_correct;
+              if (optChange.explanation !== undefined) optUpdate.explanation = optChange.explanation;
+
+              if (Object.keys(optUpdate).length > 0) {
+                const { error: optErr } = await supabase
+                  .from('question_options')
+                  .update(optUpdate)
+                  .eq('question_id', re.id)
+                  .eq('letter', match.letter);
+                if (optErr) throw new Error(`Error actualizando opción ${match.letter}: ${optErr.message}`);
+              }
+            }
+          }
+
+          // Ejecutar verificación automática tras edición
+          const { data: updatedQuestion } = await supabase
             .from('questions')
-            .update(updatePayload)
+            .select(`
+              *,
+              question_options (letter, body, hint, is_correct, explanation, drugs_used)
+            `)
+            .eq('id', re.id)
+            .single();
+
+          if (updatedQuestion) {
+            const crossref = new CrossrefClient();
+            const pubmed = new PubMedClient();
+            const verifyReport = await verifySingleQuestion(updatedQuestion, {
+              client: supabase,
+              crossrefClient: crossref,
+              pubmedClient: pubmed
+            });
+            if (verifyReport.blockFailures.length > 0) {
+              throw new Error(
+                `Fallo de verificación tras edición (bloqueante): ${verifyReport.blockFailures.join('; ')}`
+              );
+            }
+
+            if (verifyReport.checks && verifyReport.checks.length > 0) {
+              const checkRows = verifyReport.checks.map((c) => ({
+                entity_type: 'questions',
+                entity_id: re.id,
+                version: re.version || 1,
+                check_name: c.check_name,
+                passed: c.passed,
+                severity: c.severity,
+                detail: c.detail,
+                checked_at: new Date().toISOString()
+              }));
+              await supabase.from('verification_checks').insert(checkRows);
+            }
+          }
+
+          // Publicar con el coordinador IA
+          const { error: pubErr } = await supabase
+            .from('questions')
+            .update({
+              status: 'published',
+              review_note: item.review_note
+            })
             .eq('id', re.id);
-          if (updErr) throw new Error(`Error actualizando campos del caso ${re.id}: ${updErr.message}`);
-        }
 
-        if (changes.options && changes.options.length > 0) {
-          const { data: dbOptions } = await supabase
-            .from('question_options')
-            .select('*')
-            .eq('question_id', re.id);
+          if (pubErr) throw new Error(`Error publicando caso editado ${re.id}: ${pubErr.message}`);
 
-          for (const optChange of changes.options) {
-            const match = (dbOptions || []).find((o) =>
-              normalizeOptionBody(o.body).includes(normalizeOptionBody(optChange.match_body))
-            );
-            if (!match) {
-              throw new Error(`Opción no encontrada para match_body "${optChange.match_body}"`);
-            }
-
-            const optUpdate: Record<string, unknown> = {};
-            if (optChange.body !== undefined) optUpdate.body = optChange.body;
-            if (optChange.is_correct !== undefined) optUpdate.is_correct = optChange.is_correct;
-            if (optChange.explanation !== undefined) optUpdate.explanation = optChange.explanation;
-
-            if (Object.keys(optUpdate).length > 0) {
-              const { error: optErr } = await supabase
-                .from('question_options')
-                .update(optUpdate)
-                .eq('question_id', re.id)
-                .eq('letter', match.letter);
-              if (optErr) throw new Error(`Error actualizando opción ${match.letter}: ${optErr.message}`);
-            }
-          }
-        }
-
-        // Ejecutar verificación automática tras edición
-        const { data: updatedQuestion } = await supabase
-          .from('questions')
-          .select(`
-            *,
-            question_options (letter, body, hint, is_correct, explanation, drugs_used)
-          `)
-          .eq('id', re.id)
-          .single();
-
-        if (updatedQuestion) {
-          const crossref = new CrossrefClient();
-          const pubmed = new PubMedClient();
-          const verifyReport = await verifySingleQuestion(updatedQuestion, {
-            client: supabase,
-            crossrefClient: crossref,
-            pubmedClient: pubmed
+          executionDetails.push({
+            id: re.id,
+            shortId: re.shortId,
+            entityType: re.entityType,
+            action: 'edit_and_approve',
+            success: true,
+            finalStatus: 'published',
+            titleOrLabel: re.titleOrLabel
           });
-          if (verifyReport.blockFailures.length > 0) {
-            throw new Error(
-              `Fallo de verificación tras edición (bloqueante): ${verifyReport.blockFailures.join('; ')}`
-            );
+        } else if (re.entityType === 'flashcards') {
+          const updatePayload: Record<string, unknown> = {};
+          if (changes.front !== undefined) updatePayload.front = changes.front;
+          if (changes.back !== undefined) updatePayload.back = changes.back;
+
+          if (Object.keys(updatePayload).length > 0) {
+            const { error: updErr } = await supabase
+              .from('flashcards')
+              .update(updatePayload)
+              .eq('id', re.id);
+            if (updErr) throw new Error(`Error actualizando campos de flashcard ${re.id}: ${updErr.message}`);
           }
+
+          const { data: updatedFc } = await supabase
+            .from('flashcards')
+            .select('*')
+            .eq('id', re.id)
+            .single();
+
+          if (updatedFc) {
+            const verifyReport = await verifySingleFlashcard(updatedFc, { client: supabase });
+            if (verifyReport.blockFailures.length > 0) {
+              throw new Error(
+                `Fallo de verificación tras edición (bloqueante): ${verifyReport.blockFailures.join('; ')}`
+              );
+            }
+
+            if (verifyReport.checks && verifyReport.checks.length > 0) {
+              const checkRows = verifyReport.checks.map((c) => ({
+                entity_type: 'flashcards',
+                entity_id: re.id,
+                version: re.version || 1,
+                check_name: c.check_name,
+                passed: c.passed,
+                severity: c.severity,
+                detail: c.detail,
+                checked_at: new Date().toISOString()
+              }));
+              await supabase.from('verification_checks').insert(checkRows);
+            }
+          }
+
+          const { error: pubErr } = await supabase
+            .from('flashcards')
+            .update({
+              status: 'published',
+              review_note: item.review_note
+            })
+            .eq('id', re.id);
+
+          if (pubErr) throw new Error(`Error publicando flashcard editada ${re.id}: ${pubErr.message}`);
+
+          executionDetails.push({
+            id: re.id,
+            shortId: re.shortId,
+            entityType: re.entityType,
+            action: 'edit_and_approve',
+            success: true,
+            finalStatus: 'published',
+            titleOrLabel: re.titleOrLabel
+          });
+        } else if (re.entityType === 'route_chapters') {
+          const updatePayload: Record<string, unknown> = {};
+          if (changes.narrative !== undefined) updatePayload.narrative = changes.narrative;
+          if (changes.paradigm_shift !== undefined) updatePayload.paradigm_shift = changes.paradigm_shift;
+          if (changes.title !== undefined) updatePayload.title = changes.title;
+
+          if (Object.keys(updatePayload).length > 0) {
+            const { error: updErr } = await supabase
+              .from('route_chapters')
+              .update(updatePayload)
+              .eq('id', re.id);
+            if (updErr) throw new Error(`Error actualizando campos del capítulo ${re.id}: ${updErr.message}`);
+          }
+
+          const { data: updatedRc } = await supabase
+            .from('route_chapters')
+            .select('*')
+            .eq('id', re.id)
+            .single();
+
+          if (updatedRc) {
+            const verifyReport = await verifySingleRouteChapter(updatedRc, { client: supabase });
+            if (verifyReport.blockFailures.length > 0) {
+              throw new Error(
+                `Fallo de verificación tras edición (bloqueante): ${verifyReport.blockFailures.join('; ')}`
+              );
+            }
+
+            if (verifyReport.checks && verifyReport.checks.length > 0) {
+              const checkRows = verifyReport.checks.map((c) => ({
+                entity_type: 'route_chapters',
+                entity_id: re.id,
+                version: re.version || 1,
+                check_name: c.check_name,
+                passed: c.passed,
+                severity: c.severity,
+                detail: c.detail,
+                checked_at: new Date().toISOString()
+              }));
+              await supabase.from('verification_checks').insert(checkRows);
+            }
+          }
+
+          const { error: pubErr } = await supabase
+            .from('route_chapters')
+            .update({
+              status: 'published',
+              review_note: item.review_note
+            })
+            .eq('id', re.id);
+
+          if (pubErr) throw new Error(`Error publicando capítulo editado ${re.id}: ${pubErr.message}`);
+
+          executionDetails.push({
+            id: re.id,
+            shortId: re.shortId,
+            entityType: re.entityType,
+            action: 'edit_and_approve',
+            success: true,
+            finalStatus: 'published',
+            titleOrLabel: re.titleOrLabel
+          });
         }
-
-        // Publicar con el coordinador IA
-        const { error: pubErr } = await supabase
-          .from('questions')
-          .update({
-            status: 'published',
-            review_note: item.review_note
-          })
-          .eq('id', re.id);
-
-        if (pubErr) throw new Error(`Error publicando caso editado ${re.id}: ${pubErr.message}`);
-
-        executionDetails.push({
-          id: re.id,
-          shortId: re.shortId,
-          entityType: re.entityType,
-          action: 'edit_and_approve',
-          success: true,
-          finalStatus: 'published',
-          titleOrLabel: re.titleOrLabel
-        });
       }
     } catch (err: unknown) {
       executionDetails.push({

@@ -186,7 +186,7 @@
   {
     "deck": "trials",
     "front": "¿Cuáles fueron los resultados principales de eficacia y toxicidad en el ensayo PERSEPHONE?",
-    "back": "DFS a 4 años del 89.4 % con 6 meses frente a 89.8 % con 12 meses (HR 1.07, IC 90 % 0.93–1.24; p = 0.011 para no inferioridad). Menor suspensión por cardiotoxicidad con 6 meses (3 % vs 8 %; p < 0.0001) y menos eventos grado 3-4 (19 % vs 24 %; p = 0.0002).",
+    "back": "DFS a 4 años del 89.4 % con 6 meses frente a 89.8 % con 12 meses (HR 1.07, IC 90 % 0.93–1.24; p = 0.011 para no inferioridad). Menor suspensión por cardiotoxicidad con 6 meses (3 % vs 8 %; p < 0.0001) y menos eventos adversos graves (19 % vs 24 %; p = 0.0002).",
     "detail": "Demostró de manera formal la no inferioridad de 6 meses según el margen preestablecido de 3 %, con un perfil de seguridad cardíaca significativamente superior.",
     "entity_type": "trial",
     "entity_identifier": "10.1016/s0140-6736(19)30650-6"

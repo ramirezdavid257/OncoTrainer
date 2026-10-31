@@ -498,6 +498,375 @@ describe('pipeline apply-verdict (F3.5)', () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
+  it('edit_and_approve para flashcards: actualiza front/back, re-verifica y publica si pasa los controles', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verdict-fc-edit-'));
+    const verdictPath = path.join(tmpDir, 'veredicto-fc-edit.json');
+
+    fs.writeFileSync(
+      verdictPath,
+      JSON.stringify({
+        scenario: 'her2-temprano',
+        items: [
+          {
+            id: '50000000-0000-0000-0000-000000000001',
+            entity_type: 'flashcards',
+            action: 'edit_and_approve',
+            review_note: 'Ajuste en front y back sustentado en KATHERINE',
+            changes: {
+              front: 'Enfermedad residual post-neoadyuvancia en KATHERINE',
+              back: 'T-DM1 demostró beneficio con HR 0.50 (IC 95 % 0.39 a 0.64; P < 0.001).'
+            }
+          }
+        ]
+      }),
+      'utf8'
+    );
+
+    const publishSpy = vi.fn();
+    const updatePayloads: Record<string, unknown>[] = [];
+    const fcRow = {
+      id: '50000000-0000-0000-0000-000000000001',
+      version: 1,
+      status: 'auto_verified',
+      deck: 'trials',
+      front: 'Texto previo',
+      back: 'Respuesta previa',
+      trial_id: 't-kat-1',
+      scenario_id: '17247d50-3332-467a-8a91-96462017ac20'
+    };
+
+    const mockSupabase = {
+      from: (table: string) => {
+        if (table === 'flashcards') {
+          return {
+            select: () => ({
+              eq: (_col: string, val: string) => ({
+                data: val === fcRow.id ? [fcRow] : [],
+                single: () => Promise.resolve({ data: fcRow, error: null }),
+                error: null
+              }),
+              in: () => ({ data: [], error: null })
+            }),
+            update: (payload: Record<string, unknown>) => {
+              updatePayloads.push(payload);
+              if (payload.front) fcRow.front = payload.front as string;
+              if (payload.back) fcRow.back = payload.back as string;
+              if (payload.status === 'published') publishSpy();
+              return {
+                eq: () => ({ error: null })
+              };
+            }
+          };
+        }
+        if (table === 'trials') {
+          return {
+            select: () => ({
+              not: () => ({
+                data: [
+                  {
+                    id: 't-kat-1',
+                    acronym: 'KATHERINE',
+                    doi: '10.1056/NEJMoa1814017',
+                    abstract_snapshot: 'At the primary analysis, invasive disease-free survival was significantly higher in the trastuzumab emtansine group than in the trastuzumab group (hazard ratio, 0.50; 95% confidence interval, 0.39 to 0.64; P<0.001).',
+                    ci_level: 95,
+                    n: 1486
+                  }
+                ],
+                error: null
+              }),
+              eq: () => ({
+                maybeSingle: () => Promise.resolve({ data: { doi: '10.1056/NEJMoa1814017' } })
+              })
+            })
+          };
+        }
+        if (table === 'verification_checks') {
+          return {
+            select: () => ({
+              eq: () => ({
+                eq: () => ({
+                  eq: () => ({
+                    order: () => Promise.resolve({
+                      data: [
+                        { check_name: 'valid_json_schema', severity: 'block', passed: true },
+                        { check_name: 'numbers_match_abstract', severity: 'block', passed: true }
+                      ],
+                      error: null
+                    })
+                  })
+                })
+              })
+            }),
+            insert: () => Promise.resolve({ error: null })
+          };
+        }
+        return {
+          select: vi.fn().mockReturnThis(),
+          insert: vi.fn().mockResolvedValue({ data: null, error: null }),
+          update: vi.fn().mockReturnThis(),
+          eq: vi.fn().mockReturnThis(),
+          in: vi.fn().mockResolvedValue({ data: [], error: null })
+        };
+      }
+    };
+
+    const res = await applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient });
+    expect(res.editedAndApprovedCount).toBe(1);
+    expect(res.details[0].success).toBe(true);
+    expect(res.details[0].finalStatus).toBe('published');
+    expect(publishSpy).toHaveBeenCalled();
+    expect(fcRow.front).toBe('Enfermedad residual post-neoadyuvancia en KATHERINE');
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it('edit_and_approve para flashcards: falla y no publica si introduce cifras no presentes en el abstract', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verdict-fc-fail-'));
+    const verdictPath = path.join(tmpDir, 'veredicto-fc-fail.json');
+
+    fs.writeFileSync(
+      verdictPath,
+      JSON.stringify({
+        scenario: 'her2-temprano',
+        items: [
+          {
+            id: '50000000-0000-0000-0000-000000000002',
+            entity_type: 'flashcards',
+            action: 'edit_and_approve',
+            review_note: 'Ajuste con cifra falsa',
+            changes: {
+              front: 'Enfermedad residual post-neoadyuvancia en KATHERINE',
+              back: 'T-DM1 demostró beneficio con HR 0.12 no sustentado.'
+            }
+          }
+        ]
+      }),
+      'utf8'
+    );
+
+    const publishSpy = vi.fn();
+    const fcRow = {
+      id: '50000000-0000-0000-0000-000000000002',
+      version: 1,
+      status: 'auto_verified',
+      deck: 'trials',
+      front: 'Texto previo',
+      back: 'Respuesta previa',
+      trial_id: 't-kat-1',
+      scenario_id: '17247d50-3332-467a-8a91-96462017ac20'
+    };
+
+    const mockSupabase = {
+      from: (table: string) => {
+        if (table === 'flashcards') {
+          return {
+            select: () => ({
+              eq: (_col: string, val: string) => ({
+                data: val === fcRow.id ? [fcRow] : [],
+                single: () => Promise.resolve({ data: fcRow, error: null }),
+                error: null
+              }),
+              in: () => ({ data: [], error: null })
+            }),
+            update: (payload: Record<string, unknown>) => {
+              if (payload.front) fcRow.front = payload.front as string;
+              if (payload.back) fcRow.back = payload.back as string;
+              if (payload.status === 'published') publishSpy();
+              return {
+                eq: () => ({ error: null })
+              };
+            }
+          };
+        }
+        if (table === 'trials') {
+          return {
+            select: () => ({
+              not: () => ({
+                data: [
+                  {
+                    id: 't-kat-1',
+                    acronym: 'KATHERINE',
+                    doi: '10.1056/NEJMoa1814017',
+                    abstract_snapshot: 'At the primary analysis, invasive disease-free survival was significantly higher in the trastuzumab emtansine group than in the trastuzumab group (hazard ratio, 0.50; 95% confidence interval, 0.39 to 0.64; P<0.001).',
+                    ci_level: 95,
+                    n: 1486
+                  }
+                ],
+                error: null
+              }),
+              eq: () => ({
+                maybeSingle: () => Promise.resolve({ data: { doi: '10.1056/NEJMoa1814017' } })
+              })
+            })
+          };
+        }
+        if (table === 'verification_checks') {
+          return {
+            select: () => ({
+              eq: () => ({
+                eq: () => ({
+                  eq: () => ({
+                    order: () => Promise.resolve({
+                      data: [
+                        { check_name: 'valid_json_schema', severity: 'block', passed: true },
+                        { check_name: 'numbers_match_abstract', severity: 'block', passed: true }
+                      ],
+                      error: null
+                    })
+                  })
+                })
+              })
+            }),
+            insert: () => Promise.resolve({ error: null })
+          };
+        }
+        return {
+          select: vi.fn().mockReturnThis(),
+          insert: vi.fn().mockResolvedValue({ data: null, error: null }),
+          update: vi.fn().mockReturnThis(),
+          eq: vi.fn().mockReturnThis(),
+          in: vi.fn().mockResolvedValue({ data: [], error: null })
+        };
+      }
+    };
+
+    const res = await applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient });
+    expect(res.editedAndApprovedCount).toBe(0);
+    expect(res.details[0].success).toBe(false);
+    expect(res.details[0].error).toMatch(/Fallo de verificación tras edición \(bloqueante\)/);
+    expect(publishSpy).not.toHaveBeenCalled();
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it('edit_and_approve para route_chapters: actualiza narrative/paradigm_shift/title, re-verifica y publica si pasa', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verdict-rc-edit-'));
+    const verdictPath = path.join(tmpDir, 'veredicto-rc-edit.json');
+
+    fs.writeFileSync(
+      verdictPath,
+      JSON.stringify({
+        scenario: 'her2-temprano',
+        items: [
+          {
+            id: '60000000-0000-0000-0000-000000000001',
+            entity_type: 'route_chapters',
+            action: 'edit_and_approve',
+            review_note: 'Ajuste en narrative y paradigm_shift de capítulo',
+            changes: {
+              title: 'La era del bloqueo anti-HER2 adyuvante',
+              narrative: 'En los ensayos pivotales B-31 y N9831, la adición de trastuzumab redujo la recurrencia con HR 0.48 (P < 0.0001).',
+              paradigm_shift: 'Trastuzumab transformó una enfermedad agresiva en una patología con alto potencial de curación.'
+            }
+          }
+        ]
+      }),
+      'utf8'
+    );
+
+    const publishSpy = vi.fn();
+    const rcRow = {
+      id: '60000000-0000-0000-0000-000000000001',
+      version: 1,
+      status: 'auto_verified',
+      position: 1,
+      era: 'Era Moderna',
+      title: 'Título anterior',
+      narrative: 'Narrativa anterior',
+      paradigm_shift: 'Cambio anterior',
+      reading_minutes: 5,
+      scenario_id: '17247d50-3332-467a-8a91-96462017ac20'
+    };
+
+    const mockSupabase = {
+      from: (table: string) => {
+        if (table === 'route_chapters') {
+          return {
+            select: () => ({
+              eq: (_col: string, val: string) => ({
+                data: val === rcRow.id ? [rcRow] : [],
+                single: () => Promise.resolve({ data: rcRow, error: null }),
+                error: null
+              }),
+              in: () => ({ data: [], error: null })
+            }),
+            update: (payload: Record<string, unknown>) => {
+              if (payload.title) rcRow.title = payload.title as string;
+              if (payload.narrative) rcRow.narrative = payload.narrative as string;
+              if (payload.paradigm_shift) rcRow.paradigm_shift = payload.paradigm_shift as string;
+              if (payload.status === 'published') publishSpy();
+              return {
+                eq: () => ({ error: null })
+              };
+            }
+          };
+        }
+        if (table === 'chapter_trials') {
+          return {
+            select: () => ({
+              eq: () => ({ data: [], error: null })
+            })
+          };
+        }
+        if (table === 'trials') {
+          return {
+            select: () => ({
+              not: () => ({
+                data: [
+                  {
+                    id: 't-b31-1',
+                    acronym: 'B-31',
+                    doi: '10.1056/NEJMoa052122',
+                    abstract_snapshot: 'At 3 years, 394 events of disease recurrence were reported with doxorubicin and cyclophosphamide followed by paclitaxel with trastuzumab, representing a 52 percent decrease (hazard ratio, 0.48; P<0.0001).',
+                    ci_level: 95,
+                    n: 3351
+                  }
+                ],
+                error: null
+              })
+            })
+          };
+        }
+        if (table === 'verification_checks') {
+          return {
+            select: () => ({
+              eq: () => ({
+                eq: () => ({
+                  eq: () => ({
+                    order: () => Promise.resolve({
+                      data: [
+                        { check_name: 'valid_json_schema', severity: 'block', passed: true },
+                        { check_name: 'numbers_match_abstract', severity: 'block', passed: true }
+                      ],
+                      error: null
+                    })
+                  })
+                })
+              })
+            }),
+            insert: () => Promise.resolve({ error: null })
+          };
+        }
+        return {
+          select: vi.fn().mockReturnThis(),
+          insert: vi.fn().mockResolvedValue({ data: null, error: null }),
+          update: vi.fn().mockReturnThis(),
+          eq: vi.fn().mockReturnThis(),
+          in: vi.fn().mockResolvedValue({ data: [], error: null })
+        };
+      }
+    };
+
+    const res = await applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient });
+    expect(res.editedAndApprovedCount).toBe(1);
+    expect(res.details[0].success).toBe(true);
+    expect(res.details[0].finalStatus).toBe('published');
+    expect(publishSpy).toHaveBeenCalled();
+    expect(rcRow.title).toBe('La era del bloqueo anti-HER2 adyuvante');
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
   it('acepta source_key para resolver piezas (questions y trials) en apply-verdict', async () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verdict-sourcekey-'));
     const verdictPath = path.join(tmpDir, 'sourcekey-veredicto.json');

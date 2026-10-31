@@ -943,6 +943,233 @@ export async function verifySingleQuestion(
   return { checks, blockFailures, warnings };
 }
 
+export async function verifySingleFlashcard(
+  fc: Record<string, unknown>,
+  options: {
+    client: SupabaseClient;
+    catalogTrials?: Array<{
+      id: string;
+      acronym: string;
+      doi: string;
+      abstract_snapshot?: string | null;
+      n?: number | null;
+      ci_level?: number | null;
+    }>;
+  }
+): Promise<{ checks: VerificationCheckItem[]; blockFailures: string[]; warnings: string[] }> {
+  const supabase = options.client;
+  let catalogTrials = options.catalogTrials;
+  if (!catalogTrials) {
+    const { data: dbTrials } = await supabase
+      .from('trials')
+      .select('id, acronym, doi, abstract_snapshot, n, ci_level')
+      .not('abstract_snapshot', 'is', null);
+    catalogTrials = dbTrials || [];
+  }
+
+  let trialDoi = 'general';
+  if (fc.trial_id) {
+    const found = catalogTrials.find((t) => t.id === fc.trial_id);
+    if (found) {
+      trialDoi = found.doi;
+    } else {
+      const { data: tr } = await supabase.from('trials').select('doi').eq('id', fc.trial_id as string).maybeSingle();
+      if (tr?.doi) trialDoi = tr.doi;
+    }
+  }
+
+  const schemaRes = validateAgainstSchema(
+    path.resolve(getRepoRoot(), 'pipeline/schemas/flashcard.schema.json'),
+    {
+      deck: fc.deck,
+      front: fc.front,
+      back: fc.back,
+      detail: fc.detail || '',
+      entity_type: fc.trial_id ? 'trial' : 'general',
+      entity_identifier: trialDoi
+    }
+  );
+
+  const fcText = `${fc.front} ${fc.back}`;
+  const associatedTrials: Array<{
+    id: string;
+    acronym: string;
+    doi: string;
+    abstract_snapshot?: string | null;
+    n?: number | null;
+    ci_level?: number | null;
+  }> = [];
+
+  if (fc.trial_id) {
+    const linked = catalogTrials.find((t) => t.id === fc.trial_id);
+    if (linked) associatedTrials.push(linked);
+  }
+
+  for (const t of catalogTrials) {
+    if (associatedTrials.some((at) => at.id === t.id)) continue;
+    const tokens = getAcronymTokens(t.acronym);
+    if (tokens.some((tok) => sentenceMentionsToken(fcText, tok))) {
+      associatedTrials.push(t);
+    }
+  }
+
+  const fcNumbersFailures: string[] = [];
+  if (associatedTrials.length > 0) {
+    const trialsInfo = associatedTrials.map((at) => ({ doi: at.doi, acronym: at.acronym }));
+    for (const t of associatedTrials) {
+      if (!t.abstract_snapshot) continue;
+      const relevantText = extractRationaleForDoi(fcText, t.doi, trialsInfo);
+      const numRes = verifyStatisticsInAbstract(relevantText, t.abstract_snapshot, t.ci_level || 95, t.n || undefined);
+      if (!numRes.passed) {
+        fcNumbersFailures.push(...numRes.missingNumbers.map((m) => `[${t.acronym}] ${m}`));
+      }
+    }
+  }
+
+  const numbersPassed = fcNumbersFailures.length === 0;
+  const blockFailures: string[] = [];
+  if (!schemaRes.valid) {
+    blockFailures.push(`valid_json_schema: ${schemaRes.errors.join(', ')}`);
+  }
+  if (!numbersPassed) {
+    blockFailures.push(`numbers_match_abstract: ${fcNumbersFailures.join(', ')}`);
+  }
+
+  const checks: VerificationCheckItem[] = [
+    {
+      check_name: 'valid_json_schema',
+      passed: schemaRes.valid,
+      severity: 'block',
+      detail: schemaRes.valid ? {} : { errors: schemaRes.errors }
+    },
+    {
+      check_name: 'numbers_match_abstract',
+      passed: numbersPassed,
+      severity: 'block',
+      detail: {
+        associatedTrialsCount: associatedTrials.length,
+        missingNumbers: fcNumbersFailures
+      }
+    }
+  ];
+
+  return { checks, blockFailures, warnings: [] };
+}
+
+export async function verifySingleRouteChapter(
+  rc: Record<string, unknown>,
+  options: {
+    client: SupabaseClient;
+    catalogTrials?: Array<{
+      id: string;
+      acronym: string;
+      doi: string;
+      abstract_snapshot?: string | null;
+      n?: number | null;
+      ci_level?: number | null;
+    }>;
+  }
+): Promise<{ checks: VerificationCheckItem[]; blockFailures: string[]; warnings: string[] }> {
+  const supabase = options.client;
+  let catalogTrials = options.catalogTrials;
+  if (!catalogTrials) {
+    const { data: dbTrials } = await supabase
+      .from('trials')
+      .select('id, acronym, doi, abstract_snapshot, n, ci_level')
+      .not('abstract_snapshot', 'is', null);
+    catalogTrials = dbTrials || [];
+  }
+
+  const schemaRes = validateAgainstSchema(
+    path.resolve(getRepoRoot(), 'pipeline/schemas/capitulo_ruta.schema.json'),
+    {
+      position: rc.position,
+      title: rc.title,
+      era: rc.era || '',
+      narrative: rc.narrative,
+      paradigm_shift: rc.paradigm_shift || '',
+      reading_minutes: rc.reading_minutes || 5,
+      trial_acronyms: [],
+      drug_names: [],
+      node_titles: []
+    }
+  );
+
+  const rcText = `${rc.narrative}\n\n${rc.paradigm_shift || ''}`;
+  const referencedTrials: Array<{
+    id: string;
+    acronym: string;
+    doi: string;
+    abstract_snapshot?: string | null;
+    n?: number | null;
+    ci_level?: number | null;
+  }> = [];
+
+  try {
+    const { data: linkedCts } = await supabase.from('chapter_trials').select('trial_id').eq('chapter_id', rc.id as string);
+    if (linkedCts && linkedCts.length > 0) {
+      for (const ct of linkedCts) {
+        const found = catalogTrials.find((t) => t.id === ct.trial_id);
+        if (found && !referencedTrials.some((rt) => rt.id === found.id)) {
+          referencedTrials.push(found);
+        }
+      }
+    }
+  } catch {
+    // ignore
+  }
+
+  for (const t of catalogTrials) {
+    if (referencedTrials.some((rt) => rt.id === t.id)) continue;
+    const tokens = getAcronymTokens(t.acronym);
+    if (tokens.some((tok) => sentenceMentionsToken(rcText, tok))) {
+      referencedTrials.push(t);
+    }
+  }
+
+  const rcNumbersFailures: string[] = [];
+  if (referencedTrials.length > 0) {
+    const trialsInfo = referencedTrials.map((rt) => ({ doi: rt.doi, acronym: rt.acronym }));
+    for (const t of referencedTrials) {
+      if (!t.abstract_snapshot) continue;
+      const relevantText = extractRationaleForDoi(rcText, t.doi, trialsInfo);
+      const numRes = verifyStatisticsInAbstract(relevantText, t.abstract_snapshot, t.ci_level || 95, t.n || undefined);
+      if (!numRes.passed) {
+        rcNumbersFailures.push(...numRes.missingNumbers.map((m) => `[${t.acronym}] ${m}`));
+      }
+    }
+  }
+
+  const numbersPassed = rcNumbersFailures.length === 0;
+  const blockFailures: string[] = [];
+  if (!schemaRes.valid) {
+    blockFailures.push(`valid_json_schema: ${schemaRes.errors.join(', ')}`);
+  }
+  if (!numbersPassed) {
+    blockFailures.push(`numbers_match_abstract: ${rcNumbersFailures.join(', ')}`);
+  }
+
+  const checks: VerificationCheckItem[] = [
+    {
+      check_name: 'valid_json_schema',
+      passed: schemaRes.valid,
+      severity: 'block',
+      detail: schemaRes.valid ? {} : { errors: schemaRes.errors }
+    },
+    {
+      check_name: 'numbers_match_abstract',
+      passed: numbersPassed,
+      severity: 'block',
+      detail: {
+        referencedTrialsCount: referencedTrials.length,
+        missingNumbers: rcNumbersFailures
+      }
+    }
+  ];
+
+  return { checks, blockFailures, warnings: [] };
+}
+
 /**
  * Orquestador principal: recorre piezas en draft_ai (trials y questions), ejecuta verificaciones,
  * escribe verification_checks y gestiona reintentos de regeneración.
@@ -1382,89 +1609,24 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
       const { data: draftFlashcards } = await fcQuery;
       for (const fc of draftFlashcards || []) {
         report.totalProcessed++;
-        let trialDoi = 'general';
-        if (fc.trial_id) {
-          const found = allCatalogTrials.find((t) => t.id === fc.trial_id);
-          if (found) {
-            trialDoi = found.doi;
-          } else {
-            const { data: tr } = await supabase.from('trials').select('doi').eq('id', fc.trial_id).maybeSingle();
-            if (tr?.doi) trialDoi = tr.doi;
-          }
-        }
+        const { checks, blockFailures } = await verifySingleFlashcard(fc, {
+          client: supabase,
+          catalogTrials: allCatalogTrials
+        });
 
-        const schemaRes = validateAgainstSchema(
-          path.resolve(getRepoRoot(), 'pipeline/schemas/flashcard.schema.json'),
-          {
-            deck: fc.deck,
-            front: fc.front,
-            back: fc.back,
-            detail: fc.detail || '',
-            entity_type: fc.trial_id ? 'trial' : 'general',
-            entity_identifier: trialDoi
-          }
-        );
-
-        // Check: numbers_match_abstract (front y back de flashcard)
-        const fcText = `${fc.front} ${fc.back}`;
-        const associatedTrials: Array<{ id: string; acronym: string; doi: string; abstract_snapshot?: string | null; n?: number | null; ci_level?: number | null }> = [];
-
-        if (fc.trial_id) {
-          const linked = allCatalogTrials.find((t) => t.id === fc.trial_id);
-          if (linked) associatedTrials.push(linked);
-        }
-
-        for (const t of allCatalogTrials) {
-          if (associatedTrials.some((at) => at.id === t.id)) continue;
-          const tokens = getAcronymTokens(t.acronym);
-          if (tokens.some((tok) => sentenceMentionsToken(fcText, tok))) {
-            associatedTrials.push(t);
-          }
-        }
-
-        const fcNumbersFailures: string[] = [];
-        if (associatedTrials.length > 0) {
-          const trialsInfo = associatedTrials.map((at) => ({ doi: at.doi, acronym: at.acronym }));
-          for (const t of associatedTrials) {
-            if (!t.abstract_snapshot) continue;
-            const relevantText = extractRationaleForDoi(fcText, t.doi, trialsInfo);
-            const numRes = verifyStatisticsInAbstract(relevantText, t.abstract_snapshot, t.ci_level || 95, t.n || undefined);
-            if (!numRes.passed) {
-              fcNumbersFailures.push(...numRes.missingNumbers.map((m) => `[${t.acronym}] ${m}`));
-            }
-          }
-        }
-
-        const numbersPassed = fcNumbersFailures.length === 0;
-
-        const checkRows = [
-          {
-            entity_type: 'flashcards',
-            entity_id: fc.id,
-            version: fc.version || 1,
-            check_name: 'valid_json_schema',
-            passed: schemaRes.valid,
-            severity: 'block',
-            detail: schemaRes.valid ? {} : { errors: schemaRes.errors },
-            checked_at: new Date().toISOString()
-          },
-          {
-            entity_type: 'flashcards',
-            entity_id: fc.id,
-            version: fc.version || 1,
-            check_name: 'numbers_match_abstract',
-            passed: numbersPassed,
-            severity: 'block',
-            detail: {
-              associatedTrialsCount: associatedTrials.length,
-              missingNumbers: fcNumbersFailures
-            },
-            checked_at: new Date().toISOString()
-          }
-        ];
+        const checkRows = checks.map((c) => ({
+          entity_type: 'flashcards',
+          entity_id: fc.id,
+          version: fc.version || 1,
+          check_name: c.check_name,
+          passed: c.passed,
+          severity: c.severity,
+          detail: c.detail,
+          checked_at: new Date().toISOString()
+        }));
         await supabase.from('verification_checks').insert(checkRows);
 
-        if (schemaRes.valid && numbersPassed) {
+        if (blockFailures.length === 0) {
           await supabase.from('flashcards').update({ status: 'auto_verified' }).eq('id', fc.id);
           if (fc.status !== 'auto_verified') {
             await supabase.from('review_events').insert({
@@ -1479,13 +1641,9 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
           report.autoVerified++;
           console.log(`[pipeline verify] Flashcard '${fc.front.slice(0, 40)}...' -> auto_verified`);
         } else {
-          const failureReasons = [
-            ...(schemaRes.valid ? [] : schemaRes.errors),
-            ...fcNumbersFailures
-          ];
           await supabase
             .from('flashcards')
-            .update({ status: 'changes_requested', review_note: failureReasons.join('\n') })
+            .update({ status: 'changes_requested', review_note: blockFailures.join('\n') })
             .eq('id', fc.id);
           if (fc.status !== 'changes_requested') {
             await supabase.from('review_events').insert({
@@ -1494,11 +1652,11 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
               version: fc.version || 1,
               from_status: fc.status,
               to_status: 'changes_requested',
-              note: `Verificación automática fallida: ${failureReasons.join('; ')}`
+              note: `Verificación automática fallida: ${blockFailures.join('; ')}`
             });
           }
           report.changesRequested++;
-          console.log(`[pipeline verify] Flashcard '${fc.front.slice(0, 40)}...' -> changes_requested (${fcNumbersFailures.length} fallos de cifras)`);
+          console.log(`[pipeline verify] Flashcard '${fc.front.slice(0, 40)}...' -> changes_requested (${blockFailures.length} fallos)`);
         }
       }
     }
@@ -1530,92 +1688,24 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
       const { data: draftChapters } = await rcQuery;
       for (const rc of draftChapters || []) {
         report.totalProcessed++;
-        const schemaRes = validateAgainstSchema(
-          path.resolve(getRepoRoot(), 'pipeline/schemas/capitulo_ruta.schema.json'),
-          {
-            position: rc.position,
-            title: rc.title,
-            era: rc.era || '',
-            narrative: rc.narrative,
-            paradigm_shift: rc.paradigm_shift || '',
-            reading_minutes: rc.reading_minutes || 5,
-            trial_acronyms: [],
-            drug_names: [],
-            node_titles: []
-          }
-        );
+        const { checks, blockFailures } = await verifySingleRouteChapter(rc, {
+          client: supabase,
+          catalogTrials: allCatalogTrials
+        });
 
-        // Check: numbers_match_abstract (narrative y paradigm_shift de capítulo)
-        const rcText = `${rc.narrative}\n\n${rc.paradigm_shift || ''}`;
-        const referencedTrials: Array<{ id: string; acronym: string; doi: string; abstract_snapshot?: string | null; n?: number | null; ci_level?: number | null }> = [];
-
-        // Check chapter_trials
-        try {
-          const { data: linkedCts } = await supabase.from('chapter_trials').select('trial_id').eq('chapter_id', rc.id);
-          if (linkedCts && linkedCts.length > 0) {
-            for (const ct of linkedCts) {
-              const found = allCatalogTrials.find((t) => t.id === ct.trial_id);
-              if (found && !referencedTrials.some((rt) => rt.id === found.id)) {
-                referencedTrials.push(found);
-              }
-            }
-          }
-        } catch {
-          // ignore
-        }
-
-        // Check mentioned acronym tokens in text
-        for (const t of allCatalogTrials) {
-          if (referencedTrials.some((rt) => rt.id === t.id)) continue;
-          const tokens = getAcronymTokens(t.acronym);
-          if (tokens.some((tok) => sentenceMentionsToken(rcText, tok))) {
-            referencedTrials.push(t);
-          }
-        }
-
-        const rcNumbersFailures: string[] = [];
-        if (referencedTrials.length > 0) {
-          const trialsInfo = referencedTrials.map((rt) => ({ doi: rt.doi, acronym: rt.acronym }));
-          for (const t of referencedTrials) {
-            if (!t.abstract_snapshot) continue;
-            const relevantText = extractRationaleForDoi(rcText, t.doi, trialsInfo);
-            const numRes = verifyStatisticsInAbstract(relevantText, t.abstract_snapshot, t.ci_level || 95, t.n || undefined);
-            if (!numRes.passed) {
-              rcNumbersFailures.push(...numRes.missingNumbers.map((m) => `[${t.acronym}] ${m}`));
-            }
-          }
-        }
-
-        const numbersPassed = rcNumbersFailures.length === 0;
-
-        const checkRows = [
-          {
-            entity_type: 'route_chapters',
-            entity_id: rc.id,
-            version: rc.version || 1,
-            check_name: 'valid_json_schema',
-            passed: schemaRes.valid,
-            severity: 'block',
-            detail: schemaRes.valid ? {} : { errors: schemaRes.errors },
-            checked_at: new Date().toISOString()
-          },
-          {
-            entity_type: 'route_chapters',
-            entity_id: rc.id,
-            version: rc.version || 1,
-            check_name: 'numbers_match_abstract',
-            passed: numbersPassed,
-            severity: 'block',
-            detail: {
-              referencedTrialsCount: referencedTrials.length,
-              missingNumbers: rcNumbersFailures
-            },
-            checked_at: new Date().toISOString()
-          }
-        ];
+        const checkRows = checks.map((c) => ({
+          entity_type: 'route_chapters',
+          entity_id: rc.id,
+          version: rc.version || 1,
+          check_name: c.check_name,
+          passed: c.passed,
+          severity: c.severity,
+          detail: c.detail,
+          checked_at: new Date().toISOString()
+        }));
         await supabase.from('verification_checks').insert(checkRows);
 
-        if (schemaRes.valid && numbersPassed) {
+        if (blockFailures.length === 0) {
           await supabase.from('route_chapters').update({ status: 'auto_verified' }).eq('id', rc.id);
           if (rc.status !== 'auto_verified') {
             await supabase.from('review_events').insert({
@@ -1630,13 +1720,9 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
           report.autoVerified++;
           console.log(`[pipeline verify] Capítulo #${rc.position} '${rc.title}' -> auto_verified`);
         } else {
-          const failureReasons = [
-            ...(schemaRes.valid ? [] : schemaRes.errors),
-            ...rcNumbersFailures
-          ];
           await supabase
             .from('route_chapters')
-            .update({ status: 'changes_requested', review_note: failureReasons.join('\n') })
+            .update({ status: 'changes_requested', review_note: blockFailures.join('\n') })
             .eq('id', rc.id);
           if (rc.status !== 'changes_requested') {
             await supabase.from('review_events').insert({
@@ -1645,11 +1731,11 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
               version: rc.version || 1,
               from_status: rc.status,
               to_status: 'changes_requested',
-              note: `Verificación automática fallida: ${failureReasons.join('; ')}`
+              note: `Verificación automática fallida: ${blockFailures.join('; ')}`
             });
           }
           report.changesRequested++;
-          console.log(`[pipeline verify] Capítulo #${rc.position} '${rc.title}' -> changes_requested (${rcNumbersFailures.length} fallos de cifras)`);
+          console.log(`[pipeline verify] Capítulo #${rc.position} '${rc.title}' -> changes_requested (${blockFailures.length} fallos)`);
         }
       }
     }
