@@ -16,6 +16,7 @@ import {
   type QuestionFeedback
 } from '../services/practiceService';
 import ReviewBadge from './ReviewBadge';
+import { MOLECULAR_SUBTYPE_LABELS, type MolecularSubtypeKey } from '../constants/molecularSubtypes';
 import styles from './QuestionRunner.module.css';
 
 export interface ExamSessionResult {
@@ -226,6 +227,15 @@ export default function QuestionRunner({
         <div className={styles.caseHeader}>
           <div className={styles.caseMeta}>
             <TierBadge tier={tierNum} />
+            {q.molecular_subtypes && q.molecular_subtypes.length > 0 && (
+              <div className={styles.subtypeBadgeGroup} data-testid="case-subtype-badges">
+                {q.molecular_subtypes.map((st) => (
+                  <span key={st} className={styles.subtypeBadge} data-testid={`case-subtype-${st}`}>
+                    {MOLECULAR_SUBTYPE_LABELS[st as MolecularSubtypeKey] || st}
+                  </span>
+                ))}
+              </div>
+            )}
             <span className={styles.competencyTag}>{q.competency || 'Decisión Clínica'}</span>
             <span style={{ fontSize: '12px', color: 'var(--ink-secondary)' }}>
               Dificultad {q.difficulty || 2}/3

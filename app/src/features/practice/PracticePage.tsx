@@ -7,6 +7,7 @@ import {
   type BlockTaxonomy,
   type QuestionWithPublicOptions
 } from './services/practiceService';
+import type { MolecularSubtypeKey } from './constants/molecularSubtypes';
 import PracticeSelector from './components/PracticeSelector';
 import QuestionRunner, { type ExamSessionResult } from './components/QuestionRunner';
 import ExamSummary from './components/ExamSummary';
@@ -18,6 +19,7 @@ export default function PracticePage(): React.ReactElement {
   const [viewState, setViewState] = useState<'select' | 'running' | 'summary'>('select');
   const [taxonomy, setTaxonomy] = useState<BlockTaxonomy[]>([]);
   const [selectedScenarioId, setSelectedScenarioId] = useState<string | null>(null);
+  const [selectedSubtype, setSelectedSubtype] = useState<MolecularSubtypeKey>('her2_enriquecido');
   const [selectedMode, setSelectedMode] = useState<'study' | 'exam'>('study');
   const [questions, setQuestions] = useState<QuestionWithPublicOptions[]>([]);
   const [sessionResults, setSessionResults] = useState<ExamSessionResult[]>([]);
@@ -55,7 +57,11 @@ export default function PracticePage(): React.ReactElement {
 
     try {
       setIsLoading(true);
-      const loadedQuestions = await practiceService.fetchQuestionsForScenario(selectedScenarioId);
+      const loadedQuestions = await practiceService.fetchQuestionsForScenario(
+        selectedScenarioId,
+        25,
+        selectedSubtype || undefined
+      );
       if (loadedQuestions.length === 0) {
         setToastMessage('Este escenario no cuenta con casos clínicos publicados actualmente.');
         return;
@@ -113,6 +119,8 @@ export default function PracticePage(): React.ReactElement {
               taxonomy={taxonomy}
               selectedScenarioId={selectedScenarioId}
               onSelectScenario={setSelectedScenarioId}
+              selectedSubtype={selectedSubtype}
+              onSelectSubtype={setSelectedSubtype}
               selectedMode={selectedMode}
               onChangeMode={setSelectedMode}
               onStartPractice={handleStartPractice}

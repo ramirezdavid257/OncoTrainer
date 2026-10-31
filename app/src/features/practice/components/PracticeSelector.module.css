@@ -35,6 +35,123 @@
   line-height: 1.5;
 }
 
+/* Subtipo Molecular Navigator (Dr. Ramírez) */
+.subtypeSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-micro);
+}
+
+.sectionTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.subtypesGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.subtypeChip {
+  padding: 6px 12px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  background-color: var(--surface-white);
+  color: var(--ink-primary);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-micro);
+  cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
+}
+
+.subtypeChip:hover {
+  background-color: var(--surface-border);
+}
+
+.subtypeChipActive {
+  background-color: var(--brand);
+  color: var(--surface-white);
+  border-color: var(--brand);
+  font-weight: 600;
+}
+
+.subtypeMetaDesc {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+  margin: 0;
+}
+
+.stagesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+@media (min-width: 480px) {
+  .stagesGrid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.stageCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding: var(--space-3);
+  background-color: var(--surface-white);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-micro);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s;
+}
+
+.stageCard:hover {
+  border-color: var(--ink-secondary);
+}
+
+.stageCardActive {
+  border-color: var(--brand);
+  background-color: var(--brand-light);
+}
+
+.stageHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.stageTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
+.stageScenarioName {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.stageCount {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
+}
+
 .formGrid {
   display: grid;
   grid-template-columns: 1fr;

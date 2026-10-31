@@ -1241,14 +1241,14 @@ isOneToOne: false
                   ]
                 },"questions": {
                   Row: {
-                    "chapter_id": string | null,"competency": Database["public"]['Enums']["competency"],"created_at": string,"difficulty": number,"disputed": boolean,"exception_at": string | null,"exception_reason": string | null,"generation_job_id": string | null,"guideline_ref": string | null,"human_edited_at": string | null,"id": string,"is_exception": boolean,"is_real_case": boolean,"kind": string,"origin": Database["public"]['Enums']["content_origin"],"publication_mode": Database["public"]['Enums']["publication_mode"],"published_at": string | null,"rationale": string,"real_case_id": string | null,"real_outcome": string | null,"review_note": string | null,"reviewed_at": string | null,"reviewed_by": string | null,"scenario_id": string,"search_vector": unknown,"status": Database["public"]['Enums']["content_status"],"stem": string,"tier": number,"title": string | null,"updated_at": string,"version": number,"vignette": string | null,"vignette_data": NonNullable<Json>
+                    "chapter_id": string | null,"competency": Database["public"]['Enums']["competency"],"created_at": string,"difficulty": number,"disputed": boolean,"exception_at": string | null,"exception_reason": string | null,"generation_job_id": string | null,"guideline_ref": string | null,"human_edited_at": string | null,"id": string,"is_exception": boolean,"is_real_case": boolean,"kind": string,"origin": Database["public"]['Enums']["content_origin"],"publication_mode": Database["public"]['Enums']["publication_mode"],"published_at": string | null,"rationale": string,"real_case_id": string | null,"real_outcome": string | null,"review_note": string | null,"reviewed_at": string | null,"reviewed_by": string | null,"scenario_id": string,"search_vector": unknown,"status": Database["public"]['Enums']["content_status"],"stem": string,"tier": number,"title": string | null,"updated_at": string,"version": number,"vignette": string | null,"vignette_data": NonNullable<Json>,"molecular_subtypes": Database["public"]['Enums']["molecular_subtype"][] | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "chapter_id"?: string | null,"competency": Database["public"]['Enums']["competency"],"created_at"?: string,"difficulty"?: number,"disputed"?: boolean,"exception_at"?: string | null,"exception_reason"?: string | null,"generation_job_id"?: string | null,"guideline_ref"?: string | null,"human_edited_at"?: string | null,"id"?: string,"is_exception"?: boolean,"is_real_case"?: boolean,"kind": string,"origin"?: Database["public"]['Enums']["content_origin"],"publication_mode"?: Database["public"]['Enums']["publication_mode"],"published_at"?: string | null,"rationale": string,"real_case_id"?: string | null,"real_outcome"?: string | null,"review_note"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"scenario_id": string,"search_vector"?: never,"status"?: Database["public"]['Enums']["content_status"],"stem": string,"tier": number,"title"?: string | null,"updated_at"?: string,"version"?: number,"vignette"?: string | null,"vignette_data"?: NonNullable<Json>
+                    "chapter_id"?: string | null,"competency": Database["public"]['Enums']["competency"],"created_at"?: string,"difficulty"?: number,"disputed"?: boolean,"exception_at"?: string | null,"exception_reason"?: string | null,"generation_job_id"?: string | null,"guideline_ref"?: string | null,"human_edited_at"?: string | null,"id"?: string,"is_exception"?: boolean,"is_real_case"?: boolean,"kind": string,"origin"?: Database["public"]['Enums']["content_origin"],"publication_mode"?: Database["public"]['Enums']["publication_mode"],"published_at"?: string | null,"rationale": string,"real_case_id"?: string | null,"real_outcome"?: string | null,"review_note"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"scenario_id": string,"search_vector"?: never,"status"?: Database["public"]['Enums']["content_status"],"stem": string,"tier": number,"title"?: string | null,"updated_at"?: string,"version"?: number,"vignette"?: string | null,"vignette_data"?: NonNullable<Json>,"molecular_subtypes"?: Database["public"]['Enums']["molecular_subtype"][] | null
                   }
                   Update: {
-                    "chapter_id"?: string | null,"competency"?: Database["public"]['Enums']["competency"],"created_at"?: string,"difficulty"?: number,"disputed"?: boolean,"exception_at"?: string | null,"exception_reason"?: string | null,"generation_job_id"?: string | null,"guideline_ref"?: string | null,"human_edited_at"?: string | null,"id"?: string,"is_exception"?: boolean,"is_real_case"?: boolean,"kind"?: string,"origin"?: Database["public"]['Enums']["content_origin"],"publication_mode"?: Database["public"]['Enums']["publication_mode"],"published_at"?: string | null,"rationale"?: string,"real_case_id"?: string | null,"real_outcome"?: string | null,"review_note"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"scenario_id"?: string,"search_vector"?: never,"status"?: Database["public"]['Enums']["content_status"],"stem"?: string,"tier"?: number,"title"?: string | null,"updated_at"?: string,"version"?: number,"vignette"?: string | null,"vignette_data"?: NonNullable<Json>
+                    "chapter_id"?: string | null,"competency"?: Database["public"]['Enums']["competency"],"created_at"?: string,"difficulty"?: number,"disputed"?: boolean,"exception_at"?: string | null,"exception_reason"?: string | null,"generation_job_id"?: string | null,"guideline_ref"?: string | null,"human_edited_at"?: string | null,"id"?: string,"is_exception"?: boolean,"is_real_case"?: boolean,"kind"?: string,"origin"?: Database["public"]['Enums']["content_origin"],"publication_mode"?: Database["public"]['Enums']["publication_mode"],"published_at"?: string | null,"rationale"?: string,"real_case_id"?: string | null,"real_outcome"?: string | null,"review_note"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"scenario_id"?: string,"search_vector"?: never,"status"?: Database["public"]['Enums']["content_status"],"stem"?: string,"tier"?: number,"title"?: string | null,"updated_at"?: string,"version"?: number,"vignette"?: string | null,"vignette_data"?: NonNullable<Json>,"molecular_subtypes"?: Database["public"]['Enums']["molecular_subtype"][] | null
                   }
                   Relationships: [
                     {
@@ -1547,14 +1547,14 @@ isOneToOne: false
                   ]
                 },"scenarios": {
                   Row: {
-                    "created_at": string,"generation_job_id": string | null,"id": string,"name": string,"origin": Database["public"]['Enums']["content_origin"],"pathology_id": string,"published_at": string | null,"review_note": string | null,"reviewed_at": string | null,"reviewed_by": string | null,"setting": string | null,"slug": string,"sort": number,"stage": string | null,"status": Database["public"]['Enums']["content_status"],"subtype": string | null,"summary": string | null,"updated_at": string,"version": number
+                    "created_at": string,"generation_job_id": string | null,"id": string,"name": string,"origin": Database["public"]['Enums']["content_origin"],"pathology_id": string,"published_at": string | null,"review_note": string | null,"reviewed_at": string | null,"reviewed_by": string | null,"setting": string | null,"slug": string,"sort": number,"stage": string | null,"status": Database["public"]['Enums']["content_status"],"subtype": string | null,"summary": string | null,"updated_at": string,"version": number,"molecular_subtypes": Database["public"]['Enums']["molecular_subtype"][] | null
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"generation_job_id"?: string | null,"id"?: string,"name": string,"origin"?: Database["public"]['Enums']["content_origin"],"pathology_id": string,"published_at"?: string | null,"review_note"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"setting"?: string | null,"slug": string,"sort"?: number,"stage"?: string | null,"status"?: Database["public"]['Enums']["content_status"],"subtype"?: string | null,"summary"?: string | null,"updated_at"?: string,"version"?: number
+                    "created_at"?: string,"generation_job_id"?: string | null,"id"?: string,"name": string,"origin"?: Database["public"]['Enums']["content_origin"],"pathology_id": string,"published_at"?: string | null,"review_note"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"setting"?: string | null,"slug": string,"sort"?: number,"stage"?: string | null,"status"?: Database["public"]['Enums']["content_status"],"subtype"?: string | null,"summary"?: string | null,"updated_at"?: string,"version"?: number,"molecular_subtypes"?: Database["public"]['Enums']["molecular_subtype"][] | null
                   }
                   Update: {
-                    "created_at"?: string,"generation_job_id"?: string | null,"id"?: string,"name"?: string,"origin"?: Database["public"]['Enums']["content_origin"],"pathology_id"?: string,"published_at"?: string | null,"review_note"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"setting"?: string | null,"slug"?: string,"sort"?: number,"stage"?: string | null,"status"?: Database["public"]['Enums']["content_status"],"subtype"?: string | null,"summary"?: string | null,"updated_at"?: string,"version"?: number
+                    "created_at"?: string,"generation_job_id"?: string | null,"id"?: string,"name"?: string,"origin"?: Database["public"]['Enums']["content_origin"],"pathology_id"?: string,"published_at"?: string | null,"review_note"?: string | null,"reviewed_at"?: string | null,"reviewed_by"?: string | null,"setting"?: string | null,"slug"?: string,"sort"?: number,"stage"?: string | null,"status"?: Database["public"]['Enums']["content_status"],"subtype"?: string | null,"summary"?: string | null,"updated_at"?: string,"version"?: number,"molecular_subtypes"?: Database["public"]['Enums']["molecular_subtype"][] | null
                   }
                   Relationships: [
                     {
@@ -1594,6 +1594,32 @@ isOneToOne: false
       referencedRelation: "specialist_verification_queue"
       referencedColumns: ["id"]
     }
+                  ]
+                },"scenario_molecular_subtypes": {
+                  Row: {
+                    "scenario_id": string,
+                    "subtype": Database["public"]['Enums']["molecular_subtype"],
+                    "created_at": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "scenario_id": string,
+                    "subtype": Database["public"]['Enums']["molecular_subtype"],
+                    "created_at"?: string
+                  }
+                  Update: {
+                    "scenario_id"?: string,
+                    "subtype"?: Database["public"]['Enums']["molecular_subtype"],
+                    "created_at"?: string
+                  }
+                  Relationships: [
+                    {
+                      foreignKeyName: "scenario_molecular_subtypes_scenario_id_fkey"
+                      columns: ["scenario_id"]
+                      isOneToOne: false
+                      referencedRelation: "scenarios"
+                      referencedColumns: ["id"]
+                    }
                   ]
                 },"srs_cards": {
                   Row: {
@@ -2176,7 +2202,7 @@ isOneToOne: false
                   ]
                 },"questions_public": {
                   Row: {
-                    "chapter_id": string | null,"competency": Database["public"]['Enums']["competency"],"difficulty": number,"disputed": boolean,"guideline_ref": string | null,"id": string,"is_real_case": boolean,"kind": string,"publication_mode": Database["public"]['Enums']["publication_mode"],"scenario_id": string,"stem": string,"tier": number,"title": string | null,"version": number,"vignette": string | null,"vignette_data": NonNullable<Json>
+                    "chapter_id": string | null,"competency": Database["public"]['Enums']["competency"],"difficulty": number,"disputed": boolean,"guideline_ref": string | null,"id": string,"is_real_case": boolean,"kind": string,"publication_mode": Database["public"]['Enums']["publication_mode"],"scenario_id": string,"stem": string,"tier": number,"title": string | null,"version": number,"vignette": string | null,"vignette_data": NonNullable<Json>,"molecular_subtypes": Database["public"]['Enums']["molecular_subtype"][]
                   }
                   ComputedFields: never
                   Insert: {
@@ -2329,7 +2355,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "competency": "treatment_selection"|"toxicity_management"|"dose_adjustment"|"progression_strategy"|"diagnosis_staging"|"pharmacology","content_origin": "ai"|"human"|"community","content_status": "draft_ai"|"auto_verified"|"in_review"|"changes_requested"|"approved"|"published"|"rejected"|"archived"|"superseded","publication_mode": "specialist"|"ai_verified"|"ai_coordinator","user_role": "resident"|"specialist"|"validator"|"editor"|"admin"
+            "competency": "treatment_selection"|"toxicity_management"|"dose_adjustment"|"progression_strategy"|"diagnosis_staging"|"pharmacology","content_origin": "ai"|"human"|"community","content_status": "draft_ai"|"auto_verified"|"in_review"|"changes_requested"|"approved"|"published"|"rejected"|"archived"|"superseded","publication_mode": "specialist"|"ai_verified"|"ai_coordinator","user_role": "resident"|"specialist"|"validator"|"editor"|"admin","molecular_subtype": "luminal_a"|"luminal_b_her2neg"|"luminal_b_her2pos"|"her2_enriquecido"|"triple_negativo"
           }
           CompositeTypes: {
             [_ in never]: never

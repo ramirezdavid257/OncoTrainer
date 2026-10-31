@@ -45,6 +45,7 @@ export interface ScenarioWithCounts {
   pathologyName: string;
   blockId: string;
   blockName: string;
+  molecular_subtypes?: string[];
   publishedQuestionsCount: number;
 }
 
@@ -84,7 +85,7 @@ export const practiceService = {
     const [blocksRes, pathsRes, scensRes] = await Promise.all([
       supabase.from('blocks').select('id, name, slug, sort').order('sort'),
       supabase.from('pathologies').select('id, block_id, name, slug, sort').order('sort'),
-      supabase.from('scenarios').select('id, pathology_id, name, slug, sort').order('sort')
+      supabase.from('scenarios').select('id, pathology_id, name, slug, sort, molecular_subtypes').order('sort')
     ]);
 
     if (blocksRes.error) throw new Error(`Error cargando bloques: ${blocksRes.error.message}`);
@@ -116,6 +117,7 @@ export const practiceService = {
               pathologyName: p.name,
               blockId: b.id,
               blockName: b.name,
+              molecular_subtypes: (s.molecular_subtypes as string[]) || [],
               publishedQuestionsCount: countsByScenario.get(s.id) || 0
             }))
           };
@@ -126,14 +128,36 @@ export const practiceService = {
 
   /**
    * Carga preguntas públicas y sus opciones públicas para un escenario determinado.
+   * Admite filtrado opcional por subtipo molecular si se especifica.
    * La respuesta correcta y justificación NUNCA se reciben en esta llamada.
    */
-  async fetchQuestionsForScenario(scenarioId: string, limit = 10): Promise<QuestionWithPublicOptions[]> {
-    const { data: questions, error: qErr } = await supabase
+  async fetchQuestionsForScenario(
+    scenarioId: string,
+    limit = 25,
+    subtypeFilter?: string
+  ): Promise<QuestionWithPublicOptions[]> {
+    let query = supabase
       .from('questions_public')
       .select('*')
-      .eq('scenario_id', scenarioId)
-      .limit(limit);
+      .eq('scenario_id', scenarioId);
+
+    if (subtypeFilter && subtypeFilter !== 'all') {
+      query = query.contains('molecular_subtypes', [subtypeFilter]);
+    }
+
+    let { data: questions, error: qErr } = await query.limit(limit);
+
+    // Fallback: si con el filtro específico de subtipo no hay casos disponibles,
+    // recuperar todos los casos publicados del escenario para no bloquear la práctica.
+    if (!qErr && (!questions || questions.length === 0) && subtypeFilter && subtypeFilter !== 'all') {
+      const fallback = await supabase
+        .from('questions_public')
+        .select('*')
+        .eq('scenario_id', scenarioId)
+        .limit(limit);
+      questions = fallback.data;
+      qErr = fallback.error;
+    }
 
     if (qErr) throw new Error(`Error cargando preguntas: ${qErr.message}`);
     if (!questions || questions.length === 0) return [];

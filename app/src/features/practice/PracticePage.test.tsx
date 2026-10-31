@@ -27,18 +27,74 @@ const mockTaxonomy = [
     pathologies: [
       {
         id: 'path-1',
-        name: 'Cáncer de Mama HER2+',
-        slug: 'her2-positivo',
+        name: 'Cáncer de Mama',
+        slug: 'mama',
         scenarios: [
           {
             id: 'scen-101',
-            slug: 'mama-her2-adyuvancia',
-            name: 'HER2+ Temprano: Adyuvancia y Neoadyuvancia',
+            slug: 'her2-temprano',
+            name: 'HER2+ temprano: neoadyuvancia y adyuvancia',
             pathologyId: 'path-1',
-            pathologyName: 'Cáncer de Mama HER2+',
+            pathologyName: 'Cáncer de Mama',
             blockId: 'blk-1',
             blockName: 'Mama',
-            publishedQuestionsCount: 4
+            publishedQuestionsCount: 4,
+            molecular_subtypes: ['luminal_b_her2pos', 'her2_enriquecido']
+          },
+          {
+            id: 'scen-her2-met',
+            slug: 'her2-metastasico',
+            name: 'HER2+ metastásico',
+            pathologyId: 'path-1',
+            pathologyName: 'Cáncer de Mama',
+            blockId: 'blk-1',
+            blockName: 'Mama',
+            publishedQuestionsCount: 0,
+            molecular_subtypes: ['luminal_b_her2pos', 'her2_enriquecido']
+          },
+          {
+            id: 'scen-rh-ady',
+            slug: 'rh-adyuvante',
+            name: 'RH+/HER2− temprano',
+            pathologyId: 'path-1',
+            pathologyName: 'Cáncer de Mama',
+            blockId: 'blk-1',
+            blockName: 'Mama',
+            publishedQuestionsCount: 2,
+            molecular_subtypes: ['luminal_a', 'luminal_b_her2neg']
+          },
+          {
+            id: 'scen-rh-met',
+            slug: 'rh-metastasico',
+            name: 'RH+/HER2− metastásico',
+            pathologyId: 'path-1',
+            pathologyName: 'Cáncer de Mama',
+            blockId: 'blk-1',
+            blockName: 'Mama',
+            publishedQuestionsCount: 3,
+            molecular_subtypes: ['luminal_a', 'luminal_b_her2neg']
+          },
+          {
+            id: 'scen-tn-temp',
+            slug: 'tn-temprano',
+            name: 'Triple negativo temprano',
+            pathologyId: 'path-1',
+            pathologyName: 'Cáncer de Mama',
+            blockId: 'blk-1',
+            blockName: 'Mama',
+            publishedQuestionsCount: 1,
+            molecular_subtypes: ['triple_negativo']
+          },
+          {
+            id: 'scen-tn-met',
+            slug: 'tn-metastasico',
+            name: 'Triple negativo metastásico',
+            pathologyId: 'path-1',
+            pathologyName: 'Cáncer de Mama',
+            blockId: 'blk-1',
+            blockName: 'Mama',
+            publishedQuestionsCount: 0,
+            molecular_subtypes: ['triple_negativo']
           }
         ]
       }
@@ -57,6 +113,7 @@ const mockPublicQuestions = [
       competency: 'Tratamiento adyuvante con recursos intermedios',
       difficulty: 2,
       title: 'Caso Clínico #1',
+      molecular_subtypes: ['luminal_b_her2pos'],
       vignette: 'Mujer de 52 años postmenopáusica, tumor 2.5 cm, ganglios negativos, HER2+ por FISH.',
       vignette_data: {},
       stem: '¿Cuál es el esquema adyuvante más apropiado considerando recursos intermedios [Tier 2]?',
@@ -301,5 +358,58 @@ describe('F6.1 Practicar - Casos Clínicos y Sesión de Entrenamiento', () => {
         expect(opt.explanation).toBeUndefined();
       }
     }
+  });
+
+  it('permite navegar por los 5 subtipos moleculares de mama y sus estadios temprano / metastásico', async () => {
+    render(
+      <MemoryRouter>
+        <PracticePage />
+      </MemoryRouter>
+    );
+
+    // Los 5 subtipos moleculares deben estar visibles como pestañas de subtipo
+    expect(await screen.findByRole('tab', { name: /Luminal A/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Luminal B HER2−/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Luminal B HER2\+/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /HER2 enriquecido/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Triple negativo/i })).toBeInTheDocument();
+
+    // Seleccionar Luminal A
+    fireEvent.click(screen.getByRole('tab', { name: /Luminal A/i }));
+
+    // Luminal A temprano debe apuntar a RH+/HER2− temprano
+    expect(screen.getByText('RH+/HER2− temprano')).toBeInTheDocument();
+    // Luminal A metastásico debe apuntar a RH+/HER2− metastásico
+    expect(screen.getByText('RH+/HER2− metastásico')).toBeInTheDocument();
+
+    // Seleccionar Luminal B HER2-
+    fireEvent.click(screen.getByRole('tab', { name: /Luminal B HER2−/i }));
+    // Verifica que Luminal B HER2- también comparte RH+/HER2− metastásico
+    expect(screen.getByText('RH+/HER2− metastásico')).toBeInTheDocument();
+
+    // Seleccionar Triple negativo
+    fireEvent.click(screen.getByRole('tab', { name: /Triple negativo/i }));
+    expect(screen.getByText('Triple negativo temprano')).toBeInTheDocument();
+    expect(screen.getByText('Triple negativo metastásico')).toBeInTheDocument();
+  });
+
+  it('muestra el badge de subtipo molecular discreto en el encabezado del caso clínico', async () => {
+    render(
+      <MemoryRouter>
+        <PracticePage />
+      </MemoryRouter>
+    );
+
+    // Iniciar práctica
+    const startButton = await screen.findByRole('button', { name: /Comenzar práctica/i });
+    fireEvent.click(startButton);
+
+    // Esperar a que el caso clínico se renderice
+    expect(await screen.findByText(/¿Cuál es el esquema adyuvante/)).toBeInTheDocument();
+
+    // Verificar que el badge de subtipo molecular discreto 'Luminal B HER2+' aparece en el caso
+    expect(screen.getByTestId('case-subtype-luminal_b_her2pos')).toBeInTheDocument();
+    expect(screen.getByText('Luminal B HER2+')).toBeInTheDocument();
+    expect(screen.getByText(/Tier 2: Intermedio/i)).toBeInTheDocument();
   });
 });

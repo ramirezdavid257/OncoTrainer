@@ -1,5 +1,6 @@
 import React from 'react';
 import { TierBadge, StatusChip, Flashcard } from '../../../design-system';
+import { MOLECULAR_SUBTYPE_LABELS, type MolecularSubtypeKey } from '../../practice/constants/molecularSubtypes';
 import type { QuestionDetail, TrialDetail, FlashcardDetail } from '../services/adminService';
 import styles from './PieceResidentPreview.module.css';
 
@@ -39,6 +40,26 @@ export default function PieceResidentPreview({
         <div className={styles.pieceHeader}>
           <div className={styles.headerMeta}>
             <TierBadge tier={tierNum} />
+            {q.molecular_subtypes && q.molecular_subtypes.length > 0 && (
+              <div style={{ display: 'flex', gap: '4px', flexWrap: 'wrap' }} data-testid="preview-subtypes">
+                {q.molecular_subtypes.map((st) => (
+                  <span
+                    key={st}
+                    style={{
+                      padding: '2px 8px',
+                      backgroundColor: 'var(--surface-subtle)',
+                      border: '1px solid var(--surface-border)',
+                      borderRadius: 'var(--radius-micro)',
+                      fontSize: '11px',
+                      fontWeight: 600,
+                      color: 'var(--ink-primary)'
+                    }}
+                  >
+                    {MOLECULAR_SUBTYPE_LABELS[st as MolecularSubtypeKey] || st}
+                  </span>
+                ))}
+              </div>
+            )}
             <span className={styles.competencyTag}>{q.competency}</span>
             <span style={{ fontSize: '12px', color: 'var(--ink-secondary)' }}>Dificultad {q.difficulty}/3</span>
           </div>

@@ -28,6 +28,7 @@ export interface QuestionDetail {
   guideline_ref: string | null;
   status: Database['public']['Enums']['content_status'];
   version: number;
+  molecular_subtypes?: string[] | null;
   origin: Database['public']['Enums']['content_origin'];
   generation_job_id: string | null;
   review_note: string | null;
@@ -77,6 +78,7 @@ export interface TrialDetail {
   abstract_snapshot: string | null;
   status: Database['public']['Enums']['content_status'];
   version: number;
+  molecular_subtypes?: string[];
   review_note: string | null;
   trial_arms: Array<{
     id: string;
@@ -100,6 +102,7 @@ export interface FlashcardDetail {
   deck: string;
   status: Database['public']['Enums']['content_status'];
   version: number;
+  molecular_subtypes?: string[];
   review_note: string | null;
 }
 
@@ -234,7 +237,7 @@ export const adminService = {
       .select(`
         id, kind, scenario_id, chapter_id, tier, competency, difficulty,
         title, vignette, vignette_data, stem, rationale, guideline_ref,
-        status, version, origin, generation_job_id, review_note,
+        status, version, origin, generation_job_id, review_note, molecular_subtypes,
         question_options(letter, body, hint, is_correct, explanation)
       `)
       .eq('id', id)
