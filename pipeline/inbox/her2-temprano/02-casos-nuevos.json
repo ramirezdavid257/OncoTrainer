@@ -34,7 +34,7 @@
         "body": "Tratar como HER2 positivo de entrada e iniciar trastuzumab adyuvante sin confirmación adicional.",
         "hint": "Tratamiento empírico",
         "is_correct": false,
-        "explanation": "Incorrecta. Tratar como HER2 positivo a un tumor 2+ sin amplificación génica comprobada expone a la paciente a cardiotoxicidad y costos innecesarios; solo un 15-20 % de los casos 2+ demuestran amplificación en ISH.",
+        "explanation": "Incorrecta. Un resultado 2+ no confirma amplificación; tratar sin hibridación in situ expone a cardiotoxicidad y costos sin beneficio esperado si el tumor no está amplificado.",
         "drugs_used": [
           "Trastuzumab"
         ]
@@ -125,7 +125,7 @@
         "body": "Descartar sobreexpresión de HER2 y prescribir únicamente tamoxifeno con supresión ovárica.",
         "hint": "Falso negativo presuntivo",
         "is_correct": false,
-        "explanation": "Incorrecta. Un resultado 2+ no es negativo; aproximadamente uno de cada cinco casos presenta amplificación génica por ISH y requiere trastuzumab adyuvante para optimizar el iDFS.",
+        "explanation": "Incorrecta. Un resultado 2+ no es negativo; una parte de estos tumores está amplificada por hibridación in situ y requiere terapia anti-HER2.",
         "drugs_used": [
           "Tamoxifeno"
         ]
@@ -362,7 +362,7 @@
         "body": "Trastuzumab en monoterapia durante 2 años sin quimioterapia.",
         "hint": "Duración prolongada sin quimioterapia",
         "is_correct": false,
-        "explanation": "Incorrecta. El ensayo HERA demostró que 2 años de trastuzumab no aporta beneficio frente a 1 año; además el bloqueo debe iniciarse en combinación con quimioterapia (taxano) para lograr máxima eficacia citotóxica y sinérgica.",
+        "explanation": "Incorrecta. Prolongar trastuzumab a 2 años no aporta beneficio frente a 1 año, y en el esquema validado para tumores pequeños con ganglios negativos el trastuzumab se inicia junto con paclitaxel semanal.",
         "drugs_used": [
           "Trastuzumab"
         ]
@@ -575,7 +575,7 @@
         "body": "Explicar que 6 meses de trastuzumab demostró no inferioridad en supervivencia libre de enfermedad frente a 12 meses en el ensayo PERSEPHONE, consolidando el beneficio obtenido sin comprometer el pronóstico.",
         "hint": "No inferioridad demostrada en 4089 pacientes",
         "is_correct": true,
-        "explanation": "Correcta. El ensayo de fase III PERSEPHONE aleatorizó a 4089 pacientes a 6 meses frente a 12 meses de trastuzumab concurrente o secuencial con quimioterapia. Demostró la no inferioridad de 6 meses con una DFS a 4 años del 89.4 % vs 89.8 %, HR 1.07 (IC 90 % 0.93–1.24, p = 0.011 para no inferioridad respecto al margen de 1.25), con menor incidencia de eventos adversos graves grado 3-4 (19 % vs 24 %, p = 0.0002) y menor cardiotoxicidad severa (3 % vs 8 %, p < 0.0001). Esto ofrece un respaldo riguroso cuando existen barreras de suministro en Tier 2.",
+        "explanation": "Correcta. En PERSEPHONE, 6 meses de trastuzumab no fueron inferiores a 12 meses en supervivencia libre de enfermedad a 4 años (89.4 % vs 89.8 %), con menos cardiotoxicidad. Haber completado 6 meses consolida el beneficio cuando el suministro no permite llegar a 12.",
         "drugs_used": [
           "Trastuzumab"
         ]
@@ -591,7 +591,7 @@
         ]
       }
     ],
-    "rationale": "El ensayo PERSEPHONE (4089 pacientes) demostró que 6 meses de trastuzumab no fue inferior a 12 meses en términos de supervivencia libre de enfermedad a 4 años (89.4 % con 6 meses vs 89.8 % con 12 meses, HR 1.07, IC 90 % 0.93–1.24, margen de no inferioridad 1.25, p = 0.011), asociándose a menor toxicidad cardíaca severa (3 % vs 8 %, p < 0.0001). Este ensayo respalda clínicamente la toma de decisiones en centros intermedios (Tier 2) con limitaciones de suministro o toxicidad.",
+    "rationale": "El ensayo PERSEPHONE (4089 pacientes) demostró que 6 meses de trastuzumab no fueron inferiores a 12 meses en supervivencia libre de enfermedad a 4 años (89.4 % con 6 meses vs 89.8 % con 12 meses; HR 1.07; IC 90 % 0.93–1.24; p = 0.011 para no inferioridad), con menos suspensiones tempranas por cardiotoxicidad (3 % vs 8 %; p < 0.0001). Este ensayo respalda la decisión en centros con limitaciones de suministro.",
     "guideline_ref": "Lancet 2020 (PERSEPHONE) / ESMO Clinical Practice Guidelines 2024",
     "trial_dois": [
       "10.1016/s0140-6736(19)30650-6"
@@ -691,8 +691,8 @@
     "tier": 1,
     "competency": "treatment_selection",
     "difficulty": 2,
-    "title": "Selección de régimen adyuvante sin antraciclinas (TCH) frente a AC-TH en paciente con riesgo cardíaco limítrofe en recursos óptimos",
-    "vignette": "Mujer de 63 años con carcinoma ductal infiltrante HER2+ de 2.5 cm con 2 ganglios axilares macrometastásicos (pT2 pN1a M0). Tiene antecedentes de hipertensión arterial de larga data y dislipidemia; el ecocardiograma basal informa FEVI del 52 % (en el límite inferior normal). La paciente desea minimizar el riesgo de insuficiencia cardíaca. Se discuten las opciones de poliquimioterapia adyuvante combinada con trastuzumab. Contexto: recursos óptimos.",
+    "title": "Selección de régimen adyuvante sin antraciclinas con doble bloqueo (TCHP) en paciente con riesgo cardíaco y ganglios positivos en recursos óptimos",
+    "vignette": "Mujer de 63 años con carcinoma ductal infiltrante HER2+ de 2.5 cm con 2 ganglios axilares macrometastásicos (pT2 pN1a M0). Tiene antecedentes de hipertensión arterial de larga data y dislipidemia; el ecocardiograma basal informa FEVI del 52 % (en el límite inferior normal). La paciente desea minimizar el riesgo de insuficiencia cardíaca. Se discuten las opciones de poliquimioterapia adyuvante combinada con bloqueo anti-HER2. Contexto: recursos óptimos.",
     "vignette_data": [
       {
         "label": "Estadio patológico",
@@ -711,76 +711,78 @@
     "options": [
       {
         "letter": "A",
-        "body": "Iniciar hormonoterapia con tamoxifeno posponiendo la quimioterapia por 2 años.",
-        "hint": "Demora injustificada",
-        "is_correct": false,
-        "explanation": "Incorrecta. La quimioterapia adyuvante no debe demorarse; el beneficio se pierde si no se inicia en los primeros meses tras la cirugía.",
+        "body": "Indicar docetaxel, carboplatino, trastuzumab y pertuzumab (TCHP) por 6 ciclos, completando 1 año de trastuzumab y pertuzumab.",
+        "hint": "Doble bloqueo sin antraciclinas en alto riesgo ganglionar",
+        "is_correct": true,
+        "explanation": "Correcta. En pacientes con ganglios positivos en Tier 1, el ensayo de fase III APHINITY demostró beneficio significativo con doble bloqueo adyuvante (HR 0.77; IC 95 % 0.62–0.96; P=0.02). APHINITY permitió esquemas sin antraciclinas como TCHP, que en pacientes con FEVI limítrofe (52 %) previenen la cardiotoxicidad miocárdica de las antraciclinas sin sacrificar el control de recurrencias.",
         "drugs_used": [
-          "Tamoxifeno"
+          "Docetaxel",
+          "Carboplatino",
+          "Trastuzumab",
+          "Pertuzumab"
         ]
       },
       {
         "letter": "B",
-        "body": "Administrar trastuzumab emtansina (T-DM1) en monoterapia adyuvante.",
-        "hint": "T-DM1 de entrada en adyuvancia",
+        "body": "Administrar doxorrubicina y ciclofosfamida seguidas de paclitaxel con trastuzumab y pertuzumab (AC-THP).",
+        "hint": "Eficaz pero con antraciclina en FEVI limítrofe",
         "is_correct": false,
-        "explanation": "Incorrecta. T-DM1 adyuvante está validado en KATHERINE para rescate posneoadyuvante con residuo invasivo, no como esquema adyuvante de entrada en lugar de la quimioterapia estándar.",
+        "explanation": "Incorrecta. Aunque incorpora doble bloqueo, el uso de antraciclinas (doxorrubicina) en una paciente con FEVI basal del 52 % eleva innecesariamente el riesgo de insuficiencia cardíaca severa (reportada en 4.1 % en B-31 y 2.9 % en N9831), existiendo la alternativa no antracilínica TCHP de eficacia equivalente.",
         "drugs_used": [
-          "Trastuzumab emtansina"
+          "Doxorrubicina",
+          "Ciclofosfamida",
+          "Paclitaxel",
+          "Trastuzumab",
+          "Pertuzumab"
         ]
       },
       {
         "letter": "C",
-        "body": "Omitir la quimioterapia y administrar únicamente trastuzumab en monoterapia durante 6 meses.",
-        "hint": "Subtratamiento en ganglios positivos",
+        "body": "Indicar docetaxel, carboplatino y trastuzumab (TCH) por 6 ciclos completando 1 año de trastuzumab sin pertuzumab.",
+        "hint": "Aceptable en Tier 2 pero subóptimo en Tier 1",
         "is_correct": false,
-        "explanation": "Incorrecta. En enfermedad con ganglios axilares comprometidos (pN1a), omitir la quimioterapia citotóxica sinérgica compromete gravemente el control de recurrencias.",
+        "explanation": "Incorrecta. TCH sin pertuzumab es la opción de elección en entornos de recursos intermedios (Tier 2), pero en un sistema de recursos óptimos (Tier 1) la presencia de ganglios positivos (pN1a) exige intensificar con pertuzumab según los datos de APHINITY.",
         "drugs_used": [
+          "Docetaxel",
+          "Carboplatino",
           "Trastuzumab"
         ]
       },
       {
         "letter": "D",
-        "body": "Administrar doxorrubicina y ciclofosfamida seguidas de paclitaxel y trastuzumab (AC-TH) a dosis escaladas.",
-        "hint": "Mayor riesgo cardíaco con doxorrubicina",
+        "body": "Administrar paclitaxel semanal con trastuzumab (esquema APT) durante 12 semanas seguido de trastuzumab en monoterapia.",
+        "hint": "Esquema APT reservado a ganglios negativos",
         "is_correct": false,
-        "explanation": "Incorrecta. Con una FEVI basal limítrofe del 52 %, el uso de doxorrubicina incrementa drásticamente el riesgo de insuficiencia cardíaca clínica severa, como se reportó en el 4.1 % de las pacientes del ensayo NSABP B-31.",
+        "explanation": "Incorrecta. El esquema desescalado APT (paclitaxel semanal más trastuzumab) está validado exclusivamente en tumores con ganglios negativos (pN0) de hasta 3 cm. En enfermedad pN1a, este régimen representa un subtratamiento con alto riesgo de recaída.",
         "drugs_used": [
-          "Doxorrubicina",
-          "Ciclofosfamida",
           "Paclitaxel",
           "Trastuzumab"
         ]
       },
       {
         "letter": "E",
-        "body": "Indicar un régimen no antracilínico con docetaxel, carboplatino y trastuzumab (TCH) para evitar la cardiotoxicidad acumulativa de la doxorrubicina manteniendo eficacia oncológica.",
-        "hint": "Régimen libre de antraciclinas para protección miocárdica",
-        "is_correct": true,
-        "explanation": "Correcta. El análisis conjunto NSABP B-31 / NCCTG N9831 demostró la gran eficacia de añadir trastuzumab a la quimioterapia con antraciclinas (AC-TH), logrando un HR de 0.48 en DFS (p < 0.0001) y una reducción del 33 % en el riesgo de muerte (p = 0.015), pero a costa de una tasa de insuficiencia cardíaca congestiva o muerte cardíaca del 4.1 % en B-31 y 2.9 % en N9831 (frente a 0.8 % y 0.0 % con AC-T). En una paciente con FEVI limítrofe (52 %) e hipertensión, el esquema no antracilínico TCH (docetaxel, carboplatino, trastuzumab) ofrece un control oncológico comparable evitando el daño miocárdico irreversible de la doxorrubicina.",
+        "body": "Administrar trastuzumab emtansina (T-DM1) en monoterapia adyuvante de entrada.",
+        "hint": "T-DM1 no está indicado como adyuvante de inicio",
+        "is_correct": false,
+        "explanation": "Incorrecta. T-DM1 está validado en el ensayo KATHERINE para el rescate posneoadyuvante en pacientes con enfermedad residual invasiva, no como terapia adyuvante de primera línea tras cirugía primaria.",
         "drugs_used": [
-          "Docetaxel",
-          "Carboplatino",
-          "Trastuzumab"
+          "Trastuzumab emtansina"
         ]
       }
     ],
-    "rationale": "En el análisis conjunto NSABP B-31 / NCCTG N9831 (3351 pacientes), la adición de trastuzumab concurrente con taxanos tras AC redujo la recurrencia con HR 0.48 (p < 0.0001) y el riesgo de muerte en un 33 % (p = 0.015), pero causó insuficiencia cardíaca de 4.1 % en B-31 y 2.9 % en N9831. Para pacientes con riesgo cardiovascular elevado o FEVI limítrofe, los esquemas sin antraciclinas (TCH: docetaxel, carboplatino, trastuzumab) previenen la toxicidad miocárdica de la doxorrubicina.",
+    "rationale": "En pacientes con cáncer de mama HER2 positivo con ganglios axilares positivos (pN1a) en recursos óptimos (Tier 1), la adición de pertuzumab al tratamiento adyuvante demostró beneficio significativo en el ensayo APHINITY (HR 0.77; IC 95 % 0.62–0.96; P=0.02). Ante una FEVI basal limítrofe (52 %) y riesgo cardiovascular, debe evitarse el esquema con antraciclinas (AC-TH) por el riesgo de insuficiencia cardíaca demostrado en NSABP B-31 / NCCTG N9831 (4.1 % en B-31 y 2.9 % en N9831). El régimen no antracilínico con docetaxel, carboplatino, trastuzumab y pertuzumab (TCHP) por 6 ciclos completando 1 año de doble bloqueo combina máxima eficacia oncológica con seguridad cardíaca.",
     "guideline_ref": "NCCN Guidelines 2024 / ASCO 2023: Categoría 1",
     "trial_dois": [
+      "10.1056/nejmoa1703643",
       "10.1056/nejmoa052122"
     ],
     "drug_names": [
       "Docetaxel",
       "Carboplatino",
       "Trastuzumab",
-      "Doxorrubicina",
-      "Ciclofosfamida",
-      "Paclitaxel",
-      "Trastuzumab emtansina",
-      "Tamoxifeno"
+      "Pertuzumab"
     ],
-    "notes_for_reviewer": "Caso de omitir antraciclina en Tier 1: compara TCH vs AC-TH usando datos de toxicidad cardíaca de B-31/N9831."
+    "notes_for_reviewer": "Caso de omitir antraciclina en Tier 1: compara TCHP vs AC-THP usando datos de toxicidad cardíaca de B-31/N9831 y APHINITY."
   },
   {
     "tier": 2,
@@ -832,7 +834,7 @@
         "body": "Trastuzumab en monoterapia durante 2 años sin quimioterapia.",
         "hint": "Duración no superior y sin quimioterapia sinérgica",
         "is_correct": false,
-        "explanation": "Incorrecta. HERA demostró que 2 años no supera a 1 año; además el trastuzumab sin quimioterapia pierde la sinergia citotóxica indispensable en estadios con ganglios positivos.",
+        "explanation": "Incorrecta. Prolongar trastuzumab a 2 años no aporta beneficio frente a 1 año, y omitir la quimioterapia no es adecuado en una paciente con ganglios positivos.",
         "drugs_used": [
           "Trastuzumab"
         ]

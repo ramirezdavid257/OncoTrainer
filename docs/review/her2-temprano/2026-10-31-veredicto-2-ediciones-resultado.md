@@ -1,6 +1,6 @@
 # Resultado de Aplicación de Veredictos · Coordinador Clínico IA
 - **Archivo procesado:** `2026-10-31-veredicto-2-ediciones.json`
-- **Fecha y hora:** 2026-10-31T04:15:38.411Z
+- **Fecha y hora:** 2026-10-31T04:24:46.821Z
 - **Total piezas:** 5
 - **Aplicadas con éxito:** 5
 - **Actor:** `coordinador-ia@oncotrainer.local` (actor_type: `ai_coordinator`)

@@ -310,7 +310,31 @@ export function verifyStatisticsInAbstract(
 
   if (hrStats.length > 0 && ciStats.length > 0 && missing.length === 0) {
     for (const hr of hrStats) {
-      for (const ci of ciStats) {
+      let targetCis: ExtractedStatistic[] = [];
+      if (hrStats.length === 1 && ciStats.length === 1) {
+        targetCis = ciStats;
+      } else {
+        // Encontrar el CI más cercano a este HR en el texto (ventana de proximidad <= 100 caracteres)
+        const hrIdx = rationaleText.indexOf(hr.raw);
+        let bestCi: ExtractedStatistic | null = null;
+        let minDistance = Infinity;
+
+        for (const ci of ciStats) {
+          const ciIdx = rationaleText.indexOf(ci.raw);
+          if (hrIdx !== -1 && ciIdx !== -1) {
+            const dist = Math.abs(ciIdx - hrIdx);
+            if (dist < minDistance && dist <= 100) {
+              minDistance = dist;
+              bestCi = ci;
+            }
+          }
+        }
+        if (bestCi) {
+          targetCis = [bestCi];
+        }
+      }
+
+      for (const ci of targetCis) {
         const outcomeNums = [...hr.numbers, ...ci.numbers];
         if (!doNumbersCooccur(outcomeNums, abstractText)) {
           missing.push(
@@ -444,23 +468,49 @@ export function extractRationaleForDoi(
   if (otherTrials.length === 0) return rationale;
 
   const targetTokens = targetTrial?.tokens || [normTarget];
-  const sentences = splitIntoSentences(rationale);
+  const paragraphs = rationale.split(/\r?\n\s*\r?\n/);
 
-  const kept = sentences.filter((sentence) => {
-    const mentionsTarget = targetTokens.some((tok) => sentenceMentionsToken(sentence, tok));
-    const mentionsOther = otherTrials.some((other) =>
-      other.tokens.some((tok) => sentenceMentionsToken(sentence, tok))
+  const keptSentences: string[] = [];
+
+  for (const paragraph of paragraphs) {
+    const trimmed = paragraph.trim();
+    if (!trimmed) continue;
+
+    const pMentionsTarget = targetTokens.some((tok) => sentenceMentionsToken(trimmed, tok));
+    const pMentionsOther = otherTrials.some((other) =>
+      other.tokens.some((tok) => sentenceMentionsToken(trimmed, tok))
     );
 
-    // Si menciona el ensayo objetivo, se conserva
-    if (mentionsTarget) return true;
+    // Si el párrafo completo solo menciona el ensayo objetivo y ningún otro, se conservan todas sus oraciones
+    if (pMentionsTarget && !pMentionsOther) {
+      keptSentences.push(...splitIntoSentences(trimmed));
+      continue;
+    }
 
-    // Si menciona explícitamente otro ensayo y no el objetivo, se excluye
-    if (mentionsOther) return false;
+    // Si el párrafo completo solo menciona otros ensayos y NO el objetivo, se descarta por completo
+    if (!pMentionsTarget && pMentionsOther) {
+      continue;
+    }
 
-    // Si no menciona ningún ensayo ni acrónimo conocido, se conserva para todos los abstracts
-    return true;
-  });
+    // Si el párrafo menciona ambos ensayos o ninguno, se evalúa oración por oración
+    const sentences = splitIntoSentences(trimmed);
 
-  return kept.length > 0 ? kept.join(' ') : rationale;
+    for (const sentence of sentences) {
+      const mentionsTarget = targetTokens.some((tok) => sentenceMentionsToken(sentence, tok));
+      const mentionsOther = otherTrials.some((other) =>
+        other.tokens.some((tok) => sentenceMentionsToken(sentence, tok))
+      );
+
+      if (mentionsTarget) {
+        keptSentences.push(sentence);
+      } else if (mentionsOther) {
+        // Excluir
+      } else {
+        // Oración neutra sin acrónimos: se conserva para todos los abstracts citados
+        keptSentences.push(sentence);
+      }
+    }
+  }
+
+  return keptSentences.length > 0 ? keptSentences.join(' ') : rationale;
 }

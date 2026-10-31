@@ -34,8 +34,8 @@
   {
     "deck": "trials",
     "front": "¿Cuál fue el cambio de práctica clínica derivado del ensayo KATHERINE?",
-    "back": "Estableció 14 ciclos de trastuzumab emtansina (T-DM1) adyuvante como el estándar de cuidado indiscutible en pacientes con enfermedad residual invasiva posneoadyuvante.",
-    "detail": "En Tier 1 sustituye al trastuzumab estándar. En Tier 3 con recursos limitados donde T-DM1 no está disponible, se mantiene trastuzumab en monoterapia.",
+    "back": "Estableció 14 ciclos de trastuzumab emtansina (T-DM1) adyuvante como el estándar de cuidado en pacientes con enfermedad residual invasiva posneoadyuvante.",
+    "detail": "En residual de alto riesgo (cT4 o cN2-3 al diagnóstico, o ypN1-3), DESTINY-Breast05 mostró superioridad de trastuzumab deruxtecan sobre T-DM1. En entornos de recursos restringidos donde T-DM1 no está disponible, se completa 1 año de trastuzumab.",
     "entity_type": "trial",
     "entity_identifier": "10.1056/nejmoa1814017"
   },
@@ -66,7 +66,7 @@
   {
     "deck": "trials",
     "front": "¿Cuáles fueron los resultados principales del ensayo APHINITY a 3 años?",
-    "back": "iDFS a 3 años del 94.1 % con pertuzumab vs 93.2 % con placebo (HR 0.81, IC 95 % 0.66–1.00; p = 0.045); en el subgrupo con ganglios positivos el HR fue 0.77 (IC 95 % 0.62–0.96; p = 0.019).",
+    "back": "iDFS a 3 años del 94.1 % con pertuzumab vs 93.2 % con placebo (HR 0.81, IC 95 % 0.66–1.00; p = 0.045); en el subgrupo con ganglios positivos el HR fue 0.77 (IC 95 % 0.62–0.96; P = 0.02).",
     "detail": "En pacientes con ganglios negativos no se observó beneficio estadísticamente significativo (HR 1.13, IC 95 % 0.68–1.86). La diarrea grado ≥3 fue más frecuente con pertuzumab (9.8 % vs 3.7 %).",
     "entity_type": "trial",
     "entity_identifier": "10.1056/nejmoa1703643"
@@ -146,7 +146,7 @@
   {
     "deck": "trials",
     "front": "¿Cuáles fueron los resultados clave de eficacia y toxicidad cardíaca en el estudio conjunto B-31/N9831?",
-    "back": "Reducción del 52 % en el riesgo de recurrencia (DFS: HR 0.48, IC 95 % 0.39–0.59; p < 0.0001) y 33 % en mortalidad (OS: HR 0.67, IC 95 % 0.48–0.93; p = 0.015). Insuficiencia cardíaca congestiva severa o muerte cardíaca en 4.1 % (B-31) y 2.9 % (N9831).",
+    "back": "Reducción en eventos de recurrencia con HR 0.48 (p < 0.0001), diferencia absoluta en DFS a 3 años de 12 puntos porcentuales y 33 % de reducción en el riesgo de muerte (p = 0.015). La incidencia acumulada de insuficiencia cardíaca severa o muerte cardíaca fue de 4.1 % en B-31 y 2.9 % en N9831.",
     "detail": "En los brazos control sin trastuzumab, la incidencia de eventos cardíacos severos fue de 0.8 % en B-31 y 0.0 % en N9831.",
     "entity_type": "trial",
     "entity_identifier": "10.1056/nejmoa052122"
@@ -162,7 +162,7 @@
   {
     "deck": "trials",
     "front": "¿Cuál fue el diseño metodológico y el margen de no inferioridad del ensayo PERSEPHONE?",
-    "back": "Fase III de no inferioridad (n = 4089) que comparó 6 meses frente a 12 meses de trastuzumab adyuvante con un margen de no inferioridad predefinido de HR 1.25.",
+    "back": "Fase III de no inferioridad (n = 4089) que comparó 6 meses frente a 12 meses de trastuzumab adyuvante con un margen de no inferioridad de 3 % para la supervivencia libre de enfermedad a 4 años.",
     "detail": "El tratamiento con trastuzumab se administró concurrente o secuencial con regímenes basados en antraciclinas o taxanos según la práctica del centro.",
     "entity_type": "trial",
     "entity_identifier": "10.1016/s0140-6736(19)30650-6"
@@ -178,7 +178,7 @@
   {
     "deck": "trials",
     "front": "¿Cuál fue el objetivo primario de eficacia evaluado en el ensayo PERSEPHONE?",
-    "back": "Supervivencia libre de enfermedad (DFS) a 4 años con un límite superior del intervalo de confianza bilateral del 90 % por debajo de 1.25.",
+    "back": "Supervivencia libre de enfermedad (DFS) a 4 años evaluando la no inferioridad de 6 meses frente a 12 meses según el margen predefinido de 3 %.",
     "detail": "Diseñado específicamente para contrastar la hipótesis de no inferioridad clínica y evaluar reducciones en cardiotoxicidad.",
     "entity_type": "trial",
     "entity_identifier": "10.1016/s0140-6736(19)30650-6"
@@ -186,8 +186,8 @@
   {
     "deck": "trials",
     "front": "¿Cuáles fueron los resultados principales de eficacia y toxicidad en el ensayo PERSEPHONE?",
-    "back": "DFS a 4 años del 89.4 % con 6 meses frente a 89.8 % con 12 meses (HR 1.07, IC 90 % 0.93–1.24; p = 0.011 para no inferioridad). Menor cardiotoxicidad severa con 6 meses (4 % vs 8 %; p < 0.0001) y menos eventos grado 3-4 (19 % vs 24 %; p = 0.0002).",
-    "detail": "Demostró de manera formal la no inferioridad de 6 meses según el margen preestablecido de 1.25, con un perfil de seguridad cardíaca significativamente superior.",
+    "back": "DFS a 4 años del 89.4 % con 6 meses frente a 89.8 % con 12 meses (HR 1.07, IC 90 % 0.93–1.24; p = 0.011 para no inferioridad). Menor suspensión por cardiotoxicidad con 6 meses (3 % vs 8 %; p < 0.0001) y menos eventos grado 3-4 (19 % vs 24 %; p = 0.0002).",
+    "detail": "Demostró de manera formal la no inferioridad de 6 meses según el margen preestablecido de 3 %, con un perfil de seguridad cardíaca significativamente superior.",
     "entity_type": "trial",
     "entity_identifier": "10.1016/s0140-6736(19)30650-6"
   },

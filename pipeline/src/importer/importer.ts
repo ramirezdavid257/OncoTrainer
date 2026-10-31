@@ -976,7 +976,8 @@ export async function importFromPath(
             back: String(item.data.back),
             detail: (item.data.explanation as string) || (item.data.detail as string) || null,
             deck: (item.data.deck as string) || 'general',
-            trial_id: linkedTrialId
+            trial_id: linkedTrialId,
+            status: 'draft_ai'
           })
           .eq('id', existingFc.id);
 
@@ -1042,7 +1043,8 @@ export async function importFromPath(
             era: (item.data.era as string) || null,
             narrative,
             paradigm_shift: (item.data.paradigm_shift as string) || null,
-            reading_minutes: Number(item.data.reading_minutes || 5)
+            reading_minutes: Number(item.data.reading_minutes || 5),
+            status: 'draft_ai'
           })
           .eq('id', existingCh.id);
 

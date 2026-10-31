@@ -1,0 +1,104 @@
+{
+  "scenario": "her2-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-10-31",
+  "note": "Regeneraciones y rechazos",
+  "items": [
+    {
+      "id": "efbb779a",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: distractores implausibles (radioterapia cardíaca, doxorrubicina para control locorregional, dosis doble) y respuesta correcta con dos conductas alternativas; duplica el caso publicado de PERSEPHONE con caída de FEVI."
+    },
+    {
+      "id": "37d04e66",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: distractores implausibles (radioterapia de cuerpo entero, ciclofosfamida oral de mantenimiento) y duplica el caso publicado de duración con suministro restringido en Tier 3."
+    },
+    {
+      "id": "a08501d2",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Con pT2 pN1a en Tier 1 la mejor conducta incluye pertuzumab; TCH sin pertuzumab no es la respuesta óptima.",
+      "regen_instructions": "Regla: toda cifra de un ensayo debe figurar literalmente en el abstract_snapshot de ese ensayo; si no está, se omite. Tier 1, pT2 pN1a, FEVI 52 %, desea evitar antraciclinas. Respuesta correcta: docetaxel, carboplatino, trastuzumab y pertuzumab (TCHP) por 6 ciclos, completando 1 año de trastuzumab y pertuzumab (APHINITY permitió esquemas sin antraciclinas; beneficio en ganglios positivos: HR 0.77; IC 95 % 0.62–0.96; P=0.02). Distractores plausibles: TCH sin pertuzumab (correcto en Tier 2), AC seguido de paclitaxel con trastuzumab y pertuzumab (eficaz pero con antraciclina en FEVI limítrofe), paclitaxel semanal con trastuzumab (APT, solo para pN0), T-DM1 adyuvante de entrada. trial_dois: APHINITY y NSABP B-31 / NCCTG N9831. Sin distractores absurdos."
+    },
+    {
+      "id": "7df44643",
+      "entity_type": "flashcards",
+      "action": "regen",
+      "review_note": "Cifras o afirmaciones no respaldadas por el abstract.",
+      "regen_instructions": "Regla: toda cifra de un ensayo debe figurar literalmente en el abstract_snapshot de ese ensayo; si no está, se omite. Resultados de B-31/N9831: solo HR 0.48 y p < 0.0001 para DFS, 33 % menos riesgo de muerte (p = 0.015), diferencia absoluta de 12 puntos porcentuales a 3 años e insuficiencia cardíaca clase III/IV o muerte cardíaca 4.1 % (B-31) y 2.9 % (N9831). No incluir IC de DFS ni HR de supervivencia global."
+    },
+    {
+      "id": "01dd29a7",
+      "entity_type": "flashcards",
+      "action": "regen",
+      "review_note": "Cifras o afirmaciones no respaldadas por el abstract.",
+      "regen_instructions": "Regla: toda cifra de un ensayo debe figurar literalmente en el abstract_snapshot de ese ensayo; si no está, se omite. Diseño de PERSEPHONE: fase III, no inferioridad, n = 4089, 6 vs 12 meses. El margen de no inferioridad es el que figure en el abstract (3 % en DFS a 4 años); no usar HR 1.25."
+    },
+    {
+      "id": "60130ac5",
+      "entity_type": "flashcards",
+      "action": "regen",
+      "review_note": "Cifras o afirmaciones no respaldadas por el abstract.",
+      "regen_instructions": "Regla: toda cifra de un ensayo debe figurar literalmente en el abstract_snapshot de ese ensayo; si no está, se omite. Objetivo primario de PERSEPHONE: DFS a 4 años, con no inferioridad según el margen del abstract. No mencionar 1.25."
+    },
+    {
+      "id": "6cbe2a0c",
+      "entity_type": "flashcards",
+      "action": "regen",
+      "review_note": "Cifras o afirmaciones no respaldadas por el abstract.",
+      "regen_instructions": "Regla: toda cifra de un ensayo debe figurar literalmente en el abstract_snapshot de ese ensayo; si no está, se omite. Resultados de PERSEPHONE: DFS a 4 años 89.4 % vs 89.8 %; HR 1.07; IC 90 % 0.93–1.24; p = 0.011 de no inferioridad; suspensión temprana por cardiotoxicidad 3 % vs 8 % (p < 0.0001); eventos adversos graves 19 % vs 24 % (p = 0.0002)."
+    },
+    {
+      "id": "7ec6d34e",
+      "entity_type": "flashcards",
+      "action": "regen",
+      "review_note": "Cifras o afirmaciones no respaldadas por el abstract.",
+      "regen_instructions": "Regla: toda cifra de un ensayo debe figurar literalmente en el abstract_snapshot de ese ensayo; si no está, se omite. Resultados de APHINITY: iDFS a 3 años 94.1 % vs 93.2 %; HR 0.81; IC 95 % 0.66–1.00; P = 0.045; ganglios positivos HR 0.77; IC 95 % 0.62–0.96; P = 0.02 (no 0.019)."
+    },
+    {
+      "id": "2b939e82",
+      "entity_type": "flashcards",
+      "action": "regen",
+      "review_note": "Cifras o afirmaciones no respaldadas por el abstract.",
+      "regen_instructions": "Regla: toda cifra de un ensayo debe figurar literalmente en el abstract_snapshot de ese ensayo; si no está, se omite. Cambio de práctica de KATHERINE: T-DM1 por 14 ciclos se convirtió en el estándar ante enfermedad residual invasiva tras neoadyuvancia. No usar 'indiscutible': en residual de alto riesgo (cT4 o cN2-3 al diagnóstico, o ypN1-3) DESTINY-Breast05 mostró superioridad de trastuzumab deruxtecan."
+    },
+    {
+      "id": "f7b5ff01",
+      "entity_type": "route_chapters",
+      "action": "regen",
+      "review_note": "Cifras no respaldadas por los abstracts o algoritmo desactualizado.",
+      "regen_instructions": "Regla: toda cifra de un ensayo debe figurar literalmente en el abstract_snapshot de ese ensayo; si no está, se omite. Capítulo 1: mantener biología y diagnóstico de HER2 según ASCO/CAP 2018 y actualización 2023 (IHC 0/1+ negativo, 2+ equívoco que requiere ISH, 3+ positivo). No simplificar los grupos de ISH a 'razón ≥ 2.0 o media ≥ 6.0 copias confirma positividad'; explicar que la interpretación de los grupos 2-4 de ISH integra la IHC concurrente según ASCO/CAP. Omitir cifras epidemiológicas sin fuente del catálogo."
+    },
+    {
+      "id": "940267bf",
+      "entity_type": "route_chapters",
+      "action": "regen",
+      "review_note": "Cifras no respaldadas por los abstracts o algoritmo desactualizado.",
+      "regen_instructions": "Regla: toda cifra de un ensayo debe figurar literalmente en el abstract_snapshot de ese ensayo; si no está, se omite. Capítulo 2: para B-31/N9831 usar solo HR 0.48 (p < 0.0001), 33 % menos riesgo de muerte (p = 0.015), 12 puntos porcentuales a 3 años, 4.1 % y 2.9 % de insuficiencia cardíaca clase III/IV o muerte cardíaca. Eliminar el IC de DFS, el HR de supervivencia global y la comparación 'menos del 1 %' si no figura en el abstract."
+    },
+    {
+      "id": "1a9a3f31",
+      "entity_type": "route_chapters",
+      "action": "regen",
+      "review_note": "Cifras no respaldadas por los abstracts o algoritmo desactualizado.",
+      "regen_instructions": "Regla: toda cifra de un ensayo debe figurar literalmente en el abstract_snapshot de ese ensayo; si no está, se omite. Capítulo 3: PERSEPHONE, suspensión temprana por cardiotoxicidad 3 % vs 8 % (no 4 %). APT: iDFS 98.7 % (IC 95 % 97.6–99.8); cualquier otra cifra solo si figura en su abstract."
+    },
+    {
+      "id": "488f8e50",
+      "entity_type": "route_chapters",
+      "action": "regen",
+      "review_note": "Cifras no respaldadas por los abstracts o algoritmo desactualizado.",
+      "regen_instructions": "Regla: toda cifra de un ensayo debe figurar literalmente en el abstract_snapshot de ese ensayo; si no está, se omite. Capítulo 4: APHINITY ganglios positivos P = 0.02 (no 0.019). Eliminar 'con una ganancia que se amplió a largo plazo' (no está en el abstract del catálogo). Mantener HR 1.13 en ganglios negativos."
+    },
+    {
+      "id": "f3597c1f",
+      "entity_type": "route_chapters",
+      "action": "regen",
+      "review_note": "Cifras no respaldadas por los abstracts o algoritmo desactualizado.",
+      "regen_instructions": "Regla: toda cifra de un ensayo debe figurar literalmente en el abstract_snapshot de ese ensayo; si no está, se omite. Capítulo 5: el algoritmo de Tier 1 debe distinguir el residual de alto riesgo (cT4 o cN2-3 al diagnóstico, o ypN1-3), donde DESTINY-Breast05 mostró superioridad de trastuzumab deruxtecan sobre T-DM1 (mencionarlo sin cifras porque no está en el catálogo), del resto del residual invasivo, donde T-DM1 por 14 ciclos es el estándar (KATHERINE). Tier 2 y Tier 3 sin ADC: completar trastuzumab. No usar 'estándar obligatorio'."
+    }
+  ]
+}

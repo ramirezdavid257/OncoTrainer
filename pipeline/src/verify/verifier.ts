@@ -8,7 +8,6 @@ import { calculateStringSimilarity, normalizeText } from './utils/similarity';
 import {
   verifyStatisticsInAbstract,
   isNumberInText,
-  isPercentageInText,
   extractClinicalStatistics,
   doNumbersCooccur,
   normalizeNumberStr,
@@ -1504,7 +1503,7 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
         );
 
         // Check: numbers_match_abstract (narrative y paradigm_shift de capítulo)
-        const rcText = `${rc.narrative} ${rc.paradigm_shift || ''}`;
+        const rcText = `${rc.narrative}\n\n${rc.paradigm_shift || ''}`;
         const referencedTrials: Array<{ id: string; acronym: string; doi: string; abstract_snapshot?: string | null; n?: number | null; ci_level?: number | null }> = [];
 
         // Check chapter_trials
