@@ -1,0 +1,79 @@
+{
+  "scenario": "her2-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-10-31",
+  "note": "Ediciones",
+  "items": [
+    {
+      "id": "b2453e6c",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: se retiran afirmaciones o cifras sin respaldo en los abstracts del catálogo.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Tratar como HER2 positivo de entrada",
+            "explanation": "Incorrecta. Un resultado 2+ no confirma amplificación; tratar sin hibridación in situ expone a cardiotoxicidad y costos sin beneficio esperado si el tumor no está amplificado."
+          }
+        ]
+      }
+    },
+    {
+      "id": "1ddd00e6",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: se retiran afirmaciones o cifras sin respaldo en los abstracts del catálogo.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Descartar sobreexpresión de HER2",
+            "explanation": "Incorrecta. Un resultado 2+ no es negativo; una parte de estos tumores está amplificada por hibridación in situ y requiere terapia anti-HER2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "051c3daa",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: se retiran afirmaciones o cifras sin respaldo en los abstracts del catálogo.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Trastuzumab en monoterapia durante 2 años sin quimioterapia",
+            "explanation": "Incorrecta. Prolongar trastuzumab a 2 años no aporta beneficio frente a 1 año, y en el esquema validado para tumores pequeños con ganglios negativos el trastuzumab se inicia junto con paclitaxel semanal."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cc2e2287",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: se retiran afirmaciones o cifras sin respaldo en los abstracts del catálogo.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Trastuzumab en monoterapia durante 2 años sin quimioterapia",
+            "explanation": "Incorrecta. Prolongar trastuzumab a 2 años no aporta beneficio frente a 1 año, y omitir la quimioterapia no es adecuado en una paciente con ganglios positivos."
+          }
+        ]
+      }
+    },
+    {
+      "id": "beaf2823",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: se retiran afirmaciones o cifras sin respaldo en los abstracts del catálogo.",
+      "changes": {
+        "rationale": "El ensayo PERSEPHONE (4089 pacientes) demostró que 6 meses de trastuzumab no fueron inferiores a 12 meses en supervivencia libre de enfermedad a 4 años (89.4 % con 6 meses vs 89.8 % con 12 meses; HR 1.07; IC 90 % 0.93–1.24; p = 0.011 para no inferioridad), con menos suspensiones tempranas por cardiotoxicidad (3 % vs 8 %; p < 0.0001). Este ensayo respalda la decisión en centros con limitaciones de suministro.",
+        "options": [
+          {
+            "match_body": "Explicar que 6 meses de trastuzumab demostró no inferioridad",
+            "explanation": "Correcta. En PERSEPHONE, 6 meses de trastuzumab no fueron inferiores a 12 meses en supervivencia libre de enfermedad a 4 años (89.4 % vs 89.8 %), con menos cardiotoxicidad. Haber completado 6 meses consolida el beneficio cuando el suministro no permite llegar a 12."
+          }
+        ]
+      }
+    }
+  ]
+}

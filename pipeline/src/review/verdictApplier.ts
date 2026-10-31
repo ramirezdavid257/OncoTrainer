@@ -403,7 +403,10 @@ export async function applyVerdict(
         // Ejecutar verificación automática tras edición
         const { data: updatedQuestion } = await supabase
           .from('questions')
-          .select('*')
+          .select(`
+            *,
+            question_options (letter, body, hint, is_correct, explanation, drugs_used)
+          `)
           .eq('id', re.id)
           .single();
 
