@@ -249,8 +249,14 @@ async function main(): Promise<void> {
         limit = parseInt(args[limIdx + 1], 10);
       }
 
-      console.log(`=== PIPELINE VERIFY: Verificando piezas en draft_ai (job: ${jobId || 'todos'}, limit: ${limit || 'sin límite'}) ===`);
-      const report = await verifyDraftAi({ jobId, limit });
+      let scenarioSlug: string | undefined;
+      const scIdx = args.indexOf('--scenario');
+      if (scIdx !== -1 && args[scIdx + 1]) {
+        scenarioSlug = args[scIdx + 1];
+      }
+
+      console.log(`=== PIPELINE VERIFY: Verificando piezas en draft_ai (escenario: ${scenarioSlug || 'todos'}, job: ${jobId || 'todos'}, limit: ${limit || 'sin límite'}) ===`);
+      const report = await verifyDraftAi({ jobId, limit, scenarioSlug });
 
       console.log(`\nTotal procesadas:   ${report.totalProcessed}`);
       console.log(`Pasan auto_verified: ${report.autoVerified}`);

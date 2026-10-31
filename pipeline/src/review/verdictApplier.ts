@@ -557,11 +557,24 @@ async function findQuestion(
   supabase: SupabaseClient,
   cleanId: string
 ): Promise<{ id: string; version: number; status: string; title: string | null; stem: string } | null> {
+  // 1. Buscar por source_key exacto
+  const { data: byKey } = await supabase
+    .from('questions')
+    .select('id, version, status, title, stem')
+    .eq('source_key', cleanId);
+  if (byKey && byKey.length > 0) {
+    if (byKey.length > 1) {
+      throw new Error(`source_key '${cleanId}' ambiguo: coincide con ${byKey.length} preguntas.`);
+    }
+    return byKey[0];
+  }
+
+  // 2. Buscar por UUID o prefijo corto
   let query = supabase.from('questions').select('id, version, status, title, stem');
 
   if (cleanId.length === 36) {
     query = query.eq('id', cleanId);
-  } else if (cleanId.length === 8) {
+  } else if (/^[0-9a-f]{8}$/i.test(cleanId)) {
     const minUuid = `${cleanId}-0000-0000-0000-000000000000`;
     const maxUuid = `${cleanId}-ffff-ffff-ffff-ffffffffffff`;
     query = query.gte('id', minUuid).lte('id', maxUuid);
@@ -581,11 +594,24 @@ async function findTrial(
   supabase: SupabaseClient,
   cleanId: string
 ): Promise<{ id: string; version: number; status: string; acronym: string; year: number } | null> {
+  // 1. Buscar por source_key exacto
+  const { data: byKey } = await supabase
+    .from('trials')
+    .select('id, version, status, acronym, year')
+    .eq('source_key', cleanId);
+  if (byKey && byKey.length > 0) {
+    if (byKey.length > 1) {
+      throw new Error(`source_key '${cleanId}' ambiguo: coincide con ${byKey.length} ensayos.`);
+    }
+    return byKey[0];
+  }
+
+  // 2. Buscar por UUID o prefijo corto
   let query = supabase.from('trials').select('id, version, status, acronym, year');
 
   if (cleanId.length === 36) {
     query = query.eq('id', cleanId);
-  } else if (cleanId.length === 8) {
+  } else if (/^[0-9a-f]{8}$/i.test(cleanId)) {
     const minUuid = `${cleanId}-0000-0000-0000-000000000000`;
     const maxUuid = `${cleanId}-ffff-ffff-ffff-ffffffffffff`;
     query = query.gte('id', minUuid).lte('id', maxUuid);

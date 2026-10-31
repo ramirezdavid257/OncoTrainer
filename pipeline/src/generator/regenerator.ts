@@ -321,6 +321,21 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
       }
     }
 
+    const competencyMap: Record<string, string> = {
+      adverse_event_management: 'toxicity_management',
+      staging: 'diagnosis_staging',
+      biomarker_interpretation: 'diagnosis_staging',
+      prognostication: 'progression_strategy',
+      dose_adjustment: 'dose_adjustment',
+      treatment_selection: 'treatment_selection',
+      toxicity_management: 'toxicity_management',
+      diagnosis_staging: 'diagnosis_staging',
+      pharmacology: 'pharmacology',
+      progression_strategy: 'progression_strategy'
+    };
+    const rawCompetency = (itemData.competency as string) || oldQuestion.competency;
+    const dbCompetency = competencyMap[rawCompetency] || rawCompetency || 'treatment_selection';
+
     const { data: insertedQ, error: insertErr } = await supabase
       .from('questions')
       .insert({
@@ -328,7 +343,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
         scenario_id: oldQuestion.scenario_id,
         chapter_id: oldQuestion.chapter_id,
         tier: Number(itemData.tier || oldQuestion.tier),
-        competency: (itemData.competency as string) || oldQuestion.competency,
+        competency: dbCompetency,
         difficulty: Number(itemData.difficulty || oldQuestion.difficulty),
         title: (itemData.title as string) || String(itemData.stem).slice(0, 80),
         vignette: (itemData.vignette as string) || (isCase ? oldQuestion.vignette : null),

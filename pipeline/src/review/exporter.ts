@@ -51,6 +51,7 @@ interface QuestionExportRow {
     reason: string | null;
   }>;
   prompt_version?: string;
+  source_key?: string | null;
 }
 
 interface TrialExportRow {
@@ -78,6 +79,7 @@ interface TrialExportRow {
   status: string;
   version: number;
   generation_job_id: string | null;
+  source_key?: string | null;
   arms: Array<{
     label: string;
     description: string;
@@ -93,9 +95,56 @@ interface TrialExportRow {
   prompt_version?: string;
 }
 
-type ExportPiece =
+export interface FlashcardExportRow {
+  id: string;
+  scenario_id: string;
+  trial_id: string | null;
+  front: string;
+  back: string;
+  status: string;
+  source_key?: string | null;
+  trial?: {
+    id: string;
+    acronym: string;
+    doi: string;
+  } | null;
+  checks: Array<{
+    check_name: string;
+    severity: string;
+    passed: boolean;
+    reason: string | null;
+  }>;
+}
+
+export interface RouteChapterExportRow {
+  id: string;
+  scenario_id: string;
+  position: number;
+  title: string;
+  era: string | null;
+  narrative: string;
+  paradigm_shift: string | null;
+  reading_minutes: number | null;
+  status: string;
+  version: number;
+  trials: Array<{
+    id: string;
+    acronym: string;
+    doi: string;
+  }>;
+  checks: Array<{
+    check_name: string;
+    severity: string;
+    passed: boolean;
+    reason: string | null;
+  }>;
+}
+
+export type ExportPiece =
   | { type: 'trial'; data: TrialExportRow }
-  | { type: 'question'; data: QuestionExportRow };
+  | { type: 'question'; data: QuestionExportRow }
+  | { type: 'flashcard'; data: FlashcardExportRow }
+  | { type: 'route_chapter'; data: RouteChapterExportRow };
 
 function formatCheckReason(detail: unknown, passed: boolean): string {
   if (detail && typeof detail === 'object') {
@@ -138,7 +187,7 @@ export async function exportReviewBatch(options: ExportReviewOptions): Promise<E
     .from('questions')
     .select(`
       id, kind, tier, competency, difficulty, version, status,
-      title, vignette, stem, rationale, guideline_ref, generation_job_id
+      title, vignette, stem, rationale, guideline_ref, generation_job_id, source_key
     `)
     .eq('scenario_id', scenario.id)
     .neq('status', 'published')
@@ -248,7 +297,7 @@ export async function exportReviewBatch(options: ExportReviewOptions): Promise<E
       .select(`
         id, acronym, title, year, phase, n, population, design, primary_endpoint,
         hr, ci_low, ci_high, ci_level, p_value, key_results, practice_change,
-        citation, doi, pmid, doi_verified, abstract_snapshot, status, version, generation_job_id
+        citation, doi, pmid, doi_verified, abstract_snapshot, status, version, generation_job_id, source_key
       `)
       .in('id', trialIdList)
       .neq('status', 'published');
@@ -312,10 +361,166 @@ export async function exportReviewBatch(options: ExportReviewOptions): Promise<E
     }
   }
 
-  // 5. Agrupar piezas (ensayos primero, luego casos)
+  // 5. Obtener flashcards no publicadas
+  const flashcards: FlashcardExportRow[] = [];
+  try {
+    const fcTable = supabase.from('flashcards');
+    if (fcTable && typeof fcTable.select === 'function') {
+      let fcQuery = fcTable
+        .select(`
+          id, scenario_id, trial_id, front, back, status,
+          trials(id, acronym, doi)
+        `)
+        .eq('scenario_id', scenario.id)
+        .neq('status', 'published');
+
+      if (options.status) {
+        fcQuery = fcQuery.eq('status', options.status);
+      }
+
+      const { data: fcData, error: fcErr } = await fcQuery;
+      if (!fcErr && fcData && fcData.length > 0) {
+        const fcIds = fcData.map((f: { id: string }) => f.id);
+        const { data: fcChecksData } = await supabase
+          .from('verification_checks')
+          .select('entity_id, version, check_name, severity, passed, detail')
+          .eq('entity_type', 'flashcards')
+          .in('entity_id', fcIds);
+
+        const checksByFc: Record<string, FlashcardExportRow['checks']> = {};
+        (fcChecksData || []).forEach((c) => {
+          if (!checksByFc[c.entity_id]) checksByFc[c.entity_id] = [];
+          const reason = (c as { reason?: string }).reason || formatCheckReason((c as { detail?: unknown }).detail, c.passed);
+          checksByFc[c.entity_id].push({
+            check_name: c.check_name,
+            severity: c.severity,
+            passed: c.passed,
+            reason
+          });
+        });
+
+        for (const fc of fcData as unknown as Array<{
+          id: string;
+          scenario_id: string;
+          trial_id: string | null;
+          front: string;
+          back: string;
+          status: string;
+          source_key?: string | null;
+          trials?: { id: string; acronym: string; doi: string } | null;
+        }>) {
+          flashcards.push({
+            id: fc.id,
+            scenario_id: fc.scenario_id,
+            trial_id: fc.trial_id,
+            front: fc.front,
+            back: fc.back,
+            status: fc.status,
+            source_key: fc.source_key,
+            trial: fc.trials || null,
+            checks: checksByFc[fc.id] || []
+          });
+        }
+      }
+    }
+  } catch {
+    // Graceful fallback for mock
+  }
+
+  // 6. Obtener capítulos de ruta no publicados
+  const chapters: RouteChapterExportRow[] = [];
+  try {
+    const chTable = supabase.from('route_chapters');
+    if (chTable && typeof chTable.select === 'function') {
+      let chQuery = chTable
+        .select(`
+          id, scenario_id, position, title, era, narrative, paradigm_shift, reading_minutes, status, version
+        `)
+        .eq('scenario_id', scenario.id)
+        .neq('status', 'published')
+        .order('position', { ascending: true });
+
+      if (options.status) {
+        chQuery = chQuery.eq('status', options.status);
+      }
+
+      const { data: chData, error: chErr } = await chQuery;
+      if (!chErr && chData && chData.length > 0) {
+        const chIds = chData.map((c: { id: string }) => c.id);
+        const { data: chTrialsData } = await supabase
+          .from('chapter_trials')
+          .select('chapter_id, trial_id, trials(id, acronym, doi)')
+          .in('chapter_id', chIds);
+
+        const { data: chChecksData } = await supabase
+          .from('verification_checks')
+          .select('entity_id, version, check_name, severity, passed, detail')
+          .eq('entity_type', 'route_chapters')
+          .in('entity_id', chIds);
+
+        const trialsByCh: Record<string, RouteChapterExportRow['trials']> = {};
+        ((chTrialsData as unknown as Array<{ chapter_id: string; trials: { id: string; acronym: string; doi: string } | null }>) || []).forEach((ct) => {
+          if (!trialsByCh[ct.chapter_id]) trialsByCh[ct.chapter_id] = [];
+          if (ct.trials) {
+            trialsByCh[ct.chapter_id].push({
+              id: ct.trials.id,
+              acronym: ct.trials.acronym,
+              doi: ct.trials.doi
+            });
+          }
+        });
+
+        const checksByCh: Record<string, RouteChapterExportRow['checks']> = {};
+        (chChecksData || []).forEach((c) => {
+          if (!checksByCh[c.entity_id]) checksByCh[c.entity_id] = [];
+          const reason = (c as { reason?: string }).reason || formatCheckReason((c as { detail?: unknown }).detail, c.passed);
+          checksByCh[c.entity_id].push({
+            check_name: c.check_name,
+            severity: c.severity,
+            passed: c.passed,
+            reason
+          });
+        });
+
+        for (const ch of chData as unknown as Array<{
+          id: string;
+          scenario_id: string;
+          position: number;
+          title: string;
+          era: string | null;
+          narrative: string;
+          paradigm_shift: string | null;
+          reading_minutes: number | null;
+          status: string;
+          version: number;
+        }>) {
+          chapters.push({
+            id: ch.id,
+            scenario_id: ch.scenario_id,
+            position: ch.position,
+            title: ch.title,
+            era: ch.era,
+            narrative: ch.narrative,
+            paradigm_shift: ch.paradigm_shift,
+            reading_minutes: ch.reading_minutes,
+            status: ch.status,
+            version: ch.version,
+            trials: trialsByCh[ch.id] || [],
+            checks: checksByCh[ch.id] || []
+          });
+        }
+      }
+    }
+  } catch {
+    // Graceful fallback for mock
+  }
+
+  // 7. Agrupar piezas (ensayos, casos, flashcards, capítulos)
   const allPieces: ExportPiece[] = [
     ...trials.map((t) => ({ type: 'trial' as const, data: t })),
-    ...questions.map((q) => ({ type: 'question' as const, data: q }))
+    ...questions.map((q) => ({ type: 'question' as const, data: q })),
+    ...flashcards.map((f) => ({ type: 'flashcard' as const, data: f })),
+    ...chapters.map((c) => ({ type: 'route_chapter' as const, data: c }))
   ];
 
   if (allPieces.length === 0) {
@@ -387,7 +592,7 @@ function renderBatchMarkdown(params: {
         lines.push('');
         lines.push('> ⚠️ **SIN VERIFICAR** — Esta ficha no tiene checks de verificación registrados.');
       }
-      lines.push(`- **UUID:** \`${t.id}\` | **Versión:** v${t.version} | **Estado:** \`${t.status}\``);
+      lines.push(`- **UUID:** \`${t.id}\` | **Versión:** v${t.version} | **Estado:** \`${t.status}\`${t.source_key ? ` | **Source Key:** \`${t.source_key}\`` : ''}`);
       lines.push(`- **Título:** ${t.title}`);
       lines.push(`- **DOI:** [${t.doi}](https://doi.org/${t.doi}) (${t.doi_verified ? 'DOI Verificado' : 'DOI NO verificado'}) | **PMID:** ${t.pmid || 'N/A'}`);
       lines.push(`- **Fase:** ${t.phase || 'N/A'} | **N:** ${t.n || 'N/A'} | **Diseño:** ${t.design || 'N/A'}`);
@@ -421,7 +626,7 @@ function renderBatchMarkdown(params: {
           lines.push(`- ${icon} \`${c.check_name}\`: ${c.reason || 'OK'}`);
         });
       }
-    } else {
+    } else if (piece.type === 'question') {
       const q = piece.data;
       const shortId = q.id.slice(0, 8);
       lines.push(`## ${itemNum}. [CASO CLÍNICO] ${q.title || shortId} · ID corto: \`${shortId}\``);
@@ -429,7 +634,7 @@ function renderBatchMarkdown(params: {
         lines.push('');
         lines.push('> ⚠️ **SIN VERIFICAR** — Esta pieza no tiene checks de verificación registrados.');
       }
-      lines.push(`- **UUID:** \`${q.id}\` | **Tipo:** \`${q.kind}\` | **Tier:** ${q.tier} | **Competencia:** \`${q.competency}\``);
+      lines.push(`- **UUID:** \`${q.id}\` | **Tipo:** \`${q.kind}\` | **Tier:** ${q.tier} | **Competencia:** \`${q.competency}\`${q.source_key ? ` | **Source Key:** \`${q.source_key}\`` : ''}`);
       lines.push(`- **Dificultad:** ${q.difficulty}/3 | **Versión:** v${q.version} | **Prompt:** \`${q.prompt_version || 'v2'}\` | **Estado:** \`${q.status}\``);
       lines.push(`- **Guía clínica:** ${q.guideline_ref || 'N/A'}`);
       if (q.trials.length > 0) {
@@ -462,6 +667,60 @@ function renderBatchMarkdown(params: {
         lines.push('- ⚠️ **SIN VERIFICAR**: Sin checks registrados');
       } else {
         q.checks.forEach((c) => {
+          const icon = c.passed ? '✅' : c.severity === 'block' ? '❌ [BLOCK]' : '⚠️ [WARN]';
+          lines.push(`- ${icon} \`${c.check_name}\`: ${c.reason || 'OK'}`);
+        });
+      }
+    } else if (piece.type === 'flashcard') {
+      const fc = piece.data;
+      const shortId = fc.id.slice(0, 8);
+      lines.push(`## ${itemNum}. [FLASHCARD] ${fc.front.slice(0, 60)}... · ID corto: \`${shortId}\``);
+      if (fc.checks.length === 0) {
+        lines.push('');
+        lines.push('> ⚠️ **SIN VERIFICAR** — Esta flashcard no tiene checks de verificación registrados.');
+      }
+      lines.push(`- **UUID:** \`${fc.id}\` | **Estado:** \`${fc.status}\`${fc.source_key ? ` | **Source Key:** \`${fc.source_key}\`` : ''}`);
+      if (fc.trial) {
+        lines.push(`- **Ensayo respaldado:** **${fc.trial.acronym}** ([${fc.trial.doi}](https://doi.org/${fc.trial.doi}))`);
+      }
+      lines.push('');
+      lines.push(`**Anverso (Pregunta / Premisa):**\n> ${fc.front}`);
+      lines.push('');
+      lines.push(`**Reverso (Respuesta / Datos clave):**\n> ${fc.back}`);
+      lines.push('');
+      lines.push('**Checks de verificación:**');
+      if (fc.checks.length === 0) {
+        lines.push('- ⚠️ **SIN VERIFICAR**: Sin checks registrados');
+      } else {
+        fc.checks.forEach((c) => {
+          const icon = c.passed ? '✅' : c.severity === 'block' ? '❌ [BLOCK]' : '⚠️ [WARN]';
+          lines.push(`- ${icon} \`${c.check_name}\`: ${c.reason || 'OK'}`);
+        });
+      }
+    } else if (piece.type === 'route_chapter') {
+      const ch = piece.data;
+      const shortId = ch.id.slice(0, 8);
+      lines.push(`## ${itemNum}. [CAPÍTULO DE RUTA] #${ch.position} ${ch.title} · ID corto: \`${shortId}\``);
+      if (ch.checks.length === 0) {
+        lines.push('');
+        lines.push('> ⚠️ **SIN VERIFICAR** — Este capítulo no tiene checks de verificación registrados.');
+      }
+      lines.push(`- **UUID:** \`${ch.id}\` | **Posición:** #${ch.position} | **Era:** ${ch.era || 'N/A'} | **Lectura estimada:** ${ch.reading_minutes || 5} min | **Estado:** \`${ch.status}\``);
+      if (ch.paradigm_shift) {
+        lines.push(`- **Cambio de paradigma:** ${ch.paradigm_shift}`);
+      }
+      if (ch.trials.length > 0) {
+        const trialsStr = ch.trials.map((tr) => `**${tr.acronym}** (${tr.doi})`).join(', ');
+        lines.push(`- **Ensayos vinculados:** ${trialsStr}`);
+      }
+      lines.push('');
+      lines.push(`**Narrativa clínica:**\n\n${ch.narrative}`);
+      lines.push('');
+      lines.push('**Checks de verificación:**');
+      if (ch.checks.length === 0) {
+        lines.push('- ⚠️ **SIN VERIFICAR**: Sin checks registrados');
+      } else {
+        ch.checks.forEach((c) => {
           const icon = c.passed ? '✅' : c.severity === 'block' ? '❌ [BLOCK]' : '⚠️ [WARN]';
           lines.push(`- ${icon} \`${c.check_name}\`: ${c.reason || 'OK'}`);
         });

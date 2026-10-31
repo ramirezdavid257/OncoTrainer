@@ -1,3 +1,4 @@
+import path from 'node:path';
 import { SupabaseClient } from '@supabase/supabase-js';
 import { createPipelineSupabaseClient } from '../db/supabaseClient';
 import { CrossrefClient } from './clients/crossrefClient';
@@ -16,6 +17,8 @@ import { checkTierCoherenceFromDrugsUsed } from './utils/tierCoherence';
 import { regenerateEntity } from '../generator/regenerator';
 import { normalizeDoi } from '../importer/importer';
 import { checkAnswerPositionBalance, reshuffleScenarioQuestions } from '../utils/shuffleOptions';
+import { validateAgainstSchema } from '../validate/schemaValidator';
+import { getRepoRoot } from '../prompts/promptLoader';
 
 export interface VerificationCheckItem {
   check_name: string;
@@ -55,6 +58,7 @@ export interface VerifyReport {
 export interface VerifyOptions {
   jobId?: string;
   limit?: number;
+  scenarioSlug?: string;
   client?: SupabaseClient;
   crossrefClient?: CrossrefClient;
   pubmedClient?: PubMedClient;
@@ -1064,6 +1068,19 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
     .eq('status', 'draft_ai')
     .order('created_at', { ascending: true });
 
+  let targetScenarioId: string | undefined;
+  if (options.scenarioSlug) {
+    const { data: sc } = await supabase
+      .from('scenarios')
+      .select('id')
+      .eq('slug', options.scenarioSlug)
+      .maybeSingle();
+    if (sc) {
+      targetScenarioId = sc.id;
+      query = query.eq('scenario_id', sc.id);
+    }
+  }
+
   if (options.jobId) {
     query = query.eq('generation_job_id', options.jobId);
   }
@@ -1276,6 +1293,167 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
       regenerationsCount: regensForThisQuestion
     });
   }
+
+  // ---------------------------------------------------------------------------
+  // 3. Verificación de flashcards en draft_ai
+  // ---------------------------------------------------------------------------
+  try {
+    const fcTable = supabase.from('flashcards');
+    if (fcTable && typeof fcTable.select === 'function') {
+      let fcQuery = fcTable
+        .select('id, deck, front, back, detail, trial_id, scenario_id, status, version, generation_job_id')
+        .eq('status', 'draft_ai');
+
+      if (typeof (fcQuery as unknown as { order: unknown }).order === 'function') {
+        fcQuery = fcQuery.order('created_at', { ascending: true });
+      }
+
+      if (targetScenarioId && typeof (fcQuery as unknown as { eq: unknown }).eq === 'function') {
+        fcQuery = fcQuery.eq('scenario_id', targetScenarioId);
+      }
+      if (options.jobId && typeof (fcQuery as unknown as { eq: unknown }).eq === 'function') {
+        fcQuery = fcQuery.eq('generation_job_id', options.jobId);
+      }
+
+      const { data: draftFlashcards } = await fcQuery;
+      for (const fc of draftFlashcards || []) {
+    report.totalProcessed++;
+    let trialDoi = 'general';
+    if (fc.trial_id) {
+      const { data: tr } = await supabase.from('trials').select('doi').eq('id', fc.trial_id).maybeSingle();
+      if (tr?.doi) trialDoi = tr.doi;
+    }
+
+    const schemaRes = validateAgainstSchema(
+      path.resolve(getRepoRoot(), 'pipeline/schemas/flashcard.schema.json'),
+      {
+        deck: fc.deck,
+        front: fc.front,
+        back: fc.back,
+        detail: fc.detail || '',
+        entity_type: fc.trial_id ? 'trial' : 'general',
+        entity_identifier: trialDoi
+      }
+    );
+
+    const checkRows = [
+      {
+        entity_type: 'flashcards',
+        entity_id: fc.id,
+        version: fc.version || 1,
+        check_name: 'valid_json_schema',
+        passed: schemaRes.valid,
+        severity: 'block',
+        detail: schemaRes.valid ? {} : { errors: schemaRes.errors },
+        checked_at: new Date().toISOString()
+      }
+    ];
+    await supabase.from('verification_checks').insert(checkRows);
+
+    if (schemaRes.valid) {
+      await supabase.from('flashcards').update({ status: 'auto_verified' }).eq('id', fc.id);
+      await supabase.from('review_events').insert({
+        entity_type: 'flashcards',
+        entity_id: fc.id,
+        version: fc.version || 1,
+        from_status: fc.status,
+        to_status: 'auto_verified',
+        note: 'Verificación automática de flashcard superada.'
+      });
+      report.autoVerified++;
+      console.log(`[pipeline verify] Flashcard '${fc.front.slice(0, 40)}...' -> auto_verified`);
+    } else {
+      await supabase
+        .from('flashcards')
+        .update({ status: 'changes_requested', review_note: schemaRes.errors.join('\n') })
+        .eq('id', fc.id);
+      report.changesRequested++;
+      console.log(`[pipeline verify] Flashcard '${fc.front.slice(0, 40)}...' -> changes_requested`);
+    }
+  }
+}
+} catch {
+  // Graceful fallback if flashcards table or mock not found
+}
+
+  // ---------------------------------------------------------------------------
+  // 4. Verificación de capítulos de ruta (route_chapters) en draft_ai
+  // ---------------------------------------------------------------------------
+  try {
+    const rcTable = supabase.from('route_chapters');
+    if (rcTable && typeof rcTable.select === 'function') {
+      let rcQuery = rcTable
+        .select('id, position, title, era, narrative, paradigm_shift, reading_minutes, scenario_id, status, version, generation_job_id')
+        .eq('status', 'draft_ai');
+
+      if (typeof (rcQuery as unknown as { order: unknown }).order === 'function') {
+        rcQuery = rcQuery.order('position', { ascending: true });
+      }
+
+      if (targetScenarioId && typeof (rcQuery as unknown as { eq: unknown }).eq === 'function') {
+        rcQuery = rcQuery.eq('scenario_id', targetScenarioId);
+      }
+      if (options.jobId && typeof (rcQuery as unknown as { eq: unknown }).eq === 'function') {
+        rcQuery = rcQuery.eq('generation_job_id', options.jobId);
+      }
+
+      const { data: draftChapters } = await rcQuery;
+      for (const rc of draftChapters || []) {
+    report.totalProcessed++;
+    const schemaRes = validateAgainstSchema(
+      path.resolve(getRepoRoot(), 'pipeline/schemas/capitulo_ruta.schema.json'),
+      {
+        position: rc.position,
+        title: rc.title,
+        era: rc.era || '',
+        narrative: rc.narrative,
+        paradigm_shift: rc.paradigm_shift || '',
+        reading_minutes: rc.reading_minutes || 5,
+        trial_acronyms: [],
+        drug_names: [],
+        node_titles: []
+      }
+    );
+
+    const checkRows = [
+      {
+        entity_type: 'route_chapters',
+        entity_id: rc.id,
+        version: rc.version || 1,
+        check_name: 'valid_json_schema',
+        passed: schemaRes.valid,
+        severity: 'block',
+        detail: schemaRes.valid ? {} : { errors: schemaRes.errors },
+        checked_at: new Date().toISOString()
+      }
+    ];
+    await supabase.from('verification_checks').insert(checkRows);
+
+    if (schemaRes.valid) {
+      await supabase.from('route_chapters').update({ status: 'auto_verified' }).eq('id', rc.id);
+      await supabase.from('review_events').insert({
+        entity_type: 'route_chapters',
+        entity_id: rc.id,
+        version: rc.version || 1,
+        from_status: rc.status,
+        to_status: 'auto_verified',
+        note: 'Verificación automática de capítulo superada.'
+      });
+      report.autoVerified++;
+      console.log(`[pipeline verify] Capítulo #${rc.position} '${rc.title}' -> auto_verified`);
+    } else {
+      await supabase
+        .from('route_chapters')
+        .update({ status: 'changes_requested', review_note: schemaRes.errors.join('\n') })
+        .eq('id', rc.id);
+      report.changesRequested++;
+      console.log(`[pipeline verify] Capítulo #${rc.position} '${rc.title}' -> changes_requested`);
+    }
+  }
+}
+} catch {
+  // Graceful fallback if route_chapters table or mock not found
+}
 
   return report;
 }

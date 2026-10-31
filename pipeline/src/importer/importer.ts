@@ -57,6 +57,90 @@ function normalizeDrugName(name: string): string {
     .replace(/[\u0300-\u036f]/g, '');
 }
 
+function isTrialContentEqual(
+  existing: Record<string, unknown>,
+  incoming: Record<string, unknown>,
+  incomingDoi: string
+): boolean {
+  if (String(incoming.acronym || '').trim() !== String(existing.acronym || '').trim()) return false;
+  if (String(incoming.title || '').trim() !== String(existing.title || '').trim()) return false;
+  if (Number(incoming.year) !== Number(existing.year)) return false;
+  if ((incoming.phase as string || null) !== (existing.phase as string || null)) return false;
+
+  const inN = incoming.n !== undefined && incoming.n !== null ? Number(incoming.n) : null;
+  const exN = existing.n !== undefined && existing.n !== null ? Number(existing.n) : null;
+  if (inN !== exN) return false;
+
+  if ((incoming.population as string || null) !== (existing.population as string || null)) return false;
+  if ((incoming.design as string || null) !== (existing.design as string || null)) return false;
+  if ((incoming.primary_endpoint as string || null) !== (existing.primary_endpoint as string || null)) return false;
+
+  const inHr = incoming.hr !== undefined && incoming.hr !== null ? Number(incoming.hr) : null;
+  const exHr = existing.hr !== undefined && existing.hr !== null ? Number(existing.hr) : null;
+  if (inHr !== exHr) return false;
+
+  const inLow = incoming.ci_low !== undefined && incoming.ci_low !== null ? Number(incoming.ci_low) : null;
+  const exLow = existing.ci_low !== undefined && existing.ci_low !== null ? Number(existing.ci_low) : null;
+  if (inLow !== exLow) return false;
+
+  const inHigh = incoming.ci_high !== undefined && incoming.ci_high !== null ? Number(incoming.ci_high) : null;
+  const exHigh = existing.ci_high !== undefined && existing.ci_high !== null ? Number(existing.ci_high) : null;
+  if (inHigh !== exHigh) return false;
+
+  const inLevel = incoming.ci_level !== undefined && incoming.ci_level !== null ? Number(incoming.ci_level) : 95;
+  const exLevel = existing.ci_level !== undefined && existing.ci_level !== null ? Number(existing.ci_level) : 95;
+  if (inLevel !== exLevel) return false;
+
+  if ((incoming.p_value as string || null) !== (existing.p_value as string || null)) return false;
+  if ((incoming.key_results as string || null) !== (existing.key_results as string || null)) return false;
+  if ((incoming.practice_change as string || null) !== (existing.practice_change as string || null)) return false;
+  if ((incoming.citation as string || null) !== (existing.citation as string || null)) return false;
+  if (incomingDoi !== String(existing.doi || '').toLowerCase().trim()) return false;
+  if ((incoming.pmid as string || null) !== (existing.pmid as string || null)) return false;
+
+  return true;
+}
+
+function areOptionsEqual(
+  existingOpts: Array<{ letter: string; body: string; hint: string | null; is_correct: boolean; explanation: string }>,
+  incomingOpts: OptionItem[]
+): boolean {
+  if (existingOpts.length !== incomingOpts.length) return false;
+  const sortEx = [...existingOpts].sort((a, b) => a.body.trim().localeCompare(b.body.trim()));
+  const sortIn = [...incomingOpts].sort((a, b) => a.body.trim().localeCompare(b.body.trim()));
+
+  for (let i = 0; i < sortEx.length; i++) {
+    const e = sortEx[i];
+    const n = sortIn[i];
+    if (e.body.trim() !== n.body.trim()) return false;
+    if ((e.hint || null) !== (n.hint || null)) return false;
+    if (Boolean(e.is_correct) !== Boolean(n.is_correct)) return false;
+    if ((e.explanation || '').trim() !== (n.explanation || '').trim()) return false;
+  }
+  return true;
+}
+
+function isQuestionContentEqual(
+  existing: Record<string, unknown>,
+  incoming: Record<string, unknown>,
+  dbCompetency: string,
+  existingOpts: Array<{ letter: string; body: string; hint: string | null; is_correct: boolean; explanation: string }>,
+  incomingOpts: OptionItem[]
+): boolean {
+  if (Number(incoming.tier || 1) !== Number(existing.tier)) return false;
+  if (dbCompetency !== String(existing.competency || '')) return false;
+  if (Number(incoming.difficulty || 2) !== Number(existing.difficulty)) return false;
+  if (((incoming.title as string) || null) !== (existing.title as string || null)) return false;
+  if (((incoming.vignette as string) || null) !== (existing.vignette as string || null)) return false;
+  if (String(incoming.stem || '').trim() !== String(existing.stem || '').trim()) return false;
+  if (String(incoming.rationale || '').trim() !== String(existing.rationale || '').trim()) return false;
+  if (((incoming.guideline_ref as string) || null) !== (existing.guideline_ref as string || null)) return false;
+
+  if (!areOptionsEqual(existingOpts, incomingOpts)) return false;
+
+  return true;
+}
+
 export async function importFromPath(
   sourcePath: string,
   options: ImportOptions = {}
@@ -98,6 +182,8 @@ export async function importFromPath(
     data: Record<string, unknown>;
     hash: string;
     file: string;
+    sourceKey: string;
+    itemIndex: number;
   }> = [];
 
   for (const file of files) {
@@ -154,13 +240,22 @@ export async function importFromPath(
         return;
       }
 
+      const fileName = path.basename(file);
+      const explicitKey = itemObj.key || itemObj.source_key;
+      const scenarioPrefix = options.scenarioSlug || 'her2-temprano';
+      const sourceKey = explicitKey
+        ? String(explicitKey)
+        : `${scenarioPrefix}/${fileName}#${idx}`;
+
       report.validCount++;
       const hash = computeContentHash(itemObj);
       validItemsToInsert.push({
         type,
         data: itemObj,
         hash,
-        file
+        file,
+        sourceKey,
+        itemIndex: idx
       });
     });
   }
@@ -271,22 +366,125 @@ export async function importFromPath(
       const rawDoi = String(item.data.doi || '');
       const doi = normalizeDoi(rawDoi);
 
-      // Idempotencia: comprobar si ya existe en la tabla trials con igualdad exacta
+      // Buscar si ya existe por source_key o por doi
       const { data: existingTrial } = await supabase
         .from('trials')
-        .select('id, doi')
-        .eq('doi', doi)
+        .select('*')
+        .eq('source_key', item.sourceKey)
         .maybeSingle();
 
-      if (existingTrial && existingTrial.id) {
-        report.skippedCount++;
-        doiToTrialId.set(doi, existingTrial.id as string);
+      let matchedTrial = existingTrial;
+      if (!matchedTrial) {
+        const { data: byDoi } = await supabase
+          .from('trials')
+          .select('*')
+          .eq('doi', doi)
+          .maybeSingle();
+        if (byDoi) {
+          matchedTrial = byDoi;
+          if (!matchedTrial.source_key) {
+            await supabase.from('trials').update({ source_key: item.sourceKey }).eq('id', matchedTrial.id);
+            matchedTrial.source_key = item.sourceKey;
+          }
+        }
+      }
+
+      if (matchedTrial) {
+        doiToTrialId.set(doi, matchedTrial.id);
+
+        const isSame = isTrialContentEqual(matchedTrial, item.data, doi);
+        if (isSame) {
+          report.skippedCount++;
+          continue;
+        }
+
+        // Si cambió el contenido: devolver a draft_ai (y si estaba published, crear content_versions y evento)
+        const wasPublished = matchedTrial.status === 'published';
+        const newStatus = 'draft_ai';
+        const newVersion = wasPublished ? Number(matchedTrial.version || 1) + 1 : Number(matchedTrial.version || 1);
+
+        if (wasPublished) {
+          await supabase.from('content_versions').insert({
+            entity_type: 'trials',
+            entity_id: matchedTrial.id,
+            version: matchedTrial.version || 1,
+            snapshot: matchedTrial,
+            published_by: (matchedTrial as Record<string, unknown>).reviewed_by || null,
+            publication_mode: (matchedTrial as Record<string, unknown>).publication_mode || 'specialist'
+          });
+
+          await supabase.from('review_events').insert({
+            entity_type: 'trials',
+            entity_id: matchedTrial.id,
+            version: newVersion,
+            from_status: 'published',
+            to_status: 'draft_ai',
+            actor: null,
+            actor_type: 'system',
+            review_note: 'Despublicado automáticamente por reimportación con contenido modificado'
+          });
+        }
+
+        const { error: updErr } = await supabase
+          .from('trials')
+          .update({
+            acronym: String(item.data.acronym),
+            title: String(item.data.title),
+            year: Number(item.data.year),
+            phase: (item.data.phase as string) || null,
+            n: item.data.n !== undefined && item.data.n !== null ? Number(item.data.n) : null,
+            population: (item.data.population as string) || null,
+            design: (item.data.design as string) || null,
+            primary_endpoint: (item.data.primary_endpoint as string) || null,
+            hr: item.data.hr !== undefined && item.data.hr !== null ? Number(item.data.hr) : null,
+            ci_low: item.data.ci_low !== undefined && item.data.ci_low !== null ? Number(item.data.ci_low) : null,
+            ci_high: item.data.ci_high !== undefined && item.data.ci_high !== null ? Number(item.data.ci_high) : null,
+            ci_level: item.data.ci_level !== undefined && item.data.ci_level !== null ? Number(item.data.ci_level) : 95,
+            p_value: (item.data.p_value as string) || null,
+            key_results: (item.data.key_results as string) || null,
+            practice_change: (item.data.practice_change as string) || null,
+            citation: (item.data.citation as string) || null,
+            pmid: (item.data.pmid as string) || null,
+            source_key: item.sourceKey,
+            status: newStatus,
+            version: newVersion,
+            review_note: wasPublished ? 'Despublicado por cambio de contenido en reimportación' : matchedTrial.review_note
+          })
+          .eq('id', matchedTrial.id);
+
+        if (updErr) {
+          report.errors.push({
+            file: item.file,
+            index: item.itemIndex,
+            type: item.type,
+            errors: [`Error actualizando ensayo '${item.data.acronym}': ${updErr.message}`]
+          });
+          continue;
+        }
+
+        // Actualizar brazos si se proporcionaron
+        const arms = (item.data.arms as Array<Record<string, unknown>>) || [];
+        if (arms.length > 0) {
+          await supabase.from('trial_arms').delete().eq('trial_id', matchedTrial.id);
+          const armsToInsert = arms.map((arm, armIdx) => ({
+            trial_id: matchedTrial.id,
+            label: String(arm.label || `Brazo ${armIdx + 1}`),
+            description: String(arm.description || ''),
+            is_control: Boolean(arm.is_control),
+            sort: armIdx
+          }));
+          await supabase.from('trial_arms').insert(armsToInsert);
+        }
+
+        report.createdCount++;
         continue;
       }
 
+      // No existe: INSERT nuevo
       const { data: insertedTrial, error: trialErr } = await supabase
         .from('trials')
         .insert({
+          source_key: item.sourceKey,
           acronym: String(item.data.acronym),
           title: String(item.data.title),
           year: Number(item.data.year),
@@ -316,7 +514,7 @@ export async function importFromPath(
       if (trialErr || !insertedTrial) {
         report.errors.push({
           file: item.file,
-          index: 0,
+          index: item.itemIndex,
           type: item.type,
           errors: [`Error insertando ensayo '${item.data.acronym}' en BD: ${trialErr?.message || 'Fallo desconocido'}`]
         });
@@ -341,7 +539,7 @@ export async function importFromPath(
         if (armsErr) {
           report.errors.push({
             file: item.file,
-            index: 0,
+            index: item.itemIndex,
             type: item.type,
             errors: [`Error insertando brazos de ensayo '${item.data.acronym}': ${armsErr.message}`]
           });
@@ -355,18 +553,33 @@ export async function importFromPath(
     else if (item.type === 'pregunta_control' || item.type === 'caso_clinico') {
       const stemText = String(item.data.stem || '');
       const itemTier = Number(item.data.tier || 1);
+      const isCase = item.type === 'caso_clinico';
+      const scenarioId = (item.data.scenario_id as string) || defaultScenarioId;
 
-      // Idempotencia: comprobar si ya existe pregunta idéntica en el escenario y tier
+      // Buscar si ya existe por scenario_id + source_key
       const { data: existingQ } = await supabase
         .from('questions')
-        .select('id')
-        .eq('stem', stemText)
-        .eq('tier', itemTier)
+        .select('*')
+        .eq('scenario_id', scenarioId)
+        .eq('source_key', item.sourceKey)
         .maybeSingle();
 
-      if (existingQ) {
-        report.skippedCount++;
-        continue;
+      let matchedQ = existingQ;
+      if (!matchedQ) {
+        const { data: byStem } = await supabase
+          .from('questions')
+          .select('*')
+          .eq('scenario_id', scenarioId)
+          .eq('stem', stemText)
+          .eq('tier', itemTier)
+          .maybeSingle();
+        if (byStem) {
+          matchedQ = byStem;
+          if (!matchedQ.source_key) {
+            await supabase.from('questions').update({ source_key: item.sourceKey }).eq('id', matchedQ.id);
+            matchedQ.source_key = item.sourceKey;
+          }
+        }
       }
 
       // Validar DOIs de ensayos citados en trial_dois con normalización e igualdad exacta
@@ -405,15 +618,13 @@ export async function importFromPath(
         report.invalidCount++;
         report.errors.push({
           file: item.file,
-          index: 0,
+          index: item.itemIndex,
           type: item.type,
           errors: [`El ensayo con DOI '${missingDoi}' no existe en la base de datos ni en el lote.`]
         });
         continue; // REGLA: no se importa la pieza si el ensayo no existe
       }
 
-      const isCase = item.type === 'caso_clinico';
-      const scenarioId = (item.data.scenario_id as string) || defaultScenarioId;
       let chapterId = (item.data.chapter_id as string) || (isCase ? null : defaultChapterId);
 
       // Si es pregunta_control y no hay chapter_id, validar regla de no fixtures en importaciones reales
@@ -437,7 +648,7 @@ export async function importFromPath(
           report.invalidCount++;
           report.errors.push({
             file: item.file,
-            index: 0,
+            index: item.itemIndex,
             type: item.type,
             errors: ['Una pregunta de control sin capítulo es un error (no se permiten capítulos FIXTURE en importaciones reales).']
           });
@@ -458,10 +669,148 @@ export async function importFromPath(
         progression_strategy: 'progression_strategy'
       };
       const dbCompetency = competencyMap[String(item.data.competency || '')] || 'treatment_selection';
+      const rawOptions = (item.data.options as OptionItem[]) || [];
 
+      if (matchedQ) {
+        // Fetch existing options
+        const { data: existingOpts } = await supabase
+          .from('question_options')
+          .select('letter, body, hint, is_correct, explanation')
+          .eq('question_id', matchedQ.id);
+
+        const isSame = isQuestionContentEqual(matchedQ, item.data, dbCompetency, existingOpts || [], rawOptions);
+        if (isSame) {
+          report.skippedCount++;
+          continue;
+        }
+
+        // Si cambió el contenido: devolver a draft_ai (y si estaba published, crear content_versions y evento)
+        const wasPublished = matchedQ.status === 'published';
+        const newStatus = 'draft_ai';
+        const newVersion = wasPublished ? Number(matchedQ.version || 1) + 1 : Number(matchedQ.version || 1);
+
+        if (wasPublished) {
+          await supabase.from('content_versions').insert({
+            entity_type: 'questions',
+            entity_id: matchedQ.id,
+            version: matchedQ.version || 1,
+            snapshot: { ...matchedQ, options: existingOpts || [] },
+            published_by: (matchedQ as Record<string, unknown>).reviewed_by || null,
+            publication_mode: (matchedQ as Record<string, unknown>).publication_mode || 'specialist'
+          });
+
+          await supabase.from('review_events').insert({
+            entity_type: 'questions',
+            entity_id: matchedQ.id,
+            version: newVersion,
+            from_status: 'published',
+            to_status: 'draft_ai',
+            actor: null,
+            actor_type: 'system',
+            review_note: 'Despublicada automáticamente por reimportación con contenido modificado'
+          });
+        }
+
+        const { error: updQErr } = await supabase
+          .from('questions')
+          .update({
+            tier: itemTier,
+            competency: dbCompetency,
+            difficulty: Number(item.data.difficulty || 2),
+            title: (item.data.title as string) || stemText.slice(0, 80),
+            vignette: (item.data.vignette as string) || (isCase ? 'Viñeta clínica de prueba' : null),
+            vignette_data: (item.data.vignette_data as unknown[]) || [],
+            stem: stemText,
+            rationale: (item.data.rationale as string) || 'Justificación clínica de la opción correcta.',
+            guideline_ref: (item.data.guideline_ref as string) || null,
+            source_key: item.sourceKey,
+            status: newStatus,
+            version: newVersion,
+            review_note: wasPublished ? 'Despublicado por cambio de contenido en reimportación' : matchedQ.review_note
+          })
+          .eq('id', matchedQ.id);
+
+        if (updQErr) {
+          report.errors.push({
+            file: item.file,
+            index: item.itemIndex,
+            type: item.type,
+            errors: [`Error actualizando pregunta en BD: ${updQErr.message}`]
+          });
+          continue;
+        }
+
+        // Reemplazar opciones
+        await supabase.from('question_options').delete().eq('question_id', matchedQ.id);
+        const seedContent = `${item.data.title || ''}|${item.data.stem || ''}|${item.data.vignette || ''}`;
+        const { shuffledOptions, warning } = shuffleOptionsDeterministically(rawOptions, seedContent);
+        if (warning) {
+          report.warnings = report.warnings || [];
+          report.warnings.push(`[${item.file}] Pregunta '${item.data.title || item.data.stem}': ${warning}`);
+        }
+        const optionsToInsert = shuffledOptions.map((opt) => ({
+          question_id: matchedQ.id,
+          letter: String(opt.letter),
+          body: String(opt.body),
+          hint: (opt.hint as string) || null,
+          is_correct: Boolean(opt.is_correct),
+          explanation: String(opt.explanation)
+        }));
+        await supabase.from('question_options').insert(optionsToInsert);
+
+        // Reemplazar question_trials
+        await supabase.from('question_trials').delete().eq('question_id', matchedQ.id);
+        if (resolvedTrialIds.length > 0) {
+          const trialLinks = resolvedTrialIds.map((tId) => ({
+            question_id: matchedQ.id,
+            trial_id: tId
+          }));
+          await supabase.from('question_trials').insert(trialLinks);
+        }
+
+        // Reemplazar question_drugs
+        await supabase.from('question_drugs').delete().eq('question_id', matchedQ.id);
+        const drugNames = Array.isArray(item.data.drug_names) ? (item.data.drug_names as string[]) : [];
+        if (drugNames.length > 0 && catalogDrugs) {
+          const drugIdsToLink: string[] = [];
+          for (const dName of drugNames) {
+            const cleanName = String(dName).trim();
+            const norm = normalizeDrugName(cleanName);
+            const matched = catalogDrugs.find((d) => {
+              if (normalizeDrugName(d.generic_name) === norm) return true;
+              if (d.abbreviation && normalizeDrugName(d.abbreviation) === norm) return true;
+              if (
+                Array.isArray(d.brand_names) &&
+                d.brand_names.some((b: string) => normalizeDrugName(b) === norm)
+              ) {
+                return true;
+              }
+              return false;
+            });
+
+            if (matched && !drugIdsToLink.includes(matched.id)) {
+              drugIdsToLink.push(matched.id);
+            }
+          }
+
+          if (drugIdsToLink.length > 0) {
+            const drugLinks = drugIdsToLink.map((dId) => ({
+              question_id: matchedQ.id,
+              drug_id: dId
+            }));
+            await supabase.from('question_drugs').insert(drugLinks);
+          }
+        }
+
+        report.createdCount++;
+        continue;
+      }
+
+      // No existe: INSERT nuevo
       const { data: insertedQ, error: qErr } = await supabase
         .from('questions')
         .insert({
+          source_key: item.sourceKey,
           kind: isCase ? 'clinical_case' : 'chapter_check',
           scenario_id: scenarioId,
           chapter_id: chapterId,
@@ -484,7 +833,7 @@ export async function importFromPath(
       if (qErr || !insertedQ) {
         report.errors.push({
           file: item.file,
-          index: 0,
+          index: item.itemIndex,
           type: item.type,
           errors: [`Error insertando pregunta en BD: ${qErr?.message || 'Fallo desconocido'}`]
         });
@@ -493,7 +842,6 @@ export async function importFromPath(
       }
 
       // Insertar opciones (mezcladas deterministamente)
-      const rawOptions = (item.data.options as OptionItem[]) || [];
       const seedContent = `${item.data.title || ''}|${item.data.stem || ''}|${item.data.vignette || ''}`;
       const { shuffledOptions, warning } = shuffleOptionsDeterministically(rawOptions, seedContent);
       if (warning) {
@@ -514,7 +862,7 @@ export async function importFromPath(
       if (optErr) {
         report.errors.push({
           file: item.file,
-          index: 0,
+          index: item.itemIndex,
           type: item.type,
           errors: [`Error insertando opciones en BD: ${optErr.message}`]
         });
@@ -530,7 +878,7 @@ export async function importFromPath(
         if (qtErr) {
           report.errors.push({
             file: item.file,
-            index: 0,
+            index: item.itemIndex,
             type: item.type,
             errors: [`Error vinculando question_trials: ${qtErr.message}`]
           });
@@ -577,7 +925,7 @@ export async function importFromPath(
           if (qdErr) {
             report.errors.push({
               file: item.file,
-              index: 0,
+              index: item.itemIndex,
               type: item.type,
               errors: [`Error vinculando question_drugs: ${qdErr.message}`]
             });
@@ -590,11 +938,59 @@ export async function importFromPath(
 
     // 3. Tipo: FLASHCARD
     else if (item.type === 'flashcard') {
+      const scenarioId = (item.data.scenario_id as string) || defaultScenarioId;
+      let linkedTrialId: string | null = null;
+      if (item.data.entity_type === 'trial' && item.data.entity_identifier) {
+        const norm = normalizeDoi(String(item.data.entity_identifier));
+        linkedTrialId = doiToTrialId.get(norm) || null;
+        if (!linkedTrialId) {
+          const { data: t } = await supabase.from('trials').select('id').eq('doi', norm).maybeSingle();
+          if (t) linkedTrialId = t.id;
+        }
+      }
+
+      // Comprobar si ya existe una flashcard con el mismo anverso en este escenario
+      const frontText = String(item.data.front);
+      let existingFcQuery = supabase.from('flashcards').select('id, front, back, detail, deck').eq('front', frontText);
+      if (scenarioId) {
+        existingFcQuery = existingFcQuery.eq('scenario_id', scenarioId);
+      }
+      const { data: existingFc } = await existingFcQuery.maybeSingle();
+
+      if (existingFc) {
+        const isFcSame =
+          existingFc.front === frontText &&
+          existingFc.back === String(item.data.back) &&
+          (existingFc.detail || null) === ((item.data.detail as string) || (item.data.explanation as string) || null) &&
+          existingFc.deck === ((item.data.deck as string) || 'general');
+
+        if (isFcSame) {
+          report.skippedCount++;
+          continue;
+        }
+
+        // Actualizar flashcard existente
+        await supabase
+          .from('flashcards')
+          .update({
+            back: String(item.data.back),
+            detail: (item.data.explanation as string) || (item.data.detail as string) || null,
+            deck: (item.data.deck as string) || 'general',
+            trial_id: linkedTrialId
+          })
+          .eq('id', existingFc.id);
+
+        report.createdCount++;
+        continue;
+      }
+
       const { error: fErr } = await supabase.from('flashcards').insert({
-        front: String(item.data.front),
+        scenario_id: scenarioId,
+        trial_id: linkedTrialId,
+        front: frontText,
         back: String(item.data.back),
-        detail: (item.data.explanation as string) || null,
-        deck: 'general',
+        detail: (item.data.explanation as string) || (item.data.detail as string) || null,
+        deck: (item.data.deck as string) || 'general',
         status: 'draft_ai',
         origin: 'ai',
         generation_job_id: jobId
@@ -603,7 +999,7 @@ export async function importFromPath(
       if (fErr) {
         report.errors.push({
           file: item.file,
-          index: 0,
+          index: item.itemIndex,
           type: item.type,
           errors: [`Error insertando flashcard en BD: ${fErr.message}`]
         });
@@ -611,6 +1007,91 @@ export async function importFromPath(
       } else {
         report.createdCount++;
       }
+    }
+
+    // 4. Tipo: CAPITULO_RUTA
+    else if (item.type === 'capitulo_ruta') {
+      const scenarioId = (item.data.scenario_id as string) || defaultScenarioId;
+      const position = Number(item.data.position || 1);
+      const title = String(item.data.title);
+      const narrative = String(item.data.narrative);
+
+      // Comprobar si ya existe por (scenario_id, position)
+      let chQuery = supabase.from('route_chapters').select('*').eq('position', position);
+      if (scenarioId) {
+        chQuery = chQuery.eq('scenario_id', scenarioId);
+      }
+      const { data: existingCh } = await chQuery.maybeSingle();
+
+      if (existingCh) {
+        const isChSame =
+          existingCh.title === title &&
+          existingCh.narrative === narrative &&
+          (existingCh.era || null) === ((item.data.era as string) || null) &&
+          (existingCh.paradigm_shift || null) === ((item.data.paradigm_shift as string) || null);
+
+        if (isChSame) {
+          report.skippedCount++;
+          continue;
+        }
+
+        await supabase
+          .from('route_chapters')
+          .update({
+            title,
+            era: (item.data.era as string) || null,
+            narrative,
+            paradigm_shift: (item.data.paradigm_shift as string) || null,
+            reading_minutes: Number(item.data.reading_minutes || 5)
+          })
+          .eq('id', existingCh.id);
+
+        report.createdCount++;
+        continue;
+      }
+
+      const { data: newCh, error: chErr } = await supabase
+        .from('route_chapters')
+        .insert({
+          scenario_id: scenarioId,
+          position,
+          title,
+          era: (item.data.era as string) || null,
+          narrative,
+          paradigm_shift: (item.data.paradigm_shift as string) || null,
+          reading_minutes: Number(item.data.reading_minutes || 5),
+          status: 'draft_ai',
+          origin: 'ai',
+          generation_job_id: jobId
+        })
+        .select('id')
+        .single();
+
+      if (chErr || !newCh) {
+        report.errors.push({
+          file: item.file,
+          index: item.itemIndex,
+          type: item.type,
+          errors: [`Error insertando capítulo en BD: ${chErr?.message || 'Fallo desconocido'}`]
+        });
+        report.invalidCount++;
+        continue;
+      }
+
+      // Vincular chapter_trials si se proveyeron trial_acronyms
+      if (Array.isArray(item.data.trial_acronyms)) {
+        for (const acr of item.data.trial_acronyms as string[]) {
+          const { data: tr } = await supabase.from('trials').select('id').eq('acronym', acr).maybeSingle();
+          if (tr) {
+            await supabase.from('chapter_trials').insert({
+              chapter_id: newCh.id,
+              trial_id: tr.id
+            });
+          }
+        }
+      }
+
+      report.createdCount++;
     }
   }
 

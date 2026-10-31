@@ -789,6 +789,79 @@ end $$;
 reset role;
 select 'ok  trigger de publicación rechaza piezas con checks block fallados en su versión actual';
 
+-- 8. Clave estable de importación (source_key) única por escenario en questions y global en trials
+reset role;
+
+-- 8a. Ensayos con mismo source_key son rechazados por unicidad
+do $$
+declare
+  failed boolean := false;
+begin
+  insert into public.trials (
+    id, acronym, title, year, doi, status, source_key
+  ) values (
+    '30000000-0000-0000-0000-000000000077', 'SK-TRIAL-1', 'Trial 1', 2024,
+    '10.1016/sk-trial-1', 'draft_ai', 'her2-temprano/test#1'
+  );
+
+  begin
+    insert into public.trials (
+      id, acronym, title, year, doi, status, source_key
+    ) values (
+      '30000000-0000-0000-0000-000000000078', 'SK-TRIAL-2', 'Trial 2', 2024,
+      '10.1016/sk-trial-2', 'draft_ai', 'her2-temprano/test#1'
+    );
+  exception when unique_violation then
+    failed := true;
+  end;
+  assert failed, 'FALLO: dos ensayos con el mismo source_key debieron violar constraint de unicidad';
+end $$;
+
+-- 8b. Preguntas con mismo source_key en el mismo escenario son rechazadas
+do $$
+declare
+  failed boolean := false;
+  v_scenario_id uuid;
+begin
+  select id into v_scenario_id from public.scenarios where slug = 'her2-temprano';
+
+  insert into public.questions (
+    id, scenario_id, kind, tier, competency, vignette, stem, rationale, status, source_key
+  ) values (
+    '40000000-0000-0000-0000-000000000077', v_scenario_id, 'clinical_case', 1,
+    'treatment_selection', 'Viñeta 1', 'Stem 1', 'Rat 1', 'draft_ai', 'her2-temprano/test#1'
+  );
+
+  begin
+    insert into public.questions (
+      id, scenario_id, kind, tier, competency, vignette, stem, rationale, status, source_key
+    ) values (
+      '40000000-0000-0000-0000-000000000078', v_scenario_id, 'clinical_case', 1,
+      'treatment_selection', 'Viñeta 2', 'Stem 2', 'Rat 2', 'draft_ai', 'her2-temprano/test#1'
+    );
+  exception when unique_violation then
+    failed := true;
+  end;
+  assert failed, 'FALLO: dos preguntas en el mismo escenario con igual source_key debieron fallar';
+end $$;
+
+-- 8c. Preguntas en diferentes escenarios sí pueden compartir source_key
+do $$
+declare
+  v_sc2 uuid;
+begin
+  select id into v_sc2 from public.scenarios where slug <> 'her2-temprano' limit 1;
+
+  insert into public.questions (
+    id, scenario_id, kind, tier, competency, vignette, stem, rationale, status, source_key
+  ) values (
+    '40000000-0000-0000-0000-000000000079', v_sc2, 'clinical_case', 1,
+    'treatment_selection', 'Viñeta Diff', 'Stem Diff', 'Rat Diff', 'draft_ai', 'her2-temprano/test#1'
+  );
+end $$;
+
+select 'ok  source_key único por escenario en questions y único global en trials';
+
 -- Limpieza de fixtures de prueba (regla 2: toda prueba purga sus fixtures al terminar)
 update public.questions set status = 'draft_ai' where id::text like '40000000-%';
 update public.trials set status = 'draft_ai' where id::text like '30000000-%';

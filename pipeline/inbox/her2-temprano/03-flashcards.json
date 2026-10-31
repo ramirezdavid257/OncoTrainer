@@ -1,0 +1,242 @@
+[
+  {
+    "deck": "trials",
+    "front": "¿Cuál fue el diseño metodológico principal del ensayo clínico KATHERINE en cáncer de mama HER2+?",
+    "back": "Fase III aleatorizado (n = 1486) que comparó 14 ciclos de trastuzumab emtansina (T-DM1, 3.6 mg/kg IV cada 3 semanas) frente a trastuzumab en pacientes con enfermedad residual invasiva tras neoadyuvancia.",
+    "detail": "Incluyó pacientes con cáncer de mama HER2+ temprano que tenían tumor residual invasivo en mama o ganglios tras recibir taxano y trastuzumab neoadyuvante.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa1814017"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuál fue la población diana evaluada en el ensayo KATHERINE?",
+    "back": "1486 pacientes con cáncer de mama HER2 positivo con enfermedad residual invasiva en la pieza quirúrgica tras completar quimioterapia neoadyuvante con taxanos y trastuzumab.",
+    "detail": "Se excluyeron pacientes con respuesta patológica completa (ypT0/is ypN0), quienes continuaron con trastuzumab estándar.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa1814017"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuál fue el objetivo primario (primary endpoint) del ensayo KATHERINE?",
+    "back": "Supervivencia libre de enfermedad invasiva (iDFS) a 3 años de seguimiento.",
+    "detail": "Definida como el tiempo desde la aleatorización hasta la primera recurrencia invasiva ipsilateral, regional, a distancia, segundo primario invasivo o muerte por cualquier causa.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa1814017"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuáles fueron los resultados principales de eficacia del ensayo KATHERINE a 3 años?",
+    "back": "iDFS a 3 años del 88.3 % con T-DM1 frente al 77.0 % con trastuzumab (HR 0.50, IC 95 % 0.39–0.64; p < 0.001), con reducción relativa del 50 % en el riesgo de recurrencia o muerte.",
+    "detail": "La tasa de recurrencia a distancia fue significativamente menor en el grupo de T-DM1 (10.5 % vs 15.9 %).",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa1814017"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuál fue el cambio de práctica clínica derivado del ensayo KATHERINE?",
+    "back": "Estableció 14 ciclos de trastuzumab emtansina (T-DM1) adyuvante como el estándar de cuidado indiscutible en pacientes con enfermedad residual invasiva posneoadyuvante.",
+    "detail": "En Tier 1 sustituye al trastuzumab estándar. En Tier 3 con recursos limitados donde T-DM1 no está disponible, se mantiene trastuzumab en monoterapia.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa1814017"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuál fue el diseño y la intervención experimental del ensayo APHINITY en adyuvancia?",
+    "back": "Fase III aleatorizado doble ciego (n = 4805) que comparó quimioterapia adyuvante más trastuzumab con pertuzumab o placebo durante 1 año.",
+    "detail": "Evaluó el doble bloqueo vertical anti-HER2 dirigido a dominios distintos de dimerización del receptor HER2.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa1703643"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Qué características clínicas definían a la población del ensayo APHINITY?",
+    "back": "4805 pacientes con cáncer de mama temprano HER2 positivo operable de entrada con ganglios positivos o ganglios negativos de alto riesgo.",
+    "detail": "Aproximadamente el 63 % de la población del estudio presentaba compromiso ganglionar axilar positivo.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa1703643"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuál fue el objetivo primario de eficacia del ensayo APHINITY?",
+    "back": "Supervivencia libre de enfermedad invasiva (iDFS) en la población con intención de tratar.",
+    "detail": "Evaluada en un análisis primario con seguimiento mediano de 45.4 meses (3 años).",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa1703643"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuáles fueron los resultados principales del ensayo APHINITY a 3 años?",
+    "back": "iDFS a 3 años del 94.1 % con pertuzumab vs 93.2 % con placebo (HR 0.81, IC 95 % 0.66–1.00; p = 0.045); en el subgrupo con ganglios positivos el HR fue 0.77 (IC 95 % 0.62–0.96; p = 0.019).",
+    "detail": "En pacientes con ganglios negativos no se observó beneficio estadísticamente significativo (HR 1.13, IC 95 % 0.68–1.86). La diarrea grado ≥3 fue más frecuente con pertuzumab (9.8 % vs 3.7 %).",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa1703643"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuál es el cambio de práctica clínica derivado del ensayo APHINITY?",
+    "back": "Indicación del doble bloqueo adyuvante (trastuzumab + pertuzumab por 1 año) restringido a pacientes con cáncer de mama HER2+ y ganglios axilares positivos (alto riesgo).",
+    "detail": "No se recomienda adicionar pertuzumab en adyuvancia en enfermedad con ganglios negativos ni en Tier 2 o Tier 3 donde no está disponible.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa1703643"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuál fue el diseño metodológico del ensayo pivotal HERA?",
+    "back": "Fase III multicéntrico internacional aleatorizado (n = 5081 en análisis interino) que comparó 1 año o 2 años de trastuzumab cada 3 semanas frente a observación tras quimioterapia adyuvante.",
+    "detail": "Las pacientes debían haber completado la cirugía locorregional y al menos 4 ciclos de quimioterapia neoadyuvante o adyuvante aprobada.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa052306"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Qué población de pacientes se incluyó en el ensayo HERA?",
+    "back": "Mujeres con cáncer de mama temprano invasivo HER2 positivo con sobreexpresión confirmada centralmente (IHC 3+ o FISH positivo), tanto con ganglios negativos como positivos.",
+    "detail": "Se requería una fracción de eyección del ventrículo izquierdo (FEVI) ≥ 55 % tras la quimioterapia antes de iniciar el trastuzumab.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa052306"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuál fue el endpoint primario del ensayo HERA en su análisis interino primario?",
+    "back": "Supervivencia libre de enfermedad (DFS), evaluando eventos de recurrencia local, regional, a distancia, contralateral o muerte.",
+    "detail": "El análisis interino planeado se ejecutó con un seguimiento mediano de 1 año tras registrarse 347 eventos.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa052306"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuáles fueron los resultados principales de eficacia del ensayo HERA con 1 año de trastuzumab?",
+    "back": "Reducción del riesgo de evento en 46 % con HR 0.54 (IC 95 % 0.43–0.67; p < 0.0001), representando una ganancia absoluta en DFS a 2 años de 8.4 puntos porcentuales. Cardiotoxicidad severa en 0.5 %.",
+    "detail": "Hubo 127 eventos en el grupo de trastuzumab frente a 220 en el grupo de observación. La supervivencia global a corto plazo no mostró diferencia estadísticamente significativa en ese corte.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa052306"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuál fue el cambio de práctica clínica fundamental establecido por el ensayo HERA?",
+    "back": "Consagró 1 año de trastuzumab adyuvante secuencial a la quimioterapia como estándar internacional incuestionable en cáncer de mama temprano HER2 positivo.",
+    "detail": "Análisis posteriores demostraron que extender el trastuzumab a 2 años no aportaba beneficio adicional en supervivencia frente a 1 año.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa052306"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuál fue el diseño del análisis conjunto de los ensayos NSABP B-31 y NCCTG N9831?",
+    "back": "Análisis conjunto de 3351 pacientes que evaluó la adición de trastuzumab concurrente con paclitaxel tras doxorrubicina y ciclofosfamida (AC-TH) frente a quimioterapia sola (AC-T).",
+    "detail": "Estudió la concurrencia del anticuerpo monoclonal con el taxano tras el régimen con antraciclinas.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa052122"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Qué población se analizó en el estudio conjunto NSABP B-31 / NCCTG N9831?",
+    "back": "3351 mujeres con cáncer de mama operable HER2 positivo con ganglios axilares positivos o ganglios negativos de alto riesgo.",
+    "detail": "Se exigió función ventricular basal normal (FEVI ≥ 50 %) previo al inicio del régimen adyuvante.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa052122"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuáles fueron los endpoints primarios y secundarios del análisis conjunto B-31/N9831?",
+    "back": "Endpoint primario: supervivencia libre de enfermedad (DFS). Endpoint secundario clave: supervivencia global (OS) e incidencia acumulada de insuficiencia cardíaca congestiva.",
+    "detail": "El análisis de eficacia conjunto se activó tras el primer análisis interino conjunto formal.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa052122"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuáles fueron los resultados clave de eficacia y toxicidad cardíaca en el estudio conjunto B-31/N9831?",
+    "back": "Reducción del 52 % en el riesgo de recurrencia (DFS: HR 0.48, IC 95 % 0.39–0.59; p < 0.0001) y 33 % en mortalidad (OS: HR 0.67, IC 95 % 0.48–0.93; p = 0.015). Insuficiencia cardíaca congestiva severa o muerte cardíaca en 4.1 % (B-31) y 2.9 % (N9831).",
+    "detail": "En los brazos control sin trastuzumab, la incidencia de eventos cardíacos severos fue de 0.8 % en B-31 y 0.0 % en N9831.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa052122"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuál fue el cambio de práctica clínica introducido por NSABP B-31 y NCCTG N9831?",
+    "back": "Estableció el estándar adyuvante de trastuzumab concurrente con taxanos tras antraciclinas (esquema AC-TH) e instauró la monitorización ecocardiográfica obligatoria de la FEVI.",
+    "detail": "Demostró que la concurrencia con taxanos ofrece un impacto curativo sinérgico superior al uso puramente tardío secuencial.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa052122"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuál fue el diseño metodológico y el margen de no inferioridad del ensayo PERSEPHONE?",
+    "back": "Fase III de no inferioridad (n = 4089) que comparó 6 meses frente a 12 meses de trastuzumab adyuvante con un margen de no inferioridad predefinido de HR 1.25.",
+    "detail": "El tratamiento con trastuzumab se administró concurrente o secuencial con regímenes basados en antraciclinas o taxanos según la práctica del centro.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1016/s0140-6736(19)30650-6"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Qué población clínica participó en el ensayo de no inferioridad PERSEPHONE?",
+    "back": "4089 pacientes con cáncer de mama temprano HER2 positivo que requerían quimioterapia (neoadyuvante o adyuvante) y trastuzumab.",
+    "detail": "Fue el mayor ensayo clínico aleatorizado de duración de trastuzumab realizado en el Reino Unido.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1016/s0140-6736(19)30650-6"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuál fue el objetivo primario de eficacia evaluado en el ensayo PERSEPHONE?",
+    "back": "Supervivencia libre de enfermedad (DFS) a 4 años con un límite superior del intervalo de confianza bilateral del 90 % por debajo de 1.25.",
+    "detail": "Diseñado específicamente para contrastar la hipótesis de no inferioridad clínica y evaluar reducciones en cardiotoxicidad.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1016/s0140-6736(19)30650-6"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuáles fueron los resultados principales de eficacia y toxicidad en el ensayo PERSEPHONE?",
+    "back": "DFS a 4 años del 89.4 % con 6 meses frente a 89.8 % con 12 meses (HR 1.07, IC 90 % 0.93–1.24; p = 0.011 para no inferioridad). Menor cardiotoxicidad severa con 6 meses (4 % vs 8 %; p < 0.0001) y menos eventos grado 3-4 (19 % vs 24 %; p = 0.0002).",
+    "detail": "Demostró de manera formal la no inferioridad de 6 meses según el margen preestablecido de 1.25, con un perfil de seguridad cardíaca significativamente superior.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1016/s0140-6736(19)30650-6"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuál es el valor y cambio de práctica derivado del ensayo PERSEPHONE en sistemas de salud?",
+    "back": "Proporciona una opción respaldada de no inferioridad de 6 meses para pacientes con toxicidad cardíaca o centros con recursos restringidos (Tier 3) y desabastecimiento farmacéutico.",
+    "detail": "Aunque 12 meses sigue siendo el estándar en Tier 1, PERSEPHONE legitima éticamente esquemas de 6 meses cuando el acceso a 12 meses no es viable.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1016/s0140-6736(19)30650-6"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuál fue el diseño del ensayo clínico APT de desescalamiento en cáncer de mama HER2+?",
+    "back": "Fase II multicéntrico de un solo brazo (n = 406) que evaluó paclitaxel semanal (80 mg/m²) con trastuzumab por 12 semanas, seguido de trastuzumab en monoterapia cada 3 semanas hasta completar 1 año.",
+    "detail": "Diseñado por Tolaney y colaboradores para investigar una pauta no antracilínica desescalada en tumores con bajo riesgo anatómico.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa1406281"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Qué criterios anatómicos definieron a la población del ensayo APT?",
+    "back": "406 pacientes con tumores mamarios HER2 positivos de hasta 3 cm de diámetro mayor con ganglios axilares negativos (pT1a-c pN0 o pT2 pN0 ≤ 3 cm).",
+    "detail": "El 67 % de los tumores tenían receptores hormonales positivos y el 49 % medían 1 cm o menos (pT1a-b).",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa1406281"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuál fue el endpoint primario evaluado en el ensayo APT?",
+    "back": "Supervivencia libre de enfermedad invasiva (iDFS) a 3 años de seguimiento.",
+    "detail": "El objetivo era demostrar que la tasa de iDFS a 3 años superaba holgadamente el 95 % con un régimen libre de doxorrubicina.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa1406281"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuáles fueron los resultados principales de eficacia y seguridad del ensayo APT a 3 años?",
+    "back": "iDFS a 3 años del 98.7 % (IC 95 % 97.6–99.8). Tasa de insuficiencia cardíaca sintomática de solo 0.5 % (2 pacientes) y neuropatía periférica grado 3 en 3.2 %.",
+    "detail": "Ambas pacientes con insuficiencia cardíaca normalizaron la fracción de eyección tras suspender el trastuzumab.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa1406281"
+  },
+  {
+    "deck": "trials",
+    "front": "¿Cuál fue el cambio de práctica clínica global derivado del ensayo APT?",
+    "back": "Consagró el esquema paclitaxel semanal más trastuzumab (esquema TH) como el estándar de elección de desescalamiento no antracilínico en tumores HER2+ pT1a-c pN0.",
+    "detail": "Adoptado de forma unánime por las guías NCCN, ASCO y ESMO como régimen preferido para estadio I por su eficacia estelar y mínima toxicidad.",
+    "entity_type": "trial",
+    "entity_identifier": "10.1056/nejmoa1406281"
+  }
+]

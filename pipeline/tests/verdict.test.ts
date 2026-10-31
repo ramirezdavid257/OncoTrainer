@@ -497,4 +497,117 @@ describe('pipeline apply-verdict (F3.5)', () => {
 
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
+
+  it('acepta source_key para resolver piezas (questions y trials) en apply-verdict', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verdict-sourcekey-'));
+    const verdictPath = path.join(tmpDir, 'sourcekey-veredicto.json');
+
+    fs.writeFileSync(
+      verdictPath,
+      JSON.stringify({
+        scenario: 'her2-temprano',
+        reviewer: 'Coordinador Clínico IA',
+        items: [
+          {
+            id: 'her2-temprano/02-casos-a.json#0',
+            action: 'reject',
+            review_note: 'Rechazo resuelto por source_key'
+          },
+          {
+            id: 'her2-temprano/01-ensayos.json#0',
+            action: 'reject',
+            review_note: 'Rechazo de ensayo resuelto por source_key'
+          }
+        ]
+      }),
+      'utf8'
+    );
+
+    const updatedQuestions: Array<Record<string, unknown>> = [];
+    const updatedTrials: Array<Record<string, unknown>> = [];
+
+    const mockSupabase = {
+      from: (table: string) => {
+        if (table === 'questions') {
+          return {
+            select: () => ({
+              eq: (_col: string, val: string) => {
+                if (val === 'her2-temprano/02-casos-a.json#0') {
+                  return {
+                    data: [{
+                      id: '40000000-0000-0000-0000-000000000001',
+                      version: 1,
+                      status: 'changes_requested',
+                      title: 'Caso por source_key',
+                      stem: 'Stem'
+                    }],
+                    error: null
+                  };
+                }
+                return { data: [], error: null };
+              }
+            }),
+            update: (patch: Record<string, unknown>) => ({
+              eq: (_col: string, val: string) => {
+                updatedQuestions.push({ id: val, ...patch });
+                return Promise.resolve({ error: null });
+              }
+            })
+          };
+        }
+
+        if (table === 'trials') {
+          return {
+            select: () => ({
+              eq: (_col: string, val: string) => {
+                if (val === 'her2-temprano/01-ensayos.json#0') {
+                  return {
+                    data: [{
+                      id: '30000000-0000-0000-0000-000000000001',
+                      version: 1,
+                      status: 'changes_requested',
+                      acronym: 'KATHERINE',
+                      year: 2019
+                    }],
+                    error: null
+                  };
+                }
+                return { data: [], error: null };
+              }
+            }),
+            update: (patch: Record<string, unknown>) => ({
+              eq: (_col: string, val: string) => {
+                updatedTrials.push({ id: val, ...patch });
+                return Promise.resolve({ error: null });
+              }
+            })
+          };
+        }
+
+        if (table === 'review_events') {
+          return {
+            insert: () => Promise.resolve({ error: null })
+          };
+        }
+
+        return {
+          select: vi.fn().mockReturnThis(),
+          insert: vi.fn().mockResolvedValue({ data: null, error: null }),
+          update: vi.fn().mockReturnThis(),
+          eq: vi.fn().mockReturnThis()
+        };
+      }
+    };
+
+    const res = await applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient });
+    expect(res.rejectedCount).toBe(2);
+    expect(res.details[0].success).toBe(true);
+    expect(res.details[0].id).toBe('40000000-0000-0000-0000-000000000001');
+    expect(res.details[1].success).toBe(true);
+    expect(res.details[1].id).toBe('30000000-0000-0000-0000-000000000001');
+    expect(updatedQuestions[0].status).toBe('rejected');
+    expect(updatedTrials[0].status).toBe('rejected');
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
 });

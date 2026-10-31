@@ -1,0 +1,99 @@
+[
+  {
+    "position": 1,
+    "title": "La era de la amplificación de HER2: De la biología molecular al diagnóstico estandarizado",
+    "era": "1987–2000",
+    "narrative": "El descubrimiento del protooncogén HER2/neu (ERBB2) por Dennis Slamon en 1987 transformó la oncología mamaria. La amplificación del gen en el cromosoma 17q12, presente en el 15 al 20 % de los carcinomas de mama invasivos, induce una sobreexpresión masiva de una proteína transmembrana tirosina cinasa que promueve una proliferación celular acelerada, invasión estromal y una tasa marcadamente elevada de recurrencia metastásica. Históricamente, el diagnóstico de un tumor HER2 positivo representaba un factor de mal pronóstico sombrío, refractario a la quimioterapia convencional de la época.\n\nLa revolución terapéutica exigió una revolución paralela en el rigor anatomopatológico. Para identificar a las pacientes con posibilidad de respuesta, las guías de la Sociedad Americana de Oncología Clínica y el Colegio Americano de Patólogos (ASCO/CAP) estandarizaron la determinación en tejido fijado en formol e incluido en parafina. La inmunohistoquímica (IHC) evalúa la intensidad y circunferencia de la tinción membranaria: 0 y 1+ se consideran negativos, 3+ fuertemente positivo (sobreexpresión homogénea en más del 10 % de las células invasivas), y 2+ define una categoría equívoca obligada a confirmación molecular.\n\nEn los casos 2+, la hibridación in situ (FISH o CISH) cuantifica de manera directa la amplificación génica midiendo la relación entre señales de HER2 y el centrómero del cromosoma 17 (CEP17). Una relación HER2/CEP17 ≥ 2.0 o una media ≥ 6.0 copias de HER2 por núcleo confirma la positividad biológica. Esta rigurosidad técnica es el pilar de la oncología de precisión: garantiza que ningún paciente reciba un tratamiento fútil ni se prive a un caso con amplificación real de una terapia curativa.",
+    "paradigm_shift": "La amplificación de HER2 pasó de ser un marcador biológico de pronóstico infausto a una diana molecular accionable que redefinió la clasificación y el diagnóstico del cáncer de mama.",
+    "reading_minutes": 4,
+    "trial_acronyms": [],
+    "drug_names": [
+      "Trastuzumab"
+    ],
+    "node_titles": [
+      "Determinación de HER2 por IHC y FISH"
+    ]
+  },
+  {
+    "position": 2,
+    "title": "La revolución adyuvante: Trastuzumab cambia la historia natural (HERA y NSABP B-31 / NCCTG N9831)",
+    "era": "2005–2010",
+    "narrative": "En 2005 se publicaron los resultados simultáneos que modificaron para siempre el pronóstico del cáncer de mama operable. Tras comprobarse la actividad del anticuerpo monoclonal humanizado trastuzumab en enfermedad metastásica, los consorcios internacionales evaluaron su impacto en adyuvancia tras la cirugía curativa. El ensayo europeo HERA demostró que un año de trastuzumab cada 3 semanas tras la quimioterapia adyuvante redujo a la mitad el riesgo de recurrencia con un hazard ratio (HR) de 0.54 (IC 95 % 0.43–0.67, p < 0.0001), brindando una ganancia neta en supervivencia libre de enfermedad a 2 años de 8.4 puntos porcentuales.\n\nDe manera complementaria, el análisis conjunto norteamericano NSABP B-31 y NCCTG N9831 evaluó la administración de trastuzumab concurrentemente con paclitaxel tras cuatro ciclos de doxorrubicina y ciclofosfamida (AC-TH). El impacto oncológico fue rotundo: reducción del 52 % en eventos de recurrencia (DFS: HR 0.48, IC 95 % 0.39–0.59, p < 0.0001) y una reducción del 33 % en la mortalidad global (OS: HR 0.67, IC 95 % 0.48–0.93, p = 0.015). La concurrencia con taxanos potenció la destrucción celular en micrometástasis tempranas.\n\nSin embargo, estos hitos revelaron un nuevo desafío clínico: la cardiotoxicidad de tipo II por bloqueo de HER2 en cardiomiocitos. En B-31 y N9831, la incidencia de insuficiencia cardíaca congestiva severa o muerte cardíaca alcanzó el 4.1 % y 2.9 %, respectivamente, frente a menos del 1 % con quimioterapia sin trastuzumab. A diferencia del daño irreversible por antraciclinas, la toxicidad por trastuzumab no depende de dosis acumulativa y es predominantemente reversible al suspender el fármaco e instaurar IECA y betabloqueantes. Así nació la cardio-oncología moderna y la necesidad de monitoreo ecocardiográfico periódico cada 3 meses durante el año de tratamiento.",
+    "paradigm_shift": "La incorporación de 12 meses de trastuzumab adyuvante redujo la recurrencia y la mortalidad en un tercio a la mitad, instituyendo el monitoreo cardíaco preventivo de la FEVI.",
+    "reading_minutes": 5,
+    "trial_acronyms": [
+      "HERA",
+      "NSABP B-31 / NCCTG N9831"
+    ],
+    "drug_names": [
+      "Trastuzumab",
+      "Doxorrubicina",
+      "Ciclofosfamida",
+      "Paclitaxel"
+    ],
+    "node_titles": [
+      "Quimioterapia adyuvante con trastuzumab",
+      "Monitoreo de cardiotoxicidad"
+    ]
+  },
+  {
+    "position": 3,
+    "title": "Desescalamiento y optimización de recursos: Esquema APT y duración en PERSEPHONE",
+    "era": "2015–2020",
+    "narrative": "Consolidada la eficacia del bloqueo de HER2, la oncología médica enfrentó la pregunta inversa: ¿todos los pacientes necesitan la máxima toxicidad citotóxica? En tumores con bajo riesgo anatómico (estadio I, ≤ 3 cm y ganglios negativos), el riesgo basal de recurrencia es menor, por lo que someter a estas pacientes a antraciclinas (con sus riesgos de leucemia secundaria, insuficiencia cardíaca y alopecia) representaba un sobretratamiento inaceptable.\n\nPara responder a esta necesidad, Sara Tolaney lideró el ensayo de fase II APT en 406 pacientes con tumores pT1-2 pN0 ≤ 3 cm. El régimen prescindió por completo de las antraciclinas, combinando paclitaxel semanal (80 mg/m²) con trastuzumab durante 12 semanas, seguido de 9 meses de trastuzumab en monoterapia. Los resultados fueron excepcionales: supervivencia libre de enfermedad invasiva (iDFS) a 3 años del 98.7 % (IC 95 % 97.6–99.8) y toxicidad cardíaca clínica en apenas el 0.5 %. El esquema TH se convirtió de inmediato en el estándar global de desescalamiento en bajo riesgo anatómico.\n\nSimultáneamente, en el Reino Unido se cuestionó si la duración de 12 meses de trastuzumab era estrictamente necesaria en todos los escenarios. El ensayo de no inferioridad PERSEPHONE aleatorizó a 4089 pacientes a 6 meses frente a 12 meses de trastuzumab. Demostró que 6 meses no fue inferior a 12 meses en supervivencia libre de enfermedad a 4 años (89.4 % vs 89.8 %, HR 1.07, IC 90 % 0.93–1.24, p = 0.011), reduciendo a la mitad la cardiotoxicidad severa (4 % vs 8 %, p < 0.0001). Aunque 12 meses sigue siendo el objetivo en sistemas de salud óptimos, PERSEPHONE legitimó una ventana de seguridad en pacientes con toxicidad cardíaca o en centros con recursos restringidos (Tier 3) ante desabastecimiento de medicamentos.",
+    "paradigm_shift": "La desescalada terapéutica demostró que regímenes sin antraciclinas (APT) y pautas más cortas en contextos seleccionados (PERSEPHONE) mantienen un control oncológico superior con sustancial reducción de toxicidades.",
+    "reading_minutes": 5,
+    "trial_acronyms": [
+      "APT",
+      "PERSEPHONE"
+    ],
+    "drug_names": [
+      "Paclitaxel",
+      "Trastuzumab"
+    ],
+    "node_titles": [
+      "Desescalamiento en bajo riesgo estadio I",
+      "Duración y ajuste de trastuzumab"
+    ]
+  },
+  {
+    "position": 4,
+    "title": "Doble bloqueo sinérgico: Pertuzumab y trastuzumab en enfermedad ganglionar positiva (APHINITY)",
+    "era": "2017–2021",
+    "narrative": "A pesar de los logros de trastuzumab, una proporción de tumores HER2+ presenta resistencia primaria o adquirida mediada por la heterodimerización con otros receptores de la familia ErbB, particularmente HER3. Pertuzumab es un anticuerpo monoclonal diseñado específicamente para unirse al dominio II extracelular de HER2, impidiendo estéricamente la formación de heterodímeros HER2/HER3 y bloqueando de manera potente la vía de señalización intracelular PI3K/Akt.\n\nTras demostrar un incremento notable en la tasa de respuesta patológica completa en neoadyuvancia (ensayo NeoSphere), el ensayo de fase III APHINITY evaluó la adición de pertuzumab al régimen adyuvante estándar de quimioterapia y trastuzumab durante 1 año en 4805 pacientes con cáncer de mama operable. El análisis primario reportó una modesta pero estadísticamente significativa mejoría en la supervivencia libre de enfermedad invasiva a 3 años (94.1 % con pertuzumab vs 93.2 % con placebo, HR 0.81, IC 95 % 0.66–1.00, p = 0.045).\n\nLa clave clínica de APHINITY radicó en la estratificación por riesgo anatómico. El beneficio del doble bloqueo se concentró de forma casi exclusiva en el subgrupo de pacientes con ganglios axilares positivos, donde redujo el riesgo relativo de recurrencia en 23 % (HR 0.77, IC 95 % 0.62–0.96, p = 0.019), con una ganancia que se amplió a largo plazo. Por el contrario, en pacientes con ganglios negativos no hubo beneficio demostrable (HR 1.13). Por ello, las guías internacionales reservan el doble bloqueo adyuvante para enfermedad ganglionar positiva en sistemas de salud de recursos óptimos (Tier 1), reconociendo además la mayor incidencia de diarrea de grado 3 (9.8 % vs 3.7 %).",
+    "paradigm_shift": "El doble bloqueo anti-HER2 adyuvante con pertuzumab y trastuzumab intensifica el control sistémico específicamente en enfermedad con afectación ganglionar axilar (alto riesgo).",
+    "reading_minutes": 5,
+    "trial_acronyms": [
+      "APHINITY"
+    ],
+    "drug_names": [
+      "Trastuzumab",
+      "Pertuzumab",
+      "Docetaxel",
+      "Carboplatino"
+    ],
+    "node_titles": [
+      "Doble bloqueo en alto riesgo ganglionar"
+    ]
+  },
+  {
+    "position": 5,
+    "title": "Terapia posneoadyuvante guiada por respuesta patológica: El salto de KATHERINE y el algoritmo por recursos",
+    "era": "2019–presente",
+    "narrative": "El paradigma moderno del tratamiento de HER2 temprano se articula en torno a la neoadyuvancia como prueba de sensibilidad in vivo. Administrar quimioterapia con bloqueo anti-HER2 antes de la cirugía no solo permite aumentar las tasas de cirugía conservadora y evaluar la respuesta biológica, sino que ofrece la oportunidad de modular el tratamiento posquirúrgico según la presencia o ausencia de enfermedad residual invasiva (respuesta patológica completa, pCR: ypT0/is ypN0).\n\nAquellas pacientes que logran pCR tienen un pronóstico excelente y completan el año de tratamiento con trastuzumab (asociado a pertuzumab si tenían ganglios positivos iniciales). En cambio, quienes presentan residuo invasivo en la mama o en los ganglios tienen un riesgo residual de recaída elevado. El ensayo KATHERINE revolucionó este escenario al aleatorizar a 1486 pacientes con residuo invasivo a continuar con trastuzumab o cambiar a trastuzumab emtansina (T-DM1), un conjugado anticuerpo-fármaco (ADC) que une trastuzumab al citotóxico antimitótico DM1.\n\nLos resultados de KATHERINE fueron históricos: T-DM1 redujo el riesgo de recurrencia invasiva o muerte en un 50 % (iDFS a 3 años del 88.3 % vs 77.0 %, HR 0.50, IC 95 % 0.39–0.64, p < 0.001), estableciéndose como el estándar obligatorio de rescate. El algoritmo integral se estratifica según la realidad de recursos del hospital:\n- Tier 1 (Óptimo): Neoadyuvancia con doble bloqueo (TCHP). Si pCR, completar 1 año de trastuzumab ± pertuzumab. Si residuo invasivo, cambiar a T-DM1 por 14 ciclos. En estadio I operable de entrada, esquema desescalado APT (TH).\n- Tier 2 (Intermedio): Monoterapia con trastuzumab adyuvante o esquema TCH sin pertuzumab. Si hay residuo posneoadyuvante y T-DM1 no está cubierto, completar trastuzumab hasta 1 año.\n- Tier 3 (Restringido): Priorizar trastuzumab en monoterapia con quimioterapia accesible (APT o AC-T). Si surge desabastecimiento o toxicidad cardíaca tras 6 meses, consolidar según PERSEPHONE sin comprometer el control oncológico.",
+    "paradigm_shift": "La evaluación histopatológica posneoadyuvante define la bifurcación terapéutica: desescalamiento y mantenimiento en respuesta patológica completa, frente a intensificación biológica con T-DM1 en enfermedad residual.",
+    "reading_minutes": 6,
+    "trial_acronyms": [
+      "KATHERINE"
+    ],
+    "drug_names": [
+      "Trastuzumab",
+      "Trastuzumab emtansina",
+      "Pertuzumab"
+    ],
+    "node_titles": [
+      "Manejo de enfermedad residual posneoadyuvante",
+      "Algoritmo estratificado por Tier"
+    ]
+  }
+]

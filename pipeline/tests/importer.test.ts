@@ -96,6 +96,8 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
     const insertedOptions: Array<Record<string, unknown>> = [];
     const insertedQuestionTrials: Array<{ question_id: string; trial_id: string }> = [];
     const insertedQuestionDrugs: Array<{ question_id: string; drug_id: string }> = [];
+    const insertedContentVersions: Array<Record<string, unknown>> = [];
+    const insertedReviewEvents: Array<Record<string, unknown>> = [];
 
     let qCounter = 0;
     let tCounter = 0;
@@ -152,27 +154,44 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
         }
 
         if (table === 'trials') {
-          const findTrial = (_col: string, val: string) => ({
-            maybeSingle: vi.fn().mockImplementation(() => {
-              const found = insertedTrials.find((t) => String(t.doi).toLowerCase() === val.toLowerCase());
-              return Promise.resolve({ data: found ? { id: found.id, doi: found.doi } : null, error: null });
-            })
-          });
-          return {
+          const filters: Record<string, unknown> = {};
+          const queryObj = {
             select: vi.fn().mockReturnThis(),
-            eq: vi.fn(findTrial),
-            ilike: vi.fn(findTrial),
+            eq: vi.fn((col: string, val: unknown) => {
+              filters[col] = val;
+              return queryObj;
+            }),
+            ilike: vi.fn((col: string, val: string) => {
+              filters[col] = val;
+              return queryObj;
+            }),
+            maybeSingle: vi.fn().mockImplementation(() => {
+              const found = insertedTrials.find((t) => {
+                if (filters.source_key) return t.source_key === filters.source_key;
+                if (filters.doi) return String(t.doi).toLowerCase() === String(filters.doi).toLowerCase();
+                return false;
+              });
+              return Promise.resolve({ data: found ? { ...found } : null, error: null });
+            }),
             insert: vi.fn((trialData: Record<string, unknown>) => {
               tCounter++;
-              const record = { id: `trial-${tCounter}-uuid`, ...trialData };
+              const record = { id: `trial-${tCounter}-uuid`, version: 1, status: 'draft_ai', ...trialData };
               insertedTrials.push(record);
               return {
                 select: vi.fn().mockReturnValue({
                   single: vi.fn().mockResolvedValue({ data: record, error: null })
                 })
               };
-            })
+            }),
+            update: vi.fn((patch: Record<string, unknown>) => ({
+              eq: vi.fn((col: string, val: unknown) => {
+                const item = insertedTrials.find((t) => t[col] === val);
+                if (item) Object.assign(item, patch);
+                return Promise.resolve({ data: item, error: null });
+              })
+            }))
           };
+          return queryObj;
         }
 
         if (table === 'trial_arms') {
@@ -185,29 +204,67 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
         }
 
         if (table === 'questions') {
-          return {
+          const filters: Record<string, unknown> = {};
+          const queryObj = {
             select: vi.fn().mockReturnThis(),
-            eq: vi.fn().mockReturnThis(),
-            maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
+            eq: vi.fn((col: string, val: unknown) => {
+              filters[col] = val;
+              return queryObj;
+            }),
+            maybeSingle: vi.fn().mockImplementation(() => {
+              if (!filters.source_key) {
+                return Promise.resolve({ data: null, error: null });
+              }
+              const found = insertedQuestions.find((q) => {
+                if (q.source_key !== filters.source_key) return false;
+                if (filters.scenario_id && q.scenario_id !== filters.scenario_id) return false;
+                return true;
+              });
+              return Promise.resolve({ data: found ? { ...found } : null, error: null });
+            }),
             insert: vi.fn((qData: Record<string, unknown>) => {
               qCounter++;
-              const record = { id: `question-${qCounter}-uuid`, ...qData };
+              const record = { id: `question-${qCounter}-uuid`, version: 1, status: 'draft_ai', ...qData };
               insertedQuestions.push(record);
               return {
                 select: vi.fn().mockReturnValue({
                   single: vi.fn().mockResolvedValue({ data: record, error: null })
                 })
               };
-            })
+            }),
+            update: vi.fn((patch: Record<string, unknown>) => ({
+              eq: vi.fn((col: string, val: unknown) => {
+                const item = insertedQuestions.find((q) => q[col] === val);
+                if (item) Object.assign(item, patch);
+                return Promise.resolve({ data: item, error: null });
+              })
+            }))
           };
+          return queryObj;
         }
 
         if (table === 'question_options') {
           return {
+            select: vi.fn((_cols: string) => ({
+              eq: vi.fn((_col: string, val: unknown) => {
+                const opts = insertedOptions.filter((o) => o.question_id === val);
+                return Promise.resolve({ data: opts, error: null });
+              })
+            })),
             insert: vi.fn((opts: Array<Record<string, unknown>>) => {
               insertedOptions.push(...opts);
               return Promise.resolve({ data: opts, error: null });
-            })
+            }),
+            delete: vi.fn(() => ({
+              eq: vi.fn((_col: string, val: unknown) => {
+                for (let i = insertedOptions.length - 1; i >= 0; i--) {
+                  if (insertedOptions[i].question_id === val) {
+                    insertedOptions.splice(i, 1);
+                  }
+                }
+                return Promise.resolve({ data: null, error: null });
+              })
+            }))
           };
         }
 
@@ -216,7 +273,17 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
             insert: vi.fn((links: Array<{ question_id: string; trial_id: string }>) => {
               insertedQuestionTrials.push(...links);
               return Promise.resolve({ data: links, error: null });
-            })
+            }),
+            delete: vi.fn(() => ({
+              eq: vi.fn((_col: string, val: unknown) => {
+                for (let i = insertedQuestionTrials.length - 1; i >= 0; i--) {
+                  if (insertedQuestionTrials[i].question_id === val) {
+                    insertedQuestionTrials.splice(i, 1);
+                  }
+                }
+                return Promise.resolve({ data: null, error: null });
+              })
+            }))
           };
         }
 
@@ -225,6 +292,34 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
             insert: vi.fn((links: Array<{ question_id: string; drug_id: string }>) => {
               insertedQuestionDrugs.push(...links);
               return Promise.resolve({ data: links, error: null });
+            }),
+            delete: vi.fn(() => ({
+              eq: vi.fn((_col: string, val: unknown) => {
+                for (let i = insertedQuestionDrugs.length - 1; i >= 0; i--) {
+                  if (insertedQuestionDrugs[i].question_id === val) {
+                    insertedQuestionDrugs.splice(i, 1);
+                  }
+                }
+                return Promise.resolve({ data: null, error: null });
+              })
+            }))
+          };
+        }
+
+        if (table === 'content_versions') {
+          return {
+            insert: vi.fn((verData: Record<string, unknown>) => {
+              insertedContentVersions.push(verData);
+              return Promise.resolve({ data: verData, error: null });
+            })
+          };
+        }
+
+        if (table === 'review_events') {
+          return {
+            insert: vi.fn((eventData: Record<string, unknown>) => {
+              insertedReviewEvents.push(eventData);
+              return Promise.resolve({ data: eventData, error: null });
             })
           };
         }
@@ -245,7 +340,9 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
       insertedQuestions,
       insertedOptions,
       insertedQuestionTrials,
-      insertedQuestionDrugs
+      insertedQuestionDrugs,
+      insertedContentVersions,
+      insertedReviewEvents
     };
   }
 
@@ -552,5 +649,181 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
     expect(insertedTrials[0].doi).toBe('10.1056/nejmoa1406281');
     expect(insertedArms).toHaveLength(1);
     expect(insertedArms[0].label).toBe('Paclitaxel + Trastuzumab');
+  });
+
+  it('reimportar dos veces el mismo lote no crea filas nuevas ni altera ids ni estados (upsert source_key)', async () => {
+    const trial = {
+      acronym: 'APT-TEST',
+      title: 'Adjuvant Paclitaxel and Trastuzumab',
+      year: 2015,
+      phase: 'II',
+      n: 406,
+      population: 'Tumores HER2+ ≤ 3 cm ganglios negativos.',
+      design: 'Fase II, un solo brazo.',
+      primary_endpoint: 'iDFS',
+      hr: null,
+      ci_low: null,
+      ci_high: null,
+      ci_level: 95,
+      p_value: null,
+      key_results: 'iDFS a 3 años 98.7 %.',
+      practice_change: 'Desescalar a paclitaxel semanal más trastuzumab.',
+      citation: 'Tolaney SM, et al. 2015.',
+      doi: '10.1056/nejmoa1406281',
+      pmid: '25564897',
+      arms: [{ label: 'TH', description: 'Paclitaxel + trastuzumab', is_control: false }]
+    };
+
+    const caseItem = {
+      tier: 1,
+      competency: 'treatment_selection',
+      difficulty: 2,
+      title: 'Desescalamiento en HER2+ pequeño',
+      vignette: 'Paciente de 58 años con tumor pT1b pN0. Contexto: recursos óptimos.',
+      vignette_data: [],
+      stem: '¿Cuál es la conducta adyuvante más apropiada?',
+      options: [
+        { letter: 'A', body: 'Paclitaxel semanal más trastuzumab por 12 semanas seguido de trastuzumab hasta completar 1 año.', hint: 'Basado en APT', is_correct: true, explanation: 'Basado en el ensayo APT.', drugs_used: ['Trastuzumab'] },
+        { letter: 'B', body: 'AC-TH estándar.', hint: 'Dosis densas', is_correct: false, explanation: 'Sobretatamiento.', drugs_used: ['Trastuzumab'] },
+        { letter: 'C', body: 'Solo observación.', hint: 'Sin terapia', is_correct: false, explanation: 'Incorrecto.', drugs_used: [] },
+        { letter: 'D', body: 'Trastuzumab deruxtecan.', hint: 'Anticuerpo conjugado', is_correct: false, explanation: 'No indicado.', drugs_used: [] },
+        { letter: 'E', body: 'Pertuzumab más trastuzumab.', hint: 'Doble bloqueo', is_correct: false, explanation: 'Solo en alto riesgo.', drugs_used: ['Trastuzumab', 'Pertuzumab'] }
+      ],
+      rationale: 'El ensayo APT demostró excelente supervivencia.',
+      guideline_ref: 'NCCN 2024',
+      trial_dois: ['10.1056/nejmoa1406281'],
+      drug_names: ['Trastuzumab'],
+      notes_for_reviewer: 'Caso calibrado Tier 1.'
+    };
+
+    const batchFile = path.join(tempDir, 'upsert-batch.json');
+    fs.writeFileSync(batchFile, JSON.stringify([trial, caseItem]), 'utf8');
+
+    const {
+      mockClient,
+      insertedTrials,
+      insertedQuestions,
+      insertedContentVersions,
+      insertedReviewEvents
+    } = createMockImporterSupabase();
+
+    // 1. Primera importación
+    const report1 = await importFromPath(batchFile, {
+      scenarioSlug: 'her2-temprano',
+      client: mockClient
+    });
+
+    expect(report1.validCount).toBe(2);
+    expect(report1.createdCount).toBe(2);
+    expect(report1.skippedCount).toBe(0);
+    expect(insertedTrials).toHaveLength(1);
+    expect(insertedQuestions).toHaveLength(1);
+
+    const trialIdBefore = insertedTrials[0].id;
+    const qIdBefore = insertedQuestions[0].id;
+    const qVersionBefore = insertedQuestions[0].version;
+
+    // Simulamos que el caso fue publicado por el coordinador
+    insertedQuestions[0].status = 'published';
+
+    // 2. Segunda importación idéntica
+    const report2 = await importFromPath(batchFile, {
+      scenarioSlug: 'her2-temprano',
+      client: mockClient
+    });
+
+    expect(report2.validCount).toBe(2);
+    expect(report2.createdCount).toBe(0);
+    expect(report2.skippedCount).toBe(2);
+
+    // Los IDs, número de filas y estados deben permanecer inalterados
+    expect(insertedTrials).toHaveLength(1);
+    expect(insertedQuestions).toHaveLength(1);
+    expect(insertedTrials[0].id).toBe(trialIdBefore);
+    expect(insertedQuestions[0].id).toBe(qIdBefore);
+    expect(insertedQuestions[0].status).toBe('published'); // no cambió su estado
+    expect(insertedQuestions[0].version).toBe(qVersionBefore);
+    expect(insertedContentVersions).toHaveLength(0);
+    expect(insertedReviewEvents).toHaveLength(0);
+  });
+
+  it('si el contenido cambió, crea una nueva versión en content_versions y devuelve la pieza a draft_ai con evento de despublicación', async () => {
+    const caseItem = {
+      tier: 1,
+      competency: 'treatment_selection',
+      difficulty: 2,
+      title: 'Desescalamiento en HER2+ pequeño',
+      vignette: 'Paciente de 58 años con tumor pT1b pN0. Contexto: recursos óptimos.',
+      vignette_data: [],
+      stem: '¿Cuál es la conducta adyuvante inicial?',
+      options: [
+        { letter: 'A', body: 'Paclitaxel semanal más trastuzumab por 12 semanas.', hint: 'Basado en APT', is_correct: true, explanation: 'Basado en el ensayo APT.', drugs_used: ['Trastuzumab'] },
+        { letter: 'B', body: 'AC-TH estándar.', hint: 'Dosis densas', is_correct: false, explanation: 'Sobretatamiento.', drugs_used: ['Trastuzumab'] },
+        { letter: 'C', body: 'Solo observación.', hint: 'Sin terapia', is_correct: false, explanation: 'Incorrecto.', drugs_used: [] },
+        { letter: 'D', body: 'Trastuzumab deruxtecan.', hint: 'Anticuerpo conjugado', is_correct: false, explanation: 'No indicado.', drugs_used: [] },
+        { letter: 'E', body: 'Pertuzumab más trastuzumab.', hint: 'Doble bloqueo', is_correct: false, explanation: 'Solo en alto riesgo.', drugs_used: ['Trastuzumab', 'Pertuzumab'] }
+      ],
+      rationale: 'El ensayo APT demostró excelente supervivencia.',
+      guideline_ref: 'NCCN 2024',
+      trial_dois: ['10.1056/nejmoa1406281'],
+      drug_names: ['Trastuzumab'],
+      notes_for_reviewer: 'Caso calibrado Tier 1.'
+    };
+
+    const batchFile = path.join(tempDir, 'content-change-batch.json');
+    fs.writeFileSync(batchFile, JSON.stringify([caseItem]), 'utf8');
+
+    const {
+      mockClient,
+      insertedTrials,
+      insertedQuestions,
+      insertedContentVersions,
+      insertedReviewEvents
+    } = createMockImporterSupabase();
+
+    insertedTrials.push({
+      id: 'trial-apt-uuid',
+      doi: '10.1056/nejmoa1406281',
+      acronym: 'APT'
+    });
+
+    // 1. Primera importación
+    await importFromPath(batchFile, {
+      scenarioSlug: 'her2-temprano',
+      client: mockClient
+    });
+
+    expect(insertedQuestions).toHaveLength(1);
+    insertedQuestions[0].status = 'published';
+    insertedQuestions[0].version = 1;
+
+    // 2. Modificamos el contenido del archivo en el inbox
+    caseItem.stem = '¿Cuál es la conducta terapéutica adyuvante más apropiada según guías? (MODIFICADA)';
+    fs.writeFileSync(batchFile, JSON.stringify([caseItem]), 'utf8');
+
+    const report2 = await importFromPath(batchFile, {
+      scenarioSlug: 'her2-temprano',
+      client: mockClient
+    });
+
+    expect(report2.validCount).toBe(1);
+    expect(report2.createdCount).toBe(1); // Actualizó la pieza existente
+    expect(report2.skippedCount).toBe(0);
+
+    // Debe conservar el mismo id, pero haber aumentado version y regresado a draft_ai
+    expect(insertedQuestions).toHaveLength(1);
+    expect(insertedQuestions[0].version).toBe(2);
+    expect(insertedQuestions[0].status).toBe('draft_ai');
+    expect(insertedQuestions[0].stem).toContain('(MODIFICADA)');
+
+    // Se debió registrar una entrada en content_versions con la versión 1
+    expect(insertedContentVersions).toHaveLength(1);
+    expect(insertedContentVersions[0].version).toBe(1);
+    expect((insertedContentVersions[0].snapshot as Record<string, unknown>).status).toBe('published');
+
+    // Se debió registrar un evento de despublicación en review_events
+    expect(insertedReviewEvents).toHaveLength(1);
+    expect(insertedReviewEvents[0].to_status).toBe('draft_ai');
+    expect(insertedReviewEvents[0].review_note).toContain('Despublicada automáticamente por reimportación');
   });
 });

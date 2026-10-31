@@ -59,6 +59,11 @@ Lee `docs/PRODUCT.md` para el concepto completo y la estructura de la UX.
 15. No amplíes el alcance. Si ves algo que falta, anótalo en **Propuestas** del reporte.
 16. Al terminar cada tarea o bloque de tareas, entrega el reporte de `docs/handoff/REPORT_TEMPLATE.md`. El Dr. Ramírez se lo pasará al coordinador.
 
+### Proceso de revisión y datos
+17. Los archivos `*-veredicto.json` los redacta SOLO el coordinador. Tú nunca creas ni editas un veredicto; si una pieza necesita aprobación, exportas el lote con `export-review` y te detienes.
+18. Nunca modifiques ids (UUID) de filas existentes con SQL manual. Si un veredicto no coincide con los ids de la base, reporta la discrepancia y detente.
+19. Nunca reimportes un lote ya publicado desde cero.
+
 ## 5. Definición de terminado (para cada tarea)
 
 - Cumple todos los criterios de aceptación de la tarea en `docs/ROADMAP.md`.
