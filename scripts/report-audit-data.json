@@ -1,0 +1,2715 @@
+{
+  "summary": {
+    "totalTrials": 71,
+    "totalQuestions": 146,
+    "totalFlashcards": 30,
+    "totalChapters": 5
+  },
+  "trialsListFromDb": [
+    {
+      "id": "926ca797-0dc6-49e6-9501-a435418c181a",
+      "shortId": "926ca797",
+      "acronym": "KATHERINE",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1814017",
+      "pmid": "30516102",
+      "status": "published",
+      "source_key": "her2-temprano/01-ensayos.json#0"
+    },
+    {
+      "id": "a1020110-5eb7-44b6-adf6-8d3db97fac54",
+      "shortId": "a1020110",
+      "acronym": "APHINITY",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1703643",
+      "pmid": "28581356",
+      "status": "published",
+      "source_key": "her2-temprano/01-ensayos.json#1"
+    },
+    {
+      "id": "98c97713-d427-40ea-a16b-657324a2fa41",
+      "shortId": "98c97713",
+      "acronym": "HERA",
+      "phase": "III",
+      "doi": "10.1056/nejmoa052306",
+      "pmid": "16236737",
+      "status": "published",
+      "source_key": "her2-temprano/01-ensayos.json#2"
+    },
+    {
+      "id": "061321b4-b4df-4ffc-a80c-976b413cb206",
+      "shortId": "061321b4",
+      "acronym": "NSABP B-31 / NCCTG N9831",
+      "phase": "III",
+      "doi": "10.1056/nejmoa052122",
+      "pmid": "16236738",
+      "status": "published",
+      "source_key": "her2-temprano/01-ensayos.json#3"
+    },
+    {
+      "id": "f22b5d66-b597-4f84-b43a-7c73a90a05d5",
+      "shortId": "f22b5d66",
+      "acronym": "PERSEPHONE",
+      "phase": "III",
+      "doi": "10.1016/s0140-6736(19)30650-6",
+      "pmid": "31178152",
+      "status": "auto_verified",
+      "source_key": "her2-temprano/01-ensayos.json#4"
+    },
+    {
+      "id": "b95812de-6b71-4b75-b22b-5f465796f8d9",
+      "shortId": "b95812de",
+      "acronym": "APT",
+      "phase": "II",
+      "doi": "10.1056/nejmoa1406281",
+      "pmid": "25564897",
+      "status": "published",
+      "source_key": "her2-temprano/01-ensayos.json#5"
+    },
+    {
+      "id": "f090b809-0231-49b2-851a-2ff75a967065",
+      "shortId": "f090b809",
+      "acronym": "NeoSphere",
+      "phase": "II",
+      "doi": "10.1016/s1470-2045(11)70336-9",
+      "pmid": "22153890",
+      "status": "auto_verified",
+      "source_key": "her2-temprano/01-ensayos.json#6"
+    },
+    {
+      "id": "d032f596-60bf-4c8f-ae67-3655bb56931d",
+      "shortId": "d032f596",
+      "acronym": "TRYPHAENA",
+      "phase": "II",
+      "doi": "10.1093/annonc/mdt182",
+      "pmid": "23704196",
+      "status": "auto_verified",
+      "source_key": "her2-temprano/01-ensayos.json#7"
+    },
+    {
+      "id": "85421185-cc94-4b45-b92e-250456a72f56",
+      "shortId": "85421185",
+      "acronym": "BCIRG-006",
+      "phase": "III",
+      "doi": "10.1056/nejmoa0910383",
+      "pmid": "21991949",
+      "status": "auto_verified",
+      "source_key": "her2-temprano/01-ensayos.json#8"
+    },
+    {
+      "id": "fc8adbde-8392-4059-84cd-542c985e7d3f",
+      "shortId": "fc8adbde",
+      "acronym": "ExteNET",
+      "phase": "III",
+      "doi": "10.1016/s1470-2045(15)00551-3",
+      "pmid": "26874901",
+      "status": "auto_verified",
+      "source_key": "her2-temprano/01-ensayos.json#9"
+    },
+    {
+      "id": "af778a27-1c25-43c9-b3e8-4984f3a460b1",
+      "shortId": "af778a27",
+      "acronym": "HannaH",
+      "phase": "III",
+      "doi": "10.1016/s1470-2045(12)70329-7",
+      "pmid": "22884505",
+      "status": "auto_verified",
+      "source_key": "her2-temprano/01-ensayos.json#10"
+    },
+    {
+      "id": "acc88aca-afd6-451b-a796-df6e68f66154",
+      "shortId": "acc88aca",
+      "acronym": "TAILORx",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1804710",
+      "pmid": "29860917",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-temprano/01-ensayos.json#0"
+    },
+    {
+      "id": "7d8150cd-f1bc-484f-a629-343128349486",
+      "shortId": "7d8150cd",
+      "acronym": "RxPONDER",
+      "phase": "III",
+      "doi": "10.1056/nejmoa2108873",
+      "pmid": "34914339",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-temprano/01-ensayos.json#1"
+    },
+    {
+      "id": "994015db-6e86-46ab-88fd-da70693f5be0",
+      "shortId": "994015db",
+      "acronym": "MINDACT",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1602253",
+      "pmid": "27557300",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-temprano/01-ensayos.json#2"
+    },
+    {
+      "id": "539f64e6-c43b-472b-a446-00d88dd8bb25",
+      "shortId": "539f64e6",
+      "acronym": "monarchE",
+      "phase": "III",
+      "doi": "10.1200/jco.20.02514",
+      "pmid": "32954927",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-temprano/01-ensayos.json#3"
+    },
+    {
+      "id": "fbb611ce-eb5e-4add-945c-6c93a788d054",
+      "shortId": "fbb611ce",
+      "acronym": "NATALEE",
+      "phase": "III",
+      "doi": "10.1056/nejmoa2305488",
+      "pmid": "38507751",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-temprano/01-ensayos.json#4"
+    },
+    {
+      "id": "1ef24630-1e99-4add-9b56-c27543b34471",
+      "shortId": "1ef24630",
+      "acronym": "OlympiA",
+      "phase": "III",
+      "doi": "10.1056/nejmoa2105215",
+      "pmid": "34081848",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-temprano/01-ensayos.json#5"
+    },
+    {
+      "id": "69424c34-0737-4b0d-82ee-0ea3a8da99d9",
+      "shortId": "69424c34",
+      "acronym": "SOFT/TEXT",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1404037",
+      "pmid": "24881463",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-temprano/01-ensayos.json#6"
+    },
+    {
+      "id": "e1ec6ee8-f275-4cfc-bf4c-19ccdbfc3ffb",
+      "shortId": "e1ec6ee8",
+      "acronym": "SOFT",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1803164",
+      "pmid": "29863451",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-temprano/01-ensayos.json#7"
+    },
+    {
+      "id": "a8299933-4f18-4083-9bd4-9f31f2153681",
+      "shortId": "a8299933",
+      "acronym": "BIG 1-98",
+      "phase": "III",
+      "doi": "10.1056/nejmoa052258",
+      "pmid": "16382061",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-temprano/01-ensayos.json#8"
+    },
+    {
+      "id": "ffdc121d-dc1d-4ca5-aba6-3a47f7d839b6",
+      "shortId": "ffdc121d",
+      "acronym": "ATLAS",
+      "phase": "III",
+      "doi": "10.1016/s0140-6736(12)61963-1",
+      "pmid": "23219286",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-temprano/01-ensayos.json#9"
+    },
+    {
+      "id": "5ad52b63-149e-4097-b8a2-6ea6bd36af72",
+      "shortId": "5ad52b63",
+      "acronym": "USOR 9735",
+      "phase": "III",
+      "doi": "10.1200/jco.2008.18.4028",
+      "pmid": "19204201",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-temprano/01-ensayos.json#10"
+    },
+    {
+      "id": "039ccf4d-e25a-4f16-9904-c29e9115de53",
+      "shortId": "039ccf4d",
+      "acronym": "EBCTCG bifosfonatos",
+      "phase": "III",
+      "doi": "10.1016/s0140-6736(15)60908-4",
+      "pmid": "26211824",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-temprano/01-ensayos.json#11"
+    },
+    {
+      "id": "d067dfb8-43f0-4019-b941-d79ddd4fd77c",
+      "shortId": "d067dfb8",
+      "acronym": "KEYNOTE-522 (pCR)",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1910549",
+      "pmid": "32101663",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-temprano/01-ensayos.json#12"
+    },
+    {
+      "id": "0ea27d0b-a6e6-4702-a169-7e29c814eb3f",
+      "shortId": "0ea27d0b",
+      "acronym": "KEYNOTE-522 (EFS)",
+      "phase": "III",
+      "doi": "10.1056/nejmoa2112651",
+      "pmid": "35139274",
+      "status": "auto_verified",
+      "source_key": "tn-temprano/01-ensayos.json#1"
+    },
+    {
+      "id": "41c9bb92-6363-4c2d-ab47-c71fcceb5736",
+      "shortId": "41c9bb92",
+      "acronym": "KEYNOTE-522 (OS)",
+      "phase": "III",
+      "doi": "10.1056/nejmoa2409932",
+      "pmid": "39282906",
+      "status": "auto_verified",
+      "source_key": "tn-temprano/01-ensayos.json#2"
+    },
+    {
+      "id": "27d428bf-5330-4d60-a72b-cf91075177c0",
+      "shortId": "27d428bf",
+      "acronym": "CREATE-X",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1612645",
+      "pmid": "28564564",
+      "status": "auto_verified",
+      "source_key": "tn-temprano/01-ensayos.json#3"
+    },
+    {
+      "id": "e8d86a88-fc1f-4c22-b103-a7480e03c942",
+      "shortId": "e8d86a88",
+      "acronym": "BrighTNess",
+      "phase": "III",
+      "doi": "10.1016/s1470-2045(18)30111-6",
+      "pmid": "29501363",
+      "status": "auto_verified",
+      "source_key": "tn-temprano/01-ensayos.json#4"
+    },
+    {
+      "id": "b0f9203c-1c7a-44e9-9078-7c65d112c9f5",
+      "shortId": "b0f9203c",
+      "acronym": "CALGB 40603",
+      "phase": "II",
+      "doi": "10.1200/jco.2014.57.0572",
+      "pmid": "25092775",
+      "status": "auto_verified",
+      "source_key": "tn-temprano/01-ensayos.json#5"
+    },
+    {
+      "id": "416ab87a-7633-434a-9e10-2fbd93583dfa",
+      "shortId": "416ab87a",
+      "acronym": "EA1131",
+      "phase": "III",
+      "doi": "10.1200/jco.21.00976",
+      "pmid": "34092112",
+      "status": "auto_verified",
+      "source_key": "tn-temprano/01-ensayos.json#6"
+    },
+    {
+      "id": "3de38ca7-eebe-4d46-b05f-582d2dcbe12c",
+      "shortId": "3de38ca7",
+      "acronym": "SYSUCC-001",
+      "phase": "III",
+      "doi": "10.1001/jama.2020.23370",
+      "pmid": "33300950",
+      "status": "auto_verified",
+      "source_key": "tn-temprano/01-ensayos.json#7"
+    },
+    {
+      "id": "4df36c83-b3d2-4443-907e-e8fedb7d497c",
+      "shortId": "4df36c83",
+      "acronym": "EBCTCG dosis densas",
+      "phase": "III",
+      "doi": "10.1016/s0140-6736(18)33137-4",
+      "pmid": "30739743",
+      "status": "auto_verified",
+      "source_key": "tn-temprano/01-ensayos.json#8"
+    },
+    {
+      "id": "0fcab3d4-b975-46b3-90d7-853e73e53f3f",
+      "shortId": "0fcab3d4",
+      "acronym": "MONALEESA-2",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1609709",
+      "pmid": "27717303",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#0"
+    },
+    {
+      "id": "1df43e73-0ad1-4bc6-8a33-a3d9d6c62493",
+      "shortId": "1df43e73",
+      "acronym": "MONALEESA-2 (OS)",
+      "phase": "III",
+      "doi": "10.1056/nejmoa2114663",
+      "pmid": "35263519",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#1"
+    },
+    {
+      "id": "4ee2ec19-8334-4739-914c-fc420b0e7322",
+      "shortId": "4ee2ec19",
+      "acronym": "MONALEESA-7 (OS)",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1903765",
+      "pmid": "31166679",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#2"
+    },
+    {
+      "id": "039086c4-2265-4d51-b004-5a2f108a7cf3",
+      "shortId": "039086c4",
+      "acronym": "MONALEESA-3 (OS)",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1911149",
+      "pmid": "31826360",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#3"
+    },
+    {
+      "id": "2fb0362a-9b34-46e9-b2d1-c1249ab64325",
+      "shortId": "2fb0362a",
+      "acronym": "MONARCH 3",
+      "phase": "III",
+      "doi": "10.1200/jco.2017.75.6155",
+      "pmid": "28968163",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#4"
+    },
+    {
+      "id": "e51919fa-f785-4aa3-ba1d-0d6e4f562b9d",
+      "shortId": "e51919fa",
+      "acronym": "MONARCH 2",
+      "phase": "III",
+      "doi": "10.1200/jco.2017.73.7585",
+      "pmid": "28580882",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#5"
+    },
+    {
+      "id": "0fd495cc-5807-4244-b4ac-84f812471f94",
+      "shortId": "0fd495cc",
+      "acronym": "PALOMA-2",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1607303",
+      "pmid": "27959613",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#6"
+    },
+    {
+      "id": "aa81543b-f3e7-4410-b450-76199980709b",
+      "shortId": "aa81543b",
+      "acronym": "PALOMA-3",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1505270",
+      "pmid": "26030518",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#7"
+    },
+    {
+      "id": "67c70d5c-f5f3-4dea-ba2a-9ae6a1e35c74",
+      "shortId": "67c70d5c",
+      "acronym": "INAVO120",
+      "phase": "III",
+      "doi": "10.1056/nejmoa2404625",
+      "pmid": "39476340",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#8"
+    },
+    {
+      "id": "8666e5ef-8622-4532-9fa4-c1600ccac07c",
+      "shortId": "8666e5ef",
+      "acronym": "RIGHT Choice",
+      "phase": "II",
+      "doi": "10.1200/jco.24.00144",
+      "pmid": "38771995",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#9"
+    },
+    {
+      "id": "e5204951-8dd9-404e-b32f-79d339bca5fc",
+      "shortId": "e5204951",
+      "acronym": "CAPItello-291",
+      "phase": "III",
+      "doi": "10.1056/nejmoa2214131",
+      "pmid": "37256976",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#10"
+    },
+    {
+      "id": "c1ae8df3-4f55-4a43-94d1-568cec19138f",
+      "shortId": "c1ae8df3",
+      "acronym": "SOLAR-1",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1813904",
+      "pmid": "31091374",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#11"
+    },
+    {
+      "id": "f5aee1f6-9598-4d45-b0a1-48d4c305ed67",
+      "shortId": "f5aee1f6",
+      "acronym": "EMERALD",
+      "phase": "III",
+      "doi": "10.1200/jco.22.00338",
+      "pmid": "35584336",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#12"
+    },
+    {
+      "id": "4f71df94-7a30-4546-b441-e5b4da94ec45",
+      "shortId": "4f71df94",
+      "acronym": "EMBER-3",
+      "phase": "III",
+      "doi": "10.1056/nejmoa2410858",
+      "pmid": "39660834",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#13"
+    },
+    {
+      "id": "79ebca46-9c0b-4acd-807e-bf2087d02f8d",
+      "shortId": "79ebca46",
+      "acronym": "OlympiAD",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1706450",
+      "pmid": "28578601",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#14"
+    },
+    {
+      "id": "0ec9828f-a5d9-42e2-b82a-186d3fa5a64e",
+      "shortId": "0ec9828f",
+      "acronym": "EMBRACA",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1802905",
+      "pmid": "30110579",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#15"
+    },
+    {
+      "id": "59bc7f2b-bf18-4d9b-a0c7-5b5543b451c7",
+      "shortId": "59bc7f2b",
+      "acronym": "DESTINY-Breast04",
+      "phase": "III",
+      "doi": "10.1056/nejmoa2203690",
+      "pmid": "35665782",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#16"
+    },
+    {
+      "id": "1d2892b5-6da4-4e3c-8401-f61fb62cd9af",
+      "shortId": "1d2892b5",
+      "acronym": "DESTINY-Breast06",
+      "phase": "III",
+      "doi": "10.1056/nejmoa2407086",
+      "pmid": "39282896",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#17"
+    },
+    {
+      "id": "3e7c5531-f5ac-4498-a689-7c0c2124478a",
+      "shortId": "3e7c5531",
+      "acronym": "TROPiCS-02",
+      "phase": "III",
+      "doi": "10.1200/jco.22.01002",
+      "pmid": "36027558",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#18"
+    },
+    {
+      "id": "a3941e85-cb51-466c-a099-e01cd300679e",
+      "shortId": "a3941e85",
+      "acronym": "TROPION-Breast01",
+      "phase": "III",
+      "doi": "10.1200/jco.24.00920",
+      "pmid": "39265124",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#19"
+    },
+    {
+      "id": "e4e8c5fb-227c-4d03-9702-6b8434031cb0",
+      "shortId": "e4e8c5fb",
+      "acronym": "FALCON",
+      "phase": "III",
+      "doi": "10.1016/s0140-6736(16)32389-3",
+      "pmid": "27908454",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#20"
+    },
+    {
+      "id": "54269986-63d2-4318-8375-527f21128950",
+      "shortId": "54269986",
+      "acronym": "BOLERO-2",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1109653",
+      "pmid": "22149876",
+      "status": "auto_verified",
+      "source_key": "rh-her2neg-metastasico/01-ensayos.json#21"
+    },
+    {
+      "id": "7bbe019a-44c4-42bb-9ca0-963bce382ccd",
+      "shortId": "7bbe019a",
+      "acronym": "Slamon 2001",
+      "phase": "III",
+      "doi": "10.1056/nejm200103153441101",
+      "pmid": "11248153",
+      "status": "auto_verified",
+      "source_key": "her2-metastasico/01-ensayos.json#0"
+    },
+    {
+      "id": "3338e2c9-22c9-4a05-b051-43ff5bcd8d8b",
+      "shortId": "3338e2c9",
+      "acronym": "CLEOPATRA",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1113216",
+      "pmid": "22149875",
+      "status": "auto_verified",
+      "source_key": "her2-metastasico/01-ensayos.json#1"
+    },
+    {
+      "id": "66b0ecd7-d023-4ca4-8cd2-ed995e3c79a9",
+      "shortId": "66b0ecd7",
+      "acronym": "CLEOPATRA (OS)",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1413513",
+      "pmid": "25693012",
+      "status": "auto_verified",
+      "source_key": "her2-metastasico/01-ensayos.json#2"
+    },
+    {
+      "id": "832f4ac2-d221-45b4-b020-6e6ce0654139",
+      "shortId": "832f4ac2",
+      "acronym": "DESTINY-Breast03",
+      "phase": "III",
+      "doi": "10.1056/nejmoa2115022",
+      "pmid": "35320644",
+      "status": "auto_verified",
+      "source_key": "her2-metastasico/01-ensayos.json#3"
+    },
+    {
+      "id": "498a2246-ac2a-456b-b58f-4a2715162d41",
+      "shortId": "498a2246",
+      "acronym": "DESTINY-Breast03 (OS)",
+      "phase": "III",
+      "doi": "10.1016/s0140-6736(22)02420-5",
+      "pmid": "36495879",
+      "status": "auto_verified",
+      "source_key": "her2-metastasico/01-ensayos.json#4"
+    },
+    {
+      "id": "1a5900b8-3cf6-4b35-b0be-989a84501fee",
+      "shortId": "1a5900b8",
+      "acronym": "HER2CLIMB",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1914609",
+      "pmid": "31825569",
+      "status": "auto_verified",
+      "source_key": "her2-metastasico/01-ensayos.json#5"
+    },
+    {
+      "id": "00b79a5c-1b10-4a4c-8ea6-fb5da850e366",
+      "shortId": "00b79a5c",
+      "acronym": "EMILIA",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1209124",
+      "pmid": "23020162",
+      "status": "auto_verified",
+      "source_key": "her2-metastasico/01-ensayos.json#6"
+    },
+    {
+      "id": "b623ec94-00e7-4e44-8719-b5ac9fdfd723",
+      "shortId": "b623ec94",
+      "acronym": "DESTINY-Breast12",
+      "phase": "III",
+      "doi": "10.1038/s41591-024-03261-7",
+      "pmid": "39271844",
+      "status": "auto_verified",
+      "source_key": "her2-metastasico/01-ensayos.json#7"
+    },
+    {
+      "id": "f79c8224-d990-4480-8275-3c32099ec8f8",
+      "shortId": "f79c8224",
+      "acronym": "GBG 26",
+      "phase": "III",
+      "doi": "10.1200/jco.2008.19.6618",
+      "pmid": "19289619",
+      "status": "auto_verified",
+      "source_key": "her2-metastasico/01-ensayos.json#8"
+    },
+    {
+      "id": "e4d4dbdd-e2d8-46f5-ab7f-64142ecb2689",
+      "shortId": "e4d4dbdd",
+      "acronym": "HERNATA",
+      "phase": "III",
+      "doi": "10.1200/jco.2010.30.8213",
+      "pmid": "21149659",
+      "status": "auto_verified",
+      "source_key": "her2-metastasico/01-ensayos.json#9"
+    },
+    {
+      "id": "d282803e-1d3b-47c7-9410-21c25c71134d",
+      "shortId": "d282803e",
+      "acronym": "Lapatinib + capecitabina",
+      "phase": "III",
+      "doi": "10.1056/nejmoa064320",
+      "pmid": "17192538",
+      "status": "auto_verified",
+      "source_key": "her2-metastasico/01-ensayos.json#10"
+    },
+    {
+      "id": "64a633e9-2d7f-4a6e-89b1-d4fa948b90e8",
+      "shortId": "64a633e9",
+      "acronym": "NALA",
+      "phase": "III",
+      "doi": "10.1200/jco.20.00147",
+      "pmid": "32678716",
+      "status": "auto_verified",
+      "source_key": "her2-metastasico/01-ensayos.json#11"
+    },
+    {
+      "id": "c9cc0de9-1216-47d3-8849-65827652027f",
+      "shortId": "c9cc0de9",
+      "acronym": "KEYNOTE-355",
+      "phase": "III",
+      "doi": "10.1016/s0140-6736(20)32531-9",
+      "pmid": "33278935",
+      "status": "auto_verified",
+      "source_key": "tn-metastasico/01-ensayos.json#0"
+    },
+    {
+      "id": "457f00c5-0b51-41f3-97ec-5cf0eb5de019",
+      "shortId": "457f00c5",
+      "acronym": "KEYNOTE-355 (OS)",
+      "phase": "III",
+      "doi": "10.1056/nejmoa2202809",
+      "pmid": "35857659",
+      "status": "auto_verified",
+      "source_key": "tn-metastasico/01-ensayos.json#1"
+    },
+    {
+      "id": "eeebc486-8303-4bcf-a8f3-9ce9dc4df2ec",
+      "shortId": "eeebc486",
+      "acronym": "IMpassion130",
+      "phase": "III",
+      "doi": "10.1056/nejmoa1809615",
+      "pmid": "30345906",
+      "status": "auto_verified",
+      "source_key": "tn-metastasico/01-ensayos.json#2"
+    },
+    {
+      "id": "9070f2cb-9034-427a-93c7-a70047872eb3",
+      "shortId": "9070f2cb",
+      "acronym": "ASCENT",
+      "phase": "III",
+      "doi": "10.1056/nejmoa2028485",
+      "pmid": "33882206",
+      "status": "auto_verified",
+      "source_key": "tn-metastasico/01-ensayos.json#3"
+    },
+    {
+      "id": "6fbc3f23-0574-41ca-b63e-4d79ef28afc4",
+      "shortId": "6fbc3f23",
+      "acronym": "TNT",
+      "phase": "III",
+      "doi": "10.1038/s41591-018-0009-7",
+      "pmid": "29713086",
+      "status": "auto_verified",
+      "source_key": "tn-metastasico/01-ensayos.json#4"
+    }
+  ],
+  "questionsListFromDb": [
+    {
+      "id": "d958170e-b00d-4b86-90b9-075c229d51ec",
+      "shortId": "d958170e",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es el tratamiento sistémico adyuvante anti-HER2 más adecuado para esta paciente en un contexto de recursos óptimos?",
+      "status": "published",
+      "tier": 1,
+      "guideline_ref": "ESMO Early Breast Cancer; NCCN Breast Cancer: T-DM1 adyuvante ante enfermedad residual invasiva HER2+.",
+      "source_key": "her2-temprano/02-casos-a.json#0"
+    },
+    {
+      "id": "d96a17ee-dd8a-4964-a4b5-e2e764cb90af",
+      "shortId": "d96a17ee",
+      "scenario": "her2-temprano",
+      "stem": "Con los recursos disponibles en su centro, ¿cuál es la mejor conducta sistémica adyuvante?",
+      "status": "published",
+      "tier": 3,
+      "guideline_ref": "ESMO Early Breast Cancer: completar 1 año de anti-HER2; T-DM1 preferido ante enfermedad residual cuando está disponible.",
+      "source_key": "her2-temprano/02-casos-a.json#1"
+    },
+    {
+      "id": "f2c6ae48-6060-4cd3-8116-f2faee9b677c",
+      "shortId": "f2c6ae48",
+      "scenario": "her2-temprano",
+      "stem": "¿Qué esquema adyuvante sistémico es el más adecuado con los recursos disponibles?",
+      "status": "published",
+      "tier": 2,
+      "guideline_ref": "ESMO Early Breast Cancer: anti-HER2 por 1 año y hormonoterapia adyuvante en RH+.",
+      "source_key": "her2-temprano/02-casos-a.json#2"
+    },
+    {
+      "id": "5c04e125-3403-4d81-a165-ffa9ce63b53e",
+      "shortId": "5c04e125",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta adyuvante anti-HER2 más adecuada?",
+      "status": "published",
+      "tier": 1,
+      "guideline_ref": "ESMO Early Breast Cancer; NCCN Breast Cancer: completar 1 año de anti-HER2 tras pCR.",
+      "source_key": "her2-temprano/02-casos-a.json#3"
+    },
+    {
+      "id": "44f4eb45-e860-414f-ae71-3e2861808306",
+      "shortId": "44f4eb45",
+      "scenario": "her2-temprano",
+      "stem": "¿Qué esquema adyuvante ofrece el mayor beneficio respaldado por la evidencia?",
+      "status": "published",
+      "tier": 1,
+      "guideline_ref": "ESMO Early Breast Cancer; NCCN Breast Cancer: pertuzumab adyuvante en HER2+ con ganglios positivos.",
+      "source_key": "her2-temprano/02-casos-a.json#4"
+    },
+    {
+      "id": "b5447cfc-acf2-49de-ab7f-7003d671bdc6",
+      "shortId": "b5447cfc",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta sistémica adyuvante más adecuada?",
+      "status": "published",
+      "tier": 1,
+      "guideline_ref": "NCCN Breast Cancer; ESMO Early Breast Cancer: paclitaxel con trastuzumab en HER2+ pT1 pN0.",
+      "source_key": "her2-temprano/02-casos-b.json#0"
+    },
+    {
+      "id": "89d94d8a-9f3e-4d17-92f8-869c0d2a1db7",
+      "shortId": "89d94d8a",
+      "scenario": "her2-temprano",
+      "stem": "Con los recursos disponibles, ¿cuál es el mejor esquema adyuvante?",
+      "status": "published",
+      "tier": 3,
+      "guideline_ref": "ESMO Early Breast Cancer: AC seguido de taxano con trastuzumab por 1 año.",
+      "source_key": "her2-temprano/02-casos-b.json#1"
+    },
+    {
+      "id": "fc67da34-845a-4b23-8400-adbeb210c838",
+      "shortId": "fc67da34",
+      "scenario": "her2-temprano",
+      "stem": "¿Qué plan de vigilancia cardíaca es el más adecuado al iniciar trastuzumab?",
+      "status": "published",
+      "tier": 2,
+      "guideline_ref": "ESMO Clinical Practice Guidelines on cardio-oncology; ficha técnica de trastuzumab.",
+      "source_key": "her2-temprano/02-casos-b.json#2"
+    },
+    {
+      "id": "920f72e1-829a-44e2-8a4c-c904c4428fe7",
+      "shortId": "920f72e1",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta más adecuada ahora?",
+      "status": "published",
+      "tier": 3,
+      "guideline_ref": "ESMO Early Breast Cancer: trastuzumab por 1 año, concomitante o secuencial a la quimioterapia.",
+      "source_key": "her2-temprano/02-casos-b.json#3"
+    },
+    {
+      "id": "ddf6d573-a2c7-464c-816c-b3ac88f0e6fb",
+      "shortId": "ddf6d573",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es el siguiente paso antes de definir el tratamiento sistémico?",
+      "status": "published",
+      "tier": 2,
+      "guideline_ref": "ASCO/CAP 2018 (Wolff AC et al. Human Epidermal Growth Factor Receptor 2 Testing in Breast Cancer: American Society of Clinical Oncology/College of American Pathologists Clinical Practice Guideline Focused Update. J Clin Oncol 2018; 36(20):2105-2122) y actualización ASCO/CAP 2023.",
+      "source_key": "her2-temprano/02-casos-b.json#4"
+    },
+    {
+      "id": "e7585a57-9224-45f9-b2ec-31ad54d7aaa5",
+      "shortId": "e7585a57",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta mejor respaldada por la evidencia en esta situación?",
+      "status": "published",
+      "tier": 3,
+      "guideline_ref": "ESMO Early Breast Cancer: 6 meses de trastuzumab como opción en pacientes de bajo riesgo o con cardiotoxicidad.",
+      "source_key": "her2-temprano/02-casos-c.json#0"
+    },
+    {
+      "id": "92456bfe-e198-4751-bd4f-6a46ac8b3be1",
+      "shortId": "92456bfe",
+      "scenario": "her2-temprano",
+      "stem": "¿Qué efecto adverso aumenta de forma más clara al añadir pertuzumab, y cuándo aparece con mayor frecuencia?",
+      "status": "published",
+      "tier": 1,
+      "guideline_ref": "Ficha técnica de pertuzumab; ESMO Early Breast Cancer.",
+      "source_key": "her2-temprano/02-casos-c.json#1"
+    },
+    {
+      "id": "a1b11916-4e02-49d4-90e7-5fbcfbea1ba3",
+      "shortId": "a1b11916",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta adyuvante más adecuada?",
+      "status": "published",
+      "tier": 3,
+      "guideline_ref": "ESMO Early Breast Cancer: completar 1 año de anti-HER2 tras neoadyuvancia.",
+      "source_key": "her2-temprano/02-casos-c.json#2"
+    },
+    {
+      "id": "5a7571bd-fd1c-49f3-8f95-dbf0117ce637",
+      "shortId": "5a7571bd",
+      "scenario": "her2-temprano",
+      "stem": "¿Qué combinación adyuvante sistémica es la más adecuada?",
+      "status": "published",
+      "tier": 1,
+      "guideline_ref": "ESMO Early Breast Cancer; NCCN Breast Cancer.",
+      "source_key": "her2-temprano/02-casos-c.json#3"
+    },
+    {
+      "id": "d4eca6e8-c0e9-4365-b422-18a0833dacab",
+      "shortId": "d4eca6e8",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta más adecuada?",
+      "status": "published",
+      "tier": 1,
+      "guideline_ref": "ESMO Clinical Practice Guidelines on cardio-oncology; ficha técnica de trastuzumab y pertuzumab.",
+      "source_key": "her2-temprano/02-casos-c.json#4"
+    },
+    {
+      "id": "b2453e6c-de7d-4410-b69f-1ffc0325606f",
+      "shortId": "b2453e6c",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta más apropiada respecto a la determinación de HER2 y el plan adyuvante?",
+      "status": "published",
+      "tier": 3,
+      "guideline_ref": "ASCO/CAP 2023 / ESMO 2024: Nivel I, A",
+      "source_key": "her2-temprano/02-casos-nuevos.json#0"
+    },
+    {
+      "id": "1ddd00e6-2d6a-4590-81dd-f23d51caebcf",
+      "shortId": "1ddd00e6",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta diagnóstica y terapéutica inicial inmediata más adecuada?",
+      "status": "published",
+      "tier": 1,
+      "guideline_ref": "ASCO/CAP 2023 / NCCN 2024: Categoría 1",
+      "source_key": "her2-temprano/02-casos-nuevos.json#1"
+    },
+    {
+      "id": "27fbc284-4650-4bbe-9084-101c40a8a339",
+      "shortId": "27fbc284",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta médica más apropiada respecto a la continuidad de la terapia adyuvante?",
+      "status": "published",
+      "tier": 1,
+      "guideline_ref": "ESMO Cardio-Oncology Guidelines 2023 / NCCN 2024",
+      "source_key": "her2-temprano/02-casos-nuevos.json#2"
+    },
+    {
+      "id": "efbb779a-66c6-4aa0-a6e5-0c590a60264b",
+      "shortId": "efbb779a",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta médica más razonable y sustentada en la evidencia para esta paciente en Tier 3?",
+      "status": "rejected",
+      "tier": 3,
+      "guideline_ref": "ESMO Clinical Practice Guidelines / ASCO Resource-Stratified 2023",
+      "source_key": "her2-temprano/02-casos-nuevos.json#3"
+    },
+    {
+      "id": "051c3daa-85a3-4f93-a864-7bfdc36b0bf1",
+      "shortId": "051c3daa",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es el esquema de tratamiento adyuvante sistémico más apropiado según la evidencia?",
+      "status": "published",
+      "tier": 1,
+      "guideline_ref": "NCCN Guidelines 2024 / ESMO 2024: Nivel I, A",
+      "source_key": "her2-temprano/02-casos-nuevos.json#4"
+    },
+    {
+      "id": "8b533c24-f0da-49fa-b4ca-2720504a3528",
+      "shortId": "8b533c24",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la mejor recomendación terapéutica en este contexto de Tier 3?",
+      "status": "published",
+      "tier": 3,
+      "guideline_ref": "ASCO Resource-Stratified Guidelines 2023 / NCCN 2024",
+      "source_key": "her2-temprano/02-casos-nuevos.json#5"
+    },
+    {
+      "id": "beaf2823-8d5c-411c-ad5f-a07e31247621",
+      "shortId": "beaf2823",
+      "scenario": "her2-temprano",
+      "stem": "¿Qué opción de manejo cuenta con respaldo científico de no inferioridad para orientar a la paciente en este escenario de Tier 2?",
+      "status": "published",
+      "tier": 2,
+      "guideline_ref": "Lancet 2020 (PERSEPHONE) / ESMO Clinical Practice Guidelines 2024",
+      "source_key": "her2-temprano/02-casos-nuevos.json#6"
+    },
+    {
+      "id": "37d04e66-f81c-4cc2-9c94-052c635a558e",
+      "shortId": "37d04e66",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta médica más adecuada para tranquilizar y orientar a la paciente con base en la evidencia?",
+      "status": "rejected",
+      "tier": 3,
+      "guideline_ref": "ASCO Resource-Stratified Guidelines 2023 / PERSEPHONE Lancet 2020",
+      "source_key": "her2-temprano/02-casos-nuevos.json#7"
+    },
+    {
+      "id": "a08501d2-39dd-49cb-8067-a29d8096f757",
+      "shortId": "a08501d2",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta terapéutica más adecuada considerando el perfil de riesgo cardiovascular y oncológico?",
+      "status": "changes_requested",
+      "tier": 1,
+      "guideline_ref": "NCCN Guidelines 2024 / ASCO 2023: Categoría 1",
+      "source_key": "her2-temprano/02-casos-nuevos.json#8"
+    },
+    {
+      "id": "cc2e2287-9f32-40b5-81e6-63bf74567f5b",
+      "shortId": "cc2e2287",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es el esquema de tratamiento más recomendado para optimizar la supervivencia evitando la toxicidad de antraciclinas en Tier 2?",
+      "status": "published",
+      "tier": 2,
+      "guideline_ref": "ESMO Clinical Practice Guidelines 2024 / NCCN 2024",
+      "source_key": "her2-temprano/02-casos-nuevos.json#9"
+    },
+    {
+      "id": "628d7cc6-52c8-48ab-a700-6ba39a67ee79",
+      "shortId": "628d7cc6",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta terapéutica inicial más recomendada según las guías vigentes?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: BINV-11; ESMO Early Breast Cancer CPG 2024: Sec 4.1",
+      "source_key": "her2-temprano/02-casos-ancla.json#0"
+    },
+    {
+      "id": "e5e8b4df-8f36-4310-bfa7-f21d0805ed8e",
+      "shortId": "e5e8b4df",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la mejor conducta terapéutica inicial alcanzable en este centro?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ESMO Early Breast Cancer CPG 2024: Sec 4.1; NCCN v4.2026: BINV-11",
+      "source_key": "her2-temprano/02-casos-ancla.json#1"
+    },
+    {
+      "id": "656c512d-fe85-4265-af02-e98696234bb4",
+      "shortId": "656c512d",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es el esquema neoadyuvante de elección para optimizar la eficacia y minimizar el riesgo cardiotóxico?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "NCCN Guidelines v4.2026: BINV-K; ESMO Early Breast Cancer 2024: Sec 4.1.2",
+      "source_key": "her2-temprano/02-casos-ancla.json#2"
+    },
+    {
+      "id": "86d96d77-b418-4b28-93fa-f9f504a7ff6e",
+      "shortId": "86d96d77",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es el régimen neoadyuvante más seguro y eficaz para esta paciente?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Early Breast Cancer CPG 2024: Sec 4.1.2; NCCN v4.2026: BINV-K",
+      "source_key": "her2-temprano/02-casos-ancla.json#3"
+    },
+    {
+      "id": "ac7a1411-47af-4f86-a815-692ae974b2bf",
+      "shortId": "ac7a1411",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es el régimen neoadyuvante más apropiado con los recursos disponibles?",
+      "status": "published",
+      "tier": 3,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: BINV-K; ESMO Early Breast Cancer 2024: Sec 4.1",
+      "source_key": "her2-temprano/02-casos-ancla.json#4"
+    },
+    {
+      "id": "7346c7d7-e097-4aa6-b514-6883d97adff2",
+      "shortId": "7346c7d7",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es el tratamiento sistémico adyuvante más apropiado para completar el año de terapia anti-HER2?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "NCCN Guidelines v4.2026: BINV-12; ESMO Early Breast Cancer 2024: Sec 4.2",
+      "source_key": "her2-temprano/02-casos-ancla.json#5"
+    },
+    {
+      "id": "9036c728-18bc-4992-9abe-42dc408bca65",
+      "shortId": "9036c728",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es el tratamiento adyuvante sistémico de elección?",
+      "status": "published",
+      "tier": 1,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: BINV-12; ESMO Early Breast Cancer 2024: Sec 4.2",
+      "source_key": "her2-temprano/02-casos-ancla.json#7"
+    },
+    {
+      "id": "88895082-56ef-4517-8a61-e1db5bdf146c",
+      "shortId": "88895082",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta adyuvante más adecuada en este entorno asistencial?",
+      "status": "published",
+      "tier": 3,
+      "guideline_ref": "ESMO Early Breast Cancer CPG 2024: Sec 4.2; NCCN Guidelines v4.2026: BINV-12",
+      "source_key": "her2-temprano/02-casos-ancla.json#8"
+    },
+    {
+      "id": "b77f98df-ae5c-4dab-870e-e3800273a2dd",
+      "shortId": "b77f98df",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta adyuvante estándar aprobada según la evidencia actualmente publicada con DOI verificado?",
+      "status": "rejected",
+      "tier": 1,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: BINV-12; ESMO Early Breast Cancer 2024: Sec 4.2",
+      "source_key": "her2-temprano/02-casos-ancla.json#9"
+    },
+    {
+      "id": "5bc3af83-a064-4ca3-b1a4-a8a49bdebf6f",
+      "shortId": "5bc3af83",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta terapéutica adyuvante adecuada?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Early Breast Cancer CPG 2024: Sec 4.2; NCCN v4.2026: BINV-12",
+      "source_key": "her2-temprano/02-casos-ancla.json#10"
+    },
+    {
+      "id": "6d030d9e-7ce7-4a1c-b58b-81ee3468403a",
+      "shortId": "6d030d9e",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es el esquema de tratamiento sistémico adyuvante más apropiado?",
+      "status": "published",
+      "tier": 1,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: BINV-12; ESMO Early Breast Cancer 2024: Sec 4.2",
+      "source_key": "her2-temprano/02-casos-ancla.json#11"
+    },
+    {
+      "id": "371e614b-b12a-4f69-8749-99cd6a5705e7",
+      "shortId": "371e614b",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es el esquema de tratamiento adyuvante más recomendado para este tumor pequeño de bajo riesgo?",
+      "status": "published",
+      "tier": 1,
+      "guideline_ref": "NCCN Guidelines v4.2026: BINV-11; ESMO Early Breast Cancer 2024: Sec 4.2.1",
+      "source_key": "her2-temprano/02-casos-ancla.json#13"
+    },
+    {
+      "id": "df937f01-3a19-4369-a4c6-bc6298e674ba",
+      "shortId": "df937f01",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la mejor opción de tratamiento sistémico adyuvante para esta paciente?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ESMO Early Breast Cancer CPG 2024: Sec 4.2.1; NCCN v4.2026: BINV-11",
+      "source_key": "her2-temprano/02-casos-ancla.json#14"
+    },
+    {
+      "id": "7c14c588-616b-4c49-80f1-300c4989a65c",
+      "shortId": "7c14c588",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la alternativa terapéutica respaldada por evidencia para optimizar su administración?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Early Breast Cancer CPG 2024: Sec 4.2; NCCN v4.2026: BINV-12",
+      "source_key": "her2-temprano/02-casos-ancla.json#15"
+    },
+    {
+      "id": "f0ffc989-79eb-4f9a-ac4d-6165158e4134",
+      "shortId": "f0ffc989",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta médica más sustentada en la evidencia para esta paciente?",
+      "status": "rejected",
+      "tier": 3,
+      "guideline_ref": "ESMO Early Breast Cancer CPG 2024: Sec 4.2; NCCN v4.2026: BINV-12",
+      "source_key": "her2-temprano/02-casos-ancla.json#16"
+    },
+    {
+      "id": "4e289f62-db67-4501-9c00-71c2584893e1",
+      "shortId": "4e289f62",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta terapéutica y cardiológica inmediata más apropiada?",
+      "status": "rejected",
+      "tier": 1,
+      "guideline_ref": "ESMO Consensus Recommendations on Cardiotoxicity 2024; NCCN v4.2026: BINV-K",
+      "source_key": "her2-temprano/02-casos-ancla.json#17"
+    },
+    {
+      "id": "deade073-c04a-4714-998c-fce9a1ae8903",
+      "shortId": "deade073",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la conducta médica recomendada respecto a la continuidad del tratamiento oncológico?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ESMO Consensus Recommendations on Cardiotoxicity 2024; NCCN Guidelines v4.2026: BINV-K",
+      "source_key": "her2-temprano/02-casos-ancla.json#18"
+    },
+    {
+      "id": "667bdf1b-db20-48ed-b1ff-8d328e6169a7",
+      "shortId": "667bdf1b",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es la terapia adyuvante extendida aprobada que ha demostrado beneficio significativo en este subgrupo?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: BINV-12; ESMO Early Breast Cancer 2024: Sec 4.2",
+      "source_key": "her2-temprano/02-casos-ancla.json#19"
+    },
+    {
+      "id": "12211705-c0bf-4a83-8101-b13933a893c4",
+      "shortId": "12211705",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es el plan terapéutico adyuvante recomendado para completar su tratamiento curativo?",
+      "status": "published",
+      "tier": 3,
+      "guideline_ref": "ESMO Early Breast Cancer CPG 2024: Sec 4.2; NCCN v4.2026: BINV-12",
+      "source_key": "her2-temprano/02-casos-ancla.json#6"
+    },
+    {
+      "id": "cb0eae72-d1d2-4f85-8399-bb833557bb2c",
+      "shortId": "cb0eae72",
+      "scenario": "her2-temprano",
+      "stem": "¿Cuál es el esquema de tratamiento sistémico adyuvante recomendado con los recursos del centro?",
+      "status": "published",
+      "tier": 3,
+      "guideline_ref": "ESMO Early Breast Cancer CPG 2024: Sec 4.2; NCCN v4.2026: BINV-12",
+      "source_key": "her2-temprano/02-casos-ancla.json#12"
+    },
+    {
+      "id": "7cfee3ca-641c-4e66-a33a-9894db5ff437",
+      "shortId": "7cfee3ca",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es la conducta adyuvante sistémica más apropiada según las guías clínicas vigentes?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #6; ESMO Early Breast Cancer CPG 2024: Sec 4.2.1",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#0"
+    },
+    {
+      "id": "1f177acc-600c-48bc-94db-c4555d0090b0",
+      "shortId": "1f177acc",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es la conducta adyuvante recomendada basada en la estratificación por riesgo clínico clásico?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #6; ESMO Early Breast Cancer 2024: Sec 4.2.1",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#1"
+    },
+    {
+      "id": "fb36e663-60bc-498e-b9fe-1b69e58fcec5",
+      "shortId": "fb36e663",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es la recomendación más respaldada para el manejo de esta paciente según el análisis de edad de TAILORx?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #6; ESMO Early Breast Cancer 2024: Sec 4.2.1",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#2"
+    },
+    {
+      "id": "feb3f47e-b311-4923-bd99-e9416a8d15bc",
+      "shortId": "feb3f47e",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es la conducta adyuvante recomendada según el ensayo RxPONDER?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #6; ESMO Early Breast Cancer 2024: Sec 4.2.1",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#3"
+    },
+    {
+      "id": "98f19ece-c285-41f1-873c-a3f52eedf208",
+      "shortId": "98f19ece",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es la conducta adyuvante correcta basada en los resultados de RxPONDER en mujeres premenopáusicas?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #6; ESMO Early Breast Cancer 2024: Sec 4.2.1",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#4"
+    },
+    {
+      "id": "1c03ef30-3cdb-438f-82d3-1850aa547199",
+      "shortId": "1c03ef30",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es la terapia endocrina adyuvante con mayor beneficio comprobado en supervivencia libre de enfermedad?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #3; ESMO Early Breast Cancer 2024: Sec 4.2.2",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#5"
+    },
+    {
+      "id": "1b967cdd-31f4-45e0-bfcd-58a78f9995a7",
+      "shortId": "1b967cdd",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es el esquema endocrino adyuvante alcanzable en este centro recomendado por las guías?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #3; ESMO Early Breast Cancer 2024: Sec 4.2.2",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#6"
+    },
+    {
+      "id": "1a61bac5-c0ae-4a18-b226-60f8a7b14d81",
+      "shortId": "1a61bac5",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es la terapia endocrina de elección para esta paciente según los datos de bajo riesgo de SOFT?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #3; ESMO Early Breast Cancer 2024: Sec 4.2.2",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#7"
+    },
+    {
+      "id": "c805724c-d70c-4f2c-9367-6d7d31e5f46a",
+      "shortId": "c805724c",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es la terapia sistémica adyuvante de elección según las guías clínicas vigentes?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #10, #13; ESMO Early Breast Cancer 2024: Sec 4.2.1",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#8"
+    },
+    {
+      "id": "96fff277-fc0c-40ff-970f-0e10f595818b",
+      "shortId": "96fff277",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es la mejor estrategia terapéutica adyuvante alcanzable en este centro?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #4, #5; ESMO Early Breast Cancer 2024: Sec 4.2.1",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#9"
+    },
+    {
+      "id": "625a03b3-7718-4aed-9550-d08d137d0fc8",
+      "shortId": "625a03b3",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es el inhibidor de CDK4/6 adyuvante indicado según la evidencia de los ensayos clínicos?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #11; NCCN Breast Cancer v4.2026: BINV-12",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#10"
+    },
+    {
+      "id": "238982cf-8be5-45e0-ad2e-0d3396c7a272",
+      "shortId": "238982cf",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es la terapia dirigida adyuvante prioritaria según el ensayo OlympiA y las recomendaciones ASCO?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #15, #16; ESMO Early Breast Cancer 2024: Sec 4.2.3",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#11"
+    },
+    {
+      "id": "17243707-65df-4bd5-b15c-2fff57be8b36",
+      "shortId": "17243707",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es la conducta médica adyuvante adecuada que debe implementarse en este centro?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #3; ESMO Early Breast Cancer 2024: Sec 4.2.2",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#12"
+    },
+    {
+      "id": "27889ff8-29f2-4be4-bc1b-ec86518fdb6e",
+      "shortId": "27889ff8",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es la estrategia endocrina y ósea más equilibrada según las guías ASCO y ESMO?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #4; ESMO Early Breast Cancer 2024: Sec 4.2.1",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#13"
+    },
+    {
+      "id": "9ef451a5-39b5-4816-b44a-602004fc2693",
+      "shortId": "9ef451a5",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es el tratamiento endocrino adyuvante de primera elección según el ensayo BIG 1-98?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #4; ESMO Early Breast Cancer 2024: Sec 4.2.1",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#14"
+    },
+    {
+      "id": "3f060e40-5f3f-4334-9f9f-3a146a068ec0",
+      "shortId": "3f060e40",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es la conducta adyuvante más apropiada según los ensayos de hormonoterapia extendida?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #5; ESMO Early Breast Cancer 2024: Sec 4.2.1",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#15"
+    },
+    {
+      "id": "25c9eb89-cf48-478e-a45d-0acfb5904871",
+      "shortId": "25c9eb89",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es la terapia adyuvante modificadora ósea respaldada por metaanálisis para mejorar la supervivencia?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ESMO Early Breast Cancer CPG 2024: Sec 4.2.4; ASCO CPG on Bone-Modifying Agents",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#16"
+    },
+    {
+      "id": "2d5fcde6-31d8-42ef-9704-5f79d3d385fc",
+      "shortId": "2d5fcde6",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es el esquema de quimioterapia adyuvante de elección para esta paciente según la recomendación #6 de ASCO?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #6; ESMO Early Breast Cancer 2024: Sec 4.2.1",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#17"
+    },
+    {
+      "id": "08928c8f-3ee6-4a47-85ea-0f83a3bfa4cd",
+      "shortId": "08928c8f",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es la conducta terapéutica reglada según la ficha técnica y el protocolo del ensayo monarchE?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0; monarchE Protocol Dose Modification Guidelines",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#19"
+    },
+    {
+      "id": "a15056ee-d05a-4f79-9279-2ad5e79a8fe6",
+      "shortId": "a15056ee",
+      "scenario": "rh-adyuvante",
+      "stem": "¿Cuál es la estrategia terapéutica neoadyuvante recomendada para tumores con RE bajo (1–9 %) según las recomendaciones ASCO?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ASCO Living Guideline v2026.1.0: Rec #2, #9; ESMO Early Breast Cancer 2024: Sec 4.1",
+      "source_key": "rh-her2neg-temprano/02-casos-ancla.json#18"
+    },
+    {
+      "id": "de7437dc-7837-46d2-911d-47a1f48c9727",
+      "shortId": "de7437dc",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es el esquema de tratamiento neoadyuvante de elección según la evidencia actual?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-2; ESMO Early Breast Cancer CPG 2024: Sec 4.2",
+      "source_key": "tn-temprano/02-casos-ancla.json#0"
+    },
+    {
+      "id": "3eca99be-231a-4e55-9e6e-3fad47560414",
+      "shortId": "3eca99be",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es la mejor estrategia de quimioterapia neoadyuvante alcanzable en este entorno?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ESMO Early Breast Cancer CPG 2024: Sec 4.2; NCCN Breast Cancer Guidelines v4.2026: TNBC-2",
+      "source_key": "tn-temprano/02-casos-ancla.json#1"
+    },
+    {
+      "id": "c565e4c1-f4a3-4120-b850-5f3c6f893a69",
+      "shortId": "c565e4c1",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es la conducta terapéutica adyuvante más recomendada según las guías y la evidencia?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-3; ESMO Early Breast Cancer CPG 2024: Sec 4.2",
+      "source_key": "tn-temprano/02-casos-ancla.json#2"
+    },
+    {
+      "id": "3f16af81-26a7-45cb-9483-5a25acb040e5",
+      "shortId": "3f16af81",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es la terapia adyuvante posquirúrgica indicada para prolongar la supervivencia libre de enfermedad y global?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-3; ESMO Early Breast Cancer CPG 2024: Sec 4.2",
+      "source_key": "tn-temprano/02-casos-ancla.json#3"
+    },
+    {
+      "id": "a5b7a7c8-bbee-4e75-bbbc-3581587039d3",
+      "shortId": "a5b7a7c8",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es la terapia adyuvante dirigida de elección respaldada por ensayo fase III?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-3; ESMO Early Breast Cancer CPG 2024: Sec 4.2",
+      "source_key": "tn-temprano/02-casos-ancla.json#4"
+    },
+    {
+      "id": "79cf91cd-5ea6-4848-adb7-38078d79ab9d",
+      "shortId": "79cf91cd",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es la conducta terapéutica sistémica adecuada en este nivel de atención?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-3; ESMO Early Breast Cancer CPG 2024: Sec 4.2",
+      "source_key": "tn-temprano/02-casos-ancla.json#5"
+    },
+    {
+      "id": "5423c943-5c1e-497f-a790-6a129016a717",
+      "shortId": "5423c943",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es la recomendación sustentada en la evidencia del ensayo KEYNOTE-522?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-2; ESMO Early Breast Cancer CPG 2024: Sec 4.2",
+      "source_key": "tn-temprano/02-casos-ancla.json#6"
+    },
+    {
+      "id": "399229b5-22b1-4e97-8578-e8047cb5fd62",
+      "shortId": "399229b5",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es el esquema de administración de quimioterapia adyuvante que ofrece mayor reducción del riesgo de recidiva según el metaanálisis de EBCTCG?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-2; ESMO Early Breast Cancer CPG 2024: Sec 4.2",
+      "source_key": "tn-temprano/02-casos-ancla.json#9"
+    },
+    {
+      "id": "a4d79395-e874-4b52-a684-1b46b88bd1d2",
+      "shortId": "a4d79395",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es la estrategia de mantenimiento respaldada por ensayo aleatorizado fase III aplicable en este escenario?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ESMO Early Breast Cancer CPG 2024: Sec 4.2; NCCN Breast Cancer Guidelines v4.2026: TNBC-3",
+      "source_key": "tn-temprano/02-casos-ancla.json#10"
+    },
+    {
+      "id": "8be3e676-cb60-48cd-a8ca-5cdfea20c46a",
+      "shortId": "8be3e676",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es la conducta adyuvante recomendada basada en los resultados del ensayo fase III ECOG-ACRIN EA1131?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-3; ESMO Early Breast Cancer CPG 2024: Sec 4.2",
+      "source_key": "tn-temprano/02-casos-ancla.json#11"
+    },
+    {
+      "id": "bef25c8f-99ec-4179-bc06-8abdae8afb7c",
+      "shortId": "bef25c8f",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es la conducta diagnóstica y terapéutica correcta para el manejo de este evento adverso inmunomediado?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Clinical Practice Guideline for the Management of Toxicities from Immunotherapy 2022; NCCN Guidelines for Management of Immunotherapy-Related Toxicities v1.2026",
+      "source_key": "tn-temprano/02-casos-ancla.json#12"
+    },
+    {
+      "id": "e92e5177-f0c3-4d7b-86cf-4335e49d7f33",
+      "shortId": "e92e5177",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es la conducta médica inmediata y el ajuste de dosis requerido según la ficha técnica y guías oncológicas?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-3; Ficha técnica de Capecitabina EMA/FDA",
+      "source_key": "tn-temprano/02-casos-ancla.json#13"
+    },
+    {
+      "id": "62db5a11-d5c3-4265-a82d-8d9d39a5d05f",
+      "shortId": "62db5a11",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es la conducta más adecuada en relación con la indicación del esquema de inmunoterapia de KEYNOTE-522?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-2; ESMO Early Breast Cancer CPG 2024: Sec 4.2",
+      "source_key": "tn-temprano/02-casos-ancla.json#14"
+    },
+    {
+      "id": "ab69fac2-0f3e-401a-a12d-90c0dd8c8b89",
+      "shortId": "ab69fac2",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es la conducta correcta fundamentada en el análisis por subgrupos de KEYNOTE-522?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-2; ESMO Early Breast Cancer CPG 2024: Sec 4.2",
+      "source_key": "tn-temprano/02-casos-ancla.json#15"
+    },
+    {
+      "id": "dfbc1966-c6b8-46d3-96a2-aa8a156db95b",
+      "shortId": "dfbc1966",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es la conducta diagnóstica y terapéutica prioritaria?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Clinical Practice Guideline for the Management of Toxicities from Immunotherapy 2022; NCCN Management of Immunotherapy-Related Toxicities v1.2026",
+      "source_key": "tn-temprano/02-casos-ancla.json#16"
+    },
+    {
+      "id": "fe74560a-e4c9-49e6-9646-0959b1de89ef",
+      "shortId": "fe74560a",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es la conducta recomendada respecto a la administración del ciclo y el ajuste posológico subsecuente?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-2; Ficha técnica de Carboplatino EMA/FDA",
+      "source_key": "tn-temprano/02-casos-ancla.json#18"
+    },
+    {
+      "id": "69a8317a-19f2-48de-a765-ca4371d01503",
+      "shortId": "69a8317a",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es la conducta adyuvante recomendada respecto al tratamiento sistémico según las guías vigentes?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-1; ESMO Early Breast Cancer CPG 2024: Sec 4.2",
+      "source_key": "tn-temprano/02-casos-ancla.json#7"
+    },
+    {
+      "id": "12af9165-c7b6-4393-b8bd-1c01d228973c",
+      "shortId": "12af9165",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es la recomendación sistémica adyuvante estándar para esta paciente?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-2; ESMO Early Breast Cancer CPG 2024: Sec 4.2",
+      "source_key": "tn-temprano/02-casos-ancla.json#8"
+    },
+    {
+      "id": "c75f5a11-49e0-43c5-a88f-4e45a91c2e56",
+      "shortId": "c75f5a11",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es el tratamiento inmunosupresor sistémico de primera línea y la conducta con la inmunoterapia?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Clinical Practice Guideline for the Management of Toxicities from Immunotherapy 2022; ASCO Management of Immune-Related Adverse Events Guideline 2021",
+      "source_key": "tn-temprano/02-casos-ancla.json#17"
+    },
+    {
+      "id": "5837a04f-2c60-4278-807b-636057942865",
+      "shortId": "5837a04f",
+      "scenario": "tn-temprano",
+      "stem": "¿Cuál es el régimen de quimioterapia más prudente y eficaz para minimizar el riesgo de insuficiencia cardíaca congestiva?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "NCCN Breast Cancer Guidelines v4.2026: TNBC-2 / BINV-J; ESMO Early Breast Cancer CPG 2024: Sec 4.2",
+      "source_key": "tn-temprano/02-casos-ancla.json#19"
+    },
+    {
+      "id": "e1c06bd7-2f4f-4756-abe9-d81755c31155",
+      "shortId": "e1c06bd7",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es el tratamiento de primera línea de elección respaldado por una prolongación estadísticamente significativa de la supervivencia global?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.1; NCCN Breast Cancer Guidelines v4.2026: BINV-17",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#0"
+    },
+    {
+      "id": "642d333b-24ad-4d93-9fb0-3666ae225b63",
+      "shortId": "642d333b",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es la combinación de primera línea de elección que prolonga la supervivencia global según el ensayo MONALEESA-7?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.1; NCCN Breast Cancer Guidelines v4.2026: BINV-17",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#1"
+    },
+    {
+      "id": "b7a054dd-39f0-4255-a453-45a5b76b5b78",
+      "shortId": "b7a054dd",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es la terapia endocrina de primera línea de elección alcanzable en este centro de salud?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.1; NCCN Breast Cancer Guidelines v4.2026: BINV-17",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#2"
+    },
+    {
+      "id": "78e62464-b67c-4806-a9f9-0b497741c906",
+      "shortId": "78e62464",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es el tratamiento preferido según las guías ESMO 2026 respaldado por el ensayo fase III INAVO120?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#3"
+    },
+    {
+      "id": "ce50e3df-2c84-4d8d-a2a5-e5a4bc17a320",
+      "shortId": "ce50e3df",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es la mejor alternativa terapéutica disponible en este entorno para optimizar la supervivencia libre de progresión?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#4"
+    },
+    {
+      "id": "c8d207ee-5bb8-47b3-af9d-7da06fa6881e",
+      "shortId": "c8d207ee",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es la combinación terapéutica indicada para revertir la resistencia endocrina según el ensayo fase III BOLERO-2?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#5"
+    },
+    {
+      "id": "17ebf7f2-eb11-4d5f-9d98-3a6d9bbad24f",
+      "shortId": "17ebf7f2",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es la conducta preferida respaldada por el ensayo aleatorizado fase II RIGHT Choice?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.1; NCCN Breast Cancer Guidelines v4.2026: BINV-17",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#6"
+    },
+    {
+      "id": "b4596c99-2970-4747-82c1-080f9d6f0cea",
+      "shortId": "b4596c99",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es la recomendación diagnóstica molecular respaldada por las guías ESMO 2026?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#7"
+    },
+    {
+      "id": "847a41c0-df5f-471e-b01e-5e7c05acc14b",
+      "shortId": "847a41c0",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es la terapia oral dirigida de elección según el ensayo fase III EMERALD?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#8"
+    },
+    {
+      "id": "9e425bdc-f9a1-45ed-baf2-9984e1084f47",
+      "shortId": "9e425bdc",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es la terapia combinada de elección respaldada por el ensayo fase III CAPItello-291?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#9"
+    },
+    {
+      "id": "be99f159-f2b0-4cf8-aaa9-9117b1e5a5d7",
+      "shortId": "be99f159",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es la terapia oral combinada de segunda línea más adecuada disponible en este centro?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#10"
+    },
+    {
+      "id": "26314e85-2e03-4cfc-8c47-e819cde98749",
+      "shortId": "26314e85",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es la terapia oral de elección respaldada por el ensayo fase III OlympiAD frente a quimioterapia estándar?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#11"
+    },
+    {
+      "id": "60e07387-ade0-4d2d-87ed-a3afb2d757d6",
+      "shortId": "60e07387",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es el inhibidor de PARP y su evidencia pivotal según el ensayo fase III EMBRACA?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#12"
+    },
+    {
+      "id": "2cfd2d55-16fb-40be-a024-6daca31dd3c9",
+      "shortId": "2cfd2d55",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es el anticuerpo conjugado de elección respaldado por ganancia en supervivencia global según el ensayo DESTINY-Breast04?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.3; NCCN Breast Cancer Guidelines v4.2026: BINV-19",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#13"
+    },
+    {
+      "id": "cae31eeb-5147-4371-9928-8acb00c2913b",
+      "shortId": "cae31eeb",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es el anticuerpo conjugado dirigido contra Trop-2 indicado según el ensayo fase III TROPiCS-02?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.3; NCCN Breast Cancer Guidelines v4.2026: BINV-19",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#14"
+    },
+    {
+      "id": "5ca11b23-af00-4ec1-83f6-a909842fdcb3",
+      "shortId": "5ca11b23",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es el principio terapéutico de elección respecto al uso de quimioterapia según las guías internacionales?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.3; NCCN Breast Cancer Guidelines v4.2026: BINV-19",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#15"
+    },
+    {
+      "id": "6188ba5a-481c-435f-a84f-0c3431936187",
+      "shortId": "6188ba5a",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es la conducta terapéutica correcta para el manejo de esta prolongación del intervalo QTcF?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.1; Ficha técnica de Ribociclib EMA/FDA",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#16"
+    },
+    {
+      "id": "5fa0ef87-ec74-4e20-8a42-397045cc9bc5",
+      "shortId": "5fa0ef87",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es la indicación inmediata para el control de la diarrea asociada a abemaciclib?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.1; Ficha técnica de Abemaciclib EMA/FDA",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#17"
+    },
+    {
+      "id": "b03d4595-138e-4327-b875-e2f57e7de08c",
+      "shortId": "b03d4595",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es la conducta terapéutica y el ajuste del inhibidor de PI3K indicado en la ficha técnica?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; Ficha técnica de Alpelisib EMA/FDA",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#18"
+    },
+    {
+      "id": "ce94ee24-5a17-4ffd-ba5b-33e2dc8982d0",
+      "shortId": "ce94ee24",
+      "scenario": "rh-metastasico",
+      "stem": "¿Cuál es la conducta obligada ante el hallazgo de neumonitis / EPI grado 1 inducida por T-DXd?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 3.3; Ficha técnica de Trastuzumab deruxtecan EMA/FDA",
+      "source_key": "rh-her2neg-metastasico/02-casos-ancla.json#19"
+    },
+    {
+      "id": "98c2d14c-95ab-4a4d-8b77-6bba1e9250fa",
+      "shortId": "98c2d14c",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es el tratamiento sistémico de primera línea de elección respaldado por el ensayo fase III CLEOPATRA?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16",
+      "source_key": "her2-metastasico/02-casos-ancla.json#0"
+    },
+    {
+      "id": "b5281337-ec1d-4b9e-b0a4-8468bf454a3f",
+      "shortId": "b5281337",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es el régimen de primera línea de elección alcanzable en este centro según la evidencia pivotal?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16",
+      "source_key": "her2-metastasico/02-casos-ancla.json#1"
+    },
+    {
+      "id": "4788a628-a268-4115-a006-ee6deb7b5d82",
+      "shortId": "4788a628",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es el régimen alternativo respaldado por el ensayo aleatorizado fase III HERNATA?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16",
+      "source_key": "her2-metastasico/02-casos-ancla.json#2"
+    },
+    {
+      "id": "b11bddea-19d4-432d-8803-982442cbdd5d",
+      "shortId": "b11bddea",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es la estrategia de mantenimiento recomendada según el diseño de CLEOPATRA y las guías clínicas?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16",
+      "source_key": "her2-metastasico/02-casos-ancla.json#3"
+    },
+    {
+      "id": "d893726f-8a44-49bd-9282-d92a03d90421",
+      "shortId": "d893726f",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es la conducta terapéutica sistémica de elección según las guías ESMO 2026?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16",
+      "source_key": "her2-metastasico/02-casos-ancla.json#4"
+    },
+    {
+      "id": "70f6b543-bb5c-44fd-9e54-491bde764873",
+      "shortId": "70f6b543",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es el tratamiento de segunda línea preferido según los resultados del ensayo fase III DESTINY-Breast03?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16",
+      "source_key": "her2-metastasico/02-casos-ancla.json#5"
+    },
+    {
+      "id": "6618ab2d-ff9f-4bac-a50a-17c76ac0e5cf",
+      "shortId": "6618ab2d",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es el régimen de segunda línea preferido respaldado por el ensayo fase III HER2CLIMB?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16",
+      "source_key": "her2-metastasico/02-casos-ancla.json#6"
+    },
+    {
+      "id": "f90913f5-3ed3-4646-bf6b-be6cd0816061",
+      "shortId": "f90913f5",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es la combinación terapéutica de segunda línea indicada respaldada por ensayo fase III?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16",
+      "source_key": "her2-metastasico/02-casos-ancla.json#7"
+    },
+    {
+      "id": "eb0b525c-c6f3-4460-999f-e85905f4f30e",
+      "shortId": "eb0b525c",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es la terapia sistémica preferida con alta eficacia intracraneal y extracraneal según el ensayo fase 3b/4 DESTINY-Breast12?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16",
+      "source_key": "her2-metastasico/02-casos-ancla.json#8"
+    },
+    {
+      "id": "8db98c95-ce0c-4b7d-8d26-f610267f5e00",
+      "shortId": "8db98c95",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es el régimen sistémico con evidencia pivotal de reducción de muerte y progresión en metástasis cerebrales activas según HER2CLIMB?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16",
+      "source_key": "her2-metastasico/02-casos-ancla.json#9"
+    },
+    {
+      "id": "7b5a0e19-7b1b-43db-9c5a-09c882dae91d",
+      "shortId": "7b5a0e19",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es la modalidad de radioterapia local preferida según las guías ESMO y NCCN para preservar la memoria y la función cognitiva?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.3; NCCN Guidelines for Central Nervous System Cancers v1.2026",
+      "source_key": "her2-metastasico/02-casos-ancla.json#10"
+    },
+    {
+      "id": "d517bf7b-b9b0-4e55-9755-ddd7f9223183",
+      "shortId": "d517bf7b",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es la conducta sistémica recomendada tras el tratamiento local de una progresión aislada en el sistema nervioso central?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.3; NCCN Breast Cancer Guidelines v4.2026: BINV-16",
+      "source_key": "her2-metastasico/02-casos-ancla.json#11"
+    },
+    {
+      "id": "c80eab38-9c1f-427d-98c7-1792075f3a57",
+      "shortId": "c80eab38",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es la terapia de tercera línea preferida según las guías ESMO 2026?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16",
+      "source_key": "her2-metastasico/02-casos-ancla.json#12"
+    },
+    {
+      "id": "03c8d34e-ce8a-4dda-a820-aa99cf8c20d8",
+      "shortId": "03c8d34e",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es la terapia oral combinada respaldada por el ensayo fase III NALA?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16",
+      "source_key": "her2-metastasico/02-casos-ancla.json#13"
+    },
+    {
+      "id": "c53b0c10-b82d-44d6-89d0-10f34f756b76",
+      "shortId": "c53b0c10",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es el principio terapéutico respaldado por el ensayo fase III GBG 26?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16",
+      "source_key": "her2-metastasico/02-casos-ancla.json#14"
+    },
+    {
+      "id": "13822153-1c9e-4b0e-9381-daa841a1750a",
+      "shortId": "13822153",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es la conducta terapéutica sistémica de primera línea recomendada?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 2.1 / Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16",
+      "source_key": "her2-metastasico/02-casos-ancla.json#15"
+    },
+    {
+      "id": "c4c55091-be2e-4ae7-992e-b106ef1339a1",
+      "shortId": "c4c55091",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es la conducta obligada con T-DXd y el tratamiento inmunosupresor requerido?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; Ficha técnica de Trastuzumab deruxtecan EMA/FDA",
+      "source_key": "her2-metastasico/02-casos-ancla.json#16"
+    },
+    {
+      "id": "ed95bd28-b3fb-47b1-ab92-826a332036a8",
+      "shortId": "ed95bd28",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es la conducta recomendada respecto a la administración de trastuzumab y el seguimiento cardiológico?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Consensus Guideline on Cardiotoxicity in Cancer Therapy 2022; Ficha técnica de Trastuzumab EMA/FDA",
+      "source_key": "her2-metastasico/02-casos-ancla.json#17"
+    },
+    {
+      "id": "9df3f57a-94f0-434d-b5bd-27a6a1d6713e",
+      "shortId": "9df3f57a",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es la conducta recomendada según la ficha técnica y el protocolo de HER2CLIMB?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; Ficha técnica de Tucatinib EMA/FDA",
+      "source_key": "her2-metastasico/02-casos-ancla.json#18"
+    },
+    {
+      "id": "5a637cab-71a8-4f91-9ce8-6335a4c297d6",
+      "shortId": "5a637cab",
+      "scenario": "her2-metastasico",
+      "stem": "¿Cuál es la estrategia terapéutica de primera línea más equilibrada y recomendada por las guías geriátricas (SIOG/ESMO)?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; SIOG Recommendations for Older Adults with Breast Cancer",
+      "source_key": "her2-metastasico/02-casos-ancla.json#19"
+    },
+    {
+      "id": "423d4882-cafa-4512-b9b8-3e01df78e22d",
+      "shortId": "423d4882",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es el tratamiento sistémico de primera línea de elección que prolonga significativamente la supervivencia global?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.1; NCCN Breast Cancer Guidelines v4.2026: BINV-20",
+      "source_key": "tn-metastasico/02-casos-ancla.json#0"
+    },
+    {
+      "id": "0184bc27-9a6b-4ef4-83cc-990e919cb698",
+      "shortId": "0184bc27",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es la combinación de primera línea de elección alcanzable en este centro?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.1; NCCN Breast Cancer Guidelines v4.2026: BINV-20",
+      "source_key": "tn-metastasico/02-casos-ancla.json#1"
+    },
+    {
+      "id": "b2cd32e3-ed86-45c9-b5aa-45318ed5433a",
+      "shortId": "b2cd32e3",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es el tratamiento de primera línea de elección en este entorno de recursos limitados?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.2; NCCN Breast Cancer Guidelines v4.2026: BINV-20",
+      "source_key": "tn-metastasico/02-casos-ancla.json#2"
+    },
+    {
+      "id": "55253bb5-5898-4486-acaf-6750c0d8d231",
+      "shortId": "55253bb5",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es la regla de puntuación y el punto de corte establecido para indicar pembrolizumab según el ensayo pivotal KEYNOTE-355?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 2.1 / Sec 5.1; NCCN Breast Cancer Guidelines v4.2026: BINV-20",
+      "source_key": "tn-metastasico/02-casos-ancla.json#3"
+    },
+    {
+      "id": "f126e39f-3078-4b4a-8b28-6dd97a605dcf",
+      "shortId": "f126e39f",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuáles son los dos biomarcadores prioritarios que deben determinarse de forma mandatoria según las guías ESMO y NCCN?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 2.1 / Sec 5.1; NCCN Breast Cancer Guidelines v4.2026: BINV-20",
+      "source_key": "tn-metastasico/02-casos-ancla.json#4"
+    },
+    {
+      "id": "80addba6-9d17-4f3b-bf0e-dfee866e503e",
+      "shortId": "80addba6",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es la terapia oral de elección que demostró superioridad frente a quimioterapia en el ensayo fase III OlympiAD?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.1; NCCN Breast Cancer Guidelines v4.2026: BINV-20",
+      "source_key": "tn-metastasico/02-casos-ancla.json#5"
+    },
+    {
+      "id": "c0d4c877-2a7e-40fb-8425-6b01a13bd62e",
+      "shortId": "c0d4c877",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es el inhibidor de PARP y su evidencia de superioridad según el ensayo fase III EMBRACA?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.1; NCCN Breast Cancer Guidelines v4.2026: BINV-20",
+      "source_key": "tn-metastasico/02-casos-ancla.json#6"
+    },
+    {
+      "id": "62fdd4c0-a3ed-4876-b7e5-bcc0c2660253",
+      "shortId": "62fdd4c0",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es el agente de quimioterapia de elección según los resultados del ensayo fase III TNT (Tutt et al., Nature Medicine 2018)?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.1; NCCN Breast Cancer Guidelines v4.2026: BINV-20",
+      "source_key": "tn-metastasico/02-casos-ancla.json#7"
+    },
+    {
+      "id": "9319c580-7309-44df-886d-c0c37a88c8c0",
+      "shortId": "9319c580",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es la recomendación terapéutica de primera línea sustentada en los resultados de KEYNOTE-355?",
+      "status": "superseded",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.1; NCCN Breast Cancer Guidelines v4.2026: BINV-20",
+      "source_key": null
+    },
+    {
+      "id": "a8c08446-85cb-4e42-bbd6-24cb180c991e",
+      "shortId": "a8c08446",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es la conducta recomendada respecto al uso de inmunoterapia en esta paciente con recaída metastásica precoz?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.1 / Sec 5.3; NCCN Breast Cancer Guidelines v4.2026: BINV-20",
+      "source_key": "tn-metastasico/02-casos-ancla.json#9"
+    },
+    {
+      "id": "81b70544-7910-44ea-8f5e-27b33d0e9249",
+      "shortId": "81b70544",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es el anticuerpo conjugado preferido de segunda línea respaldado por el ensayo fase III ASCENT?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.3; NCCN Breast Cancer Guidelines v4.2026: BINV-21",
+      "source_key": "tn-metastasico/02-casos-ancla.json#10"
+    },
+    {
+      "id": "ad14b6d4-4b7d-4b3e-8050-6f5b6d653e27",
+      "shortId": "ad14b6d4",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es el anticuerpo conjugado indicado respaldado por la cohorte con receptores negativos del ensayo fase III DESTINY-Breast04?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.3; NCCN Breast Cancer Guidelines v4.2026: BINV-21",
+      "source_key": "tn-metastasico/02-casos-ancla.json#11"
+    },
+    {
+      "id": "abbdc2dd-31f4-49d5-88a8-717e2fdf3ec9",
+      "shortId": "abbdc2dd",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es la estrategia terapéutica de segunda línea recomendada en este entorno?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.3; NCCN Breast Cancer Guidelines v4.2026: BINV-21",
+      "source_key": "tn-metastasico/02-casos-ancla.json#12"
+    },
+    {
+      "id": "3808c2e5-3aab-40c2-a4b4-dcd6b80b98d4",
+      "shortId": "3808c2e5",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es la terapia de segunda línea de elección que cumple con los objetivos clínicos y preferencias de la paciente?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.3; NCCN Breast Cancer Guidelines v4.2026: BINV-21",
+      "source_key": "tn-metastasico/02-casos-ancla.json#13"
+    },
+    {
+      "id": "69ad53bc-4047-441d-bf7d-a2325cf1bd03",
+      "shortId": "69ad53bc",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es la conducta terapéutica prioritaria de elección para el control de la lesión en SNC?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.3; NCCN Guidelines for Central Nervous System Cancers v1.2026",
+      "source_key": "tn-metastasico/02-casos-ancla.json#14"
+    },
+    {
+      "id": "29c8101a-d076-4f9a-9f7e-3825ce10fa7b",
+      "shortId": "29c8101a",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es la conducta médica inmediata y el ajuste posológico requerido para los siguientes ciclos?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.3; Ficha técnica de Sacituzumab govitecan EMA/FDA",
+      "source_key": "tn-metastasico/02-casos-ancla.json#15"
+    },
+    {
+      "id": "60cb2e27-5a5f-4b4d-a24f-fe8ef49867c4",
+      "shortId": "60cb2e27",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es la conducta terapéutica indicada respecto a la inmunoterapia y la terapia antiinflamatoria?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Clinical Practice Guideline for the Management of Toxicities from Immunotherapy 2022; ASCO Management of Immune-Related Adverse Events Guideline 2021",
+      "source_key": "tn-metastasico/02-casos-ancla.json#16"
+    },
+    {
+      "id": "44d12a10-6ac7-45d1-b1d1-0241f192a04d",
+      "shortId": "44d12a10",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es la conducta terapéutica inmediata y el ajuste posológico requerido en la ficha técnica?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.1; Ficha técnica de Talazoparib EMA/FDA",
+      "source_key": "tn-metastasico/02-casos-ancla.json#17"
+    },
+    {
+      "id": "cdba075c-2f8a-49ab-96de-06f0b3ba7110",
+      "shortId": "cdba075c",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es el principio terapéutico respaldado por los consensos internacionales (ABC6 / ESMO 2026)?",
+      "status": "auto_verified",
+      "tier": 3,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.2; ABC6 International Consensus Guidelines for Advanced Breast Cancer",
+      "source_key": "tn-metastasico/02-casos-ancla.json#18"
+    },
+    {
+      "id": "492352bc-aad7-41a8-b191-f24d23b1b120",
+      "shortId": "492352bc",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es el régimen terapéutico oral más apropiado adaptado a su edad y función renal según las guías geriátricas (SIOG/ESMO)?",
+      "status": "auto_verified",
+      "tier": 1,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.3; SIOG Recommendations for Older Adults with Breast Cancer",
+      "source_key": "tn-metastasico/02-casos-ancla.json#19"
+    },
+    {
+      "id": "83487f24-2498-46ce-9561-7d350c753422",
+      "shortId": "83487f24",
+      "scenario": "tn-metastasico",
+      "stem": "¿Cuál es la conducta terapéutica de primera línea indicada en este entorno asistencial sustentada en el ensayo KEYNOTE-355?",
+      "status": "auto_verified",
+      "tier": 2,
+      "guideline_ref": "ESMO Metastatic Breast Cancer CPG 2026: Sec 5.1; NCCN Breast Cancer Guidelines v4.2026: BINV-20",
+      "source_key": "tn-metastasico/02-casos-ancla.json#8"
+    }
+  ],
+  "matrixComparison": {
+    "her2-temprano": [
+      {
+        "acronym": "NeoSphere",
+        "doi": "10.1016/S1470-2045(11)70336-9",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "f090b809"
+      },
+      {
+        "acronym": "TRYPHAENA",
+        "doi": "10.1093/annonc/mdt182",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "d032f596"
+      },
+      {
+        "acronym": "BCIRG-006",
+        "doi": "10.1056/NEJMoa0910383",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "85421185"
+      },
+      {
+        "acronym": "ExteNET",
+        "doi": "10.1016/S1470-2045(15)00551-3",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "fc8adbde"
+      },
+      {
+        "acronym": "HannaH",
+        "doi": "10.1016/S1470-2045(12)70329-7",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "af778a27"
+      },
+      {
+        "acronym": "DESTINY-Breast05",
+        "doi": "(por confirmar)",
+        "imported": false,
+        "reason": "DOI pendiente de verificación en Crossref / abstract no indexado"
+      }
+    ],
+    "rh-her2neg-temprano": [
+      {
+        "acronym": "TAILORx",
+        "doi": "10.1056/NEJMoa1804710",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "acc88aca"
+      },
+      {
+        "acronym": "RxPONDER",
+        "doi": "10.1056/NEJMoa2108873",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "7d8150cd"
+      },
+      {
+        "acronym": "MINDACT",
+        "doi": "10.1056/NEJMoa1602253",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "994015db"
+      },
+      {
+        "acronym": "monarchE",
+        "doi": "10.1200/JCO.20.02514",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "539f64e6"
+      },
+      {
+        "acronym": "NATALEE",
+        "doi": "10.1056/NEJMoa2305488",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "fbb611ce"
+      },
+      {
+        "acronym": "OlympiA",
+        "doi": "10.1056/NEJMoa2105215",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "1ef24630"
+      },
+      {
+        "acronym": "SOFT/TEXT",
+        "doi": "10.1056/NEJMoa1404037",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "69424c34"
+      },
+      {
+        "acronym": "SOFT",
+        "doi": "10.1056/NEJMoa1803164",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "e1ec6ee8"
+      },
+      {
+        "acronym": "BIG 1-98",
+        "doi": "10.1056/NEJMoa052258",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "a8299933"
+      },
+      {
+        "acronym": "ATLAS",
+        "doi": "10.1016/S0140-6736(12)61963-1",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "ffdc121d"
+      },
+      {
+        "acronym": "USOR 9735",
+        "doi": "10.1200/JCO.2008.18.4028",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "5ad52b63"
+      },
+      {
+        "acronym": "EBCTCG bifosfonatos",
+        "doi": "10.1016/S0140-6736(15)60908-4",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "039ccf4d"
+      }
+    ],
+    "tn-temprano": [
+      {
+        "acronym": "KEYNOTE-522 (pCR)",
+        "doi": "10.1056/NEJMoa1910549",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "d067dfb8"
+      },
+      {
+        "acronym": "KEYNOTE-522 (EFS)",
+        "doi": "10.1056/NEJMoa2112651",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "0ea27d0b"
+      },
+      {
+        "acronym": "KEYNOTE-522 (OS)",
+        "doi": "10.1056/NEJMoa2409932",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "41c9bb92"
+      },
+      {
+        "acronym": "CREATE-X",
+        "doi": "10.1056/NEJMoa1612645",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "27d428bf"
+      },
+      {
+        "acronym": "OlympiA",
+        "doi": "10.1056/NEJMoa2105215",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "1ef24630"
+      },
+      {
+        "acronym": "BrighTNess",
+        "doi": "10.1016/S1470-2045(18)30111-6",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "e8d86a88"
+      },
+      {
+        "acronym": "CALGB 40603",
+        "doi": "10.1200/JCO.2014.57.0572",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "b0f9203c"
+      },
+      {
+        "acronym": "EA1131",
+        "doi": "10.1200/JCO.21.00976",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "416ab87a"
+      },
+      {
+        "acronym": "SYSUCC-001",
+        "doi": "10.1001/jama.2020.23370",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "3de38ca7"
+      },
+      {
+        "acronym": "EBCTCG dosis densas",
+        "doi": "10.1016/S0140-6736(18)33137-4",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "4df36c83"
+      }
+    ],
+    "rh-her2neg-metastasico": [
+      {
+        "acronym": "MONALEESA-2",
+        "doi": "10.1056/NEJMoa1609709",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "0fcab3d4"
+      },
+      {
+        "acronym": "MONALEESA-2 (OS)",
+        "doi": "10.1056/NEJMoa2114663",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "1df43e73"
+      },
+      {
+        "acronym": "MONALEESA-7 (OS)",
+        "doi": "10.1056/NEJMoa1903765",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "4ee2ec19"
+      },
+      {
+        "acronym": "MONALEESA-3 (OS)",
+        "doi": "10.1056/NEJMoa1911149",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "039086c4"
+      },
+      {
+        "acronym": "MONARCH 3",
+        "doi": "10.1200/JCO.2017.75.6155",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "2fb0362a"
+      },
+      {
+        "acronym": "MONARCH 2",
+        "doi": "10.1200/JCO.2017.73.7585",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "e51919fa"
+      },
+      {
+        "acronym": "PALOMA-2",
+        "doi": "10.1056/NEJMoa1607303",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "0fd495cc"
+      },
+      {
+        "acronym": "PALOMA-3",
+        "doi": "10.1056/NEJMoa1505270",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "aa81543b"
+      },
+      {
+        "acronym": "INAVO120",
+        "doi": "10.1056/NEJMoa2404625",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "67c70d5c"
+      },
+      {
+        "acronym": "RIGHT Choice",
+        "doi": "10.1200/JCO.24.00144",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "8666e5ef"
+      },
+      {
+        "acronym": "CAPItello-291",
+        "doi": "10.1056/NEJMoa2214131",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "e5204951"
+      },
+      {
+        "acronym": "SOLAR-1",
+        "doi": "10.1056/NEJMoa1813904",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "c1ae8df3"
+      },
+      {
+        "acronym": "EMERALD",
+        "doi": "10.1200/JCO.22.00338",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "f5aee1f6"
+      },
+      {
+        "acronym": "EMBER-3",
+        "doi": "10.1056/NEJMoa2410858",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "4f71df94"
+      },
+      {
+        "acronym": "OlympiAD",
+        "doi": "10.1056/NEJMoa1706450",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "79ebca46"
+      },
+      {
+        "acronym": "EMBRACA",
+        "doi": "10.1056/NEJMoa1802905",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "0ec9828f"
+      },
+      {
+        "acronym": "DESTINY-Breast04",
+        "doi": "10.1056/NEJMoa2203690",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "59bc7f2b"
+      },
+      {
+        "acronym": "DESTINY-Breast06",
+        "doi": "10.1056/NEJMoa2407086",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "1d2892b5"
+      },
+      {
+        "acronym": "TROPiCS-02",
+        "doi": "10.1200/JCO.22.01002",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "3e7c5531"
+      },
+      {
+        "acronym": "TROPION-Breast01",
+        "doi": "10.1200/JCO.24.00920",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "a3941e85"
+      },
+      {
+        "acronym": "FALCON",
+        "doi": "10.1016/S0140-6736(16)32389-3",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "e4e8c5fb"
+      },
+      {
+        "acronym": "BOLERO-2",
+        "doi": "10.1056/NEJMoa1109653",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "54269986"
+      }
+    ],
+    "her2-metastasico": [
+      {
+        "acronym": "Slamon 2001",
+        "doi": "10.1056/NEJM200103153441101",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "7bbe019a"
+      },
+      {
+        "acronym": "CLEOPATRA",
+        "doi": "10.1056/NEJMoa1113216",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "3338e2c9"
+      },
+      {
+        "acronym": "CLEOPATRA (OS)",
+        "doi": "10.1056/NEJMoa1413513",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "66b0ecd7"
+      },
+      {
+        "acronym": "DESTINY-Breast03",
+        "doi": "10.1056/NEJMoa2115022",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "832f4ac2"
+      },
+      {
+        "acronym": "DESTINY-Breast03 (OS)",
+        "doi": "10.1016/S0140-6736(22)02420-5",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "498a2246"
+      },
+      {
+        "acronym": "HER2CLIMB",
+        "doi": "10.1056/NEJMoa1914609",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "1a5900b8"
+      },
+      {
+        "acronym": "EMILIA",
+        "doi": "10.1056/NEJMoa1209124",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "00b79a5c"
+      },
+      {
+        "acronym": "DESTINY-Breast12",
+        "doi": "10.1038/s41591-024-03261-7",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "b623ec94"
+      },
+      {
+        "acronym": "GBG 26",
+        "doi": "10.1200/JCO.2008.19.6618",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "f79c8224"
+      },
+      {
+        "acronym": "HERNATA",
+        "doi": "10.1200/JCO.2010.30.8213",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "e4d4dbdd"
+      },
+      {
+        "acronym": "Lapatinib + capecitabina",
+        "doi": "10.1056/NEJMoa064320",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "d282803e"
+      },
+      {
+        "acronym": "NALA",
+        "doi": "10.1200/JCO.20.00147",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "64a633e9"
+      },
+      {
+        "acronym": "DESTINY-Breast09",
+        "doi": "(por confirmar)",
+        "imported": false,
+        "reason": "Ensayo clínico condicional / Fase III en marcha o sin reporte definitivo de evento primario"
+      },
+      {
+        "acronym": "PATINA",
+        "doi": "(por confirmar)",
+        "imported": false,
+        "reason": "Ensayo clínico condicional / Fase III en marcha o sin reporte definitivo de evento primario"
+      }
+    ],
+    "tn-metastasico": [
+      {
+        "acronym": "KEYNOTE-355",
+        "doi": "10.1016/S0140-6736(20)32531-9",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "c9cc0de9"
+      },
+      {
+        "acronym": "KEYNOTE-355 (OS)",
+        "doi": "10.1056/NEJMoa2202809",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "457f00c5"
+      },
+      {
+        "acronym": "IMpassion130",
+        "doi": "10.1056/NEJMoa1809615",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "eeebc486"
+      },
+      {
+        "acronym": "ASCENT",
+        "doi": "10.1056/NEJMoa2028485",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "9070f2cb"
+      },
+      {
+        "acronym": "OlympiAD",
+        "doi": "10.1056/NEJMoa1706450",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "79ebca46"
+      },
+      {
+        "acronym": "EMBRACA",
+        "doi": "10.1056/NEJMoa1802905",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "0ec9828f"
+      },
+      {
+        "acronym": "TNT",
+        "doi": "10.1038/s41591-018-0009-7",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "6fbc3f23"
+      },
+      {
+        "acronym": "DESTINY-Breast04",
+        "doi": "10.1056/NEJMoa2203690",
+        "imported": true,
+        "dbStatus": "auto_verified",
+        "dbId": "59bc7f2b"
+      },
+      {
+        "acronym": "ASCENT-04/KEYNOTE-D19",
+        "doi": "(por confirmar)",
+        "imported": false,
+        "reason": "Ensayo clínico condicional / Fase III en marcha o sin reporte definitivo de evento primario"
+      },
+      {
+        "acronym": "ASCENT-03",
+        "doi": "(por confirmar)",
+        "imported": false,
+        "reason": "Ensayo clínico condicional / Fase III en marcha o sin reporte definitivo de evento primario"
+      },
+      {
+        "acronym": "TROPION-Breast02",
+        "doi": "(por confirmar)",
+        "imported": false,
+        "reason": "Ensayo clínico condicional / Fase III en marcha o sin reporte definitivo de evento primario"
+      }
+    ]
+  }
+}
