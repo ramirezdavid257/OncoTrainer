@@ -1,0 +1,104 @@
+{
+  "scenario": "rh-her2neg-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-10-31",
+  "note": "Primera ola: piezas sin texto roto (las 50 piezas con texto roto se revisan tras su reparación)",
+  "items": [
+    {
+      "id": "e1c06bd7",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "642d333b",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "78e62464",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "ce50e3df",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "b4596c99",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "847a41c0",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "9e425bdc",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "60e07387",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "2cfd2d55",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "5ca11b23",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "ce94ee24",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "b7a054dd",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador. Distractor implausible.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Radioterapia paliativa holocraneal profiláctica",
+            "body": "Capecitabina en monoterapia como primera línea.",
+            "explanation": "Incorrecta. Sin crisis visceral, la primera línea es hormonal; la quimioterapia se reserva para la resistencia endocrina o la crisis visceral."
+          }
+        ]
+      }
+    },
+    {
+      "id": "6188ba5a",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador. Se ajusta a la ficha técnica: QTcF >480 a ≤500 ms se reanuda a la misma dosis la primera vez.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Interrumpir temporalmente ribociclib",
+            "body": "Interrumpir temporalmente ribociclib, cambiar el ciprofloxacino por un antibiótico que no prolongue el QT, corregir potasio y magnesio, y reanudar ribociclib a la misma dosis cuando el QTcF sea menor de 481 ms (reducir la dosis si recurre).",
+            "explanation": "Correcta. Con QTcF entre 481 y 500 ms la ficha técnica indica interrumpir, corregir factores precipitantes y reanudar a la misma dosis al bajar de 481 ms; si recurre, se reanuda a la dosis inferior."
+          }
+        ]
+      }
+    }
+  ]
+}

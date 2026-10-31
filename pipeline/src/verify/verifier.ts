@@ -22,6 +22,8 @@ import { checkAnswerPositionBalance, reshuffleScenarioQuestions } from '../utils
 import { validateAgainstSchema } from '../validate/schemaValidator';
 import { getRepoRoot } from '../prompts/promptLoader';
 import { classifyMolecularSubtypes, MolecularSubtype } from '../utils/molecularSubtype';
+import { resolveDbScenarioSlug } from '../utils/scenarioSlug';
+import { checkTextIntegrity } from './utils/textIntegrity';
 
 export interface VerificationCheckItem {
   check_name: string;
@@ -306,6 +308,26 @@ export async function verifySingleTrial(
         `Cifras estadísticas del ensayo no encontradas en el abstract oficial de PubMed: ${missingNumbers.join('; ')}`
       );
     }
+  }
+
+  // Control de integridad textual
+  const trialTexts = [
+    trial.title as string,
+    trial.population as string,
+    trial.design as string,
+    trial.primary_endpoint as string,
+    trial.key_results as string,
+    trial.practice_change as string
+  ];
+  const integrity = checkTextIntegrity(trialTexts);
+  checks.push({
+    check_name: 'text_integrity',
+    passed: integrity.passed,
+    severity: 'block',
+    detail: integrity.passed ? {} : { failures: integrity.failures }
+  });
+  if (!integrity.passed) {
+    blockFailures.push(...integrity.failures);
   }
 
   return {
@@ -940,6 +962,26 @@ export async function verifySingleQuestion(
     }
   }
 
+  // Control de integridad textual
+  const questionTexts = [
+    question.title as string,
+    question.vignette as string,
+    question.stem as string,
+    question.rationale as string,
+    ...(questionOpts || []).map((o) => (o.body as string) || ''),
+    ...(questionOpts || []).map((o) => (o.explanation as string) || '')
+  ];
+  const qIntegrity = checkTextIntegrity(questionTexts);
+  checks.push({
+    check_name: 'text_integrity',
+    passed: qIntegrity.passed,
+    severity: 'block',
+    detail: qIntegrity.passed ? {} : { failures: qIntegrity.failures }
+  });
+  if (!qIntegrity.passed) {
+    blockFailures.push(...qIntegrity.failures);
+  }
+
   return { checks, blockFailures, warnings };
 }
 
@@ -1035,6 +1077,11 @@ export async function verifySingleFlashcard(
     blockFailures.push(`numbers_match_abstract: ${fcNumbersFailures.join(', ')}`);
   }
 
+  const fcIntegrity = checkTextIntegrity([fc.front as string, fc.back as string]);
+  if (!fcIntegrity.passed) {
+    blockFailures.push(...fcIntegrity.failures);
+  }
+
   const checks: VerificationCheckItem[] = [
     {
       check_name: 'valid_json_schema',
@@ -1050,6 +1097,12 @@ export async function verifySingleFlashcard(
         associatedTrialsCount: associatedTrials.length,
         missingNumbers: fcNumbersFailures
       }
+    },
+    {
+      check_name: 'text_integrity',
+      passed: fcIntegrity.passed,
+      severity: 'block',
+      detail: fcIntegrity.passed ? {} : { failures: fcIntegrity.failures }
     }
   ];
 
@@ -1149,6 +1202,11 @@ export async function verifySingleRouteChapter(
     blockFailures.push(`numbers_match_abstract: ${rcNumbersFailures.join(', ')}`);
   }
 
+  const rcIntegrity = checkTextIntegrity([rc.title as string, rc.narrative as string, rc.paradigm_shift as string]);
+  if (!rcIntegrity.passed) {
+    blockFailures.push(...rcIntegrity.failures);
+  }
+
   const checks: VerificationCheckItem[] = [
     {
       check_name: 'valid_json_schema',
@@ -1164,6 +1222,12 @@ export async function verifySingleRouteChapter(
         referencedTrialsCount: referencedTrials.length,
         missingNumbers: rcNumbersFailures
       }
+    },
+    {
+      check_name: 'text_integrity',
+      passed: rcIntegrity.passed,
+      severity: 'block',
+      detail: rcIntegrity.passed ? {} : { failures: rcIntegrity.failures }
     }
   ];
 
@@ -1361,10 +1425,11 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
 
   let targetScenarioId: string | undefined;
   if (options.scenarioSlug) {
+    const dbSlug = resolveDbScenarioSlug(options.scenarioSlug);
     const { data: sc } = await supabase
       .from('scenarios')
       .select('id')
-      .eq('slug', options.scenarioSlug)
+      .eq('slug', dbSlug)
       .maybeSingle();
     if (sc) {
       targetScenarioId = sc.id;

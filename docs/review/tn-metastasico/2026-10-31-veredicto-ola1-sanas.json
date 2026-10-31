@@ -1,0 +1,135 @@
+{
+  "scenario": "tn-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-10-31",
+  "note": "Primera ola: piezas sin texto roto (las 50 piezas con texto roto se revisan tras su reparación)",
+  "items": [
+    {
+      "id": "423d4882",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "0184bc27",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "b2cd32e3",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "55253bb5",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "f126e39f",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "80addba6",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "c0d4c877",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "62fdd4c0",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "a8c08446",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "81b70544",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "ad14b6d4",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "abbdc2dd",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "3808c2e5",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "69ad53bc",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "44d12a10",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo."
+    },
+    {
+      "id": "cdba075c",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador. Afirmación cuantitativa sin respaldo.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Indicar quimioterapia en monoterapia secuencial",
+            "body": "Indicar quimioterapia en monoterapia secuencial (como paclitaxel semanal o carboplatino), reservando las combinaciones para la crisis visceral o la progresión rápida sintomática.",
+            "explanation": "Correcta. Sin crisis visceral, la monoterapia secuencial ofrece control con menos toxicidad; las combinaciones aumentan la toxicidad sin un beneficio claro en supervivencia global."
+          }
+        ]
+      }
+    },
+    {
+      "id": "492352bc",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador. Distractor implausible.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Radioterapia holocraneal profiláctica",
+            "body": "Gemcitabina más carboplatino a dosis plenas.",
+            "explanation": "Incorrecta. En una paciente frágil con insuficiencia renal moderada, la combinación con platino a dosis plenas añade toxicidad hematológica y renal sin necesidad clínica."
+          }
+        ]
+      }
+    },
+    {
+      "id": "9319c580",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "En Tier 1, ESMO 2026 recomienda anticuerpos conjugados (datopotamab deruxtecan o sacituzumab) en primera línea PD-L1 negativo; marcar quimioterapia como correcta contradice la guía.",
+      "regen_instructions": "Regla: toda cifra de un ensayo debe figurar literalmente en el abstract_snapshot. Mismo caso clínico, pero en Tier 2 (sin anticuerpos conjugados): PD-L1 CPS 2 y gBRCA no mutado → quimioterapia estándar sin pembrolizumab (KEYNOTE-355). La explicación debe mencionar como contraste que en Tier 1 ESMO 2026 recomienda un anticuerpo conjugado si está disponible. Viñeta con 'Contexto: recursos intermedios [Tier 2]'."
+    }
+  ]
+}

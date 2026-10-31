@@ -1,0 +1,418 @@
+[
+  {
+    "acronym": "TAILORx",
+    "title": "Adjuvant Chemotherapy Guided by a 21-Gene Expression Assay in Breast Cancer",
+    "year": 2018,
+    "phase": "III",
+    "n": 9719,
+    "population": "Mujeres con cáncer de mama temprano RH+/HER2− con ganglios axilares negativos (pN0).",
+    "design": "Fase III aleatorizado prospectivo asignando quimioterapia más hormonoterapia vs hormonoterapia sola en pacientes con Recurrence Score (RS) intermedio de 11 a 25.",
+    "primary_endpoint": "Supervivencia libre de enfermedad invasiva (iDFS)",
+    "hr": 1.08,
+    "ci_low": 0.94,
+    "ci_high": 1.24,
+    "ci_level": 95,
+    "p_value": "= 0.26",
+    "key_results": "En la población global con RS 11–25, la hormonoterapia sola no fue inferior a la quimioterapia más hormonoterapia (iDFS a 9 años 83.3 % vs 84.3 %; HR 1.08; IC 95 % 0.94–1.24; p = 0.26). En el análisis exploratorio de mujeres ≤50 años, se observó algún beneficio de quimioterapia cuando el RS fue de 16 a 25.",
+    "practice_change": "Desescaló de forma segura la quimioterapia adyuvante en mujeres posmenopáusicas pN0 con RS ≤25 y guió la selección precisa en mujeres jóvenes.",
+    "citation": "Sparano JA, et al. Adjuvant chemotherapy guided by a 21-gene expression assay in breast cancer. N Engl J Med. 2018;379(2):111-121.",
+    "doi": "10.1056/NEJMoa1804710",
+    "pmid": "29860917",
+    "arms": [
+      {
+        "label": "Hormonoterapia sola",
+        "description": "Terapia endocrina adyuvante por al menos 5 años sin quimioterapia.",
+        "is_control": false
+      },
+      {
+        "label": "Quimioterapia + Hormonoterapia",
+        "description": "Quimioterapia adyuvante estándar seguida de terapia endocrina por 5 años.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "RxPONDER",
+    "title": "21-Gene Assay to Inform Chemotherapy Benefit in Node-Positive Breast Cancer",
+    "year": 2021,
+    "phase": "III",
+    "n": 5083,
+    "population": "Mujeres con cáncer de mama RH+/HER2− con 1 a 3 ganglios axilares positivos (pN1) y RS ≤25.",
+    "design": "Fase III aleatorizado 1:1 a quimioterapia más terapia endocrina vs terapia endocrina sola.",
+    "primary_endpoint": "Supervivencia libre de enfermedad invasiva (iDFS)",
+    "hr": 1.02,
+    "ci_low": 0.82,
+    "ci_high": 1.26,
+    "ci_level": 95,
+    "p_value": "= 0.89",
+    "key_results": "En mujeres posmenopáusicas con 1-3 ganglios y RS ≤25, la quimioterapia no aportó beneficio (iDFS a 5 años 91.9 % con hormonoterapia sola vs 91.3 % con quimio-hormonoterapia; HR 1.02; IC 95 % 0.82–1.26; p = 0.89). En mujeres premenopáusicas, la quimioterapia aportó un beneficio significativo en iDFS (89.0 % vs 93.9 %; HR 0.60; IC 95 % 0.43–0.83; p = 0.002).",
+    "practice_change": "Permitió omitir la quimioterapia adyuvante en pacientes posmenopáusicas con 1 a 3 ganglios positivos y RS ≤25.",
+    "citation": "Kalinsky K, et al. 21-Gene assay to inform chemotherapy benefit in node-positive breast cancer. N Engl J Med. 2021;385(25):2336-2347.",
+    "doi": "10.1056/NEJMoa2108873",
+    "pmid": "34914339",
+    "arms": [
+      {
+        "label": "Terapia endocrina sola",
+        "description": "Hormonoterapia estándar adyuvante por al menos 5 años.",
+        "is_control": false
+      },
+      {
+        "label": "Quimioterapia + Terapia endocrina",
+        "description": "Quimioterapia basada en taxanos/antraciclinas seguida de hormonoterapia.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "MINDACT",
+    "title": "70-Gene Signature as an Aid to Treatment Decisions in Early-Stage Breast Cancer",
+    "year": 2016,
+    "phase": "III",
+    "n": 6693,
+    "population": "Cáncer de mama temprano con riesgo clínico discordante con el riesgo genómico (plataforma de 70 genes MammaPrint).",
+    "design": "Fase III aleatorizado prospectivo validando la seguridad de omitir quimioterapia en pacientes con alto riesgo clínico pero bajo riesgo genómico.",
+    "primary_endpoint": "Supervivencia libre de metástasis a distancia (DMFS) a 5 años",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "En pacientes con riesgo clínico alto y riesgo genómico bajo que no recibieron quimioterapia, la tasa de DMFS a 5 años fue del 94.7 % (IC 95 % 92.5–96.2), cumpliendo el criterio predefinido de no inferioridad. La quimioterapia redujo el riesgo de metástasis de forma no significativa (; p ) con una diferencia absoluta de solo 1.5 %.",
+    "practice_change": "Validó la seguridad de omitir quimioterapia adyuvante en pacientes con riesgo clínico alto cuando la firma genómica de 70 genes demuestra bajo riesgo.",
+    "citation": "Cardoso F, et al. 70-Gene signature as an aid to treatment decisions in early-stage breast cancer. N Engl J Med. 2016;375(8):717-729.",
+    "doi": "10.1056/NEJMoa1602253",
+    "pmid": "27557300",
+    "arms": [
+      {
+        "label": "Sin quimioterapia",
+        "description": "Hormonoterapia adyuvante sola.",
+        "is_control": false
+      },
+      {
+        "label": "Con quimioterapia",
+        "description": "Quimioterapia adyuvante estándar seguida de hormonoterapia.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "monarchE",
+    "title": "Abemaciclib Combined With Endocrine Therapy for the Adjuvant Treatment of HR+, HER2–, Node-Positive, High-Risk, Early Breast Cancer (monarchE)",
+    "year": 2020,
+    "phase": "III",
+    "n": 5637,
+    "population": "Cáncer de mama temprano RH+/HER2− resecado con alto riesgo de recaída (≥4 ganglios positivos, o 1–3 ganglios con tumor ≥5 cm o grado histológico 3).",
+    "design": "Fase III aleatorizado 1:1 abierto evaluando abemaciclib 150 mg dos veces al día por 2 años añadido a terapia endocrina estándar adyuvante.",
+    "primary_endpoint": "Supervivencia libre de enfermedad invasiva (iDFS)",
+    "hr": 0.75,
+    "ci_low": 0.6,
+    "ci_high": 0.93,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "A 2 años, la tasa de iDFS fue del 92.2 % en el grupo de abemaciclib más terapia endocrina frente a 88.7 % con terapia endocrina sola (HR 0.75; IC 95 % 0.60–0.93; p ). Se redujo significativamente la recurrencia a distancia . Diarrea grado 3 en el de los pacientes.",
+    "practice_change": "Aprobación de abemaciclib por 2 años como estándar adyuvante en combinación con hormonoterapia en pacientes RH+/HER2− de alto riesgo.",
+    "citation": "Johnston SRD, et al. Abemaciclib combined with endocrine therapy for the adjuvant treatment of HR+, HER2−, node-positive, high-risk, early breast cancer (monarchE). J Clin Oncol. 2020;38(34):3987-3998.",
+    "doi": "10.1200/JCO.20.02514",
+    "pmid": "32954927",
+    "arms": [
+      {
+        "label": "Abemaciclib + Terapia endocrina",
+        "description": "Abemaciclib 150 mg dos veces al día por 2 años más hormonoterapia por ≥5 años.",
+        "is_control": false
+      },
+      {
+        "label": "Terapia endocrina sola",
+        "description": "Hormonoterapia estándar adyuvante por ≥5 años.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "NATALEE",
+    "title": "Ribociclib plus Endocrine Therapy in Early Breast Cancer",
+    "year": 2024,
+    "phase": "III",
+    "n": 5101,
+    "population": "Cáncer de mama temprano RH+/HER2− estadio II y III (incluyendo estadio IIA con o sin ganglios si existía alto riesgo biológico).",
+    "design": "Fase III aleatorizado 1:1 abierto evaluando ribociclib 400 mg/día (3 semanas activo / 1 semana descanso) por 3 años añadido a un inhibidor de aromatasa no esteroideo.",
+    "primary_endpoint": "Supervivencia libre de enfermedad invasiva (iDFS)",
+    "hr": 0.75,
+    "ci_low": 0.62,
+    "ci_high": 0.91,
+    "ci_level": 95,
+    "p_value": "= 0.003",
+    "key_results": "A 3 años, la tasa de iDFS fue del 90.4 % con ribociclib más IA frente a 87.1 % con IA solo (HR 0.75; IC 95 % 0.62–0.91; p = 0.003). El beneficio fue consistente en pacientes con ganglios positivos y en estadio IIA sin ganglios (N0) de alto riesgo.",
+    "practice_change": "Ampliación de los criterios de inhibidores de CDK4/6 adyuvantes hacia pacientes en estadio IIA N0 de alto riesgo biológico.",
+    "citation": "Slamon D, et al. Ribociclib plus endocrine therapy in early breast cancer. N Engl J Med. 2024;390(12):1080-1091.",
+    "doi": "10.1056/NEJMoa2305488",
+    "pmid": "38507751",
+    "arms": [
+      {
+        "label": "Ribociclib + Inhibidor de aromatasa",
+        "description": "Ribociclib 400 mg/día (3 semanas sí / 1 descanso) por 3 años más IA (letrozol o anastrozol) por ≥5 años.",
+        "is_control": false
+      },
+      {
+        "label": "Inhibidor de aromatasa solo",
+        "description": "Inhibidor de aromatasa estándar por ≥5 años.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "OlympiA",
+    "title": "Adjuvant Olaparib for Patients with BRCA1- or BRCA2-Mutated Breast Cancer",
+    "year": 2021,
+    "phase": "III",
+    "n": 1836,
+    "population": "Cáncer de mama temprano con mutación germinal patogénica en BRCA1 o BRCA2 y alto riesgo de recaída (triple negativo o RH+/HER2− con CPS+EG alto o residual invasivo).",
+    "design": "Fase III aleatorizado 1:1 doble ciego comparando olaparib 300 mg dos veces al día vs placebo por 1 año tras quimioterapia y cirugía.",
+    "primary_endpoint": "Supervivencia libre de enfermedad invasiva (iDFS)",
+    "hr": 0.58,
+    "ci_low": 0.41,
+    "ci_high": 0.82,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "A 3 años, la tasa de iDFS fue del 85.9 % con olaparib vs 77.1 % con placebo (HR 0.58; IC 95 % 0.41–0.82; p < 0.001). Demostró asimismo una reducción estadísticamente significativa en la mortalidad global (HR 0.68; ).",
+    "practice_change": "Estableció a olaparib por 1 año como estándar adyuvante obligado en pacientes con variantes germinales en BRCA1/2 y alto riesgo.",
+    "citation": "Tutt ANJ, et al. Adjuvant olaparib for patients with BRCA1- or BRCA2-mutated breast cancer. N Engl J Med. 2021;384(25):2394-2405.",
+    "doi": "10.1056/NEJMoa2105215",
+    "pmid": "34081848",
+    "arms": [
+      {
+        "label": "Olaparib",
+        "description": "Olaparib 300 mg vía oral dos veces al día por 1 año.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo",
+        "description": "Placebo vía oral dos veces al día por 1 año.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "SOFT/TEXT",
+    "title": "Adjuvant Exemestane with Ovarian Suppression in Premenopausal Breast Cancer",
+    "year": 2014,
+    "phase": "III",
+    "n": 4690,
+    "population": "Mujeres premenopáusicas con cáncer de mama temprano RH+ resecado.",
+    "design": "Análisis combinado de dos ensayos de fase III comparando exemestano más supresión ovárica vs tamoxifeno más supresión ovárica durante 5 años.",
+    "primary_endpoint": "Supervivencia libre de enfermedad (DFS)",
+    "hr": 0.72,
+    "ci_low": 0.6,
+    "ci_high": 0.85,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "A 5 años, la DFS fue del 91.1 % con exemestano más supresión de la función ovárica frente a 87.3 % con tamoxifeno más supresión ovárica (HR 0.72; IC 95 % 0.60–0.85; p < 0.001). El beneficio fue superior en pacientes con alto riesgo de recaída que habían recibido quimioterapia previa.",
+    "practice_change": "Consolidó el uso de inhibidores de aromatasa combinados con supresión de la función ovárica como estándar preferente en premenopáusicas de alto riesgo.",
+    "citation": "Pagani O, et al. Adjuvant exemestane with ovarian suppression in premenopausal breast cancer. N Engl J Med. 2014;371(2):107-118.",
+    "doi": "10.1056/NEJMoa1404037",
+    "pmid": "24881463",
+    "arms": [
+      {
+        "label": "Exemestano + Supresión ovárica",
+        "description": "Exemestano 25 mg/día más triptorelina mensual o goserelina por 5 años.",
+        "is_control": false
+      },
+      {
+        "label": "Tamoxifeno + Supresión ovárica",
+        "description": "Tamoxifeno 20 mg/día más agonista de GnRH por 5 años.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "SOFT",
+    "title": "Tailoring Adjuvant Endocrine Therapy for Premenopausal Breast Cancer",
+    "year": 2018,
+    "phase": "III",
+    "n": 3066,
+    "population": "Mujeres premenopáusicas con cáncer de mama temprano RH+ aleatorizadas a tamoxifeno solo vs tamoxifeno + supresión ovárica vs exemestano + supresión ovárica.",
+    "design": "Fase III aleatorizado 1:1:1 evaluando el beneficio a 8 años de la supresión de la función ovárica.",
+    "primary_endpoint": "Supervivencia libre de enfermedad (DFS)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": "= 0.009",
+    "key_results": "A 8 años, la adición de supresión ovárica a tamoxifeno redujo el riesgo de recurrencia en comparación con tamoxifeno solo (DFS 83.2 % vs 78.9 %; ; p = 0.009). En pacientes con bajo riesgo que no requirieron quimioterapia, tamoxifeno solo mantuvo tasas de DFS excelentes (>).",
+    "practice_change": "Definió con claridad que la supresión ovárica es esencial en premenopáusicas que recibieron quimioterapia o con riesgo intermedio/alto, pero prescindible en tumores de bajo riesgo.",
+    "citation": "Francis PA, et al. Tailoring adjuvant endocrine therapy for premenopausal breast cancer. N Engl J Med. 2018;379(2):122-137.",
+    "doi": "10.1056/NEJMoa1803164",
+    "pmid": "29863451",
+    "arms": [
+      {
+        "label": "Tamoxifeno + Supresión ovárica",
+        "description": "Tamoxifeno 20 mg/día más análogo GnRH o ablación ovárica.",
+        "is_control": false
+      },
+      {
+        "label": "Tamoxifeno solo",
+        "description": "Tamoxifeno 20 mg/día por 5 años sin supresión ovárica.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "BIG 1-98",
+    "title": "A Comparison of Letrozole and Tamoxifen in Postmenopausal Women with Early Breast Cancer",
+    "year": 2005,
+    "phase": "III",
+    "n": 8010,
+    "population": "Mujeres posmenopáusicas con cáncer de mama temprano RH+ operable.",
+    "design": "Fase III aleatorizado multinacional comparando letrozol 2.5 mg/día frente a tamoxifeno 20 mg/día durante 5 años (o esquemas secuenciales).",
+    "primary_endpoint": "Supervivencia libre de enfermedad (DFS)",
+    "hr": 0.81,
+    "ci_low": 0.7,
+    "ci_high": 0.93,
+    "ci_level": 95,
+    "p_value": "= 0.003",
+    "key_results": "Letrozol redujo significativamente el riesgo de eventos de DFS en un frente a tamoxifeno (HR 0.81; IC 95 % 0.70–0.93; p = 0.003), reduciendo en un el riesgo de recurrencia a distancia.",
+    "practice_change": "Estableció a los inhibidores de la aromatasa como la hormonoterapia adyuvante de primera elección en mujeres posmenopáusicas.",
+    "citation": "Breast International Group (BIG) 1-98 Collaborative Group. A comparison of letrozole and tamoxifen in postmenopausal women with early breast cancer. N Engl J Med. 2005;353(26):2747-2757.",
+    "doi": "10.1056/NEJMoa052258",
+    "pmid": "16382061",
+    "arms": [
+      {
+        "label": "Letrozol",
+        "description": "Letrozol 2.5 mg vía oral al día por 5 años.",
+        "is_control": false
+      },
+      {
+        "label": "Tamoxifeno",
+        "description": "Tamoxifeno 20 mg vía oral al día por 5 años.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "ATLAS",
+    "title": "Long-term effects of continuing adjuvant tamoxifen to 10 years versus stopping at 5 years after diagnosis of oestrogen receptor-positive breast cancer: ATLAS, a randomised trial",
+    "year": 2013,
+    "phase": "III",
+    "n": 12894,
+    "population": "Mujeres con cáncer de mama temprano que habían completado 5 años de tamoxifeno adyuvante sin recidiva.",
+    "design": "Fase III aleatorizado internacional comparando continuar tamoxifeno hasta 10 años vs suspender a los 5 años.",
+    "primary_endpoint": "Recurrencia de cáncer de mama y mortalidad global",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": "= 0.002",
+    "key_results": "En pacientes con receptores de estrógeno positivos, continuar tamoxifeno a 10 años redujo significativamente la recurrencia (HR 0.84; p = 0.002) y la mortalidad por cáncer de mama a partir del año 10 (reducción del en la tasa de mortalidad).",
+    "practice_change": "Fundamentó la hormonoterapia extendida a 10 años con tamoxifeno en pacientes premenopáusicas o intolerantes a inhibidores de aromatasa con riesgo residual.",
+    "citation": "Davies C, et al. Long-term effects of continuing adjuvant tamoxifen to 10 years versus stopping at 5 years after diagnosis of oestrogen receptor-positive breast cancer: ATLAS. Lancet. 2013;381(9869):805-816.",
+    "doi": "10.1016/S0140-6736(12)61963-1",
+    "pmid": "23219286",
+    "arms": [
+      {
+        "label": "Tamoxifeno 10 años",
+        "description": "Continuar tamoxifeno 20 mg/día por 5 años adicionales (total 10 años).",
+        "is_control": false
+      },
+      {
+        "label": "Tamoxifeno 5 años",
+        "description": "Suspender tamoxifeno a los 5 años estándar.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "USOR 9735",
+    "title": "Docetaxel With Cyclophosphamide Is Associated With an Overall Survival Benefit Compared With Doxorubicin and Cyclophosphamide: 7-Year Follow-Up of US Oncology Research Trial 9735",
+    "year": 2009,
+    "phase": "III",
+    "n": 1016,
+    "population": "Cáncer de mama temprano operable estadios I–III con ganglios negativos o positivos.",
+    "design": "Fase III aleatorizado comparando 4 ciclos de docetaxel más ciclofosfamida (TC) frente a 4 ciclos de doxorrubicina más ciclofosfamida (AC).",
+    "primary_endpoint": "Supervivencia libre de enfermedad (DFS) y supervivencia global (OS)",
+    "hr": 0.69,
+    "ci_low": 0.5,
+    "ci_high": 0.97,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "A 7 años de seguimiento, el régimen TC demostró superioridad estadísticamente significativa en supervivencia global frente a AC (87 % vs 82 %; HR 0.69; IC 95 % 0.50–0.97; p ) y en DFS (HR 0.74; ), sin toxicidad acumulativa por antraciclinas.",
+    "practice_change": "Estableció el esquema TC por 4 ciclos como régimen sin antraciclinas de referencia en riesgo intermedio y en pacientes con riesgo cardiovascular.",
+    "citation": "Jones SE, et al. Docetaxel with cyclophosphamide is associated with an overall survival benefit compared with doxorubicin and cyclophosphamide. J Clin Oncol. 2009;27(8):1177-1183.",
+    "doi": "10.1200/JCO.2008.18.4028",
+    "pmid": "19204201",
+    "arms": [
+      {
+        "label": "TC (Docetaxel + Ciclofosfamida)",
+        "description": "Docetaxel 75 mg/m2 más ciclofosfamida 600 mg/m2 IV cada 3 semanas por 4 ciclos.",
+        "is_control": false
+      },
+      {
+        "label": "AC (Doxorrubicina + Ciclofosfamida)",
+        "description": "Doxorrubicina 60 mg/m2 más ciclofosfamida 600 mg/m2 IV cada 3 semanas por 4 ciclos.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "EBCTCG bifosfonatos",
+    "title": "Adjuvant bisphosphonate treatment in early breast cancer: meta-analyses of individual patient data from randomised trials",
+    "year": 2015,
+    "phase": "III",
+    "n": 18766,
+    "population": "Mujeres con cáncer de mama temprano en ensayos aleatorizados de bifosfonatos adyuvantes.",
+    "design": "Metaanálisis colaborativo internacional de datos individuales de 26 ensayos aleatorizados evaluando bifosfonatos adyuvantes.",
+    "primary_endpoint": "Recurrencia ósea y mortalidad por cáncer de mama",
+    "hr": 0.82,
+    "ci_low": 0.73,
+    "ci_high": 0.93,
+    "ci_level": 95,
+    "p_value": "= 0.002",
+    "key_results": "En mujeres posmenopáusicas (o con supresión ovárica), el tratamiento adyuvante con bifosfonatos (ácido zoledrónico o clodronato) produjo una reducción altamente significativa de las recurrencias óseas (HR 0.72; IC 95 % 0.60–0.86; p = 0.0002) y de la mortalidad por cáncer de mama a 10 años (HR 0.82; IC 95 % 0.73–0.93; p = 0.002). En premenopáusicas sin supresión ovárica no se observó beneficio.",
+    "practice_change": "Incorporación de ácido zoledrónico adyuvante semestral por 3 años para reducir metástasis óseas y mejorar la supervivencia en mujeres posmenopáusicas.",
+    "citation": "Early Breast Cancer Trialists' Collaborative Group. Adjuvant bisphosphonate treatment in early breast cancer: meta-analyses of individual patient data from randomised trials. Lancet. 2015;386(10001):1353-1361.",
+    "doi": "10.1016/S0140-6736(15)60908-4",
+    "pmid": "26211824",
+    "arms": [
+      {
+        "label": "Bifosfonato adyuvante",
+        "description": "Ácido zoledrónico 4 mg IV cada 6 meses por 3 años.",
+        "is_control": false
+      },
+      {
+        "label": "Control / Observación",
+        "description": "Sin tratamiento antirresortivo adyuvante de rutina.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "KEYNOTE-522 (pCR)",
+    "title": "Pembrolizumab for Early Triple-Negative Breast Cancer",
+    "year": 2020,
+    "phase": "III",
+    "n": 1174,
+    "population": "Cáncer de mama triple negativo en estadio temprano II o III no tratado previamente.",
+    "design": "Fase III aleatorizado 2:1 doble ciego comparando pembrolizumab vs placebo añadido a quimioterapia neoadyuvante (paclitaxel + carboplatino seguido de doxorrubicina/epirrubicina + ciclofosfamida) y continuado en adyuvancia.",
+    "primary_endpoint": "Respuesta patológica completa (ypT0/is ypN0)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "La tasa de respuesta patológica completa fue significativamente mayor en el grupo de pembrolizumab más quimioterapia (64.8 %; IC 95 % 59.9–69.5) frente a placebo más quimioterapia (51.2 %; IC 95 % 44.1–58.3; p < 0.001). El beneficio se observó independientemente de la expresión tumoral de PD-L1.",
+    "practice_change": "Estableció el régimen neoadyuvante con pembrolizumab, carboplatino, taxano y antraciclina como estándar en estadios II–III.",
+    "citation": "Schmid P, et al. Pembrolizumab for early triple-negative breast cancer. N Engl J Med. 2020;382(9):810-821.",
+    "doi": "10.1056/NEJMoa1910549",
+    "pmid": "32101663",
+    "arms": [
+      {
+        "label": "Pembrolizumab + Quimioterapia",
+        "description": "Pembrolizumab 200 mg cada 3 semanas con paclitaxel + carboplatino seguido de AC/EC, luego pembrolizumab adyuvante por 9 ciclos.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Quimioterapia",
+        "description": "Placebo con el mismo esquema de quimioterapia neoadyuvante y adyuvante.",
+        "is_control": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,35 @@
+{
+  "scenario": "her2-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-10-31",
+  "note": "Cierre de las 4 piezas regeneradas",
+  "items": [
+    {
+      "id": "6cbe2a0c",
+      "entity_type": "flashcards",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: corrección aplicada según la instrucción; correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "f7b5ff01",
+      "entity_type": "route_chapters",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: corrección aplicada según la instrucción; correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "f3597c1f",
+      "entity_type": "route_chapters",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: corrección aplicada según la instrucción; correcto y sustentado en el catálogo."
+    },
+    {
+      "id": "1a9a3f31",
+      "entity_type": "route_chapters",
+      "action": "edit_and_approve",
+      "review_note": "El lote exportado aún mostraba 'superior' en paradigm_shift; se fija el texto literal.",
+      "changes": {
+        "paradigm_shift": "La desescalada demostró que un régimen sin antraciclinas en tumores pequeños sin ganglios (APT) y una duración más corta de trastuzumab en contextos seleccionados (PERSEPHONE, no inferior a 12 meses) mantienen un control oncológico excelente con menos toxicidad."
+      }
+    }
+  ]
+}

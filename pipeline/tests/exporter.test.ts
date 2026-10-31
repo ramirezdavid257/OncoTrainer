@@ -31,34 +31,33 @@ describe('pipeline export-review (F3.5)', () => {
 
         if (table === 'questions') {
           return {
-            select: () => ({
-              eq: () => ({
-                neq: () => ({
-                  neq: () => ({
-                    order: async () => ({
-                      data: [
-                        {
-                          id: '40000000-0000-0000-0000-000000000001',
-                          kind: 'clinical_case',
-                          tier: 1,
-                          competency: 'treatment_selection',
-                          difficulty: 2,
-                          version: 1,
-                          status: 'auto_verified',
-                          title: 'HER2+ Residual',
-                          vignette: 'Mujer de 48 años con cáncer de mama HER2+...',
-                          stem: '¿Cuál es la conducta recomendada?',
-                          rationale: 'KATHERINE demostró superioridad de T-DM1.',
-                          guideline_ref: 'NCCN 2024 Breast Cancer',
-                          generation_job_id: null
-                        }
-                      ],
-                      error: null
-                    })
-                  })
+            select: () => {
+              const query: Record<string, unknown> = {
+                eq: () => query,
+                neq: () => query,
+                order: async () => ({
+                  data: [
+                    {
+                      id: '40000000-0000-0000-0000-000000000001',
+                      kind: 'clinical_case',
+                      tier: 1,
+                      competency: 'treatment_selection',
+                      difficulty: 2,
+                      version: 1,
+                      status: 'auto_verified',
+                      title: 'HER2+ Residual',
+                      vignette: 'Mujer de 48 años con cáncer de mama HER2+...',
+                      stem: '¿Cuál es la conducta recomendada?',
+                      rationale: 'KATHERINE demostró superioridad de T-DM1.',
+                      guideline_ref: 'NCCN 2024 Breast Cancer',
+                      generation_job_id: null
+                    }
+                  ],
+                  error: null
                 })
-              })
-            })
+              };
+              return query;
+            }
           };
         }
 
@@ -135,41 +134,46 @@ describe('pipeline export-review (F3.5)', () => {
 
         if (table === 'trials') {
           return {
-            select: () => ({
-              in: () => ({
-                neq: async () => ({
-                  data: [
-                    {
-                      id: '30000000-0000-0000-0000-000000000001',
-                      acronym: 'KATHERINE',
-                      title: 'Trastuzumab Emtansine for Residual Invasive HER2-Positive Breast Cancer',
-                      year: 2019,
-                      phase: 'III',
-                      n: 1486,
-                      population: 'HER2+ con enfermedad residual post neoadyuvancia',
-                      design: 'Aleatorizado, fase 3',
-                      primary_endpoint: 'IDFS',
-                      hr: 0.5,
-                      ci_low: 0.39,
-                      ci_high: 0.64,
-                      ci_level: 95,
-                      p_value: '<0.001',
-                      key_results: 'T-DM1 redujo un 50% el riesgo de recurrencia.',
-                      practice_change: 'Estándar de cuidado en residual.',
-                      citation: 'von Minckwitz et al. NEJM 2019',
-                      doi: '10.1056/nejmoa1814017',
-                      pmid: '30516102',
-                      doi_verified: true,
-                      abstract_snapshot: 'Among patients with HER2-positive early breast cancer who had residual invasive disease...',
-                      status: 'auto_verified',
-                      version: 1,
-                      generation_job_id: null
-                    }
-                  ],
-                  error: null
-                })
-              })
-            })
+            select: () => {
+              const query: Record<string, unknown> = {
+                in: () => query,
+                neq: () => query,
+                eq: () => query,
+                then: (resolve: (val: unknown) => void) =>
+                  resolve({
+                    data: [
+                      {
+                        id: '30000000-0000-0000-0000-000000000001',
+                        acronym: 'KATHERINE',
+                        title: 'Trastuzumab Emtansine for Residual Invasive HER2-Positive Breast Cancer',
+                        year: 2019,
+                        phase: 'III',
+                        n: 1486,
+                        population: 'HER2+ con enfermedad residual post neoadyuvancia',
+                        design: 'Aleatorizado, fase 3',
+                        primary_endpoint: 'IDFS',
+                        hr: 0.5,
+                        ci_low: 0.39,
+                        ci_high: 0.64,
+                        ci_level: 95,
+                        p_value: '<0.001',
+                        key_results: 'T-DM1 redujo un 50% el riesgo de recurrencia.',
+                        practice_change: 'Estándar de cuidado en residual.',
+                        citation: 'von Minckwitz et al. NEJM 2019',
+                        doi: '10.1056/nejmoa1814017',
+                        pmid: '30516102',
+                        doi_verified: true,
+                        abstract_snapshot: 'Among patients with HER2-positive early breast cancer who had residual invasive disease...',
+                        status: 'auto_verified',
+                        version: 1,
+                        generation_job_id: null
+                      }
+                    ],
+                    error: null
+                  })
+              };
+              return query;
+            }
           };
         }
 
@@ -275,15 +279,14 @@ describe('pipeline export-review (F3.5)', () => {
         }
         if (table === 'questions') {
           return {
-            select: () => ({
-              eq: () => ({
-                neq: () => ({
-                  neq: () => ({
-                    order: async () => ({ data: mockQuestions, error: null })
-                  })
-                })
-              })
-            })
+            select: () => {
+              const query: Record<string, unknown> = {
+                eq: () => query,
+                neq: () => query,
+                order: async () => ({ data: mockQuestions, error: null })
+              };
+              return query;
+            }
           };
         }
         if (table === 'question_options') {
@@ -322,6 +325,65 @@ describe('pipeline export-review (F3.5)', () => {
     expect(res.files.length).toBe(2);
     expect(res.files[0]).toContain('2026-10-30-lote-1.md');
     expect(res.files[1]).toContain('2026-10-30-lote-2.md');
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it('no incluye piezas con status rejected ni superseded (ni published)', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'export-review-exclude-'));
+    const neqFilters: Record<string, string[]> = {};
+
+    const mockSupabase = {
+      from: (table: string) => {
+        if (table === 'scenarios') {
+          return {
+            select: () => ({
+              eq: () => ({
+                single: async () => ({
+                  data: { id: 'sc-1', slug: 'her2-temprano', name: 'HER2' },
+                  error: null
+                })
+              })
+            })
+          };
+        }
+        return {
+          select: () => {
+            const query: Record<string, unknown> = {
+              eq: () => query,
+              neq: (col: string, val: string) => {
+                if (!neqFilters[table]) neqFilters[table] = [];
+                neqFilters[table].push(`${col}!=${val}`);
+                return query;
+              },
+              in: () => query,
+              order: async () => ({ data: [], error: null })
+            };
+            return query;
+          }
+        };
+      }
+    };
+
+    await exportReviewBatch({
+      scenarioSlug: 'her2-temprano',
+      outputDir: tmpDir,
+      supabase: mockSupabase as unknown as SupabaseClient,
+      date: '2026-10-31',
+      maxPerBatch: 20
+    });
+
+    expect(neqFilters['questions']).toContain('status!=published');
+    expect(neqFilters['questions']).toContain('status!=superseded');
+    expect(neqFilters['questions']).toContain('status!=rejected');
+
+    expect(neqFilters['flashcards']).toContain('status!=published');
+    expect(neqFilters['flashcards']).toContain('status!=superseded');
+    expect(neqFilters['flashcards']).toContain('status!=rejected');
+
+    expect(neqFilters['route_chapters']).toContain('status!=published');
+    expect(neqFilters['route_chapters']).toContain('status!=superseded');
+    expect(neqFilters['route_chapters']).toContain('status!=rejected');
 
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
