@@ -21,6 +21,7 @@ import { normalizeDoi } from '../importer/importer';
 import { checkAnswerPositionBalance, reshuffleScenarioQuestions } from '../utils/shuffleOptions';
 import { validateAgainstSchema } from '../validate/schemaValidator';
 import { getRepoRoot } from '../prompts/promptLoader';
+import { classifyMolecularSubtypes, MolecularSubtype } from '../utils/molecularSubtype';
 
 export interface VerificationCheckItem {
   check_name: string;
@@ -575,6 +576,48 @@ export async function verifySingleQuestion(
         }
       });
       warnings.push("La opción correcta no contiene el campo 'drugs_used' (advertencia no bloqueante para pieza heredada).");
+    }
+  }
+
+  // 4b. Check: molecular_subtypes_match (block)
+  // El generador declara molecular_subtypes y el verificador comprueba con molecularSubtype.ts que coincida con la viñeta (block)
+  const declaredSubtypes = Array.isArray(question.molecular_subtypes)
+    ? (question.molecular_subtypes as string[])
+    : [];
+
+  const classification = classifyMolecularSubtypes({
+    vignette_data: question.vignette_data,
+    vignette,
+    title: (question.title as string) || null,
+    stem,
+    options: questionOpts
+  });
+
+  if (declaredSubtypes.length > 0 || (isNewPiece && classification.canClassify)) {
+    let subtypesMatch = false;
+    if (classification.canClassify && declaredSubtypes.length > 0) {
+      const setClassified = new Set(classification.subtypes);
+      subtypesMatch = declaredSubtypes.every((st) => setClassified.has(st as MolecularSubtype));
+    }
+
+    checks.push({
+      check_name: 'molecular_subtypes_match',
+      passed: subtypesMatch,
+      severity: 'block',
+      detail: {
+        declared: declaredSubtypes,
+        classified: classification.subtypes,
+        profile: classification.extractedProfile,
+        warnings: classification.warnings
+      }
+    });
+
+    if (!subtypesMatch) {
+      blockFailures.push(
+        declaredSubtypes.length === 0
+          ? 'Falta declarar el campo obligatorio molecular_subtypes en la pregunta.'
+          : `Discrepancia en subtipo molecular: declarados [${declaredSubtypes.join(', ')}], calculados según viñeta [${classification.subtypes.join(', ')}].`
+      );
     }
   }
 

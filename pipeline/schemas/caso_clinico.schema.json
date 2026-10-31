@@ -117,6 +117,21 @@
     "notes_for_reviewer": {
       "type": "string",
       "description": "Aclaraciones metodológicas para la Mesa de Revisión Editorial del Dr. Ramírez."
+    },
+    "molecular_subtypes": {
+      "type": "array",
+      "description": "Subtipos moleculares de cáncer de mama aplicables al caso clínico.",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "luminal_a",
+          "luminal_b_her2neg",
+          "luminal_b_her2pos",
+          "her2_enriquecido",
+          "triple_negativo"
+        ]
+      }
     }
   },
   "required": [
@@ -132,6 +147,7 @@
     "guideline_ref",
     "trial_dois",
     "drug_names",
-    "notes_for_reviewer"
+    "notes_for_reviewer",
+    "molecular_subtypes"
   ]
 }

@@ -96,6 +96,20 @@
     "notes_for_reviewer": {
       "type": "string",
       "description": "Aclaraciones metodológicas para la Mesa de Revisión Editorial."
+    },
+    "molecular_subtypes": {
+      "type": "array",
+      "description": "Subtipos moleculares de cáncer de mama aplicables a la pregunta.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "luminal_a",
+          "luminal_b_her2neg",
+          "luminal_b_her2pos",
+          "her2_enriquecido",
+          "triple_negativo"
+        ]
+      }
     }
   },
   "required": [

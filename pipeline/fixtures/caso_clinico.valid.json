@@ -52,5 +52,6 @@
   "guideline_ref": "Guías ESMO Cáncer de Mama Temprano 2024 / NCCN Clinical Practice Guidelines in Oncology: Breast Cancer v2.2024.",
   "trial_dois": ["10.1056/NEJMoa1814017"],
   "drug_names": ["Trastuzumab emtansina", "Trastuzumab", "Pertuzumab"],
+  "molecular_subtypes": ["her2_enriquecido"],
   "notes_for_reviewer": "Caso de referencia para Tier 1. Pareado con la versión Tier 3 donde el estándar viable es trastuzumab biosimilar."
 }

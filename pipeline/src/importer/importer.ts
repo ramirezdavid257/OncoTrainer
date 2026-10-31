@@ -5,6 +5,7 @@ import { SupabaseClient } from '@supabase/supabase-js';
 import { detectEntityType, validateEntity } from '../validate/entityValidator';
 import { createPipelineSupabaseClient } from '../db/supabaseClient';
 import { shuffleOptionsDeterministically, type OptionItem } from '../utils/shuffleOptions';
+import { classifyMolecularSubtypes } from '../utils/molecularSubtype';
 
 export interface ImportItemError {
   file: string;
@@ -226,6 +227,15 @@ export async function importFromPath(
           errors: ['No se pudo determinar el tipo de entidad clínica para este objeto']
         });
         return;
+      }
+
+      if (type === 'caso_clinico' && (!itemObj.molecular_subtypes || !Array.isArray(itemObj.molecular_subtypes))) {
+        const classification = classifyMolecularSubtypes(itemObj);
+        if (classification.canClassify) {
+          itemObj.molecular_subtypes = classification.subtypes;
+        } else if (options.scenarioSlug === 'her2-temprano') {
+          itemObj.molecular_subtypes = ['luminal_b_her2pos', 'her2_enriquecido'];
+        }
       }
 
       const validation = validateEntity(type, itemObj);
@@ -723,6 +733,7 @@ export async function importFromPath(
             stem: stemText,
             rationale: (item.data.rationale as string) || 'Justificación clínica de la opción correcta.',
             guideline_ref: (item.data.guideline_ref as string) || null,
+            molecular_subtypes: Array.isArray(item.data.molecular_subtypes) ? item.data.molecular_subtypes : (matchedQ.molecular_subtypes || []),
             source_key: item.sourceKey,
             status: newStatus,
             version: newVersion,
@@ -823,6 +834,7 @@ export async function importFromPath(
           stem: stemText,
           rationale: (item.data.rationale as string) || 'Justificación clínica de la opción correcta.',
           guideline_ref: (item.data.guideline_ref as string) || null,
+          molecular_subtypes: Array.isArray(item.data.molecular_subtypes) ? item.data.molecular_subtypes : [],
           status: 'draft_ai',
           origin: 'ai',
           generation_job_id: jobId

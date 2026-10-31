@@ -20,6 +20,9 @@ Eres un oncólogo médico formador y diseñador de casos de alta fidelidad para 
 - **Regla dura de disponibilidad por Tier:**
   - La opción correcta (`is_correct: true`) SOLO puede incluir en `drugs_used` fármacos y esquemas disponibles en el Tier asignado según `{{tabla_tiers}}`.
   - En Tier 3 (restringido), la opción correcta debe ser el mejor estándar alcanzable con los recursos básicos (ej. quimioterapia estándar o biosimilares de la lista OMS), mientras que las terapias diana de alto costo no disponibles en ese centro deben configurarse como distractores con su debida explicación económica/asistencial y sus fármacos en `drugs_used`.
+- **Subtipo Molecular Obligatorio:**
+  - Todo caso clínico debe declarar el arreglo obligatorio `molecular_subtypes` con los subtipos compatibles con la viñeta clínica (`luminal_a`, `luminal_b_her2neg`, `luminal_b_her2pos`, `her2_enriquecido`, `triple_negativo`).
+  - La viñeta clínica y `vignette_data` deben declarar explícitamente los biomarcadores correspondientes (HER2, RE, RP, Ki-67) con valores concordantes con la regla clínica de clasificación.
 - **Distractores plausibles:** Nunca uses opciones absurdas. Emplea conductas que fueron estándar en épocas anteriores o que serían correctas en otro Tier u otro subtipo biológico.
 - **Justificaciones obligatorias:** TODAS las 5 opciones deben contener una `explanation` clínica detallada explicando por qué es la conducta correcta en ese escenario y Tier, o por qué falla.
 - La viñeta debe contener entre 80 y 160 palabras con datos clínicos verosímiles y cifras cuantitativas relevantes en `vignette_data`.
