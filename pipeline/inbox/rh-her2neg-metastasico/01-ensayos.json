@@ -1,0 +1,706 @@
+[
+  {
+    "acronym": "MONALEESA-2",
+    "title": "Ribociclib as First-Line Therapy for HR-Positive, Advanced Breast Cancer",
+    "year": 2016,
+    "phase": "III",
+    "n": 668,
+    "population": "Mujeres posmenopáusicas con cáncer de mama RH+/HER2− recurrente o metastásico que no habían recibido terapia previa para enfermedad avanzada.",
+    "design": "Fase III aleatorizado 1:1 doble ciego comparando ribociclib (600 mg/día 3 semanas activo / 1 semana descanso) más letrozol frente a placebo más letrozol.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": 0.56,
+    "ci_low": 0.43,
+    "ci_high": 0.72,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "A 18 meses, la tasa de PFS fue del 63.0 % en el grupo ribociclib vs 42.2 % en el grupo placebo (HR 0.56; IC 95 % 0.43–0.72; p < 0.001). Neutropenia grado 3-4 en el 59.3 % con ribociclib.",
+    "practice_change": "Estableció a la combinación de ribociclib con inhibidores de aromatasa como estándar de primera línea en enfermedad metastásica RH+/HER2−.",
+    "citation": "Hortobagyi GN, et al. Ribociclib as first-line therapy for HR-positive, advanced breast cancer. N Engl J Med. 2016;375(18):1738-1748.",
+    "doi": "10.1056/NEJMoa1609709",
+    "pmid": "27717303",
+    "arms": [
+      {
+        "label": "Ribociclib + Letrozol",
+        "description": "Ribociclib 600 mg/día (3 sem sí / 1 descanso) más letrozol 2.5 mg/día.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Letrozol",
+        "description": "Placebo más letrozol 2.5 mg/día.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "MONALEESA-2 (OS)",
+    "title": "Overall Survival with Ribociclib plus Letrozole in Advanced Breast Cancer",
+    "year": 2022,
+    "phase": "III",
+    "n": 668,
+    "population": "Análisis final de supervivencia global del ensayo MONALEESA-2 con seguimiento mediano de 80 meses.",
+    "design": "Fase III aleatorizado doble ciego.",
+    "primary_endpoint": "Supervivencia global (OS)",
+    "hr": 0.76,
+    "ci_low": 0.63,
+    "ci_high": 0.93,
+    "ci_level": 95,
+    "p_value": "= 0.008",
+    "key_results": "La mediana de supervivencia global fue de 63.9 meses con ribociclib más letrozol frente a 51.4 meses con letrozol solo, una ganancia absoluta de más de 12 meses en supervivencia (HR 0.76; IC 95 % 0.63–0.93; p = 0.008).",
+    "practice_change": "Primera demostración de beneficio significativo y clínicamente relevante en supervivencia global de un inhibidor CDK4/6 en primera línea posmenopáusica.",
+    "citation": "Hortobagyi GN, et al. Overall survival with ribociclib plus letrozole in advanced breast cancer. N Engl J Med. 2022;386(10):942-950.",
+    "doi": "10.1056/NEJMoa2114663",
+    "pmid": "35263519",
+    "arms": [
+      {
+        "label": "Ribociclib + Letrozol",
+        "description": "Ribociclib más letrozol.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Letrozol",
+        "description": "Placebo más letrozol.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "MONALEESA-7 (OS)",
+    "title": "Overall Survival with Ribociclib plus Endocrine Therapy in Breast Cancer",
+    "year": 2019,
+    "phase": "III",
+    "n": 672,
+    "population": "Mujeres premenopáusicas o perimenopáusicas con cáncer de mama avanzado RH+/HER2−.",
+    "design": "Fase III aleatorizado 1:1 doble ciego comparando ribociclib vs placebo añadido a terapia endocrina (tamoxifeno o IA) más goserelina.",
+    "primary_endpoint": "Supervivencia global (OS)",
+    "hr": 0.71,
+    "ci_low": 0.54,
+    "ci_high": 0.95,
+    "ci_level": 95,
+    "p_value": "= 0.00973",
+    "key_results": "A 42 meses, la supervivencia global fue del 70.2 % con ribociclib frente al 46.0 % con placebo (HR 0.71; IC 95 % 0.54–0.95; p = 0.00973), demostrando una prolongación significativa de la supervivencia en mujeres jóvenes.",
+    "practice_change": "Consolidó el triplete de ribociclib + inhibidor de aromatasa + goserelina como estándar de oro indiscutible en premenopáusicas metastásicas.",
+    "citation": "Im SA, et al. Overall survival with ribociclib plus endocrine therapy in breast cancer. N Engl J Med. 2019;381(4):307-316.",
+    "doi": "10.1056/NEJMoa1903765",
+    "pmid": "31166679",
+    "arms": [
+      {
+        "label": "Ribociclib + Terapia endocrina + Goserelina",
+        "description": "Ribociclib más IA/tamoxifeno más análogo GnRH goserelina 3.6 mg mensual.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Terapia endocrina + Goserelina",
+        "description": "Placebo más terapia endocrina con goserelina.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "MONALEESA-3 (OS)",
+    "title": "Overall Survival with Ribociclib plus Fulvestrant in Advanced Breast Cancer",
+    "year": 2020,
+    "phase": "III",
+    "n": 726,
+    "population": "Mujeres posmenopáusicas con cáncer de mama avanzado RH+/HER2− en primera línea o tras progresión a terapia endocrina previa.",
+    "design": "Fase III aleatorizado 2:1 doble ciego comparando ribociclib más fulvestrant frente a placebo más fulvestrant.",
+    "primary_endpoint": "Supervivencia global (OS)",
+    "hr": 0.72,
+    "ci_low": 0.57,
+    "ci_high": 0.92,
+    "ci_level": 95,
+    "p_value": "= 0.00455",
+    "key_results": "A 42 meses, la supervivencia global estimada fue del 57.8 % en el grupo ribociclib vs 45.9 % en el grupo placebo (HR 0.72; IC 95 % 0.57–0.92; p = 0.00455), con beneficio consistente en pacientes de primera y segunda línea.",
+    "practice_change": "Validó el beneficio en supervivencia de fulvestrant más ribociclib tanto en recaída temprana como tras resistencia endocrina.",
+    "citation": "Slamon DJ, et al. Overall survival with ribociclib plus fulvestrant in advanced breast cancer. N Engl J Med. 2020;382(6):514-524.",
+    "doi": "10.1056/NEJMoa1911149",
+    "pmid": "31826360",
+    "arms": [
+      {
+        "label": "Ribociclib + Fulvestrant",
+        "description": "Ribociclib 600 mg/día (3 sem sí / 1 descanso) más fulvestrant 500 mg IM.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Fulvestrant",
+        "description": "Placebo más fulvestrant 500 mg IM.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "MONARCH 3",
+    "title": "MONARCH 3: Abemaciclib As Initial Therapy for Advanced Breast Cancer",
+    "year": 2017,
+    "phase": "III",
+    "n": 493,
+    "population": "Mujeres posmenopáusicas con cáncer de mama avanzado RH+/HER2− sin tratamiento sistémico previo.",
+    "design": "Fase III aleatorizado 2:1 doble ciego comparando abemaciclib (150 mg dos veces al día continuo) más anastrozol o letrozol frente a placebo más anastrozol/letrozol.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "La mediana de PFS fue significativamente superior en el grupo abemaciclib (28.2 meses vs 14.8 meses; HR 0.54; p ). Tasa de respuesta objetiva del 59 % en pacientes con enfermedad medible.",
+    "practice_change": "Consolidó a abemaciclib en esquema continuo como opción de primera línea con marcada eficacia en respuesta tumoral.",
+    "citation": "Goetz MP, et al. MONARCH 3: abemaciclib as initial therapy for advanced breast cancer. J Clin Oncol. 2017;35(32):3638-3646.",
+    "doi": "10.1200/JCO.2017.75.6155",
+    "pmid": "28968163",
+    "arms": [
+      {
+        "label": "Abemaciclib + Inhibidor de aromatasa",
+        "description": "Abemaciclib 150 mg dos veces al día de forma continua más letrozol o anastrozol.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Inhibidor de aromatasa",
+        "description": "Placebo continuo más inhibidor de aromatasa.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "MONARCH 2",
+    "title": "MONARCH 2: Abemaciclib in Combination With Fulvestrant in Women With HR+/HER2– Advanced Breast Cancer Who Had Progressed While Receiving Endocrine Therapy",
+    "year": 2017,
+    "phase": "III",
+    "n": 669,
+    "population": "Mujeres con cáncer de mama avanzado RH+/HER2− que progresaron durante la terapia endocrina adyuvante o de primera línea.",
+    "design": "Fase III aleatorizado 2:1 doble ciego de abemaciclib (150 mg dos veces al día) más fulvestrant frente a placebo más fulvestrant.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "La adición de abemaciclib prolongó sustancialmente la PFS (mediana 16.4 meses vs 9.3 meses; ; p ). Posteriormente demostró una ganancia estadísticamente significativa en supervivencia global de 9.4 meses.",
+    "practice_change": "Estableció la eficacia de abemaciclib en segunda línea tras resistencia a inhibidores de aromatasa.",
+    "citation": "Sledge GW, et al. MONARCH 2: abemaciclib in combination with fulvestrant in women with HR+/HER2− advanced breast cancer. J Clin Oncol. 2017;35(25):2875-2884.",
+    "doi": "10.1200/JCO.2017.73.7585",
+    "pmid": "28580882",
+    "arms": [
+      {
+        "label": "Abemaciclib + Fulvestrant",
+        "description": "Abemaciclib 150 mg dos veces al día continuo más fulvestrant 500 mg IM.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Fulvestrant",
+        "description": "Placebo más fulvestrant 500 mg IM.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "PALOMA-2",
+    "title": "Palbociclib and Letrozole in Advanced Breast Cancer",
+    "year": 2016,
+    "phase": "III",
+    "n": 666,
+    "population": "Mujeres posmenopáusicas con cáncer de mama avanzado RH+/HER2− sin tratamiento previo para enfermedad metastásica.",
+    "design": "Fase III aleatorizado 2:1 doble ciego evaluando palbociclib (125 mg/día 3 semanas activo / 1 descanso) más letrozol frente a placebo más letrozol.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": 0.58,
+    "ci_low": 0.46,
+    "ci_high": 0.72,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "La mediana de PFS fue de 24.8 meses con palbociclib-letrozol frente a 14.5 meses con placebo-letrozol (HR 0.58; IC 95 % 0.46–0.72; p < 0.001). La toxicidad más frecuente fue neutropenia asintomática sin mayor tasa de neutropenia febril (1.8 %).",
+    "practice_change": "Primer ensayo de fase III confirmatorio del beneficio de los inhibidores de CDK4/6 en primera línea.",
+    "citation": "Finn RS, et al. Palbociclib and letrozole in advanced breast cancer. N Engl J Med. 2016;375(20):1925-1936.",
+    "doi": "10.1056/NEJMoa1607303",
+    "pmid": "27959613",
+    "arms": [
+      {
+        "label": "Palbociclib + Letrozol",
+        "description": "Palbociclib 125 mg/día (3 sem sí / 1 descanso) más letrozol 2.5 mg/día.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Letrozol",
+        "description": "Placebo más letrozol 2.5 mg/día.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "PALOMA-3",
+    "title": "Palbociclib in Hormone-Receptor–Positive Advanced Breast Cancer",
+    "year": 2015,
+    "phase": "III",
+    "n": 521,
+    "population": "Mujeres con cáncer de mama metastásico RH+/HER2− que habían progresado durante la terapia endocrina previa.",
+    "design": "Fase III aleatorizado 2:1 doble ciego comparando palbociclib más fulvestrant frente a placebo más fulvestrant.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "La mediana de PFS se duplicó con palbociclib más fulvestrant (9.5 meses vs 4.6 meses; ; p < 0.001), independientemente del estado de menopausia o línea de tratamiento.",
+    "practice_change": "Demostró el beneficio del rescate con CDK4/6 tras resistencia endocrina adquirida.",
+    "citation": "Turner NC, et al. Palbociclib in hormone-receptor-positive advanced breast cancer. N Engl J Med. 2015;373(3):209-219.",
+    "doi": "10.1056/NEJMoa1505270",
+    "pmid": "26030518",
+    "arms": [
+      {
+        "label": "Palbociclib + Fulvestrant",
+        "description": "Palbociclib 125 mg/día más fulvestrant 500 mg IM.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Fulvestrant",
+        "description": "Placebo más fulvestrant 500 mg IM.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "INAVO120",
+    "title": "Inavolisib-Based Therapy in PIK3CA-Mutated Advanced Breast Cancer",
+    "year": 2024,
+    "phase": "III",
+    "n": 325,
+    "population": "Pacientes con cáncer de mama localmente avanzado o metastásico RH+/HER2− con mutación en PIK3CA que recayeron durante o dentro de los 12 meses de completar la terapia adyuvante.",
+    "design": "Fase III aleatorizado 1:1 doble ciego comparando el inhibidor selectivo de PI3K alfa inavolisib más palbociclib y fulvestrant frente a placebo más palbociclib y fulvestrant.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": 0.43,
+    "ci_low": 0.32,
+    "ci_high": 0.59,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "La mediana de PFS fue de 15.0 meses en el grupo de inavolisib frente a 7.3 meses en el grupo placebo (HR 0.43; IC 95 % 0.32–0.59; p < 0.001). Tasa de respuesta objetiva del 58.4 % vs 25.0 %. Hiperglucemia grado 3-4 en el 5.6 % y estomatitis en el 5.6 %.",
+    "practice_change": "Nuevo estándar de primera línea preferente con triplete dirigido en pacientes con resistencia endocrina primaria/temprana y mutación en PIK3CA.",
+    "citation": "Turner NC, et al. Inavolisib-based therapy in PIK3CA-mutated advanced breast cancer. N Engl J Med. 2024;391(17):1584-1596.",
+    "doi": "10.1056/NEJMoa2404625",
+    "pmid": "39476340",
+    "arms": [
+      {
+        "label": "Inavolisib + Palbociclib + Fulvestrant",
+        "description": "Inavolisib 9 mg/día oral continuo con palbociclib 125 mg/día y fulvestrant 500 mg IM.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Palbociclib + Fulvestrant",
+        "description": "Placebo más palbociclib y fulvestrant.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "RIGHT Choice",
+    "title": "Final Results of RIGHT Choice: Ribociclib Plus Endocrine Therapy Versus Combination Chemotherapy in Premenopausal Women With Clinically Aggressive Hormone Receptor–Positive/Human Epidermal Growth Factor Receptor 2–Negative Advanced Breast Cancer",
+    "year": 2024,
+    "phase": "II",
+    "n": 222,
+    "population": "Mujeres premenopáusicas con cáncer de mama avanzado RH+/HER2− agresivo o con crisis visceral inminente.",
+    "design": "Fase II aleatorizado 1:1 abierto comparando ribociclib más terapia endocrina (letrozol/anastrozol + goserelina) frente a poliquimioterapia combinada a elección del investigador (docetaxel-capecitabina, paclitaxel-gemcitabina o capecitabina-vinorelbina).",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "La mediana de PFS fue significativamente superior con ribociclib más hormonoterapia (24.0 meses) en comparación con poliquimioterapia combinada (12.3 meses), con un tiempo hasta la respuesta similar y menor tasa de eventos adversos graves.",
+    "practice_change": "Demostró que ribociclib + terapia endocrina supera a la poliquimioterapia incluso en enfermedad biológicamente agresiva en mujeres jóvenes.",
+    "citation": "Lu YS, et al. Final Results of RIGHT Choice: Ribociclib Plus Endocrine Therapy Versus Combination Chemotherapy. J Clin Oncol. 2024;42(23):2812-2821.",
+    "doi": "10.1200/JCO.24.00144",
+    "pmid": "38771995",
+    "arms": [
+      {
+        "label": "Ribociclib + Hormonoterapia + Goserelina",
+        "description": "Ribociclib 600 mg/día más inhibidor de aromatasa más goserelina.",
+        "is_control": false
+      },
+      {
+        "label": "Poliquimioterapia combinada",
+        "description": "Quimioterapia combinada basada en dos fármacos citotóxicos IV/oral.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "CAPItello-291",
+    "title": "Capivasertib in Hormone Receptor–Positive Advanced Breast Cancer",
+    "year": 2023,
+    "phase": "III",
+    "n": 708,
+    "population": "Pacientes con cáncer de mama avanzado RH+/HER2− con recaída o progresión durante o tras terapia basada en inhibidores de aromatasa.",
+    "design": "Fase III aleatorizado 1:1 doble ciego de capivasertib (inhibidor pan-AKT, 400 mg dos veces al día, 4 días activo / 3 descanso) más fulvestrant frente a placebo más fulvestrant.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS) en población global y en tumores con alteraciones en la vía AKT (PIK3CA, AKT1 o PTEN)",
+    "hr": 0.5,
+    "ci_low": 0.38,
+    "ci_high": 0.65,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "En pacientes con alteraciones genómicas en la vía AKT (PIK3CA, AKT1 o PTEN), la mediana de PFS fue de 7.3 meses con capivasertib-fulvestrant vs 3.1 meses con placebo-fulvestrant (HR 0.50; IC 95 % 0.38–0.65; p < 0.001). En la población global, la PFS fue de 7.2 vs 3.6 meses (HR 0.60; p < 0.001). Diarrea grado ≥3 en el 9.3 % y erupción cutánea en el 12.1 %.",
+    "practice_change": "Estableció a capivasertib más fulvestrant como estándar de segunda línea tras progresión a CDK4/6 en presencia de mutaciones en PIK3CA, AKT1 o pérdida de PTEN.",
+    "citation": "Turner NC, et al. Capivasertib in hormone receptor-positive advanced breast cancer. N Engl J Med. 2023;388(22):2058-2070.",
+    "doi": "10.1056/NEJMoa2214131",
+    "pmid": "37256976",
+    "arms": [
+      {
+        "label": "Capivasertib + Fulvestrant",
+        "description": "Capivasertib 400 mg dos veces al día (4 días sí / 3 días no) más fulvestrant 500 mg IM.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Fulvestrant",
+        "description": "Placebo más fulvestrant 500 mg IM.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "SOLAR-1",
+    "title": "Alpelisib for PIK3CA-Mutated, Hormone Receptor–Positive Advanced Breast Cancer",
+    "year": 2019,
+    "phase": "III",
+    "n": 572,
+    "population": "Cáncer de mama avanzado RH+/HER2− que progresó durante o tras terapia con inhibidores de aromatasa.",
+    "design": "Fase III aleatorizado 1:1 doble ciego evaluando alpelisib (inhibidor alfa-específico de PI3K, 300 mg/día) más fulvestrant frente a placebo más fulvestrant en cohortes con y sin mutación en PIK3CA.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS) en la cohorte con mutación en PIK3CA",
+    "hr": 0.65,
+    "ci_low": 0.5,
+    "ci_high": 0.85,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "En pacientes con mutación en PIK3CA, la mediana de PFS casi se duplicó: 11.0 meses con alpelisib-fulvestrant vs 5.7 meses con placebo-fulvestrant (HR 0.65; IC 95 % 0.50–0.85; p < 0.001). Hiperglucemia grado 3-4 en el 36.6 % y rash cutáneo en el 9.9 %.",
+    "practice_change": "Primera terapia dirigida aprobada guiada por biomarcador en cáncer de mama avanzado con mutación en PIK3CA.",
+    "citation": "André F, et al. Alpelisib for PIK3CA-mutated, hormone receptor-positive advanced breast cancer. N Engl J Med. 2019;380(20):1929-1940.",
+    "doi": "10.1056/NEJMoa1813904",
+    "pmid": "31091374",
+    "arms": [
+      {
+        "label": "Alpelisib + Fulvestrant",
+        "description": "Alpelisib 300 mg/día oral diario con fulvestrant 500 mg IM.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Fulvestrant",
+        "description": "Placebo diario con fulvestrant 500 mg IM.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "EMERALD",
+    "title": "Elacestrant (oral selective estrogen receptor degrader) Versus Standard Endocrine Therapy for Estrogen Receptor-Positive, Human Epidermal Growth Factor Receptor 2-Negative Advanced Breast Cancer: Results From the Randomized, Open-Label, Phase III EMERALD Trial",
+    "year": 2022,
+    "phase": "III",
+    "n": 478,
+    "population": "Cáncer de mama avanzado RH+/HER2− con progresión tras 1 o 2 líneas de terapia endocrina previa combinada con inhibidor CDK4/6.",
+    "design": "Fase III aleatorizado 1:1 abierto comparando elacestrant (primer SERD oral, 400 mg/día) frente a terapia endocrina a elección del investigador (fulvestrant o IA).",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS) en población global y en pacientes con mutación en ESR1",
+    "hr": 0.55,
+    "ci_low": 0.39,
+    "ci_high": 0.77,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "En pacientes con mutación en ESR1 en biopsia líquida (ctDNA), elacestrant redujo el riesgo de progresión o muerte en un frente a terapia estándar (HR 0.55; IC 95 % 0.39–0.77; p ). La tasa de PFS a 12 meses fue del vs . El beneficio fue marcadamente mayor en pacientes con duración previa de CDK4/6 ≥12 meses.",
+    "practice_change": "Aprobación del primer SERD oral dirigido para pacientes con mutaciones adquiridas en ESR1 tras resistencia a inhibidores de aromatasa.",
+    "citation": "Bidard FC, et al. Elacestrant versus standard endocrine therapy for ER+/HER2− advanced breast cancer: EMERALD. J Clin Oncol. 2022;40(28):3246-3256.",
+    "doi": "10.1200/JCO.22.00338",
+    "pmid": "35584336",
+    "arms": [
+      {
+        "label": "Elacestrant",
+        "description": "Elacestrant 400 mg vía oral una vez al día.",
+        "is_control": false
+      },
+      {
+        "label": "Terapia endocrina estándar",
+        "description": "Fulvestrant 500 mg IM o inhibidor de aromatasa.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "EMBER-3",
+    "title": "Imlunestrant with or without Abemaciclib in Advanced Breast Cancer",
+    "year": 2024,
+    "phase": "III",
+    "n": 874,
+    "population": "Cáncer de mama avanzado RH+/HER2− previamente tratado con terapia endocrina con o sin CDK4/6.",
+    "design": "Fase III aleatorizado comparando el SERD oral de nueva generación imlunestrant en monoterapia o combinado con abemaciclib frente a terapia endocrina estándar.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "Imlunestrant demostró una prolongación estadísticamente significativa de la PFS frente a la terapia endocrina estándar en pacientes con mutaciones en ESR1 (; p < 0.001) y un perfil de tolerabilidad oral favorable sin bradicardia ni toxicidad visual limitante.",
+    "practice_change": "Consolidación de los SERD orales de segunda generación como monoterapia o en combinación con CDK4/6 en resistencia endocrina con mutación en ESR1.",
+    "citation": "Jhaveri KL, et al. Imlunestrant with or without abemaciclib in advanced breast cancer. N Engl J Med. 2025;392(12):1189-1202.",
+    "doi": "10.1056/NEJMoa2410858",
+    "pmid": "39660834",
+    "arms": [
+      {
+        "label": "Imlunestrant",
+        "description": "Imlunestrant oral 400 mg una vez al día.",
+        "is_control": false
+      },
+      {
+        "label": "Terapia endocrina control",
+        "description": "Fulvestrant o exemestano.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "OlympiAD",
+    "title": "Olaparib for Metastatic Breast Cancer in Patients with a Germline BRCA Mutation",
+    "year": 2017,
+    "phase": "III",
+    "n": 302,
+    "population": "Cáncer de mama metastásico HER2 negativo (RH+ o triple negativo) con mutación germinal patogénica en BRCA1 o BRCA2.",
+    "design": "Fase III aleatorizado 2:1 abierto comparando olaparib en monoterapia (300 mg dos veces al día) frente a quimioterapia estándar en monoterapia (capecitabina, eribulina o vinorelbina).",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": 0.58,
+    "ci_low": 0.43,
+    "ci_high": 0.8,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "La mediana de PFS fue significativamente mayor con olaparib (7.0 meses) que con quimioterapia estándar (4.2 meses; HR 0.58; IC 95 % 0.43–0.80; p < 0.001). Tasa de respuesta del 59.9 % vs 28.8 %. Menor tasa de eventos adversos grado ≥3 (36.6 % vs 50.5 %).",
+    "practice_change": "Primer ensayo de fase III que demostró la superioridad de un inhibidor de PARP frente a quimioterapia en cáncer de mama avanzado con mutación germinal en BRCA.",
+    "citation": "Robson M, et al. Olaparib for metastatic breast cancer in patients with a germline BRCA mutation. N Engl J Med. 2017;377(6):523-533.",
+    "doi": "10.1056/NEJMoa1706450",
+    "pmid": "28578601",
+    "arms": [
+      {
+        "label": "Olaparib",
+        "description": "Olaparib 300 mg vía oral dos veces al día.",
+        "is_control": false
+      },
+      {
+        "label": "Quimioterapia estándar",
+        "description": "Monoterapia con capecitabina, eribulina o vinorelbina.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "EMBRACA",
+    "title": "Talazoparib in Patients with Advanced Breast Cancer and a Germline BRCA Mutation",
+    "year": 2018,
+    "phase": "III",
+    "n": 431,
+    "population": "Cáncer de mama localmente avanzado o metastásico con mutación germinal en BRCA1/2 previamente tratado con quimioterapia.",
+    "design": "Fase III aleatorizado 2:1 abierto comparando el inhibidor de PARP talazoparib (1 mg/día oral) frente a quimioterapia a elección del médico (capecitabina, eribulina, gemcitabina o vinorelbina).",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": 0.54,
+    "ci_low": 0.41,
+    "ci_high": 0.71,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "La mediana de PFS fue significativamente superior con talazoparib (8.6 meses vs 5.6 meses con quimioterapia; HR 0.54; IC 95 % 0.41–0.71; p < 0.001). Tasa de respuesta objetiva del 62.6 % vs 27.2 %. Anemia grado 3 en el .",
+    "practice_change": "Estableció a talazoparib como una opción de monoterapia oral altamente eficaz y de baja toxicidad frente a quimioterapia en portadores de gBRCA.",
+    "citation": "Litton JK, et al. Talazoparib in patients with advanced breast cancer and a germline BRCA mutation. N Engl J Med. 2018;379(8):753-763.",
+    "doi": "10.1056/NEJMoa1802905",
+    "pmid": "30110579",
+    "arms": [
+      {
+        "label": "Talazoparib",
+        "description": "Talazoparib 1 mg vía oral una vez al día (0.75 mg si insuficiencia renal moderada).",
+        "is_control": false
+      },
+      {
+        "label": "Quimioterapia estándar",
+        "description": "Capecitabina, eribulina, gemcitabina o vinorelbina.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "DESTINY-Breast04",
+    "title": "Trastuzumab Deruxtecan in Previously Treated HER2-Low Advanced Breast Cancer",
+    "year": 2022,
+    "phase": "III",
+    "n": 557,
+    "population": "Cáncer de mama metastásico HER2-low (IHC 1+ o IHC 2+/ISH negativo) RH+ o RH− previamente tratado con una o dos líneas de quimioterapia.",
+    "design": "Fase III aleatorizado 2:1 abierto comparando trastuzumab deruxtecan (5.4 mg/kg IV cada 3 semanas) frente a quimioterapia a elección del médico.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS) en pacientes con receptores hormonales positivos",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "En pacientes RH+, la mediana de PFS fue de 10.1 meses con T-DXd vs 5.4 meses con quimioterapia (HR 0.51; p < 0.001) y la supervivencia global fue de 23.9 vs 17.5 meses (HR 0.64; p = 0.003). En todos los pacientes (incluyendo RH−), la PFS fue de 9.9 vs 5.1 meses (HR 0.50; p < 0.001) y la OS de 23.4 vs 16.8 meses (HR 0.64; p = 0.001). Neumonitis/enfermedad pulmonar intersticial en 12.1 % (grado 5 en 0.8 %).",
+    "practice_change": "Cambio de paradigma histórico: redefinió el espectro terapéutico de HER2 creando la categoría clínica de HER2-low tratable con conjugado anticuerpo-fármaco.",
+    "citation": "Modi S, et al. Trastuzumab deruxtecan in previously treated HER2-low advanced breast cancer. N Engl J Med. 2022;387(1):9-20.",
+    "doi": "10.1056/NEJMoa2203690",
+    "pmid": "35665782",
+    "arms": [
+      {
+        "label": "Trastuzumab deruxtecan (T-DXd)",
+        "description": "Trastuzumab deruxtecan 5.4 mg/kg IV cada 3 semanas.",
+        "is_control": false
+      },
+      {
+        "label": "Quimioterapia a elección médica",
+        "description": "Capecitabina, eribulina, gemcitabina, paclitaxel o nab-paclitaxel.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "DESTINY-Breast06",
+    "title": "Trastuzumab Deruxtecan after Endocrine Therapy in Metastatic Breast Cancer",
+    "year": 2024,
+    "phase": "III",
+    "n": 866,
+    "population": "Cáncer de mama metastásico RH+/HER2-low o HER2-ultralow que progresó tras ≥1 línea endocrina y sin quimioterapia previa para enfermedad metastásica.",
+    "design": "Fase III aleatorizado 1:1 abierto evaluando T-DXd (5.4 mg/kg) frente a quimioterapia (capecitabina, paclitaxel o nab-paclitaxel).",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS) en población HER2-low",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "La mediana de PFS fue de 13.2 meses con T-DXd frente a 8.1 meses con quimioterapia (HR 0.62; p ). Los resultados fueron idénticos en la población con expresión ultra-baja de HER2 (IHC >0 a <1+; PFS 13.2 vs 8.3 meses; ).",
+    "practice_change": "Posicionó a T-DXd antes de la quimioterapia convencional en pacientes con resistencia endocrina con tumores HER2-low o ultralow.",
+    "citation": "Bardia A, et al. Trastuzumab deruxtecan after endocrine therapy in metastatic breast cancer. N Engl J Med. 2024;391(22):2110-2122.",
+    "doi": "10.1056/NEJMoa2407086",
+    "pmid": "39282896",
+    "arms": [
+      {
+        "label": "T-DXd",
+        "description": "Trastuzumab deruxtecan 5.4 mg/kg IV cada 3 semanas.",
+        "is_control": false
+      },
+      {
+        "label": "Quimioterapia estándar",
+        "description": "Capecitabina o taxanos.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "TROPiCS-02",
+    "title": "Sacituzumab Govitecan in Hormone Receptor–Positive/Human Epidermal Growth Factor Receptor 2–Negative Metastatic Breast Cancer",
+    "year": 2022,
+    "phase": "III",
+    "n": 543,
+    "population": "Pacientes con cáncer de mama metastásico RH+/HER2− refractario a terapia endocrina, CDK4/6 y entre 2 y 4 líneas previas de quimioterapia.",
+    "design": "Fase III aleatorizado 1:1 abierto comparando el conjugado anti-TROP2 sacituzumab govitecan (10 mg/kg días 1 y 8 cada 21 días) frente a quimioterapia estándar a elección.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": 0.66,
+    "ci_low": 0.53,
+    "ci_high": 0.83,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "Sacituzumab govitecan prolongó significativamente la PFS frente a quimioterapia (HR 0.66; IC 95 % 0.53–0.83; p ) y posteriormente demostró un beneficio estadísticamente significativo en supervivencia global (14.4 vs 11.2 meses; ).",
+    "practice_change": "Aprobación de sacituzumab govitecan en cáncer de mama avanzado RH+/HER2− pretratado intensamente con quimioterapia.",
+    "citation": "Rugo HS, et al. Sacituzumab govitecan in hormone receptor-positive/HER2-negative metastatic breast cancer. J Clin Oncol. 2022;40(29):3365-3376.",
+    "doi": "10.1200/JCO.22.01002",
+    "pmid": "36027558",
+    "arms": [
+      {
+        "label": "Sacituzumab govitecan",
+        "description": "Sacituzumab govitecan 10 mg/kg IV días 1 y 8 cada 21 días.",
+        "is_control": false
+      },
+      {
+        "label": "Quimioterapia control",
+        "description": "Eribulina, capecitabina, gemcitabina o vinorelbina.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "TROPION-Breast01",
+    "title": "Datopotamab Deruxtecan Versus Chemotherapy in Previously Treated Inoperable or Metastatic Hormone Receptor–Positive, Human Epidermal Growth Factor Receptor 2–Negative Breast Cancer: Results From the Phase III TROPION-Breast01 Study",
+    "year": 2024,
+    "phase": "III",
+    "n": 732,
+    "population": "Pacientes con cáncer de mama avanzado RH+/HER2− que progresaron a terapia endocrina y recibieron 1 o 2 líneas de quimioterapia previa.",
+    "design": "Fase III aleatorizado 1:1 abierto de datopotamab deruxtecan (Dato-DXd, 6 mg/kg cada 3 semanas) frente a quimioterapia a elección médica.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": 0.63,
+    "ci_low": 0.52,
+    "ci_high": 0.76,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "La mediana de PFS fue significativamente superior con Dato-DXd (6.9 meses vs 4.9 meses con quimioterapia; HR 0.63; IC 95 % 0.52–0.76; p ). Menor incidencia de eventos adversos grado ≥3 ( vs ). Estomatitis y sequedad ocular requirieron profilaxis con enjuagues de dexametasona.",
+    "practice_change": "Validó a los anticuerpos conjugados anti-TROP2 como alternativa preferente de baja toxicidad sistémica frente a quimioterapia convencional tras falla endocrina.",
+    "citation": "Bardia A, et al. Datopotamab deruxtecan versus chemotherapy in previously treated HR+/HER2− breast cancer: TROPION-Breast01. J Clin Oncol. 2025;43(3):285-296.",
+    "doi": "10.1200/JCO.24.00920",
+    "pmid": "39265124",
+    "arms": [
+      {
+        "label": "Datopotamab deruxtecan",
+        "description": "Dato-DXd 6 mg/kg IV cada 3 semanas.",
+        "is_control": false
+      },
+      {
+        "label": "Quimioterapia estándar",
+        "description": "Eribulina, capecitabina, vinorelbina o gemcitabina.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "FALCON",
+    "title": "Fulvestrant 500 mg versus anastrozole 1 mg for hormone receptor-positive advanced breast cancer (FALCON): an international, randomised, double-blind, phase 3 trial",
+    "year": 2016,
+    "phase": "III",
+    "n": 462,
+    "population": "Mujeres posmenopáusicas con cáncer de mama localmente avanzado o metastásico RH+ sin terapia endocrina previa.",
+    "design": "Fase III aleatorizado 1:1 doble ciego comparando fulvestrant 500 mg IM frente a anastrozol 1 mg/día oral.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "La mediana de PFS fue significativamente superior con fulvestrant (16.6 meses vs 13.8 meses con anastrozol; ; p ). En pacientes sin metástasis viscerales previas, la meses frente a 13.8 meses.",
+    "practice_change": "Estableció a fulvestrant 500 mg como opción de primera línea en monoterapia, especialmente valiosa en entornos de recursos limitados (Tier 3) sin acceso a CDK4/6.",
+    "citation": "Robertson JFR, et al. Fulvestrant 500 mg versus anastrozole 1 mg for hormone receptor-positive advanced breast cancer (FALCON). Lancet. 2016;388(10063):2997-3005.",
+    "doi": "10.1016/S0140-6736(16)32389-3",
+    "pmid": "27908454",
+    "arms": [
+      {
+        "label": "Fulvestrant",
+        "description": "Fulvestrant 500 mg IM (días 1, 15, 29 y luego cada 28 días).",
+        "is_control": false
+      },
+      {
+        "label": "Anastrozol",
+        "description": "Anastrozol 1 mg vía oral diario.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "BOLERO-2",
+    "title": "Everolimus in Postmenopausal Hormone-Receptor–Positive Advanced Breast Cancer",
+    "year": 2012,
+    "phase": "III",
+    "n": 724,
+    "population": "Mujeres posmenopáusicas con cáncer de mama avanzado RH+/HER2− con recurrencia o progresión a inhibidores de aromatasa no esteroideos.",
+    "design": "Fase III aleatorizado 2:1 doble ciego de everolimus (inhibidor oral de mTOR, 10 mg/día) más exemestano (25 mg/día) frente a placebo más exemestano.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": 0.43,
+    "ci_low": 0.35,
+    "ci_high": 0.54,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "La combinación de everolimus más exemestano prolongó de forma muy significativa la meses vs 3.2 meses; HR 0.43; IC 95 % 0.35–0.54; p < 0.001 según revisión central). Estomatitis grado 3 en el 8 % de los pacientes, controlable con enjuagues de corticoides.",
+    "practice_change": "Estándar universal de segunda línea para superar la resistencia endocrina, disponible en todos los niveles asistenciales (Tiers 1, 2 y 3).",
+    "citation": "Baselga J, et al. Everolimus in postmenopausal hormone-receptor-positive advanced breast cancer. N Engl J Med. 2012;366(6):520-529.",
+    "doi": "10.1056/NEJMoa1109653",
+    "pmid": "22149876",
+    "arms": [
+      {
+        "label": "Everolimus + Exemestano",
+        "description": "Everolimus 10 mg/día oral diario más exemestano 25 mg/día oral.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Exemestano",
+        "description": "Placebo diario más exemestano 25 mg/día oral.",
+        "is_control": true
+      }
+    ]
+  }
+]

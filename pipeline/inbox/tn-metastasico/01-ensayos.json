@@ -1,0 +1,258 @@
+[
+  {
+    "acronym": "KEYNOTE-355",
+    "title": "Pembrolizumab plus chemotherapy versus placebo plus chemotherapy for previously untreated locally recurrent inoperable or metastatic triple-negative breast cancer (KEYNOTE-355): a randomised, placebo-controlled, double-blind, phase 3 trial",
+    "year": 2020,
+    "phase": "III",
+    "n": 847,
+    "population": "Pacientes con cáncer de mama triple negativo inoperable o metastásico sin quimioterapia previa para enfermedad avanzada.",
+    "design": "Fase III aleatorizado 2:1 doble ciego comparando pembrolizumab (200 mg cada 3 semanas) más quimioterapia (nab-paclitaxel, paclitaxel o gemcitabina-carboplatino) frente a placebo más quimioterapia.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS) según expresión de PD-L1 (CPS ≥10, CPS ≥1 y población total)",
+    "hr": 0.65,
+    "ci_low": 0.49,
+    "ci_high": 0.86,
+    "ci_level": 95,
+    "p_value": "= 0.0012",
+    "key_results": "En pacientes con PD-L1 CPS ≥10, pembrolizumab más quimioterapia prolongó significativamente la mediana de PFS de 5.6 meses con placebo a 9.7 meses (HR 0.65; IC 95 % 0.49–0.86; p = 0.0012). No se observó beneficio estadísticamente significativo en pacientes con CPS <10.",
+    "practice_change": "Estableció a la prueba de PD-L1 (22C3/CPS) y la adición de pembrolizumab a quimioterapia como estándar obligado de primera línea en tumores CPS ≥10.",
+    "citation": "Cortes J, et al. Pembrolizumab plus chemotherapy in metastatic triple-negative breast cancer (KEYNOTE-355). Lancet. 2020;396(10265):1817-1828.",
+    "doi": "10.1016/S0140-6736(20)32531-9",
+    "pmid": "33278935",
+    "arms": [
+      {
+        "label": "Pembrolizumab + Quimioterapia",
+        "description": "Pembrolizumab 200 mg IV cada 3 semanas más quimioterapia (taxano o gemcitabina-carboplatino).",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Quimioterapia",
+        "description": "Placebo más quimioterapia estándar.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "KEYNOTE-355 (OS)",
+    "title": "Pembrolizumab plus Chemotherapy in Advanced Triple-Negative Breast Cancer",
+    "year": 2022,
+    "phase": "III",
+    "n": 847,
+    "population": "Análisis final de supervivencia global del ensayo KEYNOTE-355.",
+    "design": "Fase III aleatorizado doble ciego.",
+    "primary_endpoint": "Supervivencia global (OS)",
+    "hr": 0.73,
+    "ci_low": 0.55,
+    "ci_high": 0.95,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "En pacientes con PD-L1 CPS ≥10, pembrolizumab más quimioterapia prolongó de forma muy significativa la supervivencia global mediana a 23.0 meses frente a 16.1 meses con quimioterapia sola (HR 0.73; IC 95 % 0.55–0.95; p ), una ganancia de casi 7 meses de vida.",
+    "practice_change": "Confirmó el impacto trascendental en supervivencia global de la inmunoterapia en primera línea triple negativa seleccionada por PD-L1.",
+    "citation": "Cortes J, et al. Pembrolizumab plus Chemotherapy in Advanced Triple-Negative Breast Cancer. N Engl J Med. 2022;387(3):217-226.",
+    "doi": "10.1056/NEJMoa2202809",
+    "pmid": "35857659",
+    "arms": [
+      {
+        "label": "Pembrolizumab + Quimioterapia",
+        "description": "Pembrolizumab más quimioterapia.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Quimioterapia",
+        "description": "Placebo más quimioterapia.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "IMpassion130",
+    "title": "Atezolizumab and Nab-Paclitaxel in Advanced Triple-Negative Breast Cancer",
+    "year": 2018,
+    "phase": "III",
+    "n": 902,
+    "population": "Cáncer de mama triple negativo metastásico sin quimioterapia previa para enfermedad avanzada.",
+    "design": "Fase III aleatorizado 1:1 doble ciego de atezolizumab (840 mg días 1 y 15) más nab-paclitaxel (100 mg/m2 días 1, 8 y 15) frente a placebo más nab-paclitaxel.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS) y supervivencia global (OS) en población global y pacientes PD-L1 positivos (infiltrado inmune IC ≥1 % con anticuerpo SP142)",
+    "hr": 0.62,
+    "ci_low": 0.49,
+    "ci_high": 0.78,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "En pacientes con PD-L1 inmune positivo (IC ≥1 % con SP142), la adición de atezolizumab mejoró significativamente la PFS (7.5 meses vs 5.0 meses; HR 0.62; IC 95 % 0.49–0.78; p < 0.001) y mostró una prolongación clínicamente relevante en la supervivencia global mediana de 25.0 vs 15.5 meses.",
+    "practice_change": "Primera demostración de eficacia de la inmunoterapia en cáncer de mama metastásico y referencia fundamental para la correlación entre ensayo de PD-L1 (SP142) y selección del taxano (nab-paclitaxel).",
+    "citation": "Schmid P, et al. Atezolizumab and nab-paclitaxel in advanced triple-negative breast cancer. N Engl J Med. 2018;379(22):2108-2121.",
+    "doi": "10.1056/NEJMoa1809615",
+    "pmid": "30345906",
+    "arms": [
+      {
+        "label": "Atezolizumab + Nab-paclitaxel",
+        "description": "Atezolizumab 840 mg días 1 y 15 más nab-paclitaxel 100 mg/m2 días 1, 8 y 15 cada 28 días.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Nab-paclitaxel",
+        "description": "Placebo más nab-paclitaxel.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "ASCENT",
+    "title": "Sacituzumab Govitecan in Metastatic Triple-Negative Breast Cancer",
+    "year": 2021,
+    "phase": "III",
+    "n": 468,
+    "population": "Pacientes con cáncer de mama triple negativo metastásico con al menos dos quimioterapias previas para enfermedad avanzada.",
+    "design": "Fase III aleatorizado 1:1 abierto comparando sacituzumab govitecan (10 mg/kg días 1 y 8 cada 21 días) frente a quimioterapia en monoterapia a elección del médico (eribulina, vinorelbina, gemcitabina o capecitabina).",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS) en pacientes sin metástasis cerebrales basales",
+    "hr": 0.41,
+    "ci_low": 0.32,
+    "ci_high": 0.52,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "La mediana de PFS se triplicó con sacituzumab govitecan (5.6 meses vs 1.7 meses con quimioterapia; HR 0.41; IC 95 % 0.32–0.52; p < 0.001) y la supervivencia global casi se duplicó (12.1 vs 6.7 meses; HR 0.48; p < 0.001). Tasa de respuesta del 35 % vs 5 %. Neutropenia grado 3-4 en el 51 % (manejada con soporte de G-CSF) y diarrea grado 3 en el 10 %.",
+    "practice_change": "Estableció a sacituzumab govitecan como el estándar de elección indiscutible en segunda línea o superior en cáncer de mama triple negativo metastásico.",
+    "citation": "Bardia A, et al. Sacituzumab govitecan in metastatic triple-negative breast cancer. N Engl J Med. 2021;384(16):1529-1541.",
+    "doi": "10.1056/NEJMoa2028485",
+    "pmid": "33882206",
+    "arms": [
+      {
+        "label": "Sacituzumab govitecan",
+        "description": "Sacituzumab govitecan 10 mg/kg IV días 1 y 8 cada 21 días.",
+        "is_control": false
+      },
+      {
+        "label": "Quimioterapia control",
+        "description": "Monoterapia con eribulina, vinorelbina, gemcitabina o capecitabina.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "TNT",
+    "title": "Carboplatin in BRCA1/2-mutated and triple-negative breast cancer BRCAness subgroups: the TNT trial",
+    "year": 2018,
+    "phase": "III",
+    "n": 376,
+    "population": "Cáncer de mama triple negativo o con mutación en BRCA1/2 metastásico o recurrente.",
+    "design": "Fase III aleatorizado 1:1 comparando carboplatino (AUC 6 cada 3 semanas) frente a docetaxel (100 mg/m2 cada 3 semanas).",
+    "primary_endpoint": "Tasa de respuesta objetiva (ORR)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": "= 0.01",
+    "key_results": "En pacientes con mutación germinal en BRCA1/2, carboplatino duplicó la tasa de respuesta objetiva en comparación con docetaxel (68.0 % vs ; p = 0.01) y prolongó la PFS (6.8 vs 4.4 meses). En cambio, en la población triple negativa no mutada en BRCA, docetaxel y carboplatino tuvieron eficacia idéntica.",
+    "practice_change": "Evidencia clave que posiciona a los platinos como quimioterapia de primera elección en pacientes con alteraciones en la reparación del ADN (gBRCA) en cualquier nivel de recursos (Tier 3).",
+    "citation": "Tutt A, et al. Carboplatin in BRCA1/2-mutated and triple-negative breast cancer: the TNT trial. Nat Med. 2018;24(5):628-637.",
+    "doi": "10.1038/s41591-018-0009-7",
+    "pmid": "29713086",
+    "arms": [
+      {
+        "label": "Carboplatino",
+        "description": "Carboplatino AUC 6 IV cada 3 semanas.",
+        "is_control": false
+      },
+      {
+        "label": "Docetaxel",
+        "description": "Docetaxel 100 mg/m2 IV cada 3 semanas.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "OlympiAD",
+    "title": "Olaparib for Metastatic Breast Cancer in Patients with a Germline BRCA Mutation",
+    "year": 2017,
+    "phase": "III",
+    "n": 302,
+    "population": "Cáncer de mama metastásico HER2 negativo (RH+ o triple negativo) con mutación germinal patogénica en BRCA1 o BRCA2.",
+    "design": "Fase III aleatorizado 2:1 abierto comparando olaparib en monoterapia (300 mg dos veces al día) frente a quimioterapia estándar en monoterapia (capecitabina, eribulina o vinorelbina).",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": 0.58,
+    "ci_low": 0.43,
+    "ci_high": 0.8,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "La mediana de PFS fue significativamente mayor con olaparib (7.0 meses) que con quimioterapia estándar (4.2 meses; HR 0.58; IC 95 % 0.43–0.80; p < 0.001). Tasa de respuesta del 59.9 % vs 28.8 %. Menor tasa de eventos adversos grado ≥3 (36.6 % vs 50.5 %).",
+    "practice_change": "Primer ensayo de fase III que demostró la superioridad de un inhibidor de PARP frente a quimioterapia en cáncer de mama avanzado con mutación germinal en BRCA.",
+    "citation": "Robson M, et al. Olaparib for metastatic breast cancer in patients with a germline BRCA mutation. N Engl J Med. 2017;377(6):523-533.",
+    "doi": "10.1056/NEJMoa1706450",
+    "pmid": "28578601",
+    "arms": [
+      {
+        "label": "Olaparib",
+        "description": "Olaparib 300 mg vía oral dos veces al día.",
+        "is_control": false
+      },
+      {
+        "label": "Quimioterapia estándar",
+        "description": "Monoterapia con capecitabina, eribulina o vinorelbina.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "EMBRACA",
+    "title": "Talazoparib in Patients with Advanced Breast Cancer and a Germline BRCA Mutation",
+    "year": 2018,
+    "phase": "III",
+    "n": 431,
+    "population": "Cáncer de mama localmente avanzado o metastásico con mutación germinal en BRCA1/2 previamente tratado con quimioterapia.",
+    "design": "Fase III aleatorizado 2:1 abierto comparando el inhibidor de PARP talazoparib (1 mg/día oral) frente a quimioterapia a elección del médico (capecitabina, eribulina, gemcitabina o vinorelbina).",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": 0.54,
+    "ci_low": 0.41,
+    "ci_high": 0.71,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "La mediana de PFS fue significativamente superior con talazoparib (8.6 meses vs 5.6 meses con quimioterapia; HR 0.54; IC 95 % 0.41–0.71; p < 0.001). Tasa de respuesta objetiva del 62.6 % vs 27.2 %. Anemia grado 3 en el .",
+    "practice_change": "Estableció a talazoparib como una opción de monoterapia oral altamente eficaz y de baja toxicidad frente a quimioterapia en portadores de gBRCA.",
+    "citation": "Litton JK, et al. Talazoparib in patients with advanced breast cancer and a germline BRCA mutation. N Engl J Med. 2018;379(8):753-763.",
+    "doi": "10.1056/NEJMoa1802905",
+    "pmid": "30110579",
+    "arms": [
+      {
+        "label": "Talazoparib",
+        "description": "Talazoparib 1 mg vía oral una vez al día (0.75 mg si insuficiencia renal moderada).",
+        "is_control": false
+      },
+      {
+        "label": "Quimioterapia estándar",
+        "description": "Capecitabina, eribulina, gemcitabina o vinorelbina.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "DESTINY-Breast04",
+    "title": "Trastuzumab Deruxtecan in Previously Treated HER2-Low Advanced Breast Cancer",
+    "year": 2022,
+    "phase": "III",
+    "n": 557,
+    "population": "Cáncer de mama metastásico HER2-low (IHC 1+ o IHC 2+/ISH negativo) RH+ o RH− previamente tratado con una o dos líneas de quimioterapia.",
+    "design": "Fase III aleatorizado 2:1 abierto comparando trastuzumab deruxtecan (5.4 mg/kg IV cada 3 semanas) frente a quimioterapia a elección del médico.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS) en pacientes con receptores hormonales positivos",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "En pacientes RH+, la mediana de PFS fue de 10.1 meses con T-DXd vs 5.4 meses con quimioterapia (HR 0.51; p < 0.001) y la supervivencia global fue de 23.9 vs 17.5 meses (HR 0.64; p = 0.003). En todos los pacientes (incluyendo RH−), la PFS fue de 9.9 vs 5.1 meses (HR 0.50; p < 0.001) y la OS de 23.4 vs 16.8 meses (HR 0.64; p = 0.001). Neumonitis/enfermedad pulmonar intersticial en 12.1 % (grado 5 en 0.8 %).",
+    "practice_change": "Cambio de paradigma histórico: redefinió el espectro terapéutico de HER2 creando la categoría clínica de HER2-low tratable con conjugado anticuerpo-fármaco.",
+    "citation": "Modi S, et al. Trastuzumab deruxtecan in previously treated HER2-low advanced breast cancer. N Engl J Med. 2022;387(1):9-20.",
+    "doi": "10.1056/NEJMoa2203690",
+    "pmid": "35665782",
+    "arms": [
+      {
+        "label": "Trastuzumab deruxtecan (T-DXd)",
+        "description": "Trastuzumab deruxtecan 5.4 mg/kg IV cada 3 semanas.",
+        "is_control": false
+      },
+      {
+        "label": "Quimioterapia a elección médica",
+        "description": "Capecitabina, eribulina, gemcitabina, paclitaxel o nab-paclitaxel.",
+        "is_control": true
+      }
+    ]
+  }
+]

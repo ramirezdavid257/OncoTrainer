@@ -1,0 +1,359 @@
+[
+  {
+    "acronym": "KATHERINE",
+    "title": "Trastuzumab Emtansine for Residual Invasive HER2-Positive Breast Cancer",
+    "year": 2019,
+    "phase": "III",
+    "n": 1486,
+    "population": "Cáncer de mama temprano HER2+ con enfermedad residual invasiva en mama o axila tras neoadyuvancia con taxano (± antraciclina) y trastuzumab.",
+    "design": "Fase III, abierto, aleatorizado 1:1; adyuvancia por 14 ciclos.",
+    "primary_endpoint": "Supervivencia libre de enfermedad invasiva (iDFS)",
+    "hr": 0.5,
+    "ci_low": 0.39,
+    "ci_high": 0.64,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "iDFS a 3 años: 88.3 % con T-DM1 vs 77.0 % con trastuzumab. Eventos de enfermedad invasiva o muerte: 12.2 % vs 22.2 %. Recurrencia a distancia como primer evento: 10.5 % vs 15.9 %. Más eventos adversos con T-DM1.",
+    "practice_change": "T-DM1 adyuvante reemplazó a trastuzumab en pacientes HER2+ con enfermedad residual invasiva tras neoadyuvancia.",
+    "citation": "von Minckwitz G, et al. Trastuzumab emtansine for residual invasive HER2-positive breast cancer. N Engl J Med. 2019;380(7):617-628.",
+    "doi": "10.1056/NEJMoa1814017",
+    "pmid": "30516102",
+    "arms": [
+      {
+        "label": "T-DM1",
+        "description": "Trastuzumab emtansina 3.6 mg/kg IV cada 3 semanas por 14 ciclos.",
+        "is_control": false
+      },
+      {
+        "label": "Trastuzumab",
+        "description": "Trastuzumab 6 mg/kg IV cada 3 semanas por 14 ciclos.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "APHINITY",
+    "title": "Adjuvant Pertuzumab and Trastuzumab in Early HER2-Positive Breast Cancer",
+    "year": 2017,
+    "phase": "III",
+    "n": 4805,
+    "population": "Cáncer de mama temprano HER2+ operado, con ganglios positivos o ganglios negativos de alto riesgo (63 % ganglios positivos; 36 % receptores hormonales negativos).",
+    "design": "Fase III, aleatorizado, doble ciego, controlado con placebo; pertuzumab o placebo añadido a quimioterapia estándar más 1 año de trastuzumab.",
+    "primary_endpoint": "Supervivencia libre de enfermedad invasiva (iDFS)",
+    "hr": 0.81,
+    "ci_low": 0.66,
+    "ci_high": 1,
+    "ci_level": 95,
+    "p_value": "= 0.045",
+    "key_results": "iDFS a 3 años: 94.1 % con pertuzumab vs 93.2 % con placebo. Ganglios positivos: 92.0 % vs 90.2 % (HR 0.77; IC 95 % 0.62–0.96; p = 0.02). Ganglios negativos: 97.5 % vs 98.4 % (HR 1.13; IC 95 % 0.68–1.86; p = 0.64). Diarrea grado ≥ 3: 9.8 % vs 3.7 %, sobre todo durante la quimioterapia.",
+    "practice_change": "El doble bloqueo con pertuzumab y trastuzumab se incorporó a la adyuvancia de pacientes HER2+ de alto riesgo, sobre todo con ganglios positivos.",
+    "citation": "von Minckwitz G, et al. Adjuvant pertuzumab and trastuzumab in early HER2-positive breast cancer. N Engl J Med. 2017;377(2):122-131.",
+    "doi": "10.1056/NEJMoa1703643",
+    "pmid": "28581356",
+    "arms": [
+      {
+        "label": "Pertuzumab",
+        "description": "Pertuzumab más trastuzumab por 1 año, con quimioterapia estándar.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo",
+        "description": "Placebo más trastuzumab por 1 año, con quimioterapia estándar.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "HERA",
+    "title": "Trastuzumab after Adjuvant Chemotherapy in HER2-Positive Breast Cancer",
+    "year": 2005,
+    "phase": "III",
+    "n": 5081,
+    "population": "Cáncer de mama temprano HER2+ (ganglios negativos o positivos) tras tratamiento locorregional y al menos 4 ciclos de quimioterapia neoadyuvante o adyuvante.",
+    "design": "Fase III, internacional, multicéntrico, abierto, aleatorizado a observación, 1 año o 2 años de trastuzumab; el análisis interino comparó 1 año frente a observación.",
+    "primary_endpoint": "Supervivencia libre de enfermedad (DFS)",
+    "hr": 0.54,
+    "ci_low": 0.43,
+    "ci_high": 0.67,
+    "ci_level": 95,
+    "p_value": "< 0.0001",
+    "key_results": "Análisis interino (seguimiento mediano 1 año): 127 eventos con trastuzumab vs 220 con observación; beneficio absoluto en DFS a 2 años de 8.4 puntos porcentuales. Cardiotoxicidad grave en 0.5 % de las tratadas.",
+    "practice_change": "Un año de trastuzumab después de la quimioterapia adyuvante se volvió estándar en cáncer de mama temprano HER2+.",
+    "citation": "Piccart-Gebhart MJ, et al. Trastuzumab after adjuvant chemotherapy in HER2-positive breast cancer. N Engl J Med. 2005;353(16):1659-1672.",
+    "doi": "10.1056/NEJMoa052306",
+    "pmid": "16236737",
+    "arms": [
+      {
+        "label": "Trastuzumab 1 año",
+        "description": "Trastuzumab cada 3 semanas por 1 año, iniciado tras completar la quimioterapia.",
+        "is_control": false
+      },
+      {
+        "label": "Observación",
+        "description": "Observación tras completar la quimioterapia.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "NSABP B-31 / NCCTG N9831",
+    "title": "Trastuzumab plus Adjuvant Chemotherapy for Operable HER2-Positive Breast Cancer",
+    "year": 2005,
+    "phase": "III",
+    "n": 3351,
+    "population": "Cáncer de mama HER2+ operado.",
+    "design": "Análisis conjunto de dos ensayos fase III aleatorizados: doxorrubicina-ciclofosfamida seguida de paclitaxel, con o sin trastuzumab concomitante con paclitaxel.",
+    "primary_endpoint": "Supervivencia libre de enfermedad (DFS)",
+    "hr": 0.48,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": "< 0.0001",
+    "key_results": "394 eventos al primer análisis interino (133 con trastuzumab vs 261 control). Diferencia absoluta en DFS a 3 años de 12 puntos porcentuales. Reducción del riesgo de muerte del 33 % (p = 0.015). Insuficiencia cardíaca clase III/IV o muerte cardíaca a 3 años: 4.1 % (B-31) y 2.9 % (N9831).",
+    "practice_change": "AC seguido de paclitaxel con trastuzumab concomitante se estableció como esquema adyuvante estándar en HER2+ operable.",
+    "citation": "Romond EH, et al. Trastuzumab plus adjuvant chemotherapy for operable HER2-positive breast cancer. N Engl J Med. 2005;353(16):1673-1684.",
+    "doi": "10.1056/NEJMoa052122",
+    "pmid": "16236738",
+    "arms": [
+      {
+        "label": "AC → paclitaxel + trastuzumab",
+        "description": "Doxorrubicina-ciclofosfamida seguida de paclitaxel con trastuzumab concomitante, completando 52 semanas de trastuzumab.",
+        "is_control": false
+      },
+      {
+        "label": "AC → paclitaxel",
+        "description": "Doxorrubicina-ciclofosfamida seguida de paclitaxel, sin trastuzumab.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "PERSEPHONE",
+    "title": "6 versus 12 months of adjuvant trastuzumab for HER2-positive early breast cancer (PERSEPHONE): 4-year disease-free survival results of a randomised phase 3 non-inferiority trial",
+    "year": 2019,
+    "phase": "III",
+    "n": 4089,
+    "population": "Cáncer de mama temprano HER2+ con indicación clara de quimioterapia; 152 centros del Reino Unido.",
+    "design": "Fase III, abierto, aleatorizado 1:1, de no inferioridad (margen 3 % en DFS a 4 años); trastuzumab IV o SC, concomitante o secuencial con la quimioterapia.",
+    "primary_endpoint": "Supervivencia libre de enfermedad (DFS) a 4 años",
+    "hr": 1.07,
+    "ci_low": 0.93,
+    "ci_high": 1.24,
+    "ci_level": 90,
+    "p_value": "= 0.011 (no inferioridad)",
+    "key_results": "DFS a 4 años: 89.4 % con 6 meses vs 89.8 % con 12 meses; HR 1.07 con IC 90 % (no 95 %) 0.93–1.24. Eventos adversos graves: 19 % vs 24 % (p = 0.0002). Suspensión temprana por cardiotoxicidad: 3 % vs 8 % (p < 0.0001).",
+    "practice_change": "Seis meses de trastuzumab fueron no inferiores a 12 meses, con menos cardiotoxicidad; respaldan acortar la duración en pacientes de riesgo similar.",
+    "citation": "Earl HM, et al. 6 versus 12 months of adjuvant trastuzumab for HER2-positive early breast cancer (PERSEPHONE): 4-year disease-free survival results of a randomised phase 3 non-inferiority trial. Lancet. 2019;393(10191):2599-2612.",
+    "doi": "10.1016/S0140-6736(19)30650-6",
+    "pmid": "31178152",
+    "arms": [
+      {
+        "label": "Trastuzumab 6 meses",
+        "description": "Trastuzumab cada 3 semanas por 6 meses (IV 8 mg/kg de carga y luego 6 mg/kg, o SC 600 mg).",
+        "is_control": false
+      },
+      {
+        "label": "Trastuzumab 12 meses",
+        "description": "Trastuzumab cada 3 semanas por 12 meses.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "APT",
+    "title": "Adjuvant Paclitaxel and Trastuzumab for Node-Negative, HER2-Positive Breast Cancer",
+    "year": 2015,
+    "phase": "II",
+    "n": 406,
+    "population": "Tumores de mama HER2+ ≤ 3 cm con ganglios negativos (pT1-2 pN0 M0).",
+    "design": "Fase II, un solo brazo, multicéntrico; paclitaxel semanal con trastuzumab por 12 semanas, seguido de trastuzumab hasta completar 1 año.",
+    "primary_endpoint": "Supervivencia libre de enfermedad invasiva (iDFS)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "iDFS a 3 años del 98.7 % (IC 95 % 97.6–99.8). Tasa de eventos adversos manejable.",
+    "practice_change": "Desescalar a paclitaxel semanal más trastuzumab en tumores pequeños HER2+ con ganglios negativos (estándar de desescalamiento en bajo riesgo).",
+    "citation": "Tolaney SM, et al. Adjuvant paclitaxel and trastuzumab for node-negative, HER2-positive breast cancer. N Engl J Med. 2015;372(2):134-141.",
+    "doi": "10.1056/NEJMoa1406281",
+    "pmid": "25564897",
+    "arms": [
+      {
+        "label": "Paclitaxel + Trastuzumab",
+        "description": "Paclitaxel semanal 80 mg/m2 con trastuzumab semanal x12, luego trastuzumab cada 3 semanas hasta completar 1 año.",
+        "is_control": false
+      }
+    ]
+  },
+  {
+    "acronym": "NeoSphere",
+    "title": "Efficacy and safety of neoadjuvant pertuzumab and trastuzumab in women with locally advanced, inflammatory, or early HER2-positive breast cancer (NeoSphere): a randomised multicentre, open-label, phase 2 trial",
+    "year": 2012,
+    "phase": "II",
+    "n": 417,
+    "population": "Cáncer de mama temprano, localmente avanzado o inflamatorio HER2+ operable.",
+    "design": "Fase II aleatorizado 1:1:1:1 a docetaxel + trastuzumab (grupo A), docetaxel + pertuzumab + trastuzumab (grupo B), pertuzumab + trastuzumab (grupo C), o docetaxel + pertuzumab (grupo D).",
+    "primary_endpoint": "Respuesta patológica completa (pCR en mama ypT0/is)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": "= 0.0141",
+    "key_results": "La tasa de respuesta patológica completa (ypT0/is) fue significativamente mayor con docetaxel + pertuzumab + trastuzumab (45.8 %, 49 de 107 pacientes) frente a docetaxel + trastuzumab (29.0 %, 31 de 107 pacientes; p = 0.0141). Pertuzumab y trastuzumab solos sin quimioterapia lograron pCR en el 16.8 % de los casos.",
+    "practice_change": "Aprobación regulatoria del doble bloqueo anti-HER2 con pertuzumab y trastuzumab asociado a quimioterapia en el contexto neoadyuvante.",
+    "citation": "Gianni L, et al. Efficacy and safety of neoadjuvant pertuzumab and trastuzumab in women with locally advanced, inflammatory, or early HER2-positive breast cancer (NeoSphere). Lancet Oncol. 2012;13(1):25-32.",
+    "doi": "10.1016/S1470-2045(11)70336-9",
+    "pmid": "22153890",
+    "arms": [
+      {
+        "label": "THP (Docetaxel + Trastuzumab + Pertuzumab)",
+        "description": "Docetaxel 75 mg/m2, pertuzumab 840 mg carga luego 420 mg, trastuzumab 8 mg/kg carga luego 6 mg/kg cada 3 semanas por 4 ciclos.",
+        "is_control": false
+      },
+      {
+        "label": "TH (Docetaxel + Trastuzumab)",
+        "description": "Docetaxel 75 mg/m2 más trastuzumab por 4 ciclos.",
+        "is_control": true
+      },
+      {
+        "label": "HP (Pertuzumab + Trastuzumab)",
+        "description": "Doble bloqueo biológico sin quimioterapia por 4 ciclos.",
+        "is_control": false
+      }
+    ]
+  },
+  {
+    "acronym": "TRYPHAENA",
+    "title": "Pertuzumab plus trastuzumab in combination with standard neoadjuvant anthracycline-containing and anthracycline-free chemotherapy regimens in patients with HER2-positive early breast cancer: a randomized phase II cardiac safety study (TRYPHAENA)",
+    "year": 2013,
+    "phase": "II",
+    "n": 225,
+    "population": "Cáncer de mama temprano HER2+ operable, localmente avanzado o inflamatorio con tumor >2 cm.",
+    "design": "Fase II aleatorizado evaluando seguridad cardíaca y eficacia de pertuzumab + trastuzumab con esquemas con o sin antraciclinas (FEC-THP secuencial, FEC concurrente con THP, o TCHP sin antraciclina).",
+    "primary_endpoint": "Incidencia de eventos cardíacos y respuesta patológica completa",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "Las tasas de respuesta patológica completa (ypT0/is ypN0) fueron elevadas en todos los grupos: 61.6 % en FEC-THP secuencial, 57.3 % en FEC concurrente y 66.2 % en TCHP sin antraciclinas. La incidencia de eventos cardíacos sintomáticos fue baja (<4 %) y la disfunción ventricular fue transitoria.",
+    "practice_change": "Consolidó el régimen TCHP (docetaxel, carboplatino, trastuzumab, pertuzumab) como estándar neoadyuvante altamente eficaz sin toxicidad acumulativa por antraciclinas.",
+    "citation": "Schneeweiss A, et al. Pertuzumab plus trastuzumab in combination with standard neoadjuvant anthracycline-containing and anthracycline-free chemotherapy regimens in patients with HER2-positive early breast cancer (TRYPHAENA). Ann Oncol. 2013;24(9):2278-2284.",
+    "doi": "10.1093/annonc/mdt182",
+    "pmid": "23704196",
+    "arms": [
+      {
+        "label": "TCHP",
+        "description": "Docetaxel 75 mg/m2 + carboplatino AUC 6 + trastuzumab + pertuzumab por 6 ciclos.",
+        "is_control": false
+      },
+      {
+        "label": "FEC-THP",
+        "description": "3 ciclos de FEC seguidos de 3 ciclos de docetaxel + trastuzumab + pertuzumab.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "BCIRG-006",
+    "title": "Adjuvant Trastuzumab in HER2-Positive Breast Cancer",
+    "year": 2011,
+    "phase": "III",
+    "n": 3222,
+    "population": "Cáncer de mama temprano HER2+ con ganglios positivos o ganglios negativos de alto riesgo.",
+    "design": "Fase III aleatorizado comparando AC seguido de docetaxel (AC-T), AC seguido de docetaxel y trastuzumab (AC-TH), y docetaxel más carboplatino y trastuzumab (TCH sin antraciclina).",
+    "primary_endpoint": "Supervivencia libre de enfermedad (DFS)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "A 5 años, la supervivencia libre de enfermedad estimada fue del 75 % con AC-T, 84 % con AC-TH y 81 % con TCH. La supervivencia global fue del 87 %, 92 % y 91 %, respectivamente. La insuficiencia cardíaca congestiva y disfunción cardíaca fueron significativamente mayores con AC-TH frente a TCH (p < 0.001).",
+    "practice_change": "Estableció el régimen sin antraciclinas TCH como alternativa estándar con similar eficacia oncológica y menor toxicidad cardíaca.",
+    "citation": "Slamon D, et al. Adjuvant trastuzumab in HER2-positive breast cancer. N Engl J Med. 2011;365(14):1273-1283.",
+    "doi": "10.1056/NEJMoa0910383",
+    "pmid": "21991949",
+    "arms": [
+      {
+        "label": "AC-TH",
+        "description": "Doxorrubicina + ciclofosfamida seguido de docetaxel + trastuzumab por 1 año.",
+        "is_control": false
+      },
+      {
+        "label": "TCH",
+        "description": "Docetaxel + carboplatino + trastuzumab por 6 ciclos más trastuzumab completando 1 año.",
+        "is_control": false
+      },
+      {
+        "label": "AC-T",
+        "description": "Doxorrubicina + ciclofosfamida seguido de docetaxel sin trastuzumab.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "ExteNET",
+    "title": "Neratinib after trastuzumab-based adjuvant therapy in patients with HER2-positive breast cancer (ExteNET): a multicentre, randomised, double-blind, placebo-controlled, phase 3 trial",
+    "year": 2016,
+    "phase": "III",
+    "n": 2840,
+    "population": "Cáncer de mama HER2+ temprano que completó quimioterapia adyuvante con trastuzumab dentro de los 12 meses previos.",
+    "design": "Fase III aleatorizado 1:1 doble ciego de neratinib oral 240 mg/día vs placebo por 1 año.",
+    "primary_endpoint": "Supervivencia libre de enfermedad invasiva (iDFS)",
+    "hr": 0.67,
+    "ci_low": 0.5,
+    "ci_high": 0.91,
+    "ci_level": 95,
+    "p_value": "= 0.0091",
+    "key_results": "A 2 años, la iDFS fue del 93.9 % con neratinib vs 91.6 % con placebo (HR 0.67; IC 95 % 0.50–0.91; p = 0.0091). Diarrea grado 3 en 40 % de pacientes con neratinib vs 2 % con placebo.",
+    "practice_change": "Neratinib adyuvante extendido por 1 año tras trastuzumab en pacientes seleccionadas de alto riesgo con receptores hormonales positivos.",
+    "citation": "Chan A, et al. Neratinib after trastuzumab-based adjuvant therapy in patients with HER2-positive breast cancer (ExteNET). Lancet Oncol. 2016;17(3):367-377.",
+    "doi": "10.1016/S1470-2045(15)00551-3",
+    "pmid": "26874901",
+    "arms": [
+      {
+        "label": "Neratinib",
+        "description": "Neratinib 240 mg vía oral al día por 1 año tras finalizar trastuzumab.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo",
+        "description": "Placebo diario por 1 año tras finalizar trastuzumab.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "HannaH",
+    "title": "Subcutaneous versus intravenous administration of (neo)adjuvant trastuzumab in patients with HER2-positive, clinical stage I–III breast cancer (HannaH): a phase 3, open-label, multicentre, randomised trial",
+    "year": 2012,
+    "phase": "III",
+    "n": 596,
+    "population": "Cáncer de mama HER2+ operable o localmente avanzado en contexto neoadyuvante y adyuvante.",
+    "design": "Fase III aleatorizado 1:1, abierto, de no inferioridad de trastuzumab subcutáneo (dosis fija 600 mg) vs trastuzumab intravenoso (ajustado por peso) cada 3 semanas.",
+    "primary_endpoint": "Concentración mínima en estado de equilibrio (Ctrough) y respuesta patológica completa (pCR)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 90,
+    "p_value": null,
+    "key_results": "La relación geométrica de concentraciones séricas mínimas pre-dosis (Ctrough) fue 1.33 (IC 90 % 1.24–1.44), demostrando no inferioridad farmacocinética. La tasa de pCR fue del 45.4 % con trastuzumab SC vs 40.7 % con trastuzumab IV (diferencia 4.7 %; IC 95 % -4.0 a 13.4). Perfil de seguridad comparable sin incremento de cardiotoxicidad.",
+    "practice_change": "Aprobación de la formulación subcutánea de dosis fija de trastuzumab (600 mg), reduciendo tiempos de infusión y optimizando recursos de hospital de día.",
+    "citation": "Ismael G, et al. Subcutaneous versus intravenous administration of (neo)adjuvant trastuzumab in patients with HER2-positive, clinical stage I–III breast cancer (HannaH). Lancet Oncol. 2012;13(9):869-878.",
+    "doi": "10.1016/S1470-2045(12)70329-7",
+    "pmid": "22884505",
+    "arms": [
+      {
+        "label": "Trastuzumab SC",
+        "description": "Trastuzumab 600 mg subcutáneo de dosis fija cada 3 semanas.",
+        "is_control": false
+      },
+      {
+        "label": "Trastuzumab IV",
+        "description": "Trastuzumab intravenoso dosis de carga 8 mg/kg luego 6 mg/kg cada 3 semanas.",
+        "is_control": true
+      }
+    ]
+  }
+]

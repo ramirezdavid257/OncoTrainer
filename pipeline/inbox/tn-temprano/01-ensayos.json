@@ -1,0 +1,322 @@
+[
+  {
+    "acronym": "KEYNOTE-522 (pCR)",
+    "title": "Pembrolizumab for Early Triple-Negative Breast Cancer",
+    "year": 2020,
+    "phase": "III",
+    "n": 1174,
+    "population": "Cáncer de mama triple negativo en estadio temprano II o III no tratado previamente.",
+    "design": "Fase III aleatorizado 2:1 doble ciego comparando pembrolizumab vs placebo añadido a quimioterapia neoadyuvante (paclitaxel + carboplatino seguido de doxorrubicina/epirrubicina + ciclofosfamida) y continuado en adyuvancia.",
+    "primary_endpoint": "Respuesta patológica completa (ypT0/is ypN0)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "La tasa de respuesta patológica completa fue significativamente mayor en el grupo de pembrolizumab más quimioterapia (64.8 %; IC 95 % 59.9–69.5) frente a placebo más quimioterapia (51.2 %; IC 95 % 44.1–58.3; p < 0.001). El beneficio se observó independientemente de la expresión tumoral de PD-L1.",
+    "practice_change": "Estableció el régimen neoadyuvante con pembrolizumab, carboplatino, taxano y antraciclina como estándar en estadios II–III.",
+    "citation": "Schmid P, et al. Pembrolizumab for early triple-negative breast cancer. N Engl J Med. 2020;382(9):810-821.",
+    "doi": "10.1056/NEJMoa1910549",
+    "pmid": "32101663",
+    "arms": [
+      {
+        "label": "Pembrolizumab + Quimioterapia",
+        "description": "Pembrolizumab 200 mg cada 3 semanas con paclitaxel + carboplatino seguido de AC/EC, luego pembrolizumab adyuvante por 9 ciclos.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Quimioterapia",
+        "description": "Placebo con el mismo esquema de quimioterapia neoadyuvante y adyuvante.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "KEYNOTE-522 (EFS)",
+    "title": "Event-free Survival with Pembrolizumab in Early Triple-Negative Breast Cancer",
+    "year": 2022,
+    "phase": "III",
+    "n": 1174,
+    "population": "Cáncer de mama triple negativo temprano estadio II–III del ensayo KEYNOTE-522.",
+    "design": "Análisis coprimario de supervivencia libre de eventos (EFS) con seguimiento mediano de 39 meses.",
+    "primary_endpoint": "Supervivencia libre de eventos (EFS)",
+    "hr": 0.63,
+    "ci_low": 0.48,
+    "ci_high": 0.82,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "A 36 meses, la tasa de EFS fue del 84.5 % con pembrolizumab-quimioterapia frente a 76.8 % con placebo-quimioterapia (HR 0.63; IC 95 % 0.48–0.82; p < 0.001). La reducción en eventos adversos a distancia y recaídas se mantuvo en pacientes con y sin pCR.",
+    "practice_change": "Confirmó que el incremento de pCR se traduce de forma robusta en supervivencia libre de eventos a largo plazo.",
+    "citation": "Schmid P, et al. Event-free survival with pembrolizumab in early triple-negative breast cancer. N Engl J Med. 2022;386(6):556-567.",
+    "doi": "10.1056/NEJMoa2112651",
+    "pmid": "35139274",
+    "arms": [
+      {
+        "label": "Pembrolizumab + Quimioterapia",
+        "description": "Pembrolizumab neoadyuvante y adyuvante con quimioterapia.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Quimioterapia",
+        "description": "Placebo neoadyuvante y adyuvante con quimioterapia.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "KEYNOTE-522 (OS)",
+    "title": "Overall Survival with Pembrolizumab in Early-Stage Triple-Negative Breast Cancer",
+    "year": 2024,
+    "phase": "III",
+    "n": 1174,
+    "population": "Seguimiento a largo plazo (mediana 75.1 meses) del ensayo de fase III KEYNOTE-522.",
+    "design": "Análisis final de supervivencia global (OS).",
+    "primary_endpoint": "Supervivencia global (OS)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "A 5 años, la supervivencia global fue del 86.6 % en el grupo de pembrolizumab frente al 81.7 % en el grupo placebo (; p ), demostrando una ganancia estadísticamente significativa y clínicamente determinante en la supervivencia de pacientes con cáncer de mama triple negativo temprano.",
+    "practice_change": "Consolidación definitiva del beneficio en supervivencia global del esquema neoadyuvante y adyuvante con pembrolizumab.",
+    "citation": "Schmid P, et al. Overall survival with pembrolizumab in early-stage triple-negative breast cancer. N Engl J Med. 2024;391(21):1981-1991.",
+    "doi": "10.1056/NEJMoa2409932",
+    "pmid": "39282906",
+    "arms": [
+      {
+        "label": "Pembrolizumab",
+        "description": "Régimen perioperatorio con pembrolizumab.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo",
+        "description": "Régimen perioperatorio con placebo.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "CREATE-X",
+    "title": "Adjuvant Capecitabine for Breast Cancer after Preoperative Chemotherapy",
+    "year": 2017,
+    "phase": "III",
+    "n": 910,
+    "population": "Pacientes con cáncer de mama HER2 negativo con enfermedad residual invasiva tras quimioterapia neoadyuvante que incluía antraciclinas y/o taxanos.",
+    "design": "Fase III aleatorizado 1:1 abierto comparando capecitabina adyuvante (1250 mg/m2 dos veces al día, días 1–14 cada 21 días) por 6–8 ciclos frente a control/observación.",
+    "primary_endpoint": "Supervivencia libre de enfermedad (DFS)",
+    "hr": 0.7,
+    "ci_low": 0.53,
+    "ci_high": 0.92,
+    "ci_level": 95,
+    "p_value": "= 0.01",
+    "key_results": "En el subgrupo de cáncer de mama triple negativo , la capecitabina adyuvante produjo un beneficio marcado en DFS (HR 0.58; IC 95 % 0.39–0.87) y una reducción significativa del en el riesgo de muerte (supervivencia global HR 0.52; IC 95 % 0.30–0.90).",
+    "practice_change": "Estableció a la capecitabina adyuvante por 6 a 8 ciclos como estándar de cuidado ante enfermedad residual postneoadyuvancia sin inmunoterapia previa.",
+    "citation": "Masuda N, et al. Adjuvant capecitabine for breast cancer after preoperative chemotherapy. N Engl J Med. 2017;376(22):2147-2159.",
+    "doi": "10.1056/NEJMoa1612645",
+    "pmid": "28564564",
+    "arms": [
+      {
+        "label": "Capecitabina",
+        "description": "Capecitabina 1250 mg/m2 vía oral cada 12 h, días 1–14 cada 21 días por 6 a 8 ciclos.",
+        "is_control": false
+      },
+      {
+        "label": "Control",
+        "description": "Tratamiento estándar sin capecitabina.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "BrighTNess",
+    "title": "Addition of the PARP inhibitor veliparib plus carboplatin or carboplatin alone to standard neoadjuvant chemotherapy in triple-negative breast cancer (BrighTNess): a randomised, phase 3 trial",
+    "year": 2018,
+    "phase": "III",
+    "n": 634,
+    "population": "Cáncer de mama triple negativo operable estadio II o III.",
+    "design": "Fase III aleatorizado 2:1:1 comparando paclitaxel semanal + carboplatino + veliparib vs paclitaxel + carboplatino vs paclitaxel solo, seguido en todos por 4 ciclos de doxorrubicina + ciclofosfamida (AC).",
+    "primary_endpoint": "Respuesta patológica completa (pCR ypT0/is ypN0)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": "< 0.0001",
+    "key_results": "La adición de carboplatino a paclitaxel aumentó significativamente la pCR del 31 % con paclitaxel solo al 58 % con paclitaxel más carboplatino (diferencia ; IC 95 % 15–39; p < 0.0001). Veliparib no aportó beneficio adicional a la adición de carboplatino.",
+    "practice_change": "Demostró el papel crucial del carboplatino neoadyuvante para duplicar las tasas de pCR en cáncer de mama triple negativo.",
+    "citation": "Loibl S, et al. Addition of the PARP inhibitor veliparib plus carboplatin or carboplatin alone to standard neoadjuvant chemotherapy in triple-negative breast cancer (BrighTNess). Lancet Oncol. 2018;19(4):497-509.",
+    "doi": "10.1016/S1470-2045(18)30111-6",
+    "pmid": "29501363",
+    "arms": [
+      {
+        "label": "Carboplatino + Paclitaxel -> AC",
+        "description": "Paclitaxel semanal más carboplatino AUC 6 cada 3 semanas por 4 ciclos, seguido de AC.",
+        "is_control": false
+      },
+      {
+        "label": "Paclitaxel solo -> AC",
+        "description": "Paclitaxel semanal solo por 12 semanas, seguido de AC.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "CALGB 40603",
+    "title": "Impact of the Addition of Carboplatin and/or Bevacizumab to Neoadjuvant Once-Per-Week Paclitaxel Followed by Dose-Dense Doxorubicin and Cyclophosphamide on Pathologic Complete Response Rates in Stage II to III Triple-Negative Breast Cancer: CALGB 40603 (Alliance)",
+    "year": 2015,
+    "phase": "II",
+    "n": 443,
+    "population": "Cáncer de mama triple negativo en estadios II y III.",
+    "design": "Ensayo aleatorizado 2x2 factorial evaluando el impacto de carboplatino y bevacizumab añadidos a paclitaxel semanal seguido de AC en dosis densas.",
+    "primary_endpoint": "Respuesta patológica completa en mama (ypT0/is)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "La adición de carboplatino aumentó significativamente la pCR en mama del 41 % al 54 % (odds ratio 1.71; ) y en mama/axila del al 54 % (p ). El carboplatino incrementó la tasa de neutropenia y trombocitopenia.",
+    "practice_change": "Evidencia clave para la incorporación de carboplatino a la quimioterapia neoadyuvante en centros de recursos limitados (Tier 3) sin acceso a inmunoterapia.",
+    "citation": "Sikov WM, et al. Impact of the addition of carboplatin and/or bevacizumab to neoadjuvant paclitaxel followed by dose-dense AC on pCR in stage II-III TNBC. J Clin Oncol. 2015;33(1):13-21.",
+    "doi": "10.1200/JCO.2014.57.0572",
+    "pmid": "25092775",
+    "arms": [
+      {
+        "label": "Carboplatino añadido",
+        "description": "Carboplatino AUC 6 cada 3 semanas con paclitaxel semanal seguido de dosis densas de AC.",
+        "is_control": false
+      },
+      {
+        "label": "Sin carboplatino",
+        "description": "Paclitaxel semanal seguido de AC en dosis densas.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "EA1131",
+    "title": "Randomized Phase III Postoperative Trial of Platinum-Based Chemotherapy Versus Capecitabine in Patients With Residual Triple-Negative Breast Cancer Following Neoadjuvant Chemotherapy: ECOG-ACRIN EA1131",
+    "year": 2021,
+    "phase": "III",
+    "n": 408,
+    "population": "Pacientes con cáncer de mama triple negativo basal con enfermedad residual invasiva tras neoadyuvancia.",
+    "design": "Fase III aleatorizado evaluando si quimioterapia basada en platino (carboplatino o cisplatino) era superior a capecitabina adyuvante.",
+    "primary_endpoint": "Supervivencia libre de enfermedad invasiva (iDFS)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "El ensayo se detuvo prematuramente por futilidad: el platino adyuvante no mejoró la iDFS frente a capecitabina (iDFS a 3 años 42 % con platino vs 49 % con capecitabina; ; p ) y se asoció con mayor toxicidad hematológica grado 3-4.",
+    "practice_change": "Confirmó que los platinos adyuvantes no deben sustituir a la capecitabina en enfermedad residual triple negativa tras neoadyuvancia.",
+    "citation": "Mayer IA, et al. Randomized phase III postoperative trial of platinum-based chemotherapy versus capecitabine in residual TNBC: EA1131. J Clin Oncol. 2021;39(23):2539-2551.",
+    "doi": "10.1200/JCO.21.00976",
+    "pmid": "34092112",
+    "arms": [
+      {
+        "label": "Platino adyuvante",
+        "description": "Carboplatino AUC 6 o cisplatino 75 mg/m2 cada 3 semanas por 4 ciclos.",
+        "is_control": false
+      },
+      {
+        "label": "Capecitabina adyuvante",
+        "description": "Capecitabina 1000 mg/m2 dos veces al día, días 1–14 cada 21 días por 6 ciclos.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "SYSUCC-001",
+    "title": "Effect of Capecitabine Maintenance Therapy Using Lower Dosage and Higher Frequency vs Observation on Disease-Free Survival Among Patients With Early-Stage Triple-Negative Breast Cancer Who Had Received Standard Treatment: The SYSUCC-001 Randomized Clinical Trial",
+    "year": 2021,
+    "phase": "III",
+    "n": 434,
+    "population": "Cáncer de mama triple negativo temprano operable que completó tratamiento curativo estándar (cirugía y quimioterapia adyuvante completa).",
+    "design": "Fase III aleatorizado 1:1 comparando capecitabina metronómica de mantenimiento (650 mg/m2 dos veces al día continuamente por 1 año) frente a observación.",
+    "primary_endpoint": "Supervivencia libre de enfermedad (DFS) a 5 años",
+    "hr": 0.64,
+    "ci_low": 0.42,
+    "ci_high": 0.95,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "A 5 años, la DFS fue significativamente superior en el grupo de capecitabina metronómica de mantenimiento (82.8 %) frente a observación (73.0 %; HR 0.64; IC 95 % 0.42–0.95; p ). La supervivencia libre de metástasis a distancia también mejoró significativamente (HR 0.60). El perfil de toxicidad fue muy tolerable (síndrome mano-pie grado 3 en solo ).",
+    "practice_change": "Opción accesible y eficaz de consolidación adyuvante en entornos de recursos limitados (Tier 3) en pacientes con alto riesgo operadas de entrada.",
+    "citation": "Wang X, et al. Effect of capecitabine maintenance therapy vs observation on DFS in early TNBC: SYSUCC-001. JAMA. 2021;325(1):50-58.",
+    "doi": "10.1001/jama.2020.23370",
+    "pmid": "33300950",
+    "arms": [
+      {
+        "label": "Capecitabina mantenimiento",
+        "description": "Capecitabina 650 mg/m2 vía oral dos veces al día continuo por 1 año.",
+        "is_control": false
+      },
+      {
+        "label": "Observación",
+        "description": "Seguimiento clínico estándar.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "EBCTCG dosis densas",
+    "title": "Increasing the dose intensity of chemotherapy by more frequent administration or sequential scheduling: a patient-level meta-analysis of 37 298 women with early breast cancer in 26 randomised trials",
+    "year": 2019,
+    "phase": "III",
+    "n": 37298,
+    "population": "Mujeres con cáncer de mama temprano en 26 ensayos aleatorizados evaluando regímenes con mayor intensidad de dosis.",
+    "design": "Metaanálisis colaborativo internacional de datos individuales evaluando quimioterapia en dosis densas (cada 2 semanas con soporte de G-CSF) frente a esquemas estándar cada 3 semanas.",
+    "primary_endpoint": "Recurrencia de cáncer de mama y mortalidad a 10 años",
+    "hr": 0.86,
+    "ci_low": 0.82,
+    "ci_high": 0.91,
+    "ci_level": 95,
+    "p_value": "< 0.0001",
+    "key_results": "La administración de quimioterapia en intervalos quincenales (dosis densas con soporte de filgrastim) redujo significativamente la recurrencia a 10 años del 31.4 % al 28.0 % (reducción absoluta del ; HR 0.86; IC 95 % 0.82–0.91; p < 0.0001) y la mortalidad global (HR 0.87; p < 0.0001). El beneficio fue homogéneo e independiente del estado de receptores hormonales.",
+    "practice_change": "Consolidó los esquemas en dosis densas (AC cada 2 semanas seguido de paclitaxel cada 2 semanas con G-CSF) como el estándar quimioterápico preferente en adyuvancia y neoadyuvancia.",
+    "citation": "Early Breast Cancer Trialists' Collaborative Group. Increasing the dose intensity of chemotherapy: a patient-level meta-analysis in 26 randomised trials. Lancet. 2019;393(10179):1440-1452.",
+    "doi": "10.1016/S0140-6736(18)33137-4",
+    "pmid": "30739743",
+    "arms": [
+      {
+        "label": "Dosis densas (cada 2 semanas + G-CSF)",
+        "description": "Quimioterapia administrada cada 14 días con soporte de factor estimulante de colonias.",
+        "is_control": false
+      },
+      {
+        "label": "Esquema convencional (cada 3 semanas)",
+        "description": "Quimioterapia administrada cada 21 días.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "OlympiA",
+    "title": "Adjuvant Olaparib for Patients with BRCA1- or BRCA2-Mutated Breast Cancer",
+    "year": 2021,
+    "phase": "III",
+    "n": 1836,
+    "population": "Cáncer de mama temprano con mutación germinal patogénica en BRCA1 o BRCA2 y alto riesgo de recaída (triple negativo o RH+/HER2− con CPS+EG alto o residual invasivo).",
+    "design": "Fase III aleatorizado 1:1 doble ciego comparando olaparib 300 mg dos veces al día vs placebo por 1 año tras quimioterapia y cirugía.",
+    "primary_endpoint": "Supervivencia libre de enfermedad invasiva (iDFS)",
+    "hr": 0.58,
+    "ci_low": 0.41,
+    "ci_high": 0.82,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "A 3 años, la tasa de iDFS fue del 85.9 % con olaparib vs 77.1 % con placebo (HR 0.58; IC 95 % 0.41–0.82; p < 0.001). Demostró asimismo una reducción estadísticamente significativa en la mortalidad global (HR 0.68; ).",
+    "practice_change": "Estableció a olaparib por 1 año como estándar adyuvante obligado en pacientes con variantes germinales en BRCA1/2 y alto riesgo.",
+    "citation": "Tutt ANJ, et al. Adjuvant olaparib for patients with BRCA1- or BRCA2-mutated breast cancer. N Engl J Med. 2021;384(25):2394-2405.",
+    "doi": "10.1056/NEJMoa2105215",
+    "pmid": "34081848",
+    "arms": [
+      {
+        "label": "Olaparib",
+        "description": "Olaparib 300 mg vía oral dos veces al día por 1 año.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo",
+        "description": "Placebo vía oral dos veces al día por 1 año.",
+        "is_control": true
+      }
+    ]
+  }
+]

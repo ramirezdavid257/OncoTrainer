@@ -1,0 +1,386 @@
+[
+  {
+    "acronym": "Slamon 2001",
+    "title": "Use of Chemotherapy plus a Monoclonal Antibody against HER2 for Metastatic Breast Cancer That Overexpresses HER2",
+    "year": 2001,
+    "phase": "III",
+    "n": 469,
+    "population": "Mujeres con cáncer de mama metastásico HER2+ sin tratamiento previo para enfermedad metastásica.",
+    "design": "Fase III aleatorizado comparando quimioterapia sola (doxorrubicina + ciclofosfamida o paclitaxel) frente a quimioterapia más trastuzumab.",
+    "primary_endpoint": "Tiempo hasta la progresión de la enfermedad (TTP)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "La adición de trastuzumab prolongó significativamente el tiempo hasta la progresión (7.4 vs 4.6 meses; p < 0.001), incrementó la tasa de respuesta objetiva (50 % vs 32 %; p < 0.001) y redujo la tasa de mortalidad al año (22 % vs 33 %; p = 0.008; supervivencia global mediana 25.1 vs 20.3 meses).",
+    "practice_change": "Ensayo histórico seminal que demostró por primera vez que una terapia dirigida molecularmente prolonga la supervivencia en cáncer de mama.",
+    "citation": "Slamon DJ, et al. Use of chemotherapy plus a monoclonal antibody against HER2 for metastatic breast cancer that overexpresses HER2. N Engl J Med. 2001;344(11):783-792.",
+    "doi": "10.1056/NEJM200103153441101",
+    "pmid": "11248153",
+    "arms": [
+      {
+        "label": "Quimioterapia + Trastuzumab",
+        "description": "Quimioterapia (AC o paclitaxel) más trastuzumab IV semanal.",
+        "is_control": false
+      },
+      {
+        "label": "Quimioterapia sola",
+        "description": "Quimioterapia (AC o paclitaxel) sola.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "CLEOPATRA",
+    "title": "Pertuzumab plus Trastuzumab plus Docetaxel for Metastatic Breast Cancer",
+    "year": 2012,
+    "phase": "III",
+    "n": 808,
+    "population": "Cáncer de mama metastásico HER2+ que no había recibido quimioterapia previa para enfermedad avanzada.",
+    "design": "Fase III aleatorizado 1:1 doble ciego comparando pertuzumab más trastuzumab más docetaxel frente a placebo más trastuzumab más docetaxel.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": 0.62,
+    "ci_low": 0.51,
+    "ci_high": 0.75,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "La adición de pertuzumab prolongó significativamente la mediana de PFS de 12.4 meses a 18.5 meses (HR 0.62; IC 95 % 0.51–0.75; p < 0.001), una prolongación de 6.1 meses en el control tumoral.",
+    "practice_change": "Estableció el triplete docetaxel + trastuzumab + pertuzumab (THP) como el estándar de oro universal de primera línea.",
+    "citation": "Baselga J, et al. Pertuzumab plus trastuzumab plus docetaxel for metastatic breast cancer. N Engl J Med. 2012;366(2):109-119.",
+    "doi": "10.1056/NEJMoa1113216",
+    "pmid": "22149875",
+    "arms": [
+      {
+        "label": "Pertuzumab + Trastuzumab + Docetaxel",
+        "description": "Pertuzumab dosis de carga 840 mg luego 420 mg con trastuzumab y docetaxel cada 3 semanas.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Trastuzumab + Docetaxel",
+        "description": "Placebo con trastuzumab y docetaxel cada 3 semanas.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "CLEOPATRA (OS)",
+    "title": "Pertuzumab, Trastuzumab, and Docetaxel in HER2-Positive Metastatic Breast Cancer",
+    "year": 2015,
+    "phase": "III",
+    "n": 808,
+    "population": "Seguimiento final de supervivencia global del ensayo CLEOPATRA (mediana 50 meses).",
+    "design": "Fase III aleatorizado doble ciego.",
+    "primary_endpoint": "Supervivencia global (OS)",
+    "hr": 0.68,
+    "ci_low": 0.56,
+    "ci_high": 0.84,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "La mediana de supervivencia global alcanzó una cifra histórica de 56.5 meses en el grupo pertuzumab frente a 40.8 meses en el grupo placebo, una prolongación de 15.7 meses en la supervivencia de pacientes con cáncer de mama metastásico (HR 0.68; IC 95 % 0.56–0.84; p < 0.001).",
+    "practice_change": "Consolidó el beneficio indiscutible y duradero del doble bloqueo en primera línea.",
+    "citation": "Swain SM, et al. Pertuzumab, trastuzumab, and docetaxel in HER2-positive metastatic breast cancer. N Engl J Med. 2015;372(8):724-734.",
+    "doi": "10.1056/NEJMoa1413513",
+    "pmid": "25693012",
+    "arms": [
+      {
+        "label": "THP",
+        "description": "Docetaxel + trastuzumab + pertuzumab.",
+        "is_control": false
+      },
+      {
+        "label": "TH + Placebo",
+        "description": "Docetaxel + trastuzumab + placebo.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "DESTINY-Breast03",
+    "title": "Trastuzumab Deruxtecan versus Trastuzumab Emtansine for Breast Cancer",
+    "year": 2022,
+    "phase": "III",
+    "n": 524,
+    "population": "Cáncer de mama avanzado o metastásico HER2+ previamente tratado con trastuzumab y un taxano.",
+    "design": "Fase III aleatorizado 1:1 abierto comparando trastuzumab deruxtecan (5.4 mg/kg cada 3 semanas) frente a trastuzumab emtansina (T-DM1, 3.6 mg/kg cada 3 semanas).",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": 0.28,
+    "ci_low": 0.22,
+    "ci_high": 0.37,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "A 12 meses, la tasa de PFS fue del 75.8 % con T-DXd frente a 34.1 % con T-DM1 (HR 0.28; IC 95 % 0.22–0.37; p < 0.001), una reducción del en el riesgo de progresión o muerte. Tasa de respuesta global del 79.7 % vs 34.2 %.",
+    "practice_change": "T-DXd reemplazó categóricamente a T-DM1 como el nuevo estándar de segunda línea en cáncer de mama metastásico HER2+.",
+    "citation": "Cortés J, et al. Trastuzumab deruxtecan versus trastuzumab emtansine for breast cancer. N Engl J Med. 2022;386(12):1143-1154.",
+    "doi": "10.1056/NEJMoa2115022",
+    "pmid": "35320644",
+    "arms": [
+      {
+        "label": "Trastuzumab deruxtecan (T-DXd)",
+        "description": "T-DXd 5.4 mg/kg IV cada 3 semanas.",
+        "is_control": false
+      },
+      {
+        "label": "Trastuzumab emtansina (T-DM1)",
+        "description": "T-DM1 3.6 mg/kg IV cada 3 semanas.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "DESTINY-Breast03 (OS)",
+    "title": "Trastuzumab deruxtecan versus trastuzumab emtansine in patients with HER2-positive metastatic breast cancer: updated results from DESTINY-Breast03",
+    "year": 2023,
+    "phase": "III",
+    "n": 524,
+    "population": "Seguimiento actualizado de supervivencia global del ensayo DESTINY-Breast03.",
+    "design": "Fase III aleatorizado abierto.",
+    "primary_endpoint": "Supervivencia global (OS)",
+    "hr": 0.64,
+    "ci_low": 0.47,
+    "ci_high": 0.87,
+    "ci_level": 95,
+    "p_value": "= 0.0037",
+    "key_results": "T-DXd demostró una reducción estadísticamente significativa del en el riesgo de muerte en comparación con T-DM1 (supervivencia global a 2 años vs ; HR 0.64; IC 95 % 0.47–0.87; p = 0.0037), consolidando la mediana de PFS en 28.8 meses vs 6.8 meses.",
+    "practice_change": "Confirmó que T-DXd en segunda línea prolonga de forma estadísticamente significativa la supervivencia global frente a T-DM1.",
+    "citation": "Hurvitz SA, et al. Trastuzumab deruxtecan versus trastuzumab emtansine in patients with HER2-positive metastatic breast cancer: updated results from DESTINY-Breast03. Lancet. 2023;401(10371):105-117.",
+    "doi": "10.1016/S0140-6736(22)02420-5",
+    "pmid": "36495879",
+    "arms": [
+      {
+        "label": "T-DXd",
+        "description": "Trastuzumab deruxtecan 5.4 mg/kg IV cada 3 semanas.",
+        "is_control": false
+      },
+      {
+        "label": "T-DM1",
+        "description": "Trastuzumab emtansina 3.6 mg/kg IV cada 3 semanas.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "HER2CLIMB",
+    "title": "Tucatinib, Trastuzumab, and Capecitabine for HER2-Positive Metastatic Breast Cancer",
+    "year": 2020,
+    "phase": "III",
+    "n": 612,
+    "population": "Cáncer de mama metastásico HER2+ pretratado con trastuzumab, pertuzumab y T-DM1, incluyendo un 48 % de pacientes con metástasis cerebrales.",
+    "design": "Fase III aleatorizado 2:1 doble ciego comparando tucatinib (inhibidor oral de tirosina quinasa altamente selectivo de HER2, 300 mg dos veces al día) más trastuzumab y capecitabina frente a placebo más trastuzumab y capecitabina.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS)",
+    "hr": 0.54,
+    "ci_low": 0.42,
+    "ci_high": 0.71,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "A 1 año, la tasa de PFS fue del 33.1 % en el grupo tucatinib vs 12.3 % en el grupo placebo (HR 0.54; IC 95 % 0.42–0.71; p < 0.001) y la supervivencia global fue del 44.9 % vs 26.6 % a 2 años (HR 0.66; p = 0.005). En pacientes con metástasis cerebrales, la PFS a 1 año fue del 24.9 % vs 0 % (HR 0.48; p < 0.001).",
+    "practice_change": "Estableció al triplete de tucatinib + trastuzumab + capecitabina como estándar de elección, especialmente en pacientes con compromiso cerebral.",
+    "citation": "Murthy RK, et al. Tucatinib, trastuzumab, and capecitabine for HER2-positive metastatic breast cancer. N Engl J Med. 2020;382(7):597-609.",
+    "doi": "10.1056/NEJMoa1914609",
+    "pmid": "31825569",
+    "arms": [
+      {
+        "label": "Tucatinib + Trastuzumab + Capecitabina",
+        "description": "Tucatinib 300 mg dos veces al día continuo más trastuzumab y capecitabina 1000 mg/m2 dos veces al día (días 1–14 cada 21 días).",
+        "is_control": false
+      },
+      {
+        "label": "Placebo + Trastuzumab + Capecitabina",
+        "description": "Placebo con trastuzumab y capecitabina.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "EMILIA",
+    "title": "Trastuzumab Emtansine for HER2-Positive Advanced Breast Cancer",
+    "year": 2012,
+    "phase": "III",
+    "n": 991,
+    "population": "Cáncer de mama localmente avanzado o metastásico HER2+ que había recibido previamente trastuzumab y un taxano.",
+    "design": "Fase III aleatorizado 1:1 abierto comparando trastuzumab emtansina (T-DM1, 3.6 mg/kg cada 3 semanas) frente a lapatinib más capecitabina.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS) y supervivencia global (OS)",
+    "hr": 0.65,
+    "ci_low": 0.55,
+    "ci_high": 0.77,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "La mediana de PFS fue significativamente superior con T-DM1 (9.6 meses vs 6.4 meses con lapatinib-capecitabina; HR 0.65; IC 95 % 0.55–0.77; p < 0.001). La supervivencia global mediana aumentó de 25.1 a 30.9 meses (HR 0.68; p < 0.001). Menor tasa de diarrea y toxicidad cutánea con T-DM1.",
+    "practice_change": "Demostró la superioridad del primer conjugado anticuerpo-fármaco anti-HER2 frente a lapatinib-capecitabina.",
+    "citation": "Verma S, et al. Trastuzumab emtansine for HER2-positive advanced breast cancer. N Engl J Med. 2012;367(19):1783-1791.",
+    "doi": "10.1056/NEJMoa1209124",
+    "pmid": "23020162",
+    "arms": [
+      {
+        "label": "T-DM1",
+        "description": "Trastuzumab emtansina 3.6 mg/kg IV cada 3 semanas.",
+        "is_control": false
+      },
+      {
+        "label": "Lapatinib + Capecitabina",
+        "description": "Lapatinib 1250 mg/día oral continuo más capecitabina 1000 mg/m2 dos veces al día.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "DESTINY-Breast12",
+    "title": "Trastuzumab deruxtecan in HER2-positive advanced breast cancer with or without brain metastases: a phase 3b/4 trial",
+    "year": 2024,
+    "phase": "III",
+    "n": 504,
+    "population": "Cáncer de mama metastásico HER2+ con o sin metástasis cerebrales (activas o tratadas estables) tras ≥1 línea anti-HER2 previa.",
+    "design": "Ensayo prospectivo multicéntrico de fase 3b/4 evaluando la actividad intracraneal y extracraneal de T-DXd (5.4 mg/kg cada 3 semanas).",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS) y tasa de progresión del sistema nervioso central (SNC)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "A 12 meses, la tasa de PFS en la cohorte con metástasis cerebrales fue del 61.6 % (IC 95 % 54.9–67.6), con una tasa de respuesta objetiva intracraneal del en metástasis activas y tasa de control intracraneal del . La PFS en pacientes sin metástasis cerebrales fue del .",
+    "practice_change": "Validó a T-DXd como tratamiento sistémico de referencia con excelente actividad sobre metástasis cerebrales activas y estables en segunda línea.",
+    "citation": "Harbeck N, et al. Trastuzumab deruxtecan in HER2-positive advanced breast cancer with or without brain metastases: DESTINY-Breast12. Nat Med. 2024;30(12):3717-3727.",
+    "doi": "10.1038/s41591-024-03261-7",
+    "pmid": "39271844",
+    "arms": [
+      {
+        "label": "T-DXd en metástasis cerebrales",
+        "description": "Trastuzumab deruxtecan 5.4 mg/kg cada 3 semanas en pacientes con compromiso cerebral.",
+        "is_control": false
+      },
+      {
+        "label": "T-DXd sin metástasis cerebrales",
+        "description": "Trastuzumab deruxtecan 5.4 mg/kg cada 3 semanas en pacientes sin metástasis cerebrales.",
+        "is_control": false
+      }
+    ]
+  },
+  {
+    "acronym": "GBG 26",
+    "title": "Trastuzumab Beyond Progression in Human Epidermal Growth Factor Receptor 2–Positive Advanced Breast Cancer: A German Breast Group 26/Breast International Group 03-05 Study",
+    "year": 2009,
+    "phase": "III",
+    "n": 156,
+    "population": "Pacientes con cáncer de mama metastásico HER2+ que progresaron durante tratamiento previo con quimioterapia y trastuzumab.",
+    "design": "Fase III aleatorizado comparando continuar trastuzumab más capecitabina frente a capecitabina sola.",
+    "primary_endpoint": "Tiempo hasta la progresión (TTP)",
+    "hr": null,
+    "ci_low": null,
+    "ci_high": null,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "Continuar trastuzumab más allá de la progresión cambiando el compañero de quimioterapia a capecitabina prolongó significativamente el tiempo hasta la progresión de 5.6 meses con capecitabina sola a 8.2 meses con la combinación (HR 0.69; p ) y aumentó la tasa de respuesta (48.1 % vs 27.0 %).",
+    "practice_change": "Estableció el principio biológico y clínico de mantener el bloqueo con trastuzumab más allá de la progresión cambiando el agente de quimioterapia, fundamental en entornos de recursos limitados (Tier 3).",
+    "citation": "von Minckwitz G, et al. Trastuzumab beyond progression in HER2-positive advanced breast cancer: GBG 26/BIG 03-05. J Clin Oncol. 2009;27(12):1999-2006.",
+    "doi": "10.1200/JCO.2008.19.6618",
+    "pmid": "19289619",
+    "arms": [
+      {
+        "label": "Trastuzumab + Capecitabina",
+        "description": "Continuar trastuzumab 6 mg/kg cada 3 semanas más capecitabina 2500 mg/m2/día días 1–14.",
+        "is_control": false
+      },
+      {
+        "label": "Capecitabina sola",
+        "description": "Capecitabina sola en monoterapia.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "HERNATA",
+    "title": "Phase III Randomized Study Comparing Docetaxel Plus Trastuzumab With Vinorelbine Plus Trastuzumab As First-Line Therapy of Metastatic or Locally Advanced HER2-Positive Breast Cancer: The HERNATA Study",
+    "year": 2011,
+    "phase": "III",
+    "n": 284,
+    "population": "Cáncer de mama metastásico HER2+ de primera línea.",
+    "design": "Fase III aleatorizado comparando docetaxel más trastuzumab frente a vinorelbina más trastuzumab.",
+    "primary_endpoint": "Tiempo hasta la progresión (TTP)",
+    "hr": 0.94,
+    "ci_low": 0.71,
+    "ci_high": 1.25,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "El tiempo hasta la progresión fue similar entre docetaxel-trastuzumab (12.4 meses) y vinorelbina-trastuzumab (15.3 meses; HR 0.94; IC 95 % 0.71–1.25; p ), con supervivencia global equivalente (38.8 vs 35.7 meses). La combinación con vinorelbina produjo significativamente menor toxicidad hematológica grado 3-4, menor alopecia y menos neuropatía.",
+    "practice_change": "Demostró que vinorelbina más trastuzumab es una excelente alternativa de primera línea, especialmente en pacientes frágiles o en entornos con limitaciones asistenciales.",
+    "citation": "Andersson M, et al. Phase III randomized study comparing docetaxel plus trastuzumab with vinorelbine plus trastuzumab: HERNATA. J Clin Oncol. 2011;29(3):264-271.",
+    "doi": "10.1200/JCO.2010.30.8213",
+    "pmid": "21149659",
+    "arms": [
+      {
+        "label": "Vinorelbina + Trastuzumab",
+        "description": "Vinorelbina 30-35 mg/m2 IV días 1 y 8 cada 3 semanas con trastuzumab.",
+        "is_control": false
+      },
+      {
+        "label": "Docetaxel + Trastuzumab",
+        "description": "Docetaxel 100 mg/m2 IV cada 3 semanas con trastuzumab.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "Lapatinib + capecitabina",
+    "title": "Lapatinib plus Capecitabine for HER2-Positive Advanced Breast Cancer",
+    "year": 2006,
+    "phase": "III",
+    "n": 324,
+    "population": "Mujeres con cáncer de mama metastásico HER2+ que habían progresado tras tratamiento con antraciclinas, taxanos y trastuzumab.",
+    "design": "Fase III aleatorizado 1:1 abierto comparando lapatinib (inhibidor oral de EGFR/HER2, 1250 mg/día) más capecitabina (2000 mg/m2/día días 1–14) frente a capecitabina sola.",
+    "primary_endpoint": "Tiempo hasta la progresión (TTP)",
+    "hr": 0.49,
+    "ci_low": 0.34,
+    "ci_high": 0.71,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "El ensayo se detuvo tempranamente por superioridad: la adición de lapatinib duplicó el tiempo hasta la progresión (mediana 8.4 meses vs 4.4 meses con capecitabina sola; HR 0.49; IC 95 % 0.34–0.71; p < 0.001) y redujo la aparición de metástasis en el sistema nervioso central.",
+    "practice_change": "Estableció una opción enteramente oral eficaz tras fracaso de trastuzumab, disponible en todos los niveles (Tier 2 y 3).",
+    "citation": "Geyer CE, et al. Lapatinib plus capecitabine for HER2-positive advanced breast cancer. N Engl J Med. 2006;355(26):2733-2743.",
+    "doi": "10.1056/NEJMoa064320",
+    "pmid": "17192538",
+    "arms": [
+      {
+        "label": "Lapatinib + Capecitabina",
+        "description": "Lapatinib 1250 mg/día oral diario más capecitabina 2000 mg/m2/día días 1–14 cada 21 días.",
+        "is_control": false
+      },
+      {
+        "label": "Capecitabina sola",
+        "description": "Capecitabina 2500 mg/m2/día días 1–14 cada 21 días.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "NALA",
+    "title": "Neratinib Plus Capecitabine Versus Lapatinib Plus Capecitabine in HER2-Positive Metastatic Breast Cancer Previously Treated With ≥ 2 HER2-Directed Regimens: Phase III NALA Trial",
+    "year": 2020,
+    "phase": "III",
+    "n": 621,
+    "population": "Pacientes con cáncer de mama metastásico HER2+ que recibieron ≥2 esquemas previos dirigidos a HER2.",
+    "design": "Fase III aleatorizado 1:1 abierto comparando neratinib (240 mg/día) más capecitabina frente a lapatinib (1250 mg/día) más capecitabina.",
+    "primary_endpoint": "Supervivencia libre de progresión (PFS) y supervivencia global (OS)",
+    "hr": 0.76,
+    "ci_low": 0.63,
+    "ci_high": 0.93,
+    "ci_level": 95,
+    "p_value": null,
+    "key_results": "Neratinib más capecitabina mejoró significativamente la PFS frente a lapatinib más capecitabina (HR 0.76; IC 95 % 0.63–0.93; p ) y redujo en un 42 % la necesidad de intervención terapéutica para metástasis en el sistema nervioso central.",
+    "practice_change": "Opción oral de tercera línea superior a lapatinib-capecitabina en pacientes multitratadas con alto riesgo o compromiso del SNC.",
+    "citation": "Saura C, et al. Neratinib plus capecitabine versus lapatinib plus capecitabine in HER2-positive MBC: NALA. J Clin Oncol. 2020;38(27):3138-3149.",
+    "doi": "10.1200/JCO.20.00147",
+    "pmid": "32678716",
+    "arms": [
+      {
+        "label": "Neratinib + Capecitabina",
+        "description": "Neratinib 240 mg/día continuo con profilaxis de loperamida más capecitabina.",
+        "is_control": false
+      },
+      {
+        "label": "Lapatinib + Capecitabina",
+        "description": "Lapatinib 1250 mg/día continuo más capecitabina.",
+        "is_control": true
+      }
+    ]
+  }
+]
