@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest';
 import { verifySingleQuestion, verifySingleTrial, verifyDraftAi } from '../src/verify/verifier';
-import { extractRationaleForDoi } from '../src/verify/utils/numbersExtractor';
+import { extractRationaleForDoi, verifyStatisticsInAbstract } from '../src/verify/utils/numbersExtractor';
 import { CrossrefClient } from '../src/verify/clients/crossrefClient';
 import { PubMedClient } from '../src/verify/clients/pubmedClient';
 import { SupabaseClient } from '@supabase/supabase-js';
@@ -1387,6 +1387,42 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
     expect(balanceCheck?.severity).toBe('warn');
     expect(res.warnings.some((w) => w.includes('Distribución de opciones'))).toBe(true);
     expect(res.blockFailures.length).toBe(0);
+  });
+
+  describe("numbers_match_abstract: verificación de cifras clínicas reales (Requisito 1.2)", () => {
+    const B31_ABSTRACT = `We present the combined results of two trials that compared adjuvant chemotherapy with or without concurrent trastuzumab in women with surgically removed HER2-positive breast cancer. The National Surgical Adjuvant Breast and Bowel Project trial B-31 compared doxorubicin and cyclophosphamide followed by paclitaxel every 3 weeks (group 1) with the same regimen plus 52 weeks of trastuzumab beginning with the first dose of paclitaxel (group 2). By March 15, 2005, 394 events had been reported (hazard ratio, 0.48; P<0.0001). The absolute difference in disease-free survival was 12 percent at three years. Trastuzumab therapy was associated with a 33 percent reduction in the risk of death (P=0.015). The three-year cumulative incidence of class III or IV congestive heart failure or death from cardiac causes was 4.1 percent in trial B-31 and 2.9 percent in trial N9831.`;
+
+    const PERSEPHONE_ABSTRACT = `The primary endpoint was disease-free survival, analysed by intention to treat, with a non-inferiority margin of 3% for 4-year disease-free survival. Between Oct 4, 2007, and July 31, 2015, 2045 patients were assigned to 12-month trastuzumab treatment and 2044 to 6-month treatment. 4-year disease-free survival was 89·4% in the 6-month group and 89·8% in the 12-month group (hazard ratio 1·07 [90% CI 0·93-1·24], non-inferiority p=0·011). 6-month trastuzumab treatment resulted in fewer patients reporting severe adverse events (373 [19%] of 1939 patients vs 459 [24%] of 1894 patients, p=0·0002) or stopping early because of cardiotoxicity (61 [3%] of 1939 patients vs 146 [8%] of 1894 patients, p<0·0001).`;
+
+    const APHINITY_ABSTRACT = `In the trial population, 63% of the patients had node-positive disease. Disease recurrence occurred in 171 patients (7.1%) in the pertuzumab group and 210 patients (8.7%) in the placebo group (hazard ratio, 0.81; 95% confidence interval [CI], 0.66 to 1.00; P=0.045). In the cohort of patients with node-positive disease, the 3-year rate of invasive-disease-free survival was 92.0% in the pertuzumab group, as compared with 90.2% in the placebo group (hazard ratio for an invasive-disease event, 0.77; 95% CI, 0.62 to 0.96; P=0.02). In the cohort of patients with node-negative disease, hazard ratio was 1.13 (95% CI, 0.68 to 1.86; P=0.64).`;
+
+    it("'HR 0.67' para B-31 debe dar block (el abstract dice reducción del 33 %, no da el HR de OS con dos decimales)", () => {
+      const rationale = "Reducción en mortalidad con HR 0.67 respaldada por el análisis conjunto de B-31.";
+      const res = verifyStatisticsInAbstract(rationale, B31_ABSTRACT);
+      expect(res.passed).toBe(false);
+      expect(res.missingNumbers.some((m) => m.includes('0.67'))).toBe(true);
+    });
+
+    it("'4 % vs 8 %' para PERSEPHONE debe dar block (el abstract dice '61 [3%] ... vs 146 [8%]')", () => {
+      const text = "Menor cardiotoxicidad severa con 6 meses (4 % vs 8 %; p < 0.0001).";
+      const res = verifyStatisticsInAbstract(text, PERSEPHONE_ABSTRACT);
+      expect(res.passed).toBe(false);
+      expect(res.missingNumbers.some((m) => m.includes('4%'))).toBe(true);
+    });
+
+    it("'p = 0.019' para APHINITY debe dar block (el abstract dice P=0.02 para el subgrupo N+)", () => {
+      const text = "En el subgrupo con ganglios positivos el HR fue 0.77 (IC 95 % 0.62–0.96; p = 0.019).";
+      const res = verifyStatisticsInAbstract(text, APHINITY_ABSTRACT);
+      expect(res.passed).toBe(false);
+      expect(res.missingNumbers.some((m) => m.includes('0.019'))).toBe(true);
+    });
+
+    it("'3 % vs 8 %' para PERSEPHONE debe pasar", () => {
+      const text = "Suspensión temprana por cardiotoxicidad 3 % vs 8 % (p < 0.0001).";
+      const res = verifyStatisticsInAbstract(text, PERSEPHONE_ABSTRACT);
+      expect(res.passed).toBe(true);
+      expect(res.missingNumbers.length).toBe(0);
+    });
   });
 
 });

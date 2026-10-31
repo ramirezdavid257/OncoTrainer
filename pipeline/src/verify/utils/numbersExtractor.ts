@@ -1,5 +1,5 @@
 export interface ExtractedStatistic {
-  type: 'hr' | 'ci' | 'p_value' | 'percentage' | 'median';
+  type: 'hr' | 'ci' | 'p_value' | 'percentage' | 'median' | 'sample_size';
   raw: string;
   numbers: string[]; // Números normalizados con punto decimal (ej: ["0.62"])
 }
@@ -46,6 +46,43 @@ export function isNumberInText(numStr: string, text: string): boolean {
     const r3 = new RegExp(`(^|[^0-9.])${withZero.replace('.', '[.,]')}([^0-9.]|$)`);
     if (r3.test(normText)) return true;
   }
+
+  return false;
+}
+
+/**
+ * Comprueba si una cifra específica aparece explícitamente como porcentaje en el texto
+ * (ej. "3 %", "3%", "[3%]", "(3%)", "3 percent", "12 percent", "89.4%").
+ * Evita falsos positivos con enteros en fechas (ej. "Oct 4") o años ("4-year").
+ */
+export function isPercentageInText(numStr: string, text: string): boolean {
+  if (!numStr || !text) return false;
+  const normText = text
+    .replace(/&#xb7;|&middot;|·/gi, '.')
+    .replace(/\s+/g, ' ');
+  const cleanNum = normalizeNumberStr(numStr);
+  const escaped = cleanNum.replace('.', '[.,]');
+
+  const patterns: string[] = [escaped];
+  if (!cleanNum.includes('.')) {
+    patterns.push(cleanNum + '[.,]0');
+    patterns.push(cleanNum + '[.,]00');
+  } else if (cleanNum.endsWith('.0')) {
+    patterns.push(cleanNum.slice(0, -2));
+  }
+
+  const patternUnion = `(?:${patterns.join('|')})`;
+
+  // 1. Número seguido de indicador porcentual (%, percent, por ciento, puntos porcentuales)
+  const pctRegex = new RegExp(
+    `(^|[^0-9.])(${patternUnion})\\s*(?:%|percent|por\\s*ciento|puntos\\s+porcentuales)([^0-9.]|$)`,
+    'i'
+  );
+  if (pctRegex.test(normText)) return true;
+
+  // 2. Número entre corchetes o paréntesis con porcentaje (ej. "[3%]", "(3%)")
+  const bracketRegex = new RegExp(`[\\[(]\\s*(${patternUnion})\\s*%[\\])]`, 'i');
+  if (bracketRegex.test(normText)) return true;
 
   return false;
 }
@@ -110,15 +147,15 @@ export function doNumbersCooccur(
 }
 
 /**
- * Extrae estadísticas clínicas (HR, IC nivel variable ej. 95% o 90%, p-value, tasas, medianas) de un texto clínico.
+ * Extrae estadísticas clínicas (HR, IC nivel variable ej. 95% o 90%, p-value, tasas, medianas, tamaño muestral n, margen) de un texto clínico.
  */
 export function extractClinicalStatistics(text: string, ciLevel = 95): ExtractedStatistic[] {
   if (!text) return [];
 
   const results: ExtractedStatistic[] = [];
 
-  // 1. Hazard Ratio (HR): ej. "HR 0.62", "HR: 0,62", "HR = 0.75"
-  const hrRegex = /\bHR\s*[:=]?\s*([0-9]+[.,][0-9]+)\b/gi;
+  // 1. Hazard Ratio (HR): ej. "HR 0.62", "HR: 0,62", "HR = 0.75", "hazard ratio de 0.54", "HR 1.25"
+  const hrRegex = /\b(?:HR|hazard\s+ratio)\b(?:\s+de\s+[a-záéíóúñA-ZÁÉÍÓÚÑ\s]{1,40}|\s*[:=,]|\s+de)?\s*([0-9]+[.,][0-9]+)\b/gi;
   let match: RegExpExecArray | null;
   while ((match = hrRegex.exec(text)) !== null) {
     results.push({
@@ -141,8 +178,8 @@ export function extractClinicalStatistics(text: string, ciLevel = 95): Extracted
     });
   }
 
-  // 3. P-valor (p): ej. "p < 0.001", "p = 0.03", "p: 0,045"
-  const pRegex = /\bp\s*([<>=:])\s*([0-9]+[.,][0-9]+)\b/gi;
+  // 3. P-valor (p): ej. "p < 0.001", "p = 0.03", "p: 0,045", "p = 0.019", "P=0.02"
+  const pRegex = /\b(?:p|P)\s*([<>=:])\s*([0-9]+[.,][0-9]+)\b/gi;
   while ((match = pRegex.exec(text)) !== null) {
     results.push({
       type: 'p_value',
@@ -161,11 +198,39 @@ export function extractClinicalStatistics(text: string, ciLevel = 95): Extracted
     });
   }
 
-  // 5. Tasas y porcentajes relevantes: ej. "88.3 %", "77,0%"
-  const pctRegex = /\b([0-9]+[.,][0-9]+)\s*%/gi;
+  // 5. Tasas y porcentajes relevantes: ej. "88.3 %", "77,0%", "4 %", "8 %", "3 %", "33 %", "19 %", "24 %"
+  const pctRegex = /\b([0-9]+(?:[.,][0-9]+)?)\s*%/gi;
   while ((match = pctRegex.exec(text)) !== null) {
+    const rawMatch = match[0];
+    const val = normalizeNumberStr(match[1]);
+    // Ignorar si es el nivel de intervalo de confianza (ej. "IC 95 %", "CI 90 %", "confianza del 95 %")
+    const matchIndex = match.index;
+    const prefix = text.slice(Math.max(0, matchIndex - 30), matchIndex);
+    if (/(?:IC|CI|confianza|confidence)\s*(?:del\s+|de\s+)?$/i.test(prefix)) {
+      continue;
+    }
     results.push({
       type: 'percentage',
+      raw: rawMatch,
+      numbers: [val]
+    });
+  }
+
+  // 6. Tamaño muestral n: ej. "n = 4089", "n = 4805", "(n = 4089)"
+  const nRegex = /\b(?:n|N)\s*[:=]\s*([0-9]{2,6})\b/gi;
+  while ((match = nRegex.exec(text)) !== null) {
+    results.push({
+      type: 'sample_size',
+      raw: match[0],
+      numbers: [normalizeNumberStr(match[1])]
+    });
+  }
+
+  // 7. Margen de no inferioridad o límite numérico si se especifica como razón de riesgo: ej. "por debajo de 1.25", "margen de no inferioridad de 1.25"
+  const marginRegex = /\b(?:margen(?:\s+de\s+no\s+inferioridad)?|por\s+debajo\s+de)\s*[:=]?\s*([0-9]+[.,][0-9]+)\b/gi;
+  while ((match = marginRegex.exec(text)) !== null) {
+    results.push({
+      type: 'hr',
       raw: match[0],
       numbers: [normalizeNumberStr(match[1])]
     });
@@ -175,13 +240,14 @@ export function extractClinicalStatistics(text: string, ciLevel = 95): Extracted
 }
 
 /**
- * Verifica si todas las cifras estadísticas citadas en la justificación aparecen en el abstract de PubMed
+ * Verifica si todas las cifras estadísticas citadas en el texto aparecen en el abstract de PubMed
  * y que las cifras relacionadas de un desenlace (HR, IC, p) coexistan en la misma oración o ventana de texto.
  */
 export function verifyStatisticsInAbstract(
   rationaleText: string,
   abstractText: string,
-  ciLevel = 95
+  ciLevel = 95,
+  trialN?: number
 ): NumbersCheckResult {
   if (!abstractText) {
     return {
@@ -205,8 +271,34 @@ export function verifyStatisticsInAbstract(
   // 1. Comprobar existencia individual
   for (const stat of stats) {
     for (const num of stat.numbers) {
-      if (!isNumberInText(num, abstractText)) {
-        missing.push(`${stat.type.toUpperCase()}: ${num} (citado en '${stat.raw}')`);
+      if (stat.type === 'percentage') {
+        const directMatch = isPercentageInText(num, abstractText);
+        // También verificar si corresponde a la reducción relativa del riesgo (1 - HR) de un HR presente en el abstract
+        let rrrMatch = false;
+        const numVal = parseFloat(num);
+        if (!directMatch && !isNaN(numVal) && numVal > 0 && numVal < 100) {
+          const expectedHr = Math.round((1 - numVal / 100) * 100) / 100;
+          const expectedHrAlt = Math.round((1 - (numVal + 1) / 100) * 100) / 100;
+          const expectedHrAlt2 = Math.round((1 - (numVal - 1) / 100) * 100) / 100;
+          const hrCandidates = [expectedHr.toFixed(2), expectedHrAlt.toFixed(2), expectedHrAlt2.toFixed(2)];
+          if (hrCandidates.some((h) => isNumberInText(h, abstractText))) {
+            rrrMatch = true;
+          }
+        }
+
+        if (!directMatch && !rrrMatch) {
+          missing.push(`PERCENTAGE: ${num}% (citado en '${stat.raw}')`);
+        }
+      } else if (stat.type === 'sample_size') {
+        const matchesAbstract = isNumberInText(num, abstractText);
+        const matchesN = trialN !== undefined && Number(num) === Number(trialN);
+        if (!matchesAbstract && !matchesN) {
+          missing.push(`SAMPLE_SIZE: ${num} (citado en '${stat.raw}')`);
+        }
+      } else {
+        if (!isNumberInText(num, abstractText)) {
+          missing.push(`${stat.type.toUpperCase()}: ${num} (citado en '${stat.raw}')`);
+        }
       }
     }
   }
@@ -293,7 +385,7 @@ export function getAcronymTokens(acronym?: string): string[] {
   return Array.from(tokens);
 }
 
-function sentenceMentionsToken(sentence: string, token: string): boolean {
+export function sentenceMentionsToken(sentence: string, token: string): boolean {
   if (!token || !token.trim()) return false;
   const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const pattern = new RegExp(`(^|[^a-zA-Z0-9_-])${escaped}([^a-zA-Z0-9_-]|$)`, 'i');

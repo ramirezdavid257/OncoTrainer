@@ -8,10 +8,13 @@ import { calculateStringSimilarity, normalizeText } from './utils/similarity';
 import {
   verifyStatisticsInAbstract,
   isNumberInText,
+  isPercentageInText,
   extractClinicalStatistics,
   doNumbersCooccur,
   normalizeNumberStr,
-  extractRationaleForDoi
+  extractRationaleForDoi,
+  getAcronymTokens,
+  sentenceMentionsToken
 } from './utils/numbersExtractor';
 import { checkTierCoherenceFromDrugsUsed } from './utils/tierCoherence';
 import { regenerateEntity } from '../generator/regenerator';
@@ -919,6 +922,25 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
     trialResults: []
   };
 
+  let allCatalogTrials: Array<{
+    id: string;
+    acronym: string;
+    doi: string;
+    title: string;
+    abstract_snapshot?: string | null;
+    n?: number | null;
+    ci_level?: number | null;
+  }> = [];
+
+  try {
+    const { data: ctRows } = await supabase
+      .from('trials')
+      .select('id, acronym, doi, title, abstract_snapshot, n, ci_level');
+    if (ctRows) allCatalogTrials = ctRows;
+  } catch {
+    // fallback si tabla trials no existe o está mockeada
+  }
+
   // ---------------------------------------------------------------------------
   // 1. Verificación de ensayos clínicos (trials) en draft_ai
   // ---------------------------------------------------------------------------
@@ -1295,14 +1317,14 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
   }
 
   // ---------------------------------------------------------------------------
-  // 3. Verificación de flashcards en draft_ai
+  // 3. Verificación de flashcards en draft_ai, auto_verified y changes_requested
   // ---------------------------------------------------------------------------
   try {
     const fcTable = supabase.from('flashcards');
     if (fcTable && typeof fcTable.select === 'function') {
       let fcQuery = fcTable
         .select('id, deck, front, back, detail, trial_id, scenario_id, status, version, generation_job_id')
-        .eq('status', 'draft_ai');
+        .in('status', ['draft_ai', 'auto_verified', 'changes_requested']);
 
       if (typeof (fcQuery as unknown as { order: unknown }).order === 'function') {
         fcQuery = fcQuery.order('created_at', { ascending: true });
@@ -1317,74 +1339,140 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
 
       const { data: draftFlashcards } = await fcQuery;
       for (const fc of draftFlashcards || []) {
-    report.totalProcessed++;
-    let trialDoi = 'general';
-    if (fc.trial_id) {
-      const { data: tr } = await supabase.from('trials').select('doi').eq('id', fc.trial_id).maybeSingle();
-      if (tr?.doi) trialDoi = tr.doi;
-    }
+        report.totalProcessed++;
+        let trialDoi = 'general';
+        if (fc.trial_id) {
+          const found = allCatalogTrials.find((t) => t.id === fc.trial_id);
+          if (found) {
+            trialDoi = found.doi;
+          } else {
+            const { data: tr } = await supabase.from('trials').select('doi').eq('id', fc.trial_id).maybeSingle();
+            if (tr?.doi) trialDoi = tr.doi;
+          }
+        }
 
-    const schemaRes = validateAgainstSchema(
-      path.resolve(getRepoRoot(), 'pipeline/schemas/flashcard.schema.json'),
-      {
-        deck: fc.deck,
-        front: fc.front,
-        back: fc.back,
-        detail: fc.detail || '',
-        entity_type: fc.trial_id ? 'trial' : 'general',
-        entity_identifier: trialDoi
+        const schemaRes = validateAgainstSchema(
+          path.resolve(getRepoRoot(), 'pipeline/schemas/flashcard.schema.json'),
+          {
+            deck: fc.deck,
+            front: fc.front,
+            back: fc.back,
+            detail: fc.detail || '',
+            entity_type: fc.trial_id ? 'trial' : 'general',
+            entity_identifier: trialDoi
+          }
+        );
+
+        // Check: numbers_match_abstract (front y back de flashcard)
+        const fcText = `${fc.front} ${fc.back}`;
+        const associatedTrials: Array<{ id: string; acronym: string; doi: string; abstract_snapshot?: string | null; n?: number | null; ci_level?: number | null }> = [];
+
+        if (fc.trial_id) {
+          const linked = allCatalogTrials.find((t) => t.id === fc.trial_id);
+          if (linked) associatedTrials.push(linked);
+        }
+
+        for (const t of allCatalogTrials) {
+          if (associatedTrials.some((at) => at.id === t.id)) continue;
+          const tokens = getAcronymTokens(t.acronym);
+          if (tokens.some((tok) => sentenceMentionsToken(fcText, tok))) {
+            associatedTrials.push(t);
+          }
+        }
+
+        const fcNumbersFailures: string[] = [];
+        if (associatedTrials.length > 0) {
+          const trialsInfo = associatedTrials.map((at) => ({ doi: at.doi, acronym: at.acronym }));
+          for (const t of associatedTrials) {
+            if (!t.abstract_snapshot) continue;
+            const relevantText = extractRationaleForDoi(fcText, t.doi, trialsInfo);
+            const numRes = verifyStatisticsInAbstract(relevantText, t.abstract_snapshot, t.ci_level || 95, t.n || undefined);
+            if (!numRes.passed) {
+              fcNumbersFailures.push(...numRes.missingNumbers.map((m) => `[${t.acronym}] ${m}`));
+            }
+          }
+        }
+
+        const numbersPassed = fcNumbersFailures.length === 0;
+
+        const checkRows = [
+          {
+            entity_type: 'flashcards',
+            entity_id: fc.id,
+            version: fc.version || 1,
+            check_name: 'valid_json_schema',
+            passed: schemaRes.valid,
+            severity: 'block',
+            detail: schemaRes.valid ? {} : { errors: schemaRes.errors },
+            checked_at: new Date().toISOString()
+          },
+          {
+            entity_type: 'flashcards',
+            entity_id: fc.id,
+            version: fc.version || 1,
+            check_name: 'numbers_match_abstract',
+            passed: numbersPassed,
+            severity: 'block',
+            detail: {
+              associatedTrialsCount: associatedTrials.length,
+              missingNumbers: fcNumbersFailures
+            },
+            checked_at: new Date().toISOString()
+          }
+        ];
+        await supabase.from('verification_checks').insert(checkRows);
+
+        if (schemaRes.valid && numbersPassed) {
+          await supabase.from('flashcards').update({ status: 'auto_verified' }).eq('id', fc.id);
+          if (fc.status !== 'auto_verified') {
+            await supabase.from('review_events').insert({
+              entity_type: 'flashcards',
+              entity_id: fc.id,
+              version: fc.version || 1,
+              from_status: fc.status,
+              to_status: 'auto_verified',
+              note: 'Verificación automática de flashcard superada.'
+            });
+          }
+          report.autoVerified++;
+          console.log(`[pipeline verify] Flashcard '${fc.front.slice(0, 40)}...' -> auto_verified`);
+        } else {
+          const failureReasons = [
+            ...(schemaRes.valid ? [] : schemaRes.errors),
+            ...fcNumbersFailures
+          ];
+          await supabase
+            .from('flashcards')
+            .update({ status: 'changes_requested', review_note: failureReasons.join('\n') })
+            .eq('id', fc.id);
+          if (fc.status !== 'changes_requested') {
+            await supabase.from('review_events').insert({
+              entity_type: 'flashcards',
+              entity_id: fc.id,
+              version: fc.version || 1,
+              from_status: fc.status,
+              to_status: 'changes_requested',
+              note: `Verificación automática fallida: ${failureReasons.join('; ')}`
+            });
+          }
+          report.changesRequested++;
+          console.log(`[pipeline verify] Flashcard '${fc.front.slice(0, 40)}...' -> changes_requested (${fcNumbersFailures.length} fallos de cifras)`);
+        }
       }
-    );
-
-    const checkRows = [
-      {
-        entity_type: 'flashcards',
-        entity_id: fc.id,
-        version: fc.version || 1,
-        check_name: 'valid_json_schema',
-        passed: schemaRes.valid,
-        severity: 'block',
-        detail: schemaRes.valid ? {} : { errors: schemaRes.errors },
-        checked_at: new Date().toISOString()
-      }
-    ];
-    await supabase.from('verification_checks').insert(checkRows);
-
-    if (schemaRes.valid) {
-      await supabase.from('flashcards').update({ status: 'auto_verified' }).eq('id', fc.id);
-      await supabase.from('review_events').insert({
-        entity_type: 'flashcards',
-        entity_id: fc.id,
-        version: fc.version || 1,
-        from_status: fc.status,
-        to_status: 'auto_verified',
-        note: 'Verificación automática de flashcard superada.'
-      });
-      report.autoVerified++;
-      console.log(`[pipeline verify] Flashcard '${fc.front.slice(0, 40)}...' -> auto_verified`);
-    } else {
-      await supabase
-        .from('flashcards')
-        .update({ status: 'changes_requested', review_note: schemaRes.errors.join('\n') })
-        .eq('id', fc.id);
-      report.changesRequested++;
-      console.log(`[pipeline verify] Flashcard '${fc.front.slice(0, 40)}...' -> changes_requested`);
     }
+  } catch {
+    // Graceful fallback if flashcards table or mock not found
   }
-}
-} catch {
-  // Graceful fallback if flashcards table or mock not found
-}
 
   // ---------------------------------------------------------------------------
-  // 4. Verificación de capítulos de ruta (route_chapters) en draft_ai
+  // 4. Verificación de capítulos de ruta (route_chapters) en draft_ai, auto_verified y changes_requested
   // ---------------------------------------------------------------------------
   try {
     const rcTable = supabase.from('route_chapters');
     if (rcTable && typeof rcTable.select === 'function') {
       let rcQuery = rcTable
         .select('id, position, title, era, narrative, paradigm_shift, reading_minutes, scenario_id, status, version, generation_job_id')
-        .eq('status', 'draft_ai');
+        .in('status', ['draft_ai', 'auto_verified', 'changes_requested']);
 
       if (typeof (rcQuery as unknown as { order: unknown }).order === 'function') {
         rcQuery = rcQuery.order('position', { ascending: true });
@@ -1399,61 +1487,133 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
 
       const { data: draftChapters } = await rcQuery;
       for (const rc of draftChapters || []) {
-    report.totalProcessed++;
-    const schemaRes = validateAgainstSchema(
-      path.resolve(getRepoRoot(), 'pipeline/schemas/capitulo_ruta.schema.json'),
-      {
-        position: rc.position,
-        title: rc.title,
-        era: rc.era || '',
-        narrative: rc.narrative,
-        paradigm_shift: rc.paradigm_shift || '',
-        reading_minutes: rc.reading_minutes || 5,
-        trial_acronyms: [],
-        drug_names: [],
-        node_titles: []
-      }
-    );
+        report.totalProcessed++;
+        const schemaRes = validateAgainstSchema(
+          path.resolve(getRepoRoot(), 'pipeline/schemas/capitulo_ruta.schema.json'),
+          {
+            position: rc.position,
+            title: rc.title,
+            era: rc.era || '',
+            narrative: rc.narrative,
+            paradigm_shift: rc.paradigm_shift || '',
+            reading_minutes: rc.reading_minutes || 5,
+            trial_acronyms: [],
+            drug_names: [],
+            node_titles: []
+          }
+        );
 
-    const checkRows = [
-      {
-        entity_type: 'route_chapters',
-        entity_id: rc.id,
-        version: rc.version || 1,
-        check_name: 'valid_json_schema',
-        passed: schemaRes.valid,
-        severity: 'block',
-        detail: schemaRes.valid ? {} : { errors: schemaRes.errors },
-        checked_at: new Date().toISOString()
-      }
-    ];
-    await supabase.from('verification_checks').insert(checkRows);
+        // Check: numbers_match_abstract (narrative y paradigm_shift de capítulo)
+        const rcText = `${rc.narrative} ${rc.paradigm_shift || ''}`;
+        const referencedTrials: Array<{ id: string; acronym: string; doi: string; abstract_snapshot?: string | null; n?: number | null; ci_level?: number | null }> = [];
 
-    if (schemaRes.valid) {
-      await supabase.from('route_chapters').update({ status: 'auto_verified' }).eq('id', rc.id);
-      await supabase.from('review_events').insert({
-        entity_type: 'route_chapters',
-        entity_id: rc.id,
-        version: rc.version || 1,
-        from_status: rc.status,
-        to_status: 'auto_verified',
-        note: 'Verificación automática de capítulo superada.'
-      });
-      report.autoVerified++;
-      console.log(`[pipeline verify] Capítulo #${rc.position} '${rc.title}' -> auto_verified`);
-    } else {
-      await supabase
-        .from('route_chapters')
-        .update({ status: 'changes_requested', review_note: schemaRes.errors.join('\n') })
-        .eq('id', rc.id);
-      report.changesRequested++;
-      console.log(`[pipeline verify] Capítulo #${rc.position} '${rc.title}' -> changes_requested`);
+        // Check chapter_trials
+        try {
+          const { data: linkedCts } = await supabase.from('chapter_trials').select('trial_id').eq('chapter_id', rc.id);
+          if (linkedCts && linkedCts.length > 0) {
+            for (const ct of linkedCts) {
+              const found = allCatalogTrials.find((t) => t.id === ct.trial_id);
+              if (found && !referencedTrials.some((rt) => rt.id === found.id)) {
+                referencedTrials.push(found);
+              }
+            }
+          }
+        } catch {
+          // ignore
+        }
+
+        // Check mentioned acronym tokens in text
+        for (const t of allCatalogTrials) {
+          if (referencedTrials.some((rt) => rt.id === t.id)) continue;
+          const tokens = getAcronymTokens(t.acronym);
+          if (tokens.some((tok) => sentenceMentionsToken(rcText, tok))) {
+            referencedTrials.push(t);
+          }
+        }
+
+        const rcNumbersFailures: string[] = [];
+        if (referencedTrials.length > 0) {
+          const trialsInfo = referencedTrials.map((rt) => ({ doi: rt.doi, acronym: rt.acronym }));
+          for (const t of referencedTrials) {
+            if (!t.abstract_snapshot) continue;
+            const relevantText = extractRationaleForDoi(rcText, t.doi, trialsInfo);
+            const numRes = verifyStatisticsInAbstract(relevantText, t.abstract_snapshot, t.ci_level || 95, t.n || undefined);
+            if (!numRes.passed) {
+              rcNumbersFailures.push(...numRes.missingNumbers.map((m) => `[${t.acronym}] ${m}`));
+            }
+          }
+        }
+
+        const numbersPassed = rcNumbersFailures.length === 0;
+
+        const checkRows = [
+          {
+            entity_type: 'route_chapters',
+            entity_id: rc.id,
+            version: rc.version || 1,
+            check_name: 'valid_json_schema',
+            passed: schemaRes.valid,
+            severity: 'block',
+            detail: schemaRes.valid ? {} : { errors: schemaRes.errors },
+            checked_at: new Date().toISOString()
+          },
+          {
+            entity_type: 'route_chapters',
+            entity_id: rc.id,
+            version: rc.version || 1,
+            check_name: 'numbers_match_abstract',
+            passed: numbersPassed,
+            severity: 'block',
+            detail: {
+              referencedTrialsCount: referencedTrials.length,
+              missingNumbers: rcNumbersFailures
+            },
+            checked_at: new Date().toISOString()
+          }
+        ];
+        await supabase.from('verification_checks').insert(checkRows);
+
+        if (schemaRes.valid && numbersPassed) {
+          await supabase.from('route_chapters').update({ status: 'auto_verified' }).eq('id', rc.id);
+          if (rc.status !== 'auto_verified') {
+            await supabase.from('review_events').insert({
+              entity_type: 'route_chapters',
+              entity_id: rc.id,
+              version: rc.version || 1,
+              from_status: rc.status,
+              to_status: 'auto_verified',
+              note: 'Verificación automática de capítulo superada.'
+            });
+          }
+          report.autoVerified++;
+          console.log(`[pipeline verify] Capítulo #${rc.position} '${rc.title}' -> auto_verified`);
+        } else {
+          const failureReasons = [
+            ...(schemaRes.valid ? [] : schemaRes.errors),
+            ...rcNumbersFailures
+          ];
+          await supabase
+            .from('route_chapters')
+            .update({ status: 'changes_requested', review_note: failureReasons.join('\n') })
+            .eq('id', rc.id);
+          if (rc.status !== 'changes_requested') {
+            await supabase.from('review_events').insert({
+              entity_type: 'route_chapters',
+              entity_id: rc.id,
+              version: rc.version || 1,
+              from_status: rc.status,
+              to_status: 'changes_requested',
+              note: `Verificación automática fallida: ${failureReasons.join('; ')}`
+            });
+          }
+          report.changesRequested++;
+          console.log(`[pipeline verify] Capítulo #${rc.position} '${rc.title}' -> changes_requested (${rcNumbersFailures.length} fallos de cifras)`);
+        }
+      }
     }
+  } catch {
+    // Graceful fallback if route_chapters table or mock not found
   }
-}
-} catch {
-  // Graceful fallback if route_chapters table or mock not found
-}
 
   return report;
 }
