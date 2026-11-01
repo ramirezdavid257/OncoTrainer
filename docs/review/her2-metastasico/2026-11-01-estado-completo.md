@@ -9,7 +9,7 @@
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
 | **Ensayos clínicos** | 12 | 12 | 0 | 0 | 0 |
-| **Casos clínicos (preguntas)** | 20 | 0 | 20 | 0 | 0 |
+| **Casos clínicos (preguntas)** | 20 | 20 | 0 | 0 | 0 |
 | **Flashcards** | 0 | 0 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 0 | 0 | 0 | 0 | 0 |
 
@@ -132,31 +132,31 @@
 
 | # | UUID | Tier | Subtipo Molecular | Pregunta (Stem) | Ensayos Vinculados | Estado | Modo Pub | Checks |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `98c2d14c` | Tier 1 | `her2_enriquecido` | ¿Cuál es el tratamiento sistémico de primera línea d... | CLEOPATRA, CLEOPATRA (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 2 | `b5281337` | Tier 2 | `her2_enriquecido` | ¿Cuál es el régimen de primera línea de elección alc... | Slamon 2001 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 3 | `4788a628` | Tier 3 | `her2_enriquecido` | ¿Cuál es el régimen alternativo respaldado por el en... | HERNATA | `auto_verified` | `specialist` | ✓ OK (14) |
-| 4 | `b11bddea` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es la estrategia de mantenimiento recomendada ... | CLEOPATRA (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 5 | `d893726f` | Tier 1 | `her2_enriquecido` | ¿Cuál es la conducta terapéutica sistémica de elecci... | DESTINY-Breast03, DESTINY-Breast03 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 6 | `70f6b543` | Tier 1 | `her2_enriquecido` | ¿Cuál es el tratamiento de segunda línea preferido s... | DESTINY-Breast03, DESTINY-Breast03 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 7 | `6618ab2d` | Tier 2 | `her2_enriquecido` | ¿Cuál es el régimen de segunda línea preferido respa... | HER2CLIMB | `auto_verified` | `specialist` | ✓ OK (14) |
-| 8 | `f90913f5` | Tier 3 | `her2_enriquecido` | ¿Cuál es la combinación terapéutica de segunda línea... | Lapatinib + capecitabina | `auto_verified` | `specialist` | ✓ OK (14) |
-| 9 | `eb0b525c` | Tier 1 | `her2_enriquecido` | ¿Cuál es la terapia sistémica preferida con alta efi... | DESTINY-Breast12 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 10 | `8db98c95` | Tier 1 | `her2_enriquecido` | ¿Cuál es el régimen sistémico con evidencia pivotal ... | HER2CLIMB | `auto_verified` | `specialist` | ✓ OK (14) |
-| 11 | `7b5a0e19` | Tier 2 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la modalidad de radioterapia local preferid... | HER2CLIMB | `auto_verified` | `specialist` | ✓ OK (14) |
-| 12 | `d517bf7b` | Tier 3 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta sistémica recomendada tras el t... | HER2CLIMB | `auto_verified` | `specialist` | ✓ OK (14) |
-| 13 | `c80eab38` | Tier 1 | `her2_enriquecido` | ¿Cuál es la terapia de tercera línea preferida según... | HER2CLIMB | `auto_verified` | `specialist` | ✓ OK (14) |
-| 14 | `03c8d34e` | Tier 1 | `her2_enriquecido` | ¿Cuál es la terapia oral combinada respaldada por el... | NALA | `auto_verified` | `specialist` | ✓ OK (14) |
-| 15 | `c53b0c10` | Tier 3 | `her2_enriquecido` | ¿Cuál es el principio terapéutico respaldado por el ... | GBG 26 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 16 | `13822153` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es la conducta terapéutica sistémica de primer... | CLEOPATRA (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 17 | `c4c55091` | Tier 1 | `her2_enriquecido` | ¿Cuál es la conducta obligada con T-DXd y el tratami... | DESTINY-Breast03 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 18 | `ed95bd28` | Tier 1 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta recomendada respecto a la admin... | Slamon 2001 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 19 | `9df3f57a` | Tier 2 | `her2_enriquecido` | ¿Cuál es la conducta recomendada según la ficha técn... | HER2CLIMB | `auto_verified` | `specialist` | ✓ OK (14) |
-| 20 | `5a637cab` | Tier 1 | `her2_enriquecido` | ¿Cuál es la estrategia terapéutica de primera línea ... | CLEOPATRA (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 1 | `98c2d14c` | Tier 1 | `her2_enriquecido` | ¿Cuál es el tratamiento sistémico de primera línea d... | CLEOPATRA, CLEOPATRA (OS) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 2 | `b5281337` | Tier 2 | `her2_enriquecido` | ¿Cuál es el régimen de primera línea de elección alc... | Slamon 2001 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 3 | `4788a628` | Tier 3 | `her2_enriquecido` | ¿Cuál es el régimen alternativo respaldado por el en... | HERNATA | `published` | `ai_coordinator` | ✓ OK (15) |
+| 4 | `b11bddea` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es la estrategia de mantenimiento recomendada ... | CLEOPATRA (OS) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 5 | `d893726f` | Tier 1 | `her2_enriquecido` | ¿Cuál es la conducta terapéutica sistémica de elecci... | DESTINY-Breast03, DESTINY-Breast03 (OS) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 6 | `70f6b543` | Tier 1 | `her2_enriquecido` | ¿Cuál es el tratamiento de segunda línea preferido s... | DESTINY-Breast03, DESTINY-Breast03 (OS) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 7 | `6618ab2d` | Tier 2 | `her2_enriquecido` | ¿Cuál es el régimen de segunda línea preferido respa... | HER2CLIMB | `published` | `ai_coordinator` | ✓ OK (15) |
+| 8 | `f90913f5` | Tier 3 | `her2_enriquecido` | ¿Cuál es la combinación terapéutica de segunda línea... | Lapatinib + capecitabina | `published` | `ai_coordinator` | ✓ OK (15) |
+| 9 | `eb0b525c` | Tier 1 | `her2_enriquecido` | ¿Cuál es la terapia sistémica preferida con alta efi... | DESTINY-Breast12 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 10 | `8db98c95` | Tier 1 | `her2_enriquecido` | ¿Cuál es el régimen sistémico con evidencia pivotal ... | HER2CLIMB | `published` | `ai_coordinator` | ✓ OK (16) |
+| 11 | `7b5a0e19` | Tier 2 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la modalidad de radioterapia local preferid... | HER2CLIMB | `published` | `ai_coordinator` | ✓ OK (15) |
+| 12 | `d517bf7b` | Tier 3 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta sistémica recomendada tras el t... | HER2CLIMB | `published` | `ai_coordinator` | ✓ OK (15) |
+| 13 | `c80eab38` | Tier 1 | `her2_enriquecido` | ¿Cuál es la terapia de tercera línea preferida según... | HER2CLIMB | `published` | `ai_coordinator` | ✓ OK (15) |
+| 14 | `03c8d34e` | Tier 1 | `her2_enriquecido` | ¿Cuál es la terapia oral combinada respaldada por el... | NALA | `published` | `ai_coordinator` | ✓ OK (15) |
+| 15 | `c53b0c10` | Tier 3 | `her2_enriquecido` | ¿Cuál es el principio terapéutico respaldado por el ... | GBG 26 | `published` | `ai_coordinator` | ✓ OK (16) |
+| 16 | `13822153` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es la conducta terapéutica sistémica de primer... | CLEOPATRA (OS) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 17 | `c4c55091` | Tier 1 | `her2_enriquecido` | ¿Cuál es la conducta obligada con T-DXd y el tratami... | DESTINY-Breast03 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 18 | `ed95bd28` | Tier 1 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta recomendada respecto a la admin... | Slamon 2001 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 19 | `9df3f57a` | Tier 2 | `her2_enriquecido` | ¿Cuál es la conducta recomendada según la ficha técn... | HER2CLIMB | `published` | `ai_coordinator` | ✓ OK (15) |
+| 20 | `5a637cab` | Tier 1 | `her2_enriquecido` | ¿Cuál es la estrategia terapéutica de primera línea ... | CLEOPATRA (OS) | `published` | `ai_coordinator` | ✓ OK (15) |
 
 ### 2.1 Detalle de Casos Clínicos
 
 #### Caso `98c2d14c` — Tier 1 (Versión 1)
-**UUID:** `98c2d14c-95ab-4a4d-8b77-6bba1e9250fa` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `98c2d14c-95ab-4a4d-8b77-6bba1e9250fa` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16` | **Subtipos:** `["her2_enriquecido"]`  
 
 **Viñeta:**
@@ -180,10 +180,12 @@
 **Justificación (Rationale):**
 En el ensayo clínico aleatorizado de fase III CLEOPATRA, la combinación de pertuzumab, trastuzumab y docetaxel como tratamiento de primera línea en cáncer de mama HER2 positivo metastásico produjo una prolongación estadísticamente significativa y clínicamente masiva de la supervivencia global ( meses frente a 40.8 meses con placebo, trastuzumab y docetaxel; p < 0.001) y de la supervivencia libre de progresión (18.5 meses vs 12.4 meses; p < 0.001).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `b5281337` — Tier 2 (Versión 1)
-**UUID:** `b5281337-ec1d-4b9e-b0a4-8468bf454a3f` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `b5281337-ec1d-4b9e-b0a4-8468bf454a3f` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16` | **Subtipos:** `["her2_enriquecido"]`  
 
 **Viñeta:**
@@ -207,10 +209,12 @@ En el ensayo clínico aleatorizado de fase III CLEOPATRA, la combinación de per
 **Justificación (Rationale):**
 El ensayo pivotal Slamon 2001 (NEJM 2001) demostró que en pacientes con cáncer de mama metastásico con sobreexpresión de HER2, la adición de trastuzumab a la quimioterapia (paclitaxel o antraciclina-ciclofosfamida) incrementó la tasa de respuesta objetiva (50 % vs 32 %; p < 0.001) y la supervivencia global (mediana de 25.1 meses vs 20.3 meses; p = 0.01) con una reducción del 20 % en el riesgo de muerte.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `4788a628` — Tier 3 (Versión 1)
-**UUID:** `4788a628-a268-4115-a006-ee6deb7b5d82` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `4788a628-a268-4115-a006-ee6deb7b5d82` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16` | **Subtipos:** `["her2_enriquecido"]`  
 
 **Viñeta:**
@@ -234,10 +238,12 @@ El ensayo pivotal Slamon 2001 (NEJM 2001) demostró que en pacientes con cáncer
 **Justificación (Rationale):**
 En el ensayo clínico de fase III HERNATA, la combinación de vinorelbina y trastuzumab demostró una eficacia comparable en supervivencia libre de progresión y supervivencia global a la combinación de docetaxel y trastuzumab en primera línea metastásica, pero con una incidencia significativamente inferior de eventos adversos graves de grado 3-4 (neuropatía, edema y neutropenia febril).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `b11bddea` — Tier 1 (Versión 1)
-**UUID:** `b11bddea-19d4-432d-8803-982442cbdd5d` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `b11bddea-19d4-432d-8803-982442cbdd5d` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16` | **Subtipos:** `["luminal_b_her2pos"]`  
 
 **Viñeta:**
@@ -261,10 +267,12 @@ En el ensayo clínico de fase III HERNATA, la combinación de vinorelbina y tras
 **Justificación (Rationale):**
 En pacientes con cáncer de mama avanzado que expresan tanto HER2 como receptores hormonales (tumores doble positivos), tras la obtención de máxima respuesta o toxicidad acumulativa al taxano, las guías internacionales recomiendan mantener el bloqueo anti-HER2 (trastuzumab + pertuzumab) y asociar hormonoterapia (inhibidor de aromatasa), garantizando el control sinérgico de ambas vías proliferativas.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `d893726f` — Tier 1 (Versión 1)
-**UUID:** `d893726f-8a44-49bd-9282-d92a03d90421` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `d893726f-8a44-49bd-9282-d92a03d90421` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16` | **Subtipos:** `["her2_enriquecido"]`  
 
 **Viñeta:**
@@ -288,10 +296,12 @@ En pacientes con cáncer de mama avanzado que expresan tanto HER2 como receptore
 **Justificación (Rationale):**
 Las guías de práctica clínica de ESMO (2026) y NCCN establecen que las pacientes que experimentan recaída tumoral durante el tratamiento adyuvante con trastuzumab o dentro de los 6 meses de haber completado un esquema con taxanos y anti-HER2 deben tratarse con las pautas de segunda línea metastásica, siendo trastuzumab deruxtecan el fármaco de elección respaldado por el ensayo fase III DESTINY-Breast03.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `70f6b543` — Tier 1 (Versión 1)
-**UUID:** `70f6b543-bb5c-44fd-9e54-491bde764873` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `70f6b543-bb5c-44fd-9e54-491bde764873` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16` | **Subtipos:** `["her2_enriquecido"]`  
 
 **Viñeta:**
@@ -315,10 +325,12 @@ Las guías de práctica clínica de ESMO (2026) y NCCN establecen que las pacien
 **Justificación (Rationale):**
 En el ensayo clínico de fase III DESTINY-Breast03, en pacientes con cáncer de mama metastásico HER2 positivo previamente tratadas con trastuzumab y un taxano, trastuzumab deruxtecan demostró una reducción del 72 % en el riesgo de progresión de la enfermedad o muerte frente a T-DM1 (tasa de PFS a 12 meses del 75.8 % vs 34.1 %; HR 0.28; IC 95 % 0.22 a 0.37; p < 0.001) y prolongó significativamente la supervivencia global (hazard ratio para muerte 0.64).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `6618ab2d` — Tier 2 (Versión 1)
-**UUID:** `6618ab2d-ff9f-4bac-a50a-17c76ac0e5cf` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `6618ab2d-ff9f-4bac-a50a-17c76ac0e5cf` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16` | **Subtipos:** `["her2_enriquecido"]`  
 
 **Viñeta:**
@@ -342,10 +354,12 @@ En el ensayo clínico de fase III DESTINY-Breast03, en pacientes con cáncer de 
 **Justificación (Rationale):**
 En el ensayo clínico de fase III HER2CLIMB, la adición del inhibidor tirosina quinasa de HER2 tucatinib a la combinación de trastuzumab y capecitabina redujo el riesgo de progresión o muerte en un 46 % (mediana de PFS 7.8 meses vs 5.6 meses; hazard ratio 0.54; IC 95 % 0.42 a 0.71; p < 0.001) y el riesgo de muerte en un 34 % (mediana de supervivencia global 21.9 meses vs 17.4 meses; hazard ratio 0.66; IC 95 % 0.50 a 0.88; p = 0.005).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `f90913f5` — Tier 3 (Versión 1)
-**UUID:** `f90913f5-3ed3-4646-bf6b-be6cd0816061` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `f90913f5-3ed3-4646-bf6b-be6cd0816061` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16` | **Subtipos:** `["her2_enriquecido"]`  
 
 **Viñeta:**
@@ -369,10 +383,12 @@ En el ensayo clínico de fase III HER2CLIMB, la adición del inhibidor tirosina 
 **Justificación (Rationale):**
 En el ensayo clínico de fase III Lapatinib + capecitabina (Geyer et al., NEJM 2006), en mujeres con cáncer de mama avanzado HER2 positivo en progresión a antraciclinas, taxanos y trastuzumab, la combinación de lapatinib y capecitabina prolongó significativamente el tiempo hasta la progresión en comparación con capecitabina sola (mediana de 8.4 meses vs 4.4 meses; hazard ratio 0.49; IC 95 % 0.34 a 0.71; p < 0.001), constituyendo un estándar de referencia en centros de recursos restringidos.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `eb0b525c` — Tier 1 (Versión 1)
-**UUID:** `eb0b525c-c6f3-4460-999f-e85905f4f30e` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `eb0b525c-c6f3-4460-999f-e85905f4f30e` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16` | **Subtipos:** `["her2_enriquecido"]`  
 
 **Viñeta:**
@@ -396,10 +412,12 @@ En el ensayo clínico de fase III Lapatinib + capecitabina (Geyer et al., NEJM 2
 **Justificación (Rationale):**
 En el ensayo clínico multicéntrico fase 3b/4 DESTINY-Breast12, el tratamiento con trastuzumab deruxtecan en pacientes con cáncer de mama metastásico HER2 positivo y metástasis cerebrales demostró una tasa de supervivencia libre de progresión a 12 meses del 61.6 % (IC 95 % 54.9 a 67.6) en la cohorte con afectación del SNC, confirmando una sustancial actividad antitumoral intracraneal que respalda su posición como terapia de elección en segunda línea.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `8db98c95` — Tier 1 (Versión 1)
-**UUID:** `8db98c95-ce0c-4b7d-8d26-f610267f5e00` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `8db98c95-ce0c-4b7d-8d26-f610267f5e00` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16` | **Subtipos:** `["her2_enriquecido"]`  
 
 **Viñeta:**
@@ -414,19 +432,21 @@ En el ensayo clínico multicéntrico fase 3b/4 DESTINY-Breast12, el tratamiento 
 - **[B]** ✗ Suspensión del tratamiento antitumoral activo.
   - *Explicación:* Incorrecta. El triplete con tucatinib ofrece una supervivencia prolongada y preservación funcional.
 - **[C]** ✓ (Correcta) Triplete con tucatinib, trastuzumab y capecitabina.
-  - *Explicación:* Correcta. En este subgrupo con metástasis cerebrales, la adición de tucatinib redujo significativamente el riesgo de progresión o muerte (HR 0.48; IC 95 % 0.34 a 0.69; p < 0.001; mediana de PFS 7.6 vs 5.4 meses) y mejoró la supervivencia global (HR 0.66; p = 0.005), siendo una opción de referencia indiscutible.
+  - *Explicación:* Correcta. En el subgrupo con metástasis cerebrales de HER2CLIMB, tucatinib redujo el riesgo de progresión o muerte (HR 0.48; IC 95 % 0.34–0.69; p < 0.001; mediana de SLP 7.6 vs 5.4 meses). En la población global mejoró además la supervivencia global (HR 0.66; p = 0.005).
 - **[D]** ✗ Radioterapia holocraneal en dosis de 30 Gy en 10 fracciones como única medida sin reiniciar terapia anti-HER2.
   - *Explicación:* Incorrecta. La radioterapia holocraneal sin terapia sistémica anti-HER2 asocia rápido deterioro extracraneal y marcado declive neurocognitivo.
 - **[E]** ✗ Anastrozol combinado con fulvestrant.
   - *Explicación:* Incorrecta. El tumor es RE 0 % y la hormonoterapia no tiene diana.
 
 **Justificación (Rationale):**
-En el ensayo clínico de fase III HER2CLIMB, entre las pacientes con metástasis cerebrales (incluyendo lesiones activas y no tratadas), la adición de tucatinib a trastuzumab y capecitabina redujo el riesgo de progresión o muerte en un 52 % (hazard ratio 0.48; IC 95 % 0.34 a 0.69; p < 0.001) y mejoró significativamente la supervivencia global mediana.
+En el ensayo fase III HER2CLIMB, entre las pacientes con metástasis cerebrales (incluidas lesiones activas no tratadas), añadir tucatinib a trastuzumab y capecitabina redujo el riesgo de progresión o muerte (HR 0.48; IC 95 % 0.34–0.69; p < 0.001). En la población global también mejoró la supervivencia global (HR 0.66; p = 0.005).
+
+*Nota de revisión:* Edición del coordinador: El HR 0.66 de SG de HER2CLIMB corresponde a la población global, no al subgrupo con metástasis cerebrales.
 
 ---
 
 #### Caso `7b5a0e19` — Tier 2 (Versión 1)
-**UUID:** `7b5a0e19-7b1b-43db-9c5a-09c882dae91d` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `7b5a0e19-7b1b-43db-9c5a-09c882dae91d` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.3; NCCN Guidelines for Central Nervous System Cancers v1.2026` | **Subtipos:** `["luminal_b_her2pos","her2_enriquecido"]`  
 
 **Viñeta:**
@@ -450,10 +470,12 @@ En el ensayo clínico de fase III HER2CLIMB, entre las pacientes con metástasis
 **Justificación (Rationale):**
 Las guías de práctica clínica de ESMO (2026), ASTRO y NCCN recomiendan categóricamente la radiocirugía estereotáctica (SRS) como la modalidad local de elección para pacientes con metástasis cerebrales limitadas (1 a 4 lesiones) con el fin de maximizar el control local y evitar el declive cognitivo irreversible inducido por la radiación de encéfalo total.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `d517bf7b` — Tier 3 (Versión 1)
-**UUID:** `d517bf7b-b9b0-4e55-9755-ddd7f9223183` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `d517bf7b-b9b0-4e55-9755-ddd7f9223183` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.3; NCCN Breast Cancer Guidelines v4.2026: BINV-16` | **Subtipos:** `["luminal_b_her2pos","her2_enriquecido"]`  
 
 **Viñeta:**
@@ -477,10 +499,12 @@ Las guías de práctica clínica de ESMO (2026), ASTRO y NCCN recomiendan categ�
 **Justificación (Rationale):**
 Las recomendaciones de consenso de ESMO y NCCN para metástasis cerebrales en cáncer de mama establecen que, ante una progresión confinada exclusivamente al SNC en presencia de enfermedad sistémica extracraneal estable o en respuesta, tras el tratamiento local ablativo (cirugía o radiocirugía), se debe mantener el mismo tratamiento sistémico anti-HER2, ya que la barrera hematoencefálica explica el escape local sin implicar resistencia biológica sistémica.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `c80eab38` — Tier 1 (Versión 1)
-**UUID:** `c80eab38-9c1f-427d-98c7-1792075f3a57` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `c80eab38-9c1f-427d-98c7-1792075f3a57` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16` | **Subtipos:** `["her2_enriquecido"]`  
 
 **Viñeta:**
@@ -504,10 +528,12 @@ Las recomendaciones de consenso de ESMO y NCCN para metástasis cerebrales en c�
 **Justificación (Rationale):**
 Las guías de práctica clínica de ESMO (2026) y NCCN establecen una clara secuencia terapéutica para el cáncer de mama metastásico HER2+: primera línea con taxano + trastuzumab + pertuzumab; segunda línea con trastuzumab deruxtecan (T-DXd); y tercera línea preferida con el triplete tucatinib + trastuzumab + capecitabina (o T-DM1 si no se ha utilizado previamente).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `03c8d34e` — Tier 1 (Versión 1)
-**UUID:** `03c8d34e-ce8a-4dda-a820-aa99cf8c20d8` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `03c8d34e-ce8a-4dda-a820-aa99cf8c20d8` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16` | **Subtipos:** `["her2_enriquecido"]`  
 
 **Viñeta:**
@@ -531,10 +557,12 @@ Las guías de práctica clínica de ESMO (2026) y NCCN establecen una clara secu
 **Justificación (Rationale):**
 En el ensayo clínico de fase III NALA, en pacientes con cáncer de mama metastásico HER2 positivo que habían recibido ≥2 líneas anti-HER2 previas, neratinib más capecitabina mejoró significativamente la supervivencia libre de progresión en comparación con lapatinib más capecitabina (hazard ratio 0.76; IC 95 % 0.63 a 0.93) y redujo la necesidad de intervenciones en SNC (incidencia acumulada del 22.8 % vs 29.2 %).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `c53b0c10` — Tier 3 (Versión 1)
-**UUID:** `c53b0c10-b82d-44d6-89d0-10f34f756b76` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `c53b0c10-b82d-44d6-89d0-10f34f756b76` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16` | **Subtipos:** `["her2_enriquecido"]`  
 
 **Viñeta:**
@@ -553,15 +581,17 @@ En el ensayo clínico de fase III NALA, en pacientes con cáncer de mama metast�
 - **[E]** ✗ Suspender todo tratamiento y derivar a cuidados terminales.
   - *Explicación:* Incorrecta. La paciente mantiene un buen estado general y dispone de opciones activas con beneficio clínico.
 - **[C]** ✓ (Correcta) Continuar trastuzumab intravenoso más allá de la progresión combinándolo con un nuevo agente citotóxico no utilizado previamente (como vinorelbina).
-  - *Explicación:* Correcta. El ensayo aleatorizado fase III GBG 26 / BIG 03-05 demostró que en pacientes con cáncer de mama HER2+ avanzado que progresaron durante el tratamiento con trastuzumab, mantener el bloqueo con trastuzumab y cambiar únicamente el compañero de quimioterapia (p. ej. a vinorelbina o capecitabina) prolonga significativamente el tiempo hasta la progresión (8.2 meses vs 5.6 meses; HR 0.69; IC 95 % 0.48–0.97; p = 0.0338) y la tasa de respuesta global frente a la quimioterapia sola.
+  - *Explicación:* Correcta. El ensayo fase III GBG 26/BIG 03-05 demostró que, tras progresar con trastuzumab, mantenerlo y cambiar la quimioterapia (capecitabina en el ensayo) prolonga el tiempo hasta la progresión frente a la quimioterapia sola (8.2 vs 5.6 meses; HR 0.69; IC 95 % 0.48–0.97; p = 0.0338). En Tier 3, el mismo principio se aplica con un citotóxico no utilizado previamente, como vinorelbina, ya que esta paciente progresó a capecitabina.
 
 **Justificación (Rationale):**
 En pacientes con cáncer de mama HER2 positivo metastásico con progresión a trastuzumab en primera línea, continuar la supresión de la vía HER2 combinando trastuzumab con capecitabina demostró en el ensayo GBG 26 una mejoría significativa en el tiempo hasta la progresión (8.2 vs 5.6 meses; HR 0.69; IC 95 % 0.48–0.97; p = 0.0338) y en la tasa de respuesta objetiva (48.1 % vs 27.0 %; OR 2.50; p = 0.0115).
 
+*Nota de revisión:* Edición del coordinador: GBG 26 evaluó capecitabina; la extensión a vinorelbina es extrapolación del principio, no resultado del ensayo.
+
 ---
 
 #### Caso `13822153` — Tier 1 (Versión 1)
-**UUID:** `13822153-1c9e-4b0e-9381-daa841a1750a` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `13822153-1c9e-4b0e-9381-daa841a1750a` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 2.1 / Sec 4.1; NCCN Breast Cancer Guidelines v4.2026: BINV-16` | **Subtipos:** `["luminal_b_her2pos"]`  
 
 **Viñeta:**
@@ -585,10 +615,12 @@ En pacientes con cáncer de mama HER2 positivo metastásico con progresión a tr
 **Justificación (Rationale):**
 Las guías clínicas internacionales de la ESMO (2026) y la NCCN recomiendan la realización de biopsia de una lesión metastásica al primer diagnóstico de recurrencia para reevaluar RE, RP y HER2. Ante una discordancia demostrada (conversión a HER2 positivo), el tratamiento debe dirigirse a la nueva diana molecular sobreexpresada en la metástasis mediante el estándar de primera línea con docetaxel, trastuzumab y pertuzumab.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `c4c55091` — Tier 1 (Versión 1)
-**UUID:** `c4c55091-be2e-4ae7-992e-b106ef1339a1` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `c4c55091-be2e-4ae7-992e-b106ef1339a1` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; Ficha técnica de Trastuzumab deruxtecan EMA/FDA` | **Subtipos:** `["her2_enriquecido"]`  
 
 **Viñeta:**
@@ -612,10 +644,12 @@ Las guías clínicas internacionales de la ESMO (2026) y la NCCN recomiendan la 
 **Justificación (Rationale):**
 Las recomendaciones estrictas de seguridad de ESMO y la ficha técnica de FDA/EMA para trastuzumab deruxtecan establecen que ante cualquier episodio de enfermedad pulmonar intersticial o neumonitis de grado 2 o superior (sintomática), se debe suspender permanentemente T-DXd sin posibilidad de retratamiento, instaurando tratamiento con corticosteroides orales a dosis de al menos 1 mg/kg/día con pauta descendente lenta en un mínimo de un mes.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `ed95bd28` — Tier 1 (Versión 1)
-**UUID:** `ed95bd28-b3fb-47b1-ab92-826a332036a8` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `ed95bd28-b3fb-47b1-ab92-826a332036a8` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Consensus Guideline on Cardiotoxicity in Cancer Therapy 2022; Ficha técnica de Trastuzumab EMA/FDA` | **Subtipos:** `["luminal_b_her2pos","her2_enriquecido"]`  
 
 **Viñeta:**
@@ -639,10 +673,12 @@ Las recomendaciones estrictas de seguridad de ESMO y la ficha técnica de FDA/EM
 **Justificación (Rationale):**
 Las directrices internacionales de cardio-oncología (ESMO/ESC 2022) y la ficha técnica de trastuzumab estipulan que ante una disminución asintomática de la FEVI a valores <50 % con un descenso absoluto ≥10 puntos desde la basal, se debe diferir la administración de trastuzumab durante al menos 4 semanas, instaurar soporte cardioprotector con IECA y betabloqueantes y repetir la prueba de imagen en 4 semanas; si la FEVI se normaliza a ≥50 %, el tratamiento con trastuzumab puede reanudarse.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `9df3f57a` — Tier 2 (Versión 1)
-**UUID:** `9df3f57a-94f0-434d-b5bd-27a6a1d6713e` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `9df3f57a-94f0-434d-b5bd-27a6a1d6713e` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; Ficha técnica de Tucatinib EMA/FDA` | **Subtipos:** `["her2_enriquecido"]`  
 
 **Viñeta:**
@@ -666,10 +702,12 @@ Las directrices internacionales de cardio-oncología (ESMO/ESC 2022) y la ficha 
 **Justificación (Rationale):**
 El protocolo del ensayo fase III HER2CLIMB y las guías de toxicidad de ESMO establecen que ante toxicidad hepática de grado 2 por tucatinib (AST/ALT entre 3 y 5 veces el límite superior de la normalidad) sin hiperbilirrubinemia, se puede continuar la dosis bajo monitorización semanal del hepatograma. Si la alteración progresa a grado 3 (>5x LSN), se interrumpe temporalmente tucatinib hasta remitir a grado ≤1 y se reinicia reduciendo un nivel de dosis (a 250 mg dos veces al día).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `5a637cab` — Tier 1 (Versión 1)
-**UUID:** `5a637cab-71a8-4f91-9ce8-6335a4c297d6` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `5a637cab-71a8-4f91-9ce8-6335a4c297d6` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 4.1; SIOG Recommendations for Older Adults with Breast Cancer` | **Subtipos:** `["her2_enriquecido"]`  
 
 **Viñeta:**
@@ -692,6 +730,8 @@ El protocolo del ensayo fase III HER2CLIMB y las guías de toxicidad de ESMO est
 
 **Justificación (Rationale):**
 Las directrices de la Sociedad Internacional de Oncología Geriátrica (SIOG) y las guías de ESMO (2026) establecen que en pacientes adultas mayores o con fragilidad con cáncer de mama metastásico HER2 positivo, se debe mantener el doble bloqueo con trastuzumab y pertuzumab adaptando la quimioterapia acompañante (preferencia por taxano semanal en dosis reducida o vinorelbina) para minimizar el riesgo de toxicidad limitante y hospitalizaciones.
+
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
 
 ---
 

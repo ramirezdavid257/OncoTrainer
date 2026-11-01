@@ -261,8 +261,10 @@ async function main(): Promise<void> {
         entityId = args[idIdx + 1];
       }
 
-      console.log(`=== PIPELINE VERIFY: Verificando piezas (id: ${entityId || 'todas'}, escenario: ${scenarioSlug || 'todos'}, job: ${jobId || 'todos'}, limit: ${limit || 'sin límite'}) ===`);
-      const report = await verifyDraftAi({ jobId, limit, scenarioSlug, entityId });
+      const all = args.includes('--all');
+
+      console.log(`=== PIPELINE VERIFY: Verificando piezas (id: ${entityId || 'todas'}, escenario: ${scenarioSlug || 'todos'}, job: ${jobId || 'todos'}, limit: ${limit || 'sin límite'}, all: ${all}) ===`);
+      const report = await verifyDraftAi({ jobId, limit, scenarioSlug, entityId, all });
 
       console.log(`\nTotal procesadas:   ${report.totalProcessed}`);
       console.log(`Pasan auto_verified: ${report.autoVerified}`);

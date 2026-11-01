@@ -1,0 +1,153 @@
+{
+  "scenario": "rh-her2neg-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-01",
+  "note": "Revisión de preguntas tras la publicación del catálogo de ensayos. Sustituye a los veredictos ola1-sanas (no aplicados).",
+  "items": [
+    {
+      "id": "7cfee3ca-641c-4e66-a33a-9894db5ff437",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "1f177acc-600c-48bc-94db-c4555d0090b0",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "fb36e663-60bc-498e-b9fe-1b69e58fcec5",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "feb3f47e-b311-4923-bd99-e9416a8d15bc",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "98f19ece-c285-41f1-873c-a3f52eedf208",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "1c03ef30-3cdb-438f-82d3-1850aa547199",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: El 91.1 % vs 87.3 % del análisis conjunto SOFT/TEXT compara exemestano + SO frente a tamoxifeno + SO, no frente a tamoxifeno solo.",
+      "changes": {
+        "rationale": "En el análisis conjunto de SOFT y TEXT, en mujeres premenopáusicas con cáncer de mama RH+, exemestano más supresión de la función ovárica redujo la recurrencia frente a tamoxifeno más supresión ovárica (DFS a 5 años 91.1 % vs 87.3 %; HR 0.72; IC 95 % 0.60–0.85; p < 0.001). En SOFT, añadir supresión ovárica a tamoxifeno benefició sobre todo a las mujeres de mayor riesgo que habían recibido quimioterapia. Por ello, en una paciente de 34 años con ganglios positivos que conserva la función ovárica tras la quimioterapia, la supresión ovárica con un inhibidor de aromatasa es la opción preferida (recomendación #3 de ASCO).",
+        "options": [
+          {
+            "match_body": "Supresión de la función ovárica con agonista de GnRH",
+            "explanation": "Correcta. En el análisis conjunto de SOFT y TEXT (Pagani et al.), exemestano más supresión ovárica fue superior a tamoxifeno más supresión ovárica (DFS a 5 años 91.1 % vs 87.3 %; HR 0.72; p < 0.001), y en SOFT (Francis et al.) añadir supresión ovárica benefició sobre todo a las mujeres jóvenes de alto riesgo tratadas con quimioterapia."
+          }
+        ]
+      }
+    },
+    {
+      "id": "1b967cdd-31f4-45e0-bfcd-58a78f9995a7",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "1a61bac5-c0ae-4a18-b226-60f8a7b14d81",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: Se retira 'superior al 95 % a 8 años': cifra ausente del abstract citado.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Tamoxifeno 20 mg al día por 5 años",
+            "explanation": "Correcta. En el ensayo SOFT (Francis et al.), las pacientes premenopáusicas de bajo riesgo que no requirieron quimioterapia tuvieron un pronóstico excelente con tamoxifeno solo, y añadir supresión ovárica no aportó un beneficio significativo en este subgrupo, a costa de más toxicidad ósea y climatérica."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c805724c-d70c-4f2c-9367-6d7d31e5f46a",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "96fff277-fc0c-40ff-970f-0e10f595818b",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "625a03b3-7718-4aed-9550-d08d137d0fc8",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "238982cf-8be5-45e0-ad2e-0d3396c7a272",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "17243707-65df-4bd5-b15c-2fff57be8b36",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "27889ff8-29f2-4be4-bc1b-ec86518fdb6e",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "9ef451a5-39b5-4816-b44a-602004fc2693",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "3f060e40-5f3f-4334-9f9f-3a146a068ec0",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "25c9eb89-cf48-478e-a45d-0acfb5904871",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "2d5fcde6-31d8-42ef-9704-5f79d3d385fc",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "08928c8f-3ee6-4a47-85ea-0f83a3bfa4cd",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "a15056ee-d05a-4f79-9279-2ad5e79a8fe6",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: RE bajo: comportamiento 'similar', no 'idéntico', al triple negativo; KEYNOTE-522 incluyó RE <1 %, su uso en RE bajo es extrapolación aceptada por guías.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Tratar el tumor con quimioterapia neoadyuvante intensiva tipo triple negativo",
+            "explanation": "Correcta. Las guías ASCO (#2 y #9) y ESMO señalan que los tumores con RE bajo (1–10 %) tienen un comportamiento biológico y clínico similar al triple negativo, con escasa respuesta endocrina y alta quimiosensibilidad, y recomiendan tratarlos con regímenes neoadyuvantes tipo triple negativo. KEYNOTE-522 incluyó tumores con RE <1 %; la adición de pembrolizumab en RE bajo es una extrapolación que las guías aceptan."
+          }
+        ]
+      }
+    }
+  ]
+}

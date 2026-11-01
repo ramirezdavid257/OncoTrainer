@@ -9,7 +9,7 @@
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
 | **Ensayos clínicos** | 22 | 22 | 0 | 0 | 0 |
-| **Casos clínicos (preguntas)** | 20 | 0 | 20 | 0 | 0 |
+| **Casos clínicos (preguntas)** | 20 | 20 | 0 | 0 | 0 |
 | **Flashcards** | 0 | 0 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 0 | 0 | 0 | 0 | 0 |
 
@@ -222,31 +222,31 @@
 
 | # | UUID | Tier | Subtipo Molecular | Pregunta (Stem) | Ensayos Vinculados | Estado | Modo Pub | Checks |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `e1c06bd7` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es el tratamiento de primera línea de elección... | MONALEESA-2 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 2 | `642d333b` | Tier 2 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la combinación de primera línea de elección... | MONALEESA-7 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 3 | `b7a054dd` | Tier 3 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la terapia endocrina de primera línea de el... | FALCON | `auto_verified` | `specialist` | ✓ OK (14) |
-| 4 | `78e62464` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es el tratamiento preferido según las guías ES... | INAVO120 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 5 | `ce50e3df` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la mejor alternativa terapéutica disponible... | MONARCH 2, PALOMA-3 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 6 | `c8d207ee` | Tier 3 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la combinación terapéutica indicada para re... | BOLERO-2 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 7 | `17ebf7f2` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la conducta preferida respaldada por el ens... | RIGHT Choice | `auto_verified` | `specialist` | ✓ OK (14) |
-| 8 | `b4596c99` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la recomendación diagnóstica molecular resp... | EMERALD | `auto_verified` | `specialist` | ✓ OK (14) |
-| 9 | `847a41c0` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la terapia oral dirigida de elección según ... | EMERALD | `auto_verified` | `specialist` | ✓ OK (14) |
-| 10 | `9e425bdc` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la terapia combinada de elección respaldada... | CAPItello-291 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 11 | `be99f159` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la terapia oral combinada de segunda línea ... | BOLERO-2 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 12 | `26314e85` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la terapia oral de elección respaldada por ... | OlympiAD | `auto_verified` | `specialist` | ✓ OK (14) |
-| 13 | `60e07387` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es el inhibidor de PARP y su evidencia pivotal... | EMBRACA | `auto_verified` | `specialist` | ✓ OK (14) |
-| 14 | `2cfd2d55` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es el anticuerpo conjugado de elección respald... | DESTINY-Breast04 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 15 | `cae31eeb` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es el anticuerpo conjugado dirigido contra Tro... | TROPiCS-02 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 16 | `5ca11b23` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es el principio terapéutico de elección respec... | BOLERO-2 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 17 | `6188ba5a` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la conducta terapéutica correcta para el ma... | MONALEESA-2 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 18 | `5fa0ef87` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la indicación inmediata para el control de ... | MONARCH 2 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 19 | `b03d4595` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la conducta terapéutica y el ajuste del inh... | SOLAR-1 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 20 | `ce94ee24` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la conducta obligada ante el hallazgo de ne... | DESTINY-Breast04 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 1 | `e1c06bd7` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es el tratamiento de primera línea de elección... | MONALEESA-2 (OS) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 2 | `642d333b` | Tier 2 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la combinación de primera línea de elección... | MONALEESA-7 (OS) | `published` | `ai_coordinator` | ✓ OK (16) |
+| 3 | `b7a054dd` | Tier 3 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la terapia endocrina de primera línea de el... | FALCON | `published` | `ai_coordinator` | ✓ OK (15) |
+| 4 | `78e62464` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es el tratamiento preferido según las guías ES... | INAVO120 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 5 | `ce50e3df` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la mejor alternativa terapéutica disponible... | MONARCH 2, PALOMA-3 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 6 | `c8d207ee` | Tier 3 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la combinación terapéutica indicada para re... | BOLERO-2 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 7 | `17ebf7f2` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la conducta preferida respaldada por el ens... | RIGHT Choice | `published` | `ai_coordinator` | ✓ OK (16) |
+| 8 | `b4596c99` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la recomendación diagnóstica molecular resp... | EMERALD | `published` | `ai_coordinator` | ✓ OK (15) |
+| 9 | `847a41c0` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la terapia oral dirigida de elección según ... | EMERALD | `published` | `ai_coordinator` | ✓ OK (15) |
+| 10 | `9e425bdc` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la terapia combinada de elección respaldada... | CAPItello-291 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 11 | `be99f159` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la terapia oral combinada de segunda línea ... | BOLERO-2 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 12 | `26314e85` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la terapia oral de elección respaldada por ... | OlympiAD | `published` | `ai_coordinator` | ✓ OK (15) |
+| 13 | `60e07387` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es el inhibidor de PARP y su evidencia pivotal... | EMBRACA | `published` | `ai_coordinator` | ✓ OK (15) |
+| 14 | `2cfd2d55` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es el anticuerpo conjugado de elección respald... | DESTINY-Breast04 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 15 | `cae31eeb` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es el anticuerpo conjugado dirigido contra Tro... | TROPiCS-02 | `published` | `ai_coordinator` | ✓ OK (16) |
+| 16 | `5ca11b23` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es el principio terapéutico de elección respec... | BOLERO-2 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 17 | `6188ba5a` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la conducta terapéutica correcta para el ma... | MONALEESA-2 (OS) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 18 | `5fa0ef87` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la indicación inmediata para el control de ... | MONARCH 2 | `published` | `ai_coordinator` | ✓ OK (16) |
+| 19 | `b03d4595` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la conducta terapéutica y el ajuste del inh... | SOLAR-1 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 20 | `ce94ee24` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la conducta obligada ante el hallazgo de ne... | DESTINY-Breast04 | `published` | `ai_coordinator` | ✓ OK (15) |
 
 ### 2.1 Detalle de Casos Clínicos
 
 #### Caso `e1c06bd7` — Tier 1 (Versión 1)
-**UUID:** `e1c06bd7-2f4f-4756-abe9-d81755c31155` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `e1c06bd7-2f4f-4756-abe9-d81755c31155` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.1; NCCN Breast Cancer Guidelines v4.2026: BINV-17` | **Subtipos:** `["luminal_a","luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -270,10 +270,12 @@
 **Justificación (Rationale):**
 En el ensayo clínico de fase III MONALEESA-2, la adición de ribociclib a letrozol como tratamiento de primera línea demostró una prolongación estadísticamente significativa de la supervivencia global en pacientes posmenopáusicas con cáncer de mama avanzado RH+/HER2− (mediana de 63.9 meses vs 51.4 meses; hazard ratio para muerte 0.76; IC 95 % 0.63 a 0.93; p = 0.008), con una ganancia neta superior a 12 meses.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `642d333b` — Tier 2 (Versión 1)
-**UUID:** `642d333b-24ad-4d93-9fb0-3666ae225b63` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `642d333b-24ad-4d93-9fb0-3666ae225b63` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.1; NCCN Breast Cancer Guidelines v4.2026: BINV-17` | **Subtipos:** `["luminal_a","luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -292,15 +294,17 @@ En el ensayo clínico de fase III MONALEESA-2, la adición de ribociclib a letro
 - **[D]** ✓ (Correcta) Supresión de la función ovárica con análogo de GnRH (goserelina 3.6 mg SC mensual) combinada con inhibidor de aromatasa (letrozol) más inhibidor de CDK4/6 (ribociclib).
   - *Explicación:* Correcta. En el ensayo fase III MONALEESA-7, diseñado exclusivamente para pacientes pre/perimenopáusicas con cáncer de mama avanzado RH+/HER2−, la adición de ribociclib a la terapia endocrina (goserelina más inhibidor de aromatasa o tamoxifeno) prolongó significativamente la supervivencia global a 42 meses (70.2 % con ribociclib vs 46.0 % con placebo; HR para muerte 0.71; p = 0.00973).
 - **[E]** ✗ Poliquimioterapia intensiva con docetaxel, doxorrubicina y ciclofosfamida (TAC) por 6 ciclos.
-  - *Explicación:* Incorrecta. En el ensayo RIGHT Choice, el triplete endocrino ribociclib + goserelina + letrozol duplicó la supervivencia libre de progresión frente a poliquimioterapia combinada (21.8 vs 12.8 meses; HR 0.61; IC 95 % 0.43–0.87; p = 0.003) con mucho mejor perfil de tolerabilidad.
+  - *Explicación:* Incorrecta. En el ensayo RIGHT Choice, ribociclib más goserelina y un inhibidor de aromatasa prolongó la supervivencia libre de progresión frente a la poliquimioterapia combinada (21.8 vs 12.8 meses; HR 0.61; IC 95 % 0.43–0.87; p = 0.003), con mejor tolerabilidad.
 
 **Justificación (Rationale):**
-En pacientes con cáncer de mama RH+/HER2- metastásico premenopáusicas con crisis visceral o alta carga sintomática, el ensayo aleatorizado RIGHT Choice demostró que ribociclib más terapia endocrina y supresión ovárica logra una mediana de supervivencia libre de progresión de 21.8 meses (IC 95 % 17.4–26.7) frente a 12.8 meses (IC 95 % 10.1–18.4) con quimioterapia de combinación (HR 0.61; IC 95 % 0.43–0.87; p = 0.003).
+En el ensayo fase III MONALEESA-7, diseñado para mujeres pre o perimenopáusicas con cáncer de mama avanzado RH+/HER2−, la adición de ribociclib a la supresión ovárica con goserelina más inhibidor de aromatasa o tamoxifeno prolongó significativamente la supervivencia global (SG a 42 meses 70.2 % vs 46.0 %; HR 0.71; IC 95 % 0.54–0.95; p = 0.00973). Sin crisis visceral, el triplete endocrino con CDK4/6 es la primera línea de elección; la quimioterapia combinada no es preferible incluso en enfermedad agresiva, como mostró RIGHT Choice.
+
+*Nota de revisión:* Edición del coordinador: La justificación debe sustentar la pregunta (MONALEESA-7, SG), no RIGHT Choice; RIGHT Choice no 'duplicó' la SLP (21.8 vs 12.8 meses).
 
 ---
 
 #### Caso `b7a054dd` — Tier 3 (Versión 1)
-**UUID:** `b7a054dd-39f0-4255-a453-45a5b76b5b78` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `b7a054dd-39f0-4255-a453-45a5b76b5b78` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.1; NCCN Breast Cancer Guidelines v4.2026: BINV-17` | **Subtipos:** `["luminal_a","luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -324,10 +328,12 @@ En pacientes con cáncer de mama RH+/HER2- metastásico premenopáusicas con cri
 **Justificación (Rationale):**
 En el ensayo clínico fase III FALCON, en pacientes con cáncer de mama avanzado con receptores hormonales positivos vírgenes de terapia endocrina previa, fulvestrant a dosis de 500 mg logró una prolongación significativa de la supervivencia libre de progresión en comparación con anastrozol (mediana de 16.6 meses vs 13.8 meses; hazard ratio 0.797; IC 95 % 0.637 a 0.999; p = 0.0486), constituyendo el estándar de referencia cuando no se dispone de CDK4/6.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `78e62464` — Tier 1 (Versión 1)
-**UUID:** `78e62464-b67c-4806-a9f9-0b497741c906` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `78e62464-b67c-4806-a9f9-0b497741c906` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -351,10 +357,12 @@ En el ensayo clínico fase III FALCON, en pacientes con cáncer de mama avanzado
 **Justificación (Rationale):**
 En el ensayo clínico aleatorizado de fase III INAVO120, la adición del inhibidor de PI3Kα inavolisib al tratamiento con palbociclib y fulvestrant en pacientes con enfermedad con mutación en PIK3CA resistente a inhibidores de aromatasa prolongó de forma altamente significativa la supervivencia libre de progresión (mediana de 15.0 meses vs 7.3 meses; hazard ratio para progresión o muerte 0.43; IC 95 % 0.32 a 0.59; p < 0.001).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `ce50e3df` — Tier 2 (Versión 1)
-**UUID:** `ce50e3df-2c84-4d8d-a2a5-e5a4bc17a320` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `ce50e3df-2c84-4d8d-a2a5-e5a4bc17a320` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -378,10 +386,12 @@ En el ensayo clínico aleatorizado de fase III INAVO120, la adición del inhibid
 **Justificación (Rationale):**
 En pacientes que progresan durante la terapia adyuvante con un inhibidor de aromatasa en centros sin acceso a inhibidores de la vía PI3K/AKT (Tier 2), la combinación de fulvestrant con un inhibidor de CDK4/6 como abemaciclib (MONARCH 2) o palbociclib (PALOMA-3) proporciona una supervivencia libre de progresión sustancialmente superior a la terapia endocrina sola (16.4 meses vs 9.3 meses en MONARCH 2), constituyendo la mejor opción activa.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `c8d207ee` — Tier 3 (Versión 1)
-**UUID:** `c8d207ee-5bb8-47b3-af9d-7da06fa6881e` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `c8d207ee-5bb8-47b3-af9d-7da06fa6881e` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18` | **Subtipos:** `["luminal_a","luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -405,10 +415,12 @@ En pacientes que progresan durante la terapia adyuvante con un inhibidor de arom
 **Justificación (Rationale):**
 En el ensayo clínico de fase III BOLERO-2, la combinación de everolimus y exemestano mejoró de forma estadísticamente significativa la supervivencia libre de progresión en pacientes con cáncer de mama avanzado con receptores hormonales positivos que habían recurrido o progresado bajo inhibidores de aromatasa no esteroideos (mediana de 6.9 meses con everolimus + exemestano vs 2.8 meses con exemestano solo; hazard ratio 0.43; IC 95 % 0.35 a 0.54; p < 0.001).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `17ebf7f2` — Tier 1 (Versión 1)
-**UUID:** `17ebf7f2-eb11-4d5f-9d98-3a6d9bbad24f` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `17ebf7f2-eb11-4d5f-9d98-3a6d9bbad24f` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.1; NCCN Breast Cancer Guidelines v4.2026: BINV-17` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -427,15 +439,17 @@ En el ensayo clínico de fase III BOLERO-2, la combinación de everolimus y exem
 - **[E]** ✗ Tamoxifeno oral exclusivo en monoterapia.
   - *Explicación:* Incorrecta. El tamoxifeno solo ofrece un control subóptimo frente al triplete con CDK4/6 y análogo de GnRH.
 - **[A]** ✓ (Correcta) Ribociclib combinado con terapia endocrina (inhibidor de aromatasa y análogo de GnRH); el ensayo RIGHT Choice demostró prolongar significativamente la supervivencia libre de progresión frente a poliquimioterapia combinada en pacientes premenopáusicas con enfermedad clínicamente agresiva.
-  - *Explicación:* Correcta. El ensayo aleatorizado fase II RIGHT Choice comparó cara a cara ribociclib + terapia endocrina (letrozol/anastrozol + goserelina) frente a poliquimioterapia combinada (docetaxel + capecitabina, paclitaxel + gemcitabina o capecitabina + vinorelbina) en pacientes premenopáusicas con cáncer luminal agresivo sin crisis visceral. La combinación endocrina con ribociclib prolongó de forma estadísticamente significativa la mediana de PFS (21.8 vs 12.8 meses; HR 0.61; IC 95 % 0.43–0.87; p = 0.003) con mucho menor toxicidad.
+  - *Explicación:* Correcta. El ensayo aleatorizado fase II RIGHT Choice comparó ribociclib más terapia endocrina (letrozol o anastrozol más goserelina) con la quimioterapia combinada elegida por el investigador (docetaxel más capecitabina, paclitaxel más gemcitabina o capecitabina más vinorelbina) en mujeres premenopáusicas con enfermedad luminal clínicamente agresiva. La combinación con ribociclib prolongó la mediana de supervivencia libre de progresión (21.8 vs 12.8 meses; HR 0.61; IC 95 % 0.43–0.87; p = 0.003) con menor toxicidad.
 
 **Justificación (Rationale):**
-Para pacientes con crisis visceral en cáncer de mama RH+/HER2-, los datos del ensayo fase II RIGHT Choice respaldan que la combinación de ribociclib más terapia endocrina y análogo GnRH ofrece una mediana de SLP de 21.8 vs 12.8 meses frente a quimioterapia combinada (HR 0.61; IC 95 % 0.43–0.87; p = 0.003), con un perfil de toxicidad favorable.
+En mujeres premenopáusicas con cáncer de mama RH+/HER2− avanzado clínicamente agresivo, el ensayo aleatorizado fase II RIGHT Choice mostró que ribociclib más inhibidor de aromatasa y análogo de GnRH prolonga la supervivencia libre de progresión frente a la quimioterapia combinada (21.8 vs 12.8 meses; HR 0.61; IC 95 % 0.43–0.87; p = 0.003), con mejor tolerabilidad. La afectación hepática sin disfunción orgánica no constituye crisis visceral y no obliga a quimioterapia.
+
+*Nota de revisión:* Edición del coordinador: La viñeta es sin crisis visceral; la justificación decía 'con crisis visceral'. RIGHT Choice incluyó enfermedad clínicamente agresiva.
 
 ---
 
 #### Caso `b4596c99` — Tier 1 (Versión 1)
-**UUID:** `b4596c99-2970-4747-82c1-080f9d6f0cea` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `b4596c99-2970-4747-82c1-080f9d6f0cea` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18` | **Subtipos:** `["luminal_a","luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -459,10 +473,12 @@ Para pacientes con crisis visceral en cáncer de mama RH+/HER2-, los datos del e
 **Justificación (Rationale):**
 Las guías clínicas internacionales (ESMO 2026 y NCCN v4.2026) establecen que tras la progresión a un inhibidor de aromatasa combinado con inhibidores de CDK4/6, se debe evaluar la presencia de mutaciones en ESR1 preferentemente mediante biopsia líquida (ctDNA en plasma), lo que permite identificar dianas terapéuticas para nuevos SERD orales como elacestrant o imlunestrant.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `847a41c0` — Tier 1 (Versión 1)
-**UUID:** `847a41c0-df5f-471e-b01e-5e7c05acc14b` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `847a41c0-df5f-471e-b01e-5e7c05acc14b` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18` | **Subtipos:** `["luminal_a","luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -486,10 +502,12 @@ Las guías clínicas internacionales (ESMO 2026 y NCCN v4.2026) establecen que t
 **Justificación (Rationale):**
 En pacientes con cáncer de mama metastásico RH+/HER2- con progresión a CDK4/6 y presencia de mutación en ESR1, elacestrant demostró en EMERALD una reducción del riesgo de progresión del 45 % frente a la terapia endocrina estándar (HR 0.55; IC 95 % 0.39–0.77; p = 0.0005; en la cohorte global HR 0.70; IC 95 % 0.55–0.88; p = 0.002).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `9e425bdc` — Tier 1 (Versión 1)
-**UUID:** `9e425bdc-f9a1-45ed-baf2-9984e1084f47` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `9e425bdc-f9a1-45ed-baf2-9984e1084f47` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -513,10 +531,12 @@ En pacientes con cáncer de mama metastásico RH+/HER2- con progresión a CDK4/6
 **Justificación (Rationale):**
 En el ensayo clínico de fase III CAPItello-291, en el subgrupo de pacientes con cáncer de mama avanzado RH+/HER2− con tumores que presentaban alteraciones en la vía AKT (PIK3CA, AKT1 o PTEN), la adición del inhibidor pan-AKT capivasertib a fulvestrant redujo el riesgo de progresión o muerte en un 50 % en comparación con placebo más fulvestrant (mediana de 7.3 meses vs 3.1 meses; hazard ratio 0.50; IC 95 % 0.38 a 0.65; p < 0.001).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `be99f159` — Tier 2 (Versión 1)
-**UUID:** `be99f159-f2b0-4cf8-aaa9-9117b1e5a5d7` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `be99f159-f2b0-4cf8-aaa9-9117b1e5a5d7` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -540,10 +560,12 @@ En el ensayo clínico de fase III CAPItello-291, en el subgrupo de pacientes con
 **Justificación (Rationale):**
 En entornos de recursos intermedios (Tier 2) sin disponibilidad de inhibidores específicos de PI3K (alpelisib) o AKT (capivasertib), la inhibición del efector distal de la vía mediante el inhibidor de mTOR everolimus asociado a un socio endocrino (exemestano o fulvestrant) representa la estrategia de elección avalada por las guías ESMO para pacientes con mutaciones en PIK3CA tras fracaso a CDK4/6.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `26314e85` — Tier 1 (Versión 1)
-**UUID:** `26314e85-2e03-4cfc-8c47-e819cde98749` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `26314e85-2e03-4cfc-8c47-e819cde98749` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18` | **Subtipos:** `["luminal_a","luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -567,10 +589,12 @@ En entornos de recursos intermedios (Tier 2) sin disponibilidad de inhibidores e
 **Justificación (Rationale):**
 En el ensayo clínico aleatorizado de fase III OlympiAD, los pacientes con cáncer de mama metastásico HER2 negativo y mutación germinal en BRCA que recibieron olaparib en monoterapia presentaron una mediana de supervivencia libre de progresión significativamente mayor que aquellos asignados a quimioterapia estándar (7.0 meses vs 4.2 meses; hazard ratio para progresión o muerte 0.58; IC 95 % 0.43 a 0.80; p < 0.001) y una tasa de respuesta del 59.9 % vs 28.8 %.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `60e07387` — Tier 2 (Versión 1)
-**UUID:** `60e07387-ade0-4d2d-87ed-a3afb2d757d6` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `60e07387-ade0-4d2d-87ed-a3afb2d757d6` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; NCCN Breast Cancer Guidelines v4.2026: BINV-18` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -594,10 +618,12 @@ En el ensayo clínico aleatorizado de fase III OlympiAD, los pacientes con cánc
 **Justificación (Rationale):**
 En el ensayo clínico fase III EMBRACA, en pacientes con cáncer de mama avanzado portadoras de mutaciones germinales en BRCA1 o BRCA2, el inhibidor de PARP talazoparib demostró una prolongación estadísticamente significativa de la supervivencia libre de progresión en comparación con la quimioterapia estándar (mediana de 8.6 meses vs 5.6 meses; hazard ratio para progresión o muerte 0.54; IC 95 % 0.41 a 0.71; p < 0.001).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `2cfd2d55` — Tier 1 (Versión 1)
-**UUID:** `2cfd2d55-16fb-40be-a024-6daca31dd3c9` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `2cfd2d55-16fb-40be-a024-6daca31dd3c9` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.3; NCCN Breast Cancer Guidelines v4.2026: BINV-19` | **Subtipos:** `["luminal_a","luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -621,10 +647,12 @@ En el ensayo clínico fase III EMBRACA, en pacientes con cáncer de mama avanzad
 **Justificación (Rationale):**
 En el ensayo clínico de fase III DESTINY-Breast04, entre las pacientes con cáncer de mama metastásico con receptores hormonales positivos y expresión baja de HER2 (HER2-low) tratadas previamente, la mediana de supervivencia libre de progresión fue significativamente superior con trastuzumab deruxtecan que con la quimioterapia estándar (10.1 meses vs 5.4 meses; hazard ratio para progresión o muerte 0.51; p < 0.001), y la mediana de supervivencia global fue de 23.9 meses frente a 17.5 meses (hazard ratio para muerte 0.64; p = 0.003).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `cae31eeb` — Tier 1 (Versión 1)
-**UUID:** `cae31eeb-5147-4371-9928-8acb00c2913b` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `cae31eeb-5147-4371-9928-8acb00c2913b` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.3; NCCN Breast Cancer Guidelines v4.2026: BINV-19` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -643,15 +671,17 @@ En el ensayo clínico de fase III DESTINY-Breast04, entre las pacientes con cán
 - **[E]** ✗ Pembrolizumab en combinación con quimioterapia.
   - *Explicación:* Incorrecta. La inmunoterapia combinada no cuenta con indicación estándar en este escenario y no demostró beneficio concluyente en supervivencia global en pacientes fuertemente pretratadas.
 - **[A]** ✗ Tratamiento exclusivo con bisfosfonatos sin agente antineoplásico.
-  - *Explicación:* Correcta. En el ensayo clínico de fase III TROPiCS-02, en pacientes con cáncer de mama metastásico RH+/HER2− fuertemente pretratadas (mediana de 3 líneas previas para enfermedad avanzada), sacituzumab govitecan demostró una mejoría estadísticamente significativa de la supervivencia libre de progresión frente a la quimioterapia estándar a elección del investigador (5.5 meses vs 4.0 meses; HR 0.66; IC 95 % 0.53–0.83; p = 0.0003), reduciendo el riesgo de progresión o muerte en un 34 %.
+  - *Explicación:* Incorrecta. Los bisfosfonatos son tratamiento de soporte óseo y no controlan la enfermedad. La paciente es candidata a tratamiento activo con sacituzumab govitecán, que prolongó la supervivencia libre de progresión en TROPiCS-02.
 
 **Justificación (Rationale):**
 En pacientes con cáncer de mama metastásico RH+/HER2- pretratadas con terapia endocrina y al menos dos líneas de quimioterapia previas (o una en caso de progresión rápida), sacituzumab govitecan demostró en TROPiCS-02 una mejoría estadísticamente significativa en la supervivencia libre de progresión (mediana 5.5 vs 4.0 meses; HR 0.66; IC 95 % 0.53–0.83; p = 0.0003) frente a quimioterapia a elección del investigador.
 
+*Nota de revisión:* Edición del coordinador: El distractor A (bisfosfonatos) tenía la explicación de la opción correcta.
+
 ---
 
 #### Caso `5ca11b23` — Tier 3 (Versión 1)
-**UUID:** `5ca11b23-af00-4ec1-83f6-a909842fdcb3` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `5ca11b23-af00-4ec1-83f6-a909842fdcb3` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.3; NCCN Breast Cancer Guidelines v4.2026: BINV-19` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -675,10 +705,12 @@ En pacientes con cáncer de mama metastásico RH+/HER2- pretratadas con terapia 
 **Justificación (Rationale):**
 El consenso clínico internacional (guías de la 6th ESO-ESMO International Consensus Guidelines for Advanced Breast Cancer [ABC6] y ESMO 2026) dictamina que la quimioterapia para el cáncer de mama metastásico luminal tras fracaso endocrino debe ser secuencial en monoterapia (iniciando preferentemente con capecitabina o taxanos semanales), dado que no existe beneficio demostrado de las poliquimioterapias sobre la supervivencia global y estas provocan significativamente mayor toxicidad.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `6188ba5a` — Tier 1 (Versión 1)
-**UUID:** `6188ba5a-481c-435f-a84f-0c3431936187` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `6188ba5a-481c-435f-a84f-0c3431936187` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.1; Ficha técnica de Ribociclib EMA/FDA` | **Subtipos:** `["luminal_a","luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -702,10 +734,12 @@ El consenso clínico internacional (guías de la 6th ESO-ESMO International Cons
 **Justificación (Rationale):**
 El ribociclib puede inducir prolongación dosis-dependiente del intervalo QTcF. La ficha técnica aprobada por FDA/EMA y las guías de ASCO/ESMO estipulan que ante un QTcF de 481 a 499 ms (grado 2), se debe interrumpir la dosis, subsanar factores predisponentes (fármacos concomitantes, hipopotasemia, hipomagnesemia) y, tras la normalización a <481 ms, reiniciar al siguiente nivel de dosis reducido (400 mg/día).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `5fa0ef87` — Tier 2 (Versión 1)
-**UUID:** `5fa0ef87-ec74-4e20-8a42-397045cc9bc5` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `5fa0ef87-ec74-4e20-8a42-397045cc9bc5` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.1; Ficha técnica de Abemaciclib EMA/FDA` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -722,17 +756,19 @@ El ribociclib puede inducir prolongación dosis-dependiente del intervalo QTcF. 
 - **[C]** ✗ Administrar antibióticos de amplio espectro por vía intravenosa de forma empírica.
   - *Explicación:* Incorrecta. El mecanismo de la diarrea es farmacodinámico sobre el enterocito por inhibición de CDK4/6, no infeccioso.
 - **[D]** ✓ (Correcta) Iniciar loperamida al primer signo de heces blandas (4 mg de carga seguidos de 2 mg tras cada deposición diarreica), hidratación oral abundante y, si la diarrea grado 2 no se resuelve en 24 horas, suspender temporalmente abemaciclib hasta alcanzar grado ≤1.
-  - *Explicación:* Correcta. La diarrea es el evento adverso más frecuente de abemaciclib (más del 80 % de los pacientes, habitualmente en el primer ciclo). Las guías y la ficha técnica recomiendan educar a la paciente para iniciar loperamida al primer síntoma (4 mg iniciales luego 2 mg por deposición) y abundante ingesta de líquidos; si persiste en grado 2 a pesar de loperamida, se suspende abemaciclib hasta resolución a grado 0-1, reanudando con o sin reducción de dosis según la duración.
+  - *Explicación:* Correcta. La diarrea es el evento adverso más frecuente de abemaciclib y suele aparecer en el primer ciclo. La ficha técnica recomienda iniciar loperamida al primer síntoma (4 mg y luego 2 mg tras cada deposición) con abundante hidratación; si la diarrea grado 2 persiste más de 24 horas pese a la loperamida, se suspende abemaciclib hasta grado ≤1 y se reanuda con o sin reducción de dosis según la duración.
 - **[E]** ✗ Aumentar la dosis de abemaciclib a 200 mg cada 12 horas para sobrepasar la tolerancia intestinal.
   - *Explicación:* Incorrecta. Aumentar la dosis empeoraría críticamente la deshidratación y la toxicidad gastrointestinal.
 
 **Justificación (Rationale):**
 El manejo protocolizado de la diarrea inducida por abemaciclib exige la disponibilidad inmediata y toma precoz de loperamida (4 mg iniciales y 2 mg tras cada deposición líquida) junto con hidratación oral. Ante diarrea de grado 2 que no ceda en 24 horas, se interrumpe temporalmente abemaciclib hasta la resolución a grado 0-1, procediendo a reiniciar a dosis reducida si fue recurrente o prolongada.
 
+*Nota de revisión:* Edición del coordinador: Se retira 'más del 80 %': cifra sin fuente citada en la pieza.
+
 ---
 
 #### Caso `b03d4595` — Tier 1 (Versión 1)
-**UUID:** `b03d4595-138e-4327-b875-e2f57e7de08c` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `b03d4595-138e-4327-b875-e2f57e7de08c` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.2; Ficha técnica de Alpelisib EMA/FDA` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -756,10 +792,12 @@ El manejo protocolizado de la diarrea inducida por abemaciclib exige la disponib
 **Justificación (Rationale):**
 El ensayo SOLAR-1 y las guías de toxicidad de ESMO/NCCN establecen que la hiperglucemia grado 3 inducida por inhibidores de PI3Kα requiere la interrupción de la medicación, el inicio urgente de tratamiento hipoglucemiante (metformina de primera línea, añadiendo insulina o pioglitazona según requerimientos) y, tras la normalización de la glucosa en ayunas (<160 mg/dL), la reintroducción del agente con reducción de nivel de dosis.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `ce94ee24` — Tier 1 (Versión 1)
-**UUID:** `ce94ee24-5a17-4ffd-ba5b-33e2dc8982d0` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `ce94ee24-5a17-4ffd-ba5b-33e2dc8982d0` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 3.3; Ficha técnica de Trastuzumab deruxtecan EMA/FDA` | **Subtipos:** `["luminal_a","luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -782,6 +820,8 @@ El ensayo SOLAR-1 y las guías de toxicidad de ESMO/NCCN establecen que la hiper
 
 **Justificación (Rationale):**
 En los ensayos pivotales de trastuzumab deruxtecan (DESTINY-Breast03 y DESTINY-Breast04), la enfermedad pulmonar intersticial causó muertes tóxicas tempranas hasta la implementación de guías estrictas. Toda alteración radiológica compatible con EPI (incluso grado 1 asintomática) obliga a la interrupción inmediata de T-DXd y seguimiento estrecho, no pudiendo reanudarse hasta la resolución tomográfica completa a grado 0 con reducción de dosis.
+
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
 
 ---
 

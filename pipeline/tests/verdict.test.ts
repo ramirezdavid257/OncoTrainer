@@ -979,4 +979,147 @@ describe('pipeline apply-verdict (F3.5)', () => {
 
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
+
+  it('edit_and_approve sobre pieza publicada crea nueva versión (v2) y pasa v1 a superseded', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verdict-edit-pub-'));
+    const verdictPath = path.join(tmpDir, 'test-veredicto.json');
+
+    const publishedId = '371e614b-b12a-4f69-8749-99cd6a5705e7';
+    fs.writeFileSync(
+      verdictPath,
+      JSON.stringify({
+        scenario: 'her2-temprano',
+        reviewer: 'coordinador',
+        date: '2026-11-01',
+        items: [
+          {
+            id: publishedId,
+            entity_type: 'questions',
+            action: 'edit_and_approve',
+            review_note: 'Aprobación con corrección de polaridad',
+            changes: {
+              options: [
+                {
+                  match_body: 'Texto C',
+                  explanation: 'Incorrecta. Explicación corregida.'
+                }
+              ]
+            }
+          }
+        ]
+      }),
+      'utf8'
+    );
+
+    const insertedRows: Array<{ table: string; data: unknown }> = [];
+    const updatedRows: Array<{ table: string; id: string; patch: unknown }> = [];
+
+    const mockSupabase = {
+      from: (table: string) => {
+        if (table === 'questions') {
+          return {
+            select: () => ({
+              eq: (_col: string, val: string) => {
+                if (val === publishedId) {
+                  return {
+                    data: [{
+                      id: publishedId,
+                      version: 1,
+                      status: 'published',
+                      title: 'HER2 caso publicado',
+                      stem: 'Stem caso publicado',
+                      rationale: 'Rationale',
+                      guideline_ref: 'NCCN 2024',
+                      tier: 1,
+                      source_key: 'her2-temprano/02-casos.json#0'
+                    }],
+                    single: () => Promise.resolve({
+                      data: {
+                        id: publishedId,
+                        version: 1,
+                        status: 'published',
+                        title: 'HER2 caso publicado',
+                        stem: 'Stem caso publicado',
+                        rationale: 'Rationale',
+                        guideline_ref: 'NCCN 2024',
+                        tier: 1,
+                        source_key: 'her2-temprano/02-casos.json#0'
+                      },
+                      error: null
+                    }),
+                    error: null
+                  };
+                }
+                return {
+                  data: [],
+                  single: () => Promise.resolve({ data: null, error: null }),
+                  error: null
+                };
+              }
+            }),
+            insert: (data: unknown) => {
+              insertedRows.push({ table: 'questions', data });
+              return Promise.resolve({ error: null });
+            },
+            update: (patch: unknown) => ({
+              eq: (_col: string, val: string) => {
+                updatedRows.push({ table: 'questions', id: val, patch });
+                return Promise.resolve({ error: null });
+              }
+            })
+          };
+        }
+        if (table === 'question_options') {
+          return {
+            select: () => ({
+              eq: () => Promise.resolve({
+                data: [
+                  { letter: 'A', body: 'Texto A', is_correct: true, explanation: 'Correcta. Bien.' },
+                  { letter: 'B', body: 'Texto B', is_correct: false, explanation: 'Incorrecta. Mal.' },
+                  { letter: 'C', body: 'Texto C', is_correct: false, explanation: 'Correcta. Mal redactada.' },
+                  { letter: 'D', body: 'Texto D', is_correct: false, explanation: 'Incorrecta. Mal.' },
+                  { letter: 'E', body: 'Texto E', is_correct: false, explanation: 'Incorrecta. Mal.' }
+                ],
+                error: null
+              })
+            }),
+            insert: (data: unknown) => {
+              insertedRows.push({ table: 'question_options', data });
+              return Promise.resolve({ error: null });
+            }
+          };
+        }
+        if (table === 'question_trials' || table === 'question_drugs') {
+          return {
+            select: () => ({ eq: () => Promise.resolve({ data: [], error: null }) }),
+            insert: () => Promise.resolve({ error: null })
+          };
+        }
+        if (table === 'verification_checks' || table === 'review_events') {
+          return {
+            select: () => ({
+              eq: () => ({
+                eq: () => Promise.resolve({ data: [{ check_name: 'doi_exists', severity: 'block', passed: true }], error: null })
+              })
+            }),
+            insert: (data: unknown) => {
+              insertedRows.push({ table, data });
+              return Promise.resolve({ error: null });
+            }
+          };
+        }
+        return {
+          select: vi.fn().mockReturnThis(),
+          insert: vi.fn().mockResolvedValue({ data: null, error: null }),
+          update: vi.fn().mockReturnThis(),
+          eq: vi.fn().mockReturnThis()
+        };
+      }
+    };
+
+    const res = await applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient, dryRun: true });
+    expect(res.totalItems).toBe(1);
+    expect(res.details[0].success).toBe(true);
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
 });

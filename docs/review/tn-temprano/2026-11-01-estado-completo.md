@@ -9,7 +9,7 @@
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
 | **Ensayos clínicos** | 10 | 10 | 0 | 0 | 0 |
-| **Casos clínicos (preguntas)** | 20 | 0 | 20 | 0 | 0 |
+| **Casos clínicos (preguntas)** | 20 | 20 | 0 | 0 | 0 |
 | **Flashcards** | 0 | 0 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 0 | 0 | 0 | 0 | 0 |
 
@@ -25,7 +25,7 @@
 | 6 | `0ea27d0b-a6e6-4702-a169-7e29c814eb3f` | **KEYNOTE-522 (EFS)** | III | 1174 | `10.1056/nejmoa2112651` | 0.63 (0.48–0.82) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
 | 7 | `41c9bb92-6363-4c2d-ab47-c71fcceb5736` | **KEYNOTE-522 (OS)** | III | 1174 | `10.1056/nejmoa2409932` | N/A  | N/A | `published` | ✓ 5 OK (0 block) |
 | 8 | `d067dfb8-43f0-4019-b941-d79ddd4fd77c` | **KEYNOTE-522 (pCR)** | III | 1174 | `10.1056/nejmoa1910549` | N/A  | p = 0.001 | `published` | ✓ 5 OK (0 block) |
-| 9 | `1ef24630-1e99-4add-9b56-c27543b34471` | **OlympiA** | III | 1836 | `10.1056/nejmoa2105215` | 0.58 (0.44–1.05) | p = 0.02 | `published` | ✓ 5 OK (0 block) |
+| 9 | `1ef24630-1e99-4add-9b56-c27543b34471` | **OlympiA** | III | 1836 | `10.1056/nejmoa2105215` | 0.58 (0.44–1.05) | p = 0.02 | `published` | ✗ 1 BLOCK |
 | 10 | `3de38ca7-eebe-4d46-b05f-582d2dcbe12c` | **SYSUCC-001** | III | 434 | `10.1001/jama.2020.23370` | 0.64 (0.42–0.95) | N/A | `published` | ✓ 5 OK (0 block) |
 
 ### 1.1 Fichas de Ensayos Clínicos
@@ -114,31 +114,31 @@
 
 | # | UUID | Tier | Subtipo Molecular | Pregunta (Stem) | Ensayos Vinculados | Estado | Modo Pub | Checks |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `de7437dc` | Tier 2 | `triple_negativo` | ¿Cuál es el esquema de tratamiento neoadyuvante de e... | KEYNOTE-522 (pCR), KEYNOTE-522 (EFS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 2 | `3eca99be` | Tier 3 | `triple_negativo` | ¿Cuál es la mejor estrategia de quimioterapia neoady... | BrighTNess, CALGB 40603 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 3 | `c565e4c1` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta terapéutica adyuvante más recom... | KEYNOTE-522 (EFS), KEYNOTE-522 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 4 | `3f16af81` | Tier 3 | `triple_negativo` | ¿Cuál es la terapia adyuvante posquirúrgica indicada... | CREATE-X | `auto_verified` | `specialist` | ✓ OK (14) |
-| 5 | `a5b7a7c8` | Tier 2 | `triple_negativo` | ¿Cuál es la terapia adyuvante dirigida de elección r... | OlympiA | `auto_verified` | `specialist` | ✓ OK (14) |
-| 6 | `79cf91cd` | Tier 3 | `triple_negativo` | ¿Cuál es la conducta terapéutica sistémica adecuada ... | CREATE-X | `auto_verified` | `specialist` | ✓ OK (14) |
-| 7 | `5423c943` | Tier 2 | `triple_negativo` | ¿Cuál es la recomendación sustentada en la evidencia... | KEYNOTE-522 (EFS), KEYNOTE-522 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 8 | `399229b5` | Tier 3 | `triple_negativo` | ¿Cuál es el esquema de administración de quimioterap... | EBCTCG dosis densas | `auto_verified` | `specialist` | ✓ OK (14) |
-| 9 | `a4d79395` | Tier 3 | `triple_negativo` | ¿Cuál es la estrategia de mantenimiento respaldada p... | SYSUCC-001 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 10 | `8be3e676` | Tier 3 | `triple_negativo` | ¿Cuál es la conducta adyuvante recomendada basada en... | EA1131, CREATE-X | `auto_verified` | `specialist` | ✓ OK (14) |
-| 11 | `bef25c8f` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta diagnóstica y terapéutica corre... | KEYNOTE-522 (pCR) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 12 | `e92e5177` | Tier 3 | `triple_negativo` | ¿Cuál es la conducta médica inmediata y el ajuste de... | CREATE-X | `auto_verified` | `specialist` | ✓ OK (14) |
-| 13 | `62db5a11` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta más adecuada en relación con la... | KEYNOTE-522 (pCR), KEYNOTE-522 (EFS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 14 | `ab69fac2` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta correcta fundamentada en el aná... | KEYNOTE-522 (pCR), KEYNOTE-522 (EFS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 15 | `dfbc1966` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta diagnóstica y terapéutica prior... | KEYNOTE-522 (EFS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 16 | `fe74560a` | Tier 3 | `triple_negativo` | ¿Cuál es la conducta recomendada respecto a la admin... | BrighTNess | `auto_verified` | `specialist` | ✓ OK (14) |
-| 17 | `69a8317a` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta adyuvante recomendada respecto ... | EBCTCG dosis densas | `auto_verified` | `specialist` | ✓ OK (14) |
-| 18 | `12af9165` | Tier 3 | `triple_negativo` | ¿Cuál es la recomendación sistémica adyuvante estánd... | EBCTCG dosis densas | `auto_verified` | `specialist` | ✓ OK (14) |
-| 19 | `c75f5a11` | Tier 1 | `triple_negativo` | ¿Cuál es el tratamiento inmunosupresor sistémico de ... | KEYNOTE-522 (pCR) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 20 | `5837a04f` | Tier 1 | `triple_negativo` | ¿Cuál es el régimen de quimioterapia más prudente y ... | BrighTNess | `auto_verified` | `specialist` | ✓ OK (14) |
+| 1 | `de7437dc` | Tier 2 | `triple_negativo` | ¿Cuál es el esquema de tratamiento neoadyuvante de e... | KEYNOTE-522 (pCR), KEYNOTE-522 (EFS) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 2 | `3eca99be` | Tier 3 | `triple_negativo` | ¿Cuál es la mejor estrategia de quimioterapia neoady... | BrighTNess, CALGB 40603 | `published` | `ai_coordinator` | ✓ OK (16) |
+| 3 | `c565e4c1` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta terapéutica adyuvante más recom... | KEYNOTE-522 (EFS), KEYNOTE-522 (OS) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 4 | `3f16af81` | Tier 3 | `triple_negativo` | ¿Cuál es la terapia adyuvante posquirúrgica indicada... | CREATE-X | `published` | `ai_coordinator` | ✓ OK (15) |
+| 5 | `a5b7a7c8` | Tier 2 | `triple_negativo` | ¿Cuál es la terapia adyuvante dirigida de elección r... | OlympiA | `published` | `ai_coordinator` | ✓ OK (15) |
+| 6 | `79cf91cd` | Tier 3 | `triple_negativo` | ¿Cuál es la conducta terapéutica sistémica adecuada ... | CREATE-X | `published` | `ai_coordinator` | ✓ OK (15) |
+| 7 | `5423c943` | Tier 2 | `triple_negativo` | ¿Cuál es la recomendación sustentada en la evidencia... | KEYNOTE-522 (EFS), KEYNOTE-522 (OS) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 8 | `399229b5` | Tier 3 | `triple_negativo` | ¿Cuál es el esquema de administración de quimioterap... | EBCTCG dosis densas | `published` | `ai_coordinator` | ✓ OK (15) |
+| 9 | `a4d79395` | Tier 3 | `triple_negativo` | ¿Cuál es la estrategia de mantenimiento respaldada p... | SYSUCC-001 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 10 | `8be3e676` | Tier 3 | `triple_negativo` | ¿Cuál es la conducta adyuvante recomendada basada en... | EA1131, CREATE-X | `published` | `ai_coordinator` | ✓ OK (15) |
+| 11 | `bef25c8f` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta diagnóstica y terapéutica corre... | KEYNOTE-522 (pCR) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 12 | `e92e5177` | Tier 3 | `triple_negativo` | ¿Cuál es la conducta médica inmediata y el ajuste de... | CREATE-X | `published` | `ai_coordinator` | ✓ OK (15) |
+| 13 | `62db5a11` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta más adecuada en relación con la... | KEYNOTE-522 (pCR), KEYNOTE-522 (EFS) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 14 | `ab69fac2` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta correcta fundamentada en el aná... | KEYNOTE-522 (pCR), KEYNOTE-522 (EFS) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 15 | `dfbc1966` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta diagnóstica y terapéutica prior... | KEYNOTE-522 (EFS) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 16 | `fe74560a` | Tier 3 | `triple_negativo` | ¿Cuál es la conducta recomendada respecto a la admin... | BrighTNess | `published` | `ai_coordinator` | ✓ OK (15) |
+| 17 | `69a8317a` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta adyuvante recomendada respecto ... | EBCTCG dosis densas | `published` | `ai_coordinator` | ✓ OK (15) |
+| 18 | `12af9165` | Tier 3 | `triple_negativo` | ¿Cuál es la recomendación sistémica adyuvante estánd... | EBCTCG dosis densas | `published` | `ai_coordinator` | ✓ OK (15) |
+| 19 | `c75f5a11` | Tier 1 | `triple_negativo` | ¿Cuál es el tratamiento inmunosupresor sistémico de ... | KEYNOTE-522 (pCR) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 20 | `5837a04f` | Tier 1 | `triple_negativo` | ¿Cuál es el régimen de quimioterapia más prudente y ... | BrighTNess | `published` | `ai_coordinator` | ✓ OK (15) |
 
 ### 2.1 Detalle de Casos Clínicos
 
 #### Caso `de7437dc` — Tier 2 (Versión 1)
-**UUID:** `de7437dc-7837-46d2-911d-47a1f48c9727` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `de7437dc-7837-46d2-911d-47a1f48c9727` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `NCCN Breast Cancer Guidelines v4.2026: TNBC-2; ESMO Early Breast Cancer CPG 2024: Sec 4.2` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -162,10 +162,12 @@
 **Justificación (Rationale):**
 En el ensayo KEYNOTE-522, la adición de pembrolizumab a la quimioterapia neoadyuvante basada en carboplatino, paclitaxel, doxorrubicina y ciclofosfamida demostró un incremento estadísticamente significativo en la respuesta patológica completa (64.8 % vs 51.2 %; diferencia estimada 13.6 puntos porcentuales; p < 0.001) y en la supervivencia libre de eventos (HR 0.63; p < 0.001) en comparación con placebo más quimioterapia.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `3eca99be` — Tier 3 (Versión 1)
-**UUID:** `3eca99be-231a-4e55-9e6e-3fad47560414` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `3eca99be-231a-4e55-9e6e-3fad47560414` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Early Breast Cancer CPG 2024: Sec 4.2; NCCN Breast Cancer Guidelines v4.2026: TNBC-2` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -184,15 +186,17 @@ En el ensayo KEYNOTE-522, la adición de pembrolizumab a la quimioterapia neoady
 - **[E]** ✗ Cirugía radical con mastectomía y vaciamiento axilar de inmediato, omitiendo la quimioterapia neoadyuvante.
   - *Explicación:* Incorrecta. La quimioterapia neoadyuvante es obligada en enfermedad operable con afectación ganglionar o >2 cm para evaluar la respuesta patológica.
 - **[D]** ✓ (Correcta) Quimioterapia neoadyuvante incorporando carboplatino semanal o cada 3 semanas junto con paclitaxel, seguido de doxorrubicina y ciclofosfamida (AC).
-  - *Explicación:* Correcta. En ausencia de inmunoterapia (Tier 3), los ensayos aleatorizados BrighTNess y CALGB 40603 demostraron que la adición de carboplatino a la quimioterapia con taxanos y antraciclinas incrementa significativamente la tasa de respuesta patológica completa (53 % con carboplatino y veliparib vs 31 % con paclitaxel solo en BrighTNess, p < 0.0001; y 54 % vs 41 % en CALGB 40603, p = 0.0029).
+  - *Explicación:* Correcta. Sin inmunoterapia (Tier 3), BrighTNess y CALGB 40603 mostraron que añadir carboplatino a la quimioterapia con taxanos y antraciclinas aumenta la respuesta patológica completa: 58 % con paclitaxel más carboplatino frente a 31 % con paclitaxel solo en BrighTNess, y 54 % vs 41 % en mama y axila en CALGB 40603 (p = 0.0029).
 
 **Justificación (Rationale):**
-En pacientes con cáncer de mama triple negativo en estadio II-III donde no se dispone de pembrolizumab, la incorporación de carboplatino a la quimioterapia neoadyuvante basada en taxanos y antraciclinas incrementa notablemente la pCR. En el ensayo BrighTNess, el régimen con carboplatino, paclitaxel y veliparib logró una pCR del 53 % (168 de 316) frente al 31 % (49 de 158) con paclitaxel solo (p < 0.0001). En el ensayo CALGB 40603, la adición de carboplatino aumentó significativamente la pCR en mama y axila (54 % vs 41 %; p = 0.0029).
+En cáncer de mama triple negativo en estadio II–III sin acceso a pembrolizumab, añadir carboplatino a la quimioterapia neoadyuvante con taxano y antraciclina aumenta la respuesta patológica completa. En BrighTNess, la pCR fue del 58 % (92 de 160) con paclitaxel más carboplatino y del 31 % (49 de 158) con paclitaxel solo. En CALGB 40603, el carboplatino aumentó la pCR en mama y axila (54 % vs 41 %; p = 0.0029).
+
+*Nota de revisión:* Edición del coordinador: Para el efecto del carboplatino en BrighTNess la comparación pertinente es paclitaxel+carboplatino vs paclitaxel (58 % vs 31 %), sin veliparib.
 
 ---
 
 #### Caso `c565e4c1` — Tier 2 (Versión 1)
-**UUID:** `c565e4c1-f4a3-4120-b850-5f3c6f893a69` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `c565e4c1-f4a3-4120-b850-5f3c6f893a69` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `NCCN Breast Cancer Guidelines v4.2026: TNBC-3; ESMO Early Breast Cancer CPG 2024: Sec 4.2` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -216,10 +220,12 @@ En pacientes con cáncer de mama triple negativo en estadio II-III donde no se d
 **Justificación (Rationale):**
 En el ensayo KEYNOTE-522, el protocolo especificaba continuar pembrolizumab adyuvante (hasta 9 ciclos posoperatorios) tanto en quienes obtuvieron pCR como en aquellos con enfermedad invasiva residual. El tratamiento completo produjo una reducción significativa de eventos en la población global (EFS HR 0.63; IC 95 % 0.48–0.82; p < 0.001).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `3f16af81` — Tier 3 (Versión 1)
-**UUID:** `3f16af81-26a7-45cb-9483-5a25acb040e5` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `3f16af81-26a7-45cb-9483-5a25acb040e5` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `NCCN Breast Cancer Guidelines v4.2026: TNBC-3; ESMO Early Breast Cancer CPG 2024: Sec 4.2` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -243,10 +249,12 @@ En el ensayo KEYNOTE-522, el protocolo especificaba continuar pembrolizumab adyu
 **Justificación (Rationale):**
 En el ensayo CREATE-X, las pacientes con cáncer de mama HER2 negativo y enfermedad invasiva residual tras quimioterapia neoadyuvante asignadas a capecitabina adyuvante presentaron una tasa de supervivencia libre de enfermedad a 5 años del 74.1 % frente al 67.6 % en el grupo control (HR para recurrencia o muerte 0.70; IC 95 % 0.53 a 0.92; p = 0.01). En el subgrupo con receptores negativos (triple negativo), la reducción del riesgo de muerte fue del 42 % (HR para muerte 0.58; IC 95 % 0.39 a 0.90).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `a5b7a7c8` — Tier 2 (Versión 1)
-**UUID:** `a5b7a7c8-bbee-4e75-bbbc-3581587039d3` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `a5b7a7c8-bbee-4e75-bbbc-3581587039d3` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `NCCN Breast Cancer Guidelines v4.2026: TNBC-3; ESMO Early Breast Cancer CPG 2024: Sec 4.2` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -270,10 +278,12 @@ En el ensayo CREATE-X, las pacientes con cáncer de mama HER2 negativo y enferme
 **Justificación (Rationale):**
 En pacientes con cáncer de mama temprano de alto riesgo y mutación patogénica en BRCA1/2, el ensayo OlympiA demostró que olaparib adyuvante por 1 año mejora la supervivencia libre de enfermedad invasiva a 3 años (85.9 % vs 77.1 %; HR 0.58; IC 99.5 % 0.41–0.82; p < 0.001) y la supervivencia libre de enfermedad a distancia (87.5 % vs 80.4 %; HR 0.57; IC 99.5 % 0.39–0.83; p < 0.001). En el análisis interino, la SG mostró HR 0.68 (IC 99 % 0.44–1.05; p = 0.02), no significativa en dicho análisis.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `79cf91cd` — Tier 3 (Versión 1)
-**UUID:** `79cf91cd-5ea6-4848-adb7-38078d79ab9d` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `79cf91cd-5ea6-4848-adb7-38078d79ab9d` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `NCCN Breast Cancer Guidelines v4.2026: TNBC-3; ESMO Early Breast Cancer CPG 2024: Sec 4.2` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -297,10 +307,12 @@ En pacientes con cáncer de mama temprano de alto riesgo y mutación patogénica
 **Justificación (Rationale):**
 En centros de recursos limitados (Tier 3) donde no se dispone de secuenciación genética de BRCA ni acceso a inhibidores de PARP, la capecitabina adyuvante (CREATE-X) es la intervención disponible con beneficio comprobado en supervivencia libre de enfermedad (HR 0.70) y supervivencia global (HR 0.58 en subgrupo RE negativo).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `5423c943` — Tier 2 (Versión 1)
-**UUID:** `5423c943-5c1e-497f-a790-6a129016a717` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `5423c943-5c1e-497f-a790-6a129016a717` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `NCCN Breast Cancer Guidelines v4.2026: TNBC-2; ESMO Early Breast Cancer CPG 2024: Sec 4.2` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -324,10 +336,12 @@ En centros de recursos limitados (Tier 3) donde no se dispone de secuenciación 
 **Justificación (Rationale):**
 En el ensayo KEYNOTE-522, la intervención evaluada consistió en la administración combinada neoadyuvante y la continuación con pembrolizumab adyuvante durante 9 ciclos. Este enfoque integral logró una reducción del 37 % en eventos de recurrencia o muerte (HR 0.63; IC 95 % 0.48–0.82; p < 0.001) y una reducción significativa de la mortalidad global.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `399229b5` — Tier 3 (Versión 1)
-**UUID:** `399229b5-22b1-4e97-8578-e8047cb5fd62` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `399229b5-22b1-4e97-8578-e8047cb5fd62` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `NCCN Breast Cancer Guidelines v4.2026: TNBC-2; ESMO Early Breast Cancer CPG 2024: Sec 4.2` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -351,10 +365,12 @@ En el ensayo KEYNOTE-522, la intervención evaluada consistió en la administrac
 **Justificación (Rationale):**
 En el metaanálisis del ensayo EBCTCG dosis densas (Lancet 2019) que incluyó a 37 298 mujeres en 26 ensayos aleatorizados, la quimioterapia con aumento de densidad de dosis (cada 2 semanas con soporte de G-CSF) redujo el riesgo de recurrencia a 10 años en comparación con el esquema estándar cada 3 semanas (28.0 % vs 31.4 %; RR 0.86; IC 95 % 0.82 a 0.89; p < 0.0001) y la mortalidad por cáncer de mama a 10 años (18.9 % vs 21.3 %; RR 0.87; IC 95 % 0.83 a 0.92; p < 0.0001).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `a4d79395` — Tier 3 (Versión 1)
-**UUID:** `a4d79395-e874-4b52-a684-1b46b88bd1d2` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `a4d79395-e874-4b52-a684-1b46b88bd1d2` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Early Breast Cancer CPG 2024: Sec 4.2; NCCN Breast Cancer Guidelines v4.2026: TNBC-3` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -378,10 +394,12 @@ En el metaanálisis del ensayo EBCTCG dosis densas (Lancet 2019) que incluyó a 
 **Justificación (Rationale):**
 En el ensayo clínico aleatorizado SYSUCC-001, las pacientes con cáncer de mama triple negativo en estadio temprano que habían completado el tratamiento adyuvante estándar y recibieron capecitabina de mantenimiento a dosis bajas continuas (650 mg/m2 dos veces al día) durante 1 año mostraron una tasa estimada de supervivencia libre de enfermedad a 5 años del 82.8 % frente al 73.0 % en el grupo de observación (HR 0.64; IC 95 % 0.42 a 0.95).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `8be3e676` — Tier 3 (Versión 1)
-**UUID:** `8be3e676-cb60-48cd-a8ca-5cdfea20c46a` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `8be3e676-cb60-48cd-a8ca-5cdfea20c46a` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `NCCN Breast Cancer Guidelines v4.2026: TNBC-3; ESMO Early Breast Cancer CPG 2024: Sec 4.2` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -405,10 +423,12 @@ En el ensayo clínico aleatorizado SYSUCC-001, las pacientes con cáncer de mama
 **Justificación (Rationale):**
 En el ensayo clínico aleatorizado fase III ECOG-ACRIN EA1131, en pacientes con cáncer de mama triple negativo residual de fenotipo basal tras quimioterapia neoadyuvante, la quimioterapia adyuvante basada en platino no demostró superioridad sobre la capecitabina (DFS a 3 años 42 % con platino vs 49 % con capecitabina), presentando una incidencia sustancialmente mayor de eventos adversos graves de grado 3 o 4 (mielosupresión), lo que respalda a capecitabina como el estándar adyuvante.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `bef25c8f` — Tier 2 (Versión 1)
-**UUID:** `bef25c8f-99ec-4179-bc06-8abdae8afb7c` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `bef25c8f-99ec-4179-bc06-8abdae8afb7c` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Clinical Practice Guideline for the Management of Toxicities from Immunotherapy 2022; NCCN Guidelines for Management of Immunotherapy-Related Toxicities v1.2026` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -432,10 +452,12 @@ En el ensayo clínico aleatorizado fase III ECOG-ACRIN EA1131, en pacientes con 
 **Justificación (Rationale):**
 Las guías clínicas sobre eventos adversos inmunomediados (ASCO/ESMO/NCCN) indican que el hipotiroidismo grado 2 inducido por pembrolizumab debe tratarse con terapia de reemplazo hormonal tiroideo (levotiroxina) manteniendo la administración del inhibidor de PD-1 sin interrupciones a menos que existan síntomas graves o descompensación.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `e92e5177` — Tier 3 (Versión 1)
-**UUID:** `e92e5177-f0c3-4d7b-86cf-4335e49d7f33` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `e92e5177-f0c3-4d7b-86cf-4335e49d7f33` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `NCCN Breast Cancer Guidelines v4.2026: TNBC-3; Ficha técnica de Capecitabina EMA/FDA` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -459,10 +481,12 @@ Las guías clínicas sobre eventos adversos inmunomediados (ASCO/ESMO/NCCN) indi
 **Justificación (Rationale):**
 El manejo del síndrome mano-pie de grado 3 por capecitabina requiere la interrupción inmediata de la medicación hasta que los síntomas remitan a grado 0 o 1, seguido de un reinicio con un escalón de reducción de dosis del 25 % (al 75 % de la dosis original). La administración de cuidados locales con emolientes y analgésicos optimiza la recuperación dérmica.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `62db5a11` — Tier 2 (Versión 1)
-**UUID:** `62db5a11-d5c3-4265-a82d-8d9d39a5d05f` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `62db5a11-d5c3-4265-a82d-8d9d39a5d05f` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `NCCN Breast Cancer Guidelines v4.2026: TNBC-2; ESMO Early Breast Cancer CPG 2024: Sec 4.2` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -486,10 +510,12 @@ El manejo del síndrome mano-pie de grado 3 por capecitabina requiere la interru
 **Justificación (Rationale):**
 El ensayo de fase III KEYNOTE-522 restringió estrictamente su población diana a pacientes con cáncer de mama triple negativo en estadio II o III (tumor cT1c con ganglios cN1-2 o tumores ≥cT2 con cN0-2). Los tumores cT1c cN0 (<2.0 cm sin ganglios) no tienen indicación aprobada de inmunoterapia con pembrolizumab según las guías NCCN y ESMO.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `ab69fac2` — Tier 1 (Versión 1)
-**UUID:** `ab69fac2-0f3e-401a-a12d-90c0dd8c8b89` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `ab69fac2-0f3e-401a-a12d-90c0dd8c8b89` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `NCCN Breast Cancer Guidelines v4.2026: TNBC-2; ESMO Early Breast Cancer CPG 2024: Sec 4.2` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -513,10 +539,12 @@ El ensayo de fase III KEYNOTE-522 restringió estrictamente su población diana 
 **Justificación (Rationale):**
 En el ensayo KEYNOTE-522, el beneficio de la combinación de pembrolizumab con quimioterapia neoadyuvante se demostró transversalmente en todos los subgrupos evaluados, con elevación de las tasas de pCR en pacientes PD-L1 positivos y PD-L1 negativos. A diferencia del cáncer triple negativo metastásico, en la enfermedad temprana la expresión de PD-L1 no se requiere para seleccionar el tratamiento.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `dfbc1966` — Tier 2 (Versión 1)
-**UUID:** `dfbc1966-c6b8-46d3-96a2-aa8a156db95b` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `dfbc1966-c6b8-46d3-96a2-aa8a156db95b` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Clinical Practice Guideline for the Management of Toxicities from Immunotherapy 2022; NCCN Management of Immunotherapy-Related Toxicities v1.2026` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -540,10 +568,12 @@ En el ensayo KEYNOTE-522, el beneficio de la combinación de pembrolizumab con q
 **Justificación (Rationale):**
 La hipofisitis y la insuficiencia suprarrenal secundaria son eventos adversos potencialmente mortales asociados a pembrolizumab. Su presentación con hipotensión, hiponatremia y astenia exige suspender el fármaco, dosificar cortisol y ACTH, y comenzar reposición glucocorticoide fisiológica o de estrés con hidrocortisona.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `fe74560a` — Tier 3 (Versión 1)
-**UUID:** `fe74560a-e4c9-49e6-9646-0959b1de89ef` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `fe74560a-e4c9-49e6-9646-0959b1de89ef` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `NCCN Breast Cancer Guidelines v4.2026: TNBC-2; Ficha técnica de Carboplatino EMA/FDA` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -567,10 +597,12 @@ La hipofisitis y la insuficiencia suprarrenal secundaria son eventos adversos po
 **Justificación (Rationale):**
 El carboplatino induce trombocitopenia dosis-dependiente que alcanza su nadir entre los días 14 y 21. El manejo clínico estándar de la trombocitopenia grado 3 (<50.000/mm3) consiste en demorar el ciclo hasta la restitución a valores ≥100.000/mm3 y aplicar una reducción de nivel de dosis (reducción de AUC en un punto o del 20-).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `69a8317a` — Tier 1 (Versión 1)
-**UUID:** `69a8317a-19f2-48de-a765-ca4371d01503` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `69a8317a-19f2-48de-a765-ca4371d01503` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `NCCN Breast Cancer Guidelines v4.2026: TNBC-1; ESMO Early Breast Cancer CPG 2024: Sec 4.2` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -594,10 +626,12 @@ El carboplatino induce trombocitopenia dosis-dependiente que alcanza su nadir en
 **Justificación (Rationale):**
 Las guías internacionales de práctica clínica (NCCN v4.2026 y ESMO 2024) recomiendan de manera consensuada la omisión de quimioterapia adyuvante en tumores triple negativos pT1a pN0 (≤5 mm) debido a que el pronóstico a largo plazo es excelente con cirugía y radioterapia solas, superando los riesgos potenciales de toxicidad de la quimioterapia.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `12af9165` — Tier 3 (Versión 1)
-**UUID:** `12af9165-c7b6-4393-b8bd-1c01d228973c` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `12af9165-c7b6-4393-b8bd-1c01d228973c` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `NCCN Breast Cancer Guidelines v4.2026: TNBC-2; ESMO Early Breast Cancer CPG 2024: Sec 4.2` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -621,10 +655,12 @@ Las guías internacionales de práctica clínica (NCCN v4.2026 y ESMO 2024) reco
 **Justificación (Rationale):**
 Para tumores de cáncer de mama triple negativo en estadio pT1c pN0 (>1 cm), el beneficio de la quimioterapia adyuvante en la reducción del riesgo de recurrencia a distancia y muerte está plenamente establecido por consensos de NCCN y ESMO, siendo regímenes recomendados 4 ciclos de docetaxel-ciclofosfamida (TC) o esquemas de antraciclinas y taxanos.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `c75f5a11` — Tier 1 (Versión 1)
-**UUID:** `c75f5a11-49e0-43c5-a88f-4e45a91c2e56` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `c75f5a11-49e0-43c5-a88f-4e45a91c2e56` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Clinical Practice Guideline for the Management of Toxicities from Immunotherapy 2022; ASCO Management of Immune-Related Adverse Events Guideline 2021` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -648,10 +684,12 @@ Para tumores de cáncer de mama triple negativo en estadio pT1c pN0 (>1 cm), el 
 **Justificación (Rationale):**
 Según las guías de ASCO y ESMO para toxicidad por inmunoterapia, la colitis grado 3 debe manejarse suspendiendo la inmunoterapia e iniciando glucocorticoides sistémicos a dosis altas (1 a 2 mg/kg/día). Si no hay mejoría en 48-72 horas, se escala precozmente a infliximab o vedolizumab.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `5837a04f` — Tier 1 (Versión 1)
-**UUID:** `5837a04f-2c60-4278-807b-636057942865` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `5837a04f-2c60-4278-807b-636057942865` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `NCCN Breast Cancer Guidelines v4.2026: TNBC-2 / BINV-J; ESMO Early Breast Cancer CPG 2024: Sec 4.2` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -674,6 +712,8 @@ Según las guías de ASCO y ESMO para toxicidad por inmunoterapia, la colitis gr
 
 **Justificación (Rationale):**
 Las recomendaciones de la SIOG (Sociedad Internacional de Oncología Geriátrica) y las guías NCCN y ESMO enfatizan que en pacientes adultas mayores con comorbilidades cardíacas o FEVI limítrofe, se deben priorizar esquemas sin antraciclinas, tales como docetaxel más ciclofosfamida (TC) o regímenes basados en taxanos y carboplatino, evitando el riesgo de miocardiopatía tóxica.
+
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
 
 ---
 

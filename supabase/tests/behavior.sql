@@ -313,21 +313,96 @@ end $$;
 select 'ok  apelación aceptada: pregunta a revisión, +10 impacto, logro otorgado';
 
 -- ---------------------------------------------------------------------------
--- 5. Editar una pregunta publicada crea versión 2
+-- 5. Inmutabilidad de contenido publicado y versión nueva (20261101000200)
 -- ---------------------------------------------------------------------------
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000e1', false);
-update public.questions set rationale = rationale || ' Hormonoterapia concurrente si RH+.' where id = '40000000-0000-0000-0000-000000000001';
 update public.questions set status = 'published' where id = '40000000-0000-0000-0000-000000000001';
-update public.questions set stem = '¿Cuál es la estrategia adyuvante sistémica recomendada?' where id = '40000000-0000-0000-0000-000000000001';
+
+-- 5a. Edición directa de una pregunta publicada -> error
 do $$
-declare v int; n int;
+declare
+  failed boolean := false;
 begin
-  select version into v from public.questions where id = '40000000-0000-0000-0000-000000000001';
-  assert v = 2, 'FALLO: editar una pregunta publicada debía dar versión 2, dio ' || v;
-  select count(*) into n from public.content_versions where entity_id = '40000000-0000-0000-0000-000000000001';
-  assert n = 2, 'FALLO: debía haber 2 fotos publicadas, hay ' || n;
+  begin
+    update public.questions
+       set rationale = rationale || ' Modificación directa prohibida.'
+     where id = '40000000-0000-0000-0000-000000000001';
+  exception when others then
+    failed := true;
+  end;
+  assert failed, 'FALLO: la edición directa de una pregunta publicada debió fallar por inmutabilidad';
 end $$;
-select 'ok  versionado: edición publicada → versión 2 con foto';
+
+-- 5b. Edición directa de question_options de una pregunta publicada -> error
+do $$
+declare
+  failed boolean := false;
+begin
+  begin
+    update public.question_options
+       set explanation = 'Modificación de opción prohibida'
+     where question_id = '40000000-0000-0000-0000-000000000001' and letter = 'A';
+  exception when others then
+    failed := true;
+  end;
+  assert failed, 'FALLO: la edición de opciones de una pregunta publicada debió fallar por inmutabilidad';
+end $$;
+
+-- 5c. Edición directa de un ensayo clínico publicado -> error
+do $$
+declare
+  failed boolean := false;
+begin
+  begin
+    update public.trials
+       set key_results = 'Modificación directa de ensayo prohibida'
+     where id = '30000000-0000-0000-0000-000000000001';
+  exception when others then
+    failed := true;
+  end;
+  assert failed, 'FALLO: la edición directa de un ensayo publicado debió fallar por inmutabilidad';
+end $$;
+
+-- 5d. Edición vía versión nueva -> OK
+-- (la anterior pasa a superseded, se re-verifica y se publica la nueva)
+update public.questions set status = 'superseded' where id = '40000000-0000-0000-0000-000000000001';
+
+insert into public.questions (
+  id, scenario_id, kind, tier, competency, difficulty, title, vignette, stem, rationale, status, version
+) select
+  '40000000-0000-0000-0000-00000000001b', scenario_id, kind, tier, competency, difficulty, title, vignette,
+  '¿Cuál es la estrategia adyuvante sistémica recomendada (versión 2)?',
+  rationale || ' Hormonoterapia concurrente si RH+.', 'draft_ai', 2
+from public.questions where id = '40000000-0000-0000-0000-000000000001';
+
+insert into public.question_options (question_id, letter, body, is_correct, explanation)
+select '40000000-0000-0000-0000-00000000001b', letter, body, is_correct, explanation
+from public.question_options where question_id = '40000000-0000-0000-0000-000000000001';
+
+insert into public.question_trials (question_id, trial_id)
+select '40000000-0000-0000-0000-00000000001b', trial_id
+from public.question_trials where question_id = '40000000-0000-0000-0000-000000000001';
+
+insert into public.verification_checks (entity_type, entity_id, version, check_name, passed, severity, checked_at)
+values ('questions', '40000000-0000-0000-0000-00000000001b', 2, 'options_count', true, 'block', now());
+
+update public.questions set status = 'published' where id = '40000000-0000-0000-0000-00000000001b';
+
+do $$
+declare
+  old_st public.content_status;
+  new_st public.content_status;
+  new_ver int;
+begin
+  select status into old_st from public.questions where id = '40000000-0000-0000-0000-000000000001';
+  assert old_st = 'superseded', 'FALLO: la pregunta anterior debió quedar en superseded, quedó en ' || coalesce(old_st::text, 'null');
+
+  select status, version into new_st, new_ver from public.questions where id = '40000000-0000-0000-0000-00000000001b';
+  assert new_st = 'published', 'FALLO: la nueva versión debió quedar en published, quedó en ' || coalesce(new_st::text, 'null');
+  assert new_ver = 2, 'FALLO: la nueva versión debió tener version = 2, tiene ' || new_ver;
+end $$;
+
+select 'ok  inmutabilidad de publicado: edición directa falla, versión nueva OK';
 
 -- ---------------------------------------------------------------------------
 -- 6. Racha con Pase de Guardia

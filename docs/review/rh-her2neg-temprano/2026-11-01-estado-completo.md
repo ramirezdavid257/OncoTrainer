@@ -9,7 +9,7 @@
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
 | **Ensayos clínicos** | 13 | 13 | 0 | 0 | 0 |
-| **Casos clínicos (preguntas)** | 20 | 0 | 20 | 0 | 0 |
+| **Casos clínicos (preguntas)** | 20 | 20 | 0 | 0 | 0 |
 | **Flashcards** | 0 | 0 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 0 | 0 | 0 | 0 | 0 |
 
@@ -23,7 +23,7 @@
 | 4 | `d067dfb8-43f0-4019-b941-d79ddd4fd77c` | **KEYNOTE-522 (pCR)** | III | 1174 | `10.1056/nejmoa1910549` | N/A  | p = 0.001 | `published` | ✓ 5 OK (0 block) |
 | 5 | `994015db-6e86-46ab-88fd-da70693f5be0` | **MINDACT** | III | 6693 | `10.1056/nejmoa1602253` | N/A  | N/A | `published` | ✓ 5 OK (0 block) |
 | 6 | `fbb611ce-eb5e-4add-945c-6c93a788d054` | **NATALEE** | III | 5101 | `10.1056/nejmoa2305488` | 0.75 (0.62–0.91) | p = 0.003 | `published` | ✓ 5 OK (0 block) |
-| 7 | `1ef24630-1e99-4add-9b56-c27543b34471` | **OlympiA** | III | 1836 | `10.1056/nejmoa2105215` | 0.58 (0.44–1.05) | p = 0.02 | `published` | ✓ 5 OK (0 block) |
+| 7 | `1ef24630-1e99-4add-9b56-c27543b34471` | **OlympiA** | III | 1836 | `10.1056/nejmoa2105215` | 0.58 (0.44–1.05) | p = 0.02 | `published` | ✗ 1 BLOCK |
 | 8 | `7d8150cd-f1bc-484f-a629-343128349486` | **RxPONDER** | III | 5083 | `10.1056/nejmoa2108873` | 1.02 (0.82–1.26) | p = 0.89 | `published` | ✓ 5 OK (0 block) |
 | 9 | `e1ec6ee8-f275-4cfc-bf4c-19ccdbfc3ffb` | **SOFT** | III | 3066 | `10.1056/nejmoa1803164` | N/A  | p = 0.009 | `published` | ✓ 5 OK (0 block) |
 | 10 | `69424c34-0737-4b0d-82ee-0ea3a8da99d9` | **SOFT/TEXT** | III | 4690 | `10.1056/nejmoa1404037` | 0.72 (0.6–0.85) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
@@ -141,31 +141,31 @@
 
 | # | UUID | Tier | Subtipo Molecular | Pregunta (Stem) | Ensayos Vinculados | Estado | Modo Pub | Checks |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `7cfee3ca` | Tier 1 | `luminal_a` | ¿Cuál es la conducta adyuvante sistémica más apropia... | TAILORx | `auto_verified` | `specialist` | ✓ OK (14) |
-| 2 | `1f177acc` | Tier 3 | `luminal_a` | ¿Cuál es la conducta adyuvante recomendada basada en... | MINDACT, BIG 1-98 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 3 | `fb36e663` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la recomendación más respaldada para el man... | TAILORx, SOFT/TEXT | `auto_verified` | `specialist` | ✓ OK (14) |
-| 4 | `feb3f47e` | Tier 2 | `luminal_a` | ¿Cuál es la conducta adyuvante recomendada según el ... | RxPONDER | `auto_verified` | `specialist` | ✓ OK (14) |
-| 5 | `98f19ece` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la conducta adyuvante correcta basada en lo... | RxPONDER | `auto_verified` | `specialist` | ✓ OK (14) |
-| 6 | `1c03ef30` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la terapia endocrina adyuvante con mayor be... | SOFT/TEXT, SOFT | `auto_verified` | `specialist` | ✓ OK (14) |
-| 7 | `1b967cdd` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es el esquema endocrino adyuvante alcanzable e... | SOFT | `auto_verified` | `specialist` | ✓ OK (14) |
-| 8 | `1a61bac5` | Tier 3 | `luminal_a` | ¿Cuál es la terapia endocrina de elección para esta ... | SOFT | `auto_verified` | `specialist` | ✓ OK (14) |
-| 9 | `c805724c` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la terapia sistémica adyuvante de elección ... | monarchE, BIG 1-98 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 10 | `96fff277` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es la mejor estrategia terapéutica adyuvante a... | BIG 1-98, EBCTCG bifosfonatos | `auto_verified` | `specialist` | ✓ OK (14) |
-| 11 | `625a03b3` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es el inhibidor de CDK4/6 adyuvante indicado s... | NATALEE | `auto_verified` | `specialist` | ✓ OK (14) |
-| 12 | `238982cf` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la terapia dirigida adyuvante prioritaria s... | OlympiA | `auto_verified` | `specialist` | ✓ OK (14) |
-| 13 | `17243707` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es la conducta médica adyuvante adecuada que d... | SOFT/TEXT, EBCTCG bifosfonatos | `auto_verified` | `specialist` | ✓ OK (14) |
-| 14 | `27889ff8` | Tier 1 | `luminal_a` | ¿Cuál es la estrategia endocrina y ósea más equilibr... | BIG 1-98 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 15 | `9ef451a5` | Tier 3 | `luminal_a` | ¿Cuál es el tratamiento endocrino adyuvante de prime... | BIG 1-98 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 16 | `3f060e40` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es la conducta adyuvante más apropiada según l... | ATLAS | `auto_verified` | `specialist` | ✓ OK (14) |
-| 17 | `25c9eb89` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es la terapia adyuvante modificadora ósea resp... | EBCTCG bifosfonatos | `auto_verified` | `specialist` | ✓ OK (14) |
-| 18 | `2d5fcde6` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es el esquema de quimioterapia adyuvante de el... | USOR 9735 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 19 | `08928c8f` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la conducta terapéutica reglada según la fi... | monarchE | `auto_verified` | `specialist` | ✓ OK (14) |
-| 20 | `a15056ee` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la estrategia terapéutica neoadyuvante reco... | KEYNOTE-522 (pCR) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 1 | `7cfee3ca` | Tier 1 | `luminal_a` | ¿Cuál es la conducta adyuvante sistémica más apropia... | TAILORx | `published` | `ai_coordinator` | ✓ OK (15) |
+| 2 | `1f177acc` | Tier 3 | `luminal_a` | ¿Cuál es la conducta adyuvante recomendada basada en... | MINDACT, BIG 1-98 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 3 | `fb36e663` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la recomendación más respaldada para el man... | TAILORx, SOFT/TEXT | `published` | `ai_coordinator` | ✓ OK (15) |
+| 4 | `feb3f47e` | Tier 2 | `luminal_a` | ¿Cuál es la conducta adyuvante recomendada según el ... | RxPONDER | `published` | `ai_coordinator` | ✓ OK (15) |
+| 5 | `98f19ece` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la conducta adyuvante correcta basada en lo... | RxPONDER | `published` | `ai_coordinator` | ✓ OK (15) |
+| 6 | `1c03ef30` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la terapia endocrina adyuvante con mayor be... | SOFT/TEXT, SOFT | `published` | `ai_coordinator` | ✓ OK (16) |
+| 7 | `1b967cdd` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es el esquema endocrino adyuvante alcanzable e... | SOFT | `published` | `ai_coordinator` | ✓ OK (15) |
+| 8 | `1a61bac5` | Tier 3 | `luminal_a` | ¿Cuál es la terapia endocrina de elección para esta ... | SOFT | `published` | `ai_coordinator` | ✓ OK (16) |
+| 9 | `c805724c` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la terapia sistémica adyuvante de elección ... | monarchE, BIG 1-98 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 10 | `96fff277` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es la mejor estrategia terapéutica adyuvante a... | BIG 1-98, EBCTCG bifosfonatos | `published` | `ai_coordinator` | ✓ OK (15) |
+| 11 | `625a03b3` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es el inhibidor de CDK4/6 adyuvante indicado s... | NATALEE | `published` | `ai_coordinator` | ✓ OK (15) |
+| 12 | `238982cf` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la terapia dirigida adyuvante prioritaria s... | OlympiA | `published` | `ai_coordinator` | ✓ OK (15) |
+| 13 | `17243707` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es la conducta médica adyuvante adecuada que d... | SOFT/TEXT, EBCTCG bifosfonatos | `published` | `ai_coordinator` | ✓ OK (15) |
+| 14 | `27889ff8` | Tier 1 | `luminal_a` | ¿Cuál es la estrategia endocrina y ósea más equilibr... | BIG 1-98 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 15 | `9ef451a5` | Tier 3 | `luminal_a` | ¿Cuál es el tratamiento endocrino adyuvante de prime... | BIG 1-98 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 16 | `3f060e40` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es la conducta adyuvante más apropiada según l... | ATLAS | `published` | `ai_coordinator` | ✓ OK (15) |
+| 17 | `25c9eb89` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es la terapia adyuvante modificadora ósea resp... | EBCTCG bifosfonatos | `published` | `ai_coordinator` | ✓ OK (15) |
+| 18 | `2d5fcde6` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es el esquema de quimioterapia adyuvante de el... | USOR 9735 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 19 | `08928c8f` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la conducta terapéutica reglada según la fi... | monarchE | `published` | `ai_coordinator` | ✓ OK (15) |
+| 20 | `a15056ee` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la estrategia terapéutica neoadyuvante reco... | KEYNOTE-522 (pCR) | `published` | `ai_coordinator` | ✓ OK (16) |
 
 ### 2.1 Detalle de Casos Clínicos
 
 #### Caso `7cfee3ca` — Tier 1 (Versión 1)
-**UUID:** `7cfee3ca-641c-4e66-a33a-9894db5ff437` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `7cfee3ca-641c-4e66-a33a-9894db5ff437` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #6; ESMO Early Breast Cancer CPG 2024: Sec 4.2.1` | **Subtipos:** `["luminal_a"]`  
 
 **Viñeta:**
@@ -189,10 +189,12 @@
 **Justificación (Rationale):**
 El ensayo prospectivo de fase III TAILORx demostró que en mujeres con cáncer de mama temprano RH+/HER2− con ganglios negativos y un Recurrence Score de 11 a 25, la terapia endocrina sola no es inferior a la quimioterapia seguida de terapia endocrina (iDFS a 9 años 83.3 % vs 84.3 %; HR 1.08; IC 95 % 0.94–1.24; p = 0.26), permitiendo evitar la quimioterapia en mujeres posmenopáusicas.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `1f177acc` — Tier 3 (Versión 1)
-**UUID:** `1f177acc-600c-48bc-94db-c4555d0090b0` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `1f177acc-600c-48bc-94db-c4555d0090b0` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #6; ESMO Early Breast Cancer 2024: Sec 4.2.1` | **Subtipos:** `["luminal_a"]`  
 
 **Viñeta:**
@@ -216,10 +218,12 @@ El ensayo prospectivo de fase III TAILORx demostró que en mujeres con cáncer d
 **Justificación (Rationale):**
 En centros sin acceso a plataformas multigénicas (Tier 3), la decisión se guía por el riesgo clínico según los criterios de St. Gallen y el ensayo MINDACT (Cardoso et al.). En tumores con bajo riesgo clínico (pT1c, grado 1, Ki-67 bajo y ganglios negativos), la supervivencia libre de metástasis a distancia con hormonoterapia sola supera el 95 %, por lo que la quimioterapia debe omitirse con total seguridad.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `fb36e663` — Tier 1 (Versión 1)
-**UUID:** `fb36e663-60bc-498e-b9fe-1b69e58fcec5` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `fb36e663-60bc-498e-b9fe-1b69e58fcec5` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #6; ESMO Early Breast Cancer 2024: Sec 4.2.1` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -243,10 +247,12 @@ En centros sin acceso a plataformas multigénicas (Tier 3), la decisión se guí
 **Justificación (Rationale):**
 En el ensayo TAILORx (Sparano et al.), el análisis de subgrupo predefinido demostró que las mujeres de 50 años o menos con ganglios negativos y un Recurrence Score de 16 a 25 obtuvieron un beneficio clínicamente relevante con quimioterapia en comparación con la terapia endocrina sola, atribuible tanto al efecto citotóxico directo como a la menopausia prematura inducida.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `feb3f47e` — Tier 2 (Versión 1)
-**UUID:** `feb3f47e-b311-4923-bd99-e9416a8d15bc` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `feb3f47e-b311-4923-bd99-e9416a8d15bc` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #6; ESMO Early Breast Cancer 2024: Sec 4.2.1` | **Subtipos:** `["luminal_a"]`  
 
 **Viñeta:**
@@ -270,10 +276,12 @@ En el ensayo TAILORx (Sparano et al.), el análisis de subgrupo predefinido demo
 **Justificación (Rationale):**
 El ensayo de fase III RxPONDER (SWOG S1007) aleatorizó a 5083 mujeres con cáncer de mama RH+/HER2− y 1 a 3 ganglios positivos con RS ≤25. En mujeres posmenopáusicas, la quimioterapia no aportó ningún beneficio en supervivencia libre de enfermedad invasiva (iDFS a 5 años 91.9 % vs 91.3 %; HR 1.02; IC 95 % 0.82–1.26; p = 0.89) ni en metástasis a distancia, transformando el estándar hacia la hormonoterapia exclusiva.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `98f19ece` — Tier 2 (Versión 1)
-**UUID:** `98f19ece-c285-41f1-873c-a3f52eedf208` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `98f19ece-c285-41f1-873c-a3f52eedf208` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #6; ESMO Early Breast Cancer 2024: Sec 4.2.1` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -297,10 +305,12 @@ El ensayo de fase III RxPONDER (SWOG S1007) aleatorizó a 5083 mujeres con cánc
 **Justificación (Rationale):**
 En el ensayo RxPONDER (Kalinsky et al.), las mujeres premenopáusicas con 1 a 3 ganglios positivos y Recurrence Score de 0 a 25 que recibieron quimioterapia adyuvante más terapia endocrina presentaron una reducción significativa en el riesgo de recurrencia invasiva (iDFS a 5 años 93.9 % vs 89.0 %; HR 0.60; IC 95 % 0.43–0.83; p = 0.002) y una reducción significativa en metástasis a distancia (HR 0.58; IC 95 % 0.39–0.87; p = 0.009) frente a terapia endocrina sola, demostrando una clara divergencia biológica respecto a las pacientes posmenopáusicas.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `1c03ef30` — Tier 1 (Versión 1)
-**UUID:** `1c03ef30-3cdb-438f-82d3-1850aa547199` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `1c03ef30-3cdb-438f-82d3-1850aa547199` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #3; ESMO Early Breast Cancer 2024: Sec 4.2.2` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -315,19 +325,21 @@ En el ensayo RxPONDER (Kalinsky et al.), las mujeres premenopáusicas con 1 a 3 
 - **[B]** ✗ Tamoxifeno 20 mg/día en monoterapia por 5 años sin supresión ovárica.
   - *Explicación:* Incorrecta. En mujeres jóvenes de alto riesgo que requirieron quimioterapia, tamoxifeno solo se asocia a tasas de recaída significativamente más elevadas (SOFT).
 - **[C]** ✓ (Correcta) Supresión de la función ovárica con agonista de GnRH (goserelina o triptorelina mensual) combinada con un inhibidor de la aromatasa (exemestano o letrozol) por 5 años.
-  - *Explicación:* Correcta. En los ensayos combinados SOFT/TEXT (Pagani et al. y Francis et al.), la combinación de supresión de la función ovárica con exemestano fue significativamente superior a tamoxifeno solo y a tamoxifeno más supresión ovárica (DFS a 5 años 91.1 % vs 87.3 %; HR 0.72; p < 0.001), con el mayor beneficio absoluto en mujeres <35 años tratadas previamente con quimioterapia.
+  - *Explicación:* Correcta. En el análisis conjunto de SOFT y TEXT (Pagani et al.), exemestano más supresión ovárica fue superior a tamoxifeno más supresión ovárica (DFS a 5 años 91.1 % vs 87.3 %; HR 0.72; p < 0.001), y en SOFT (Francis et al.) añadir supresión ovárica benefició sobre todo a las mujeres jóvenes de alto riesgo tratadas con quimioterapia.
 - **[D]** ✗ Observación sin terapia endocrina para preservar la fertilidad futura de inmediato.
   - *Explicación:* Incorrecta. Omitir la terapia endocrina en un tumor con 3 ganglios positivos y RE 90 % expone a una recaída temprana potencialmente letal.
 - **[E]** ✗ Trastuzumab adyuvante por 1 año.
   - *Explicación:* Incorrecta. El tumor es HER2 negativo (IHC 0).
 
 **Justificación (Rationale):**
-El análisis conjunto de los ensayos SOFT/TEXT demostró que en mujeres premenopáusicas con cáncer de mama RH+ que permanecen con función ovárica tras quimioterapia, la combinación de supresión ovárica con exemestano fue significativamente superior a tamoxifeno solo y a tamoxifeno más supresión ovárica (DFS a 5 años 91.1 % vs 87.3 %; HR 0.72; IC 95 % 0.60–0.85; p < 0.001), consolidando la recomendación #3 de ASCO.
+En el análisis conjunto de SOFT y TEXT, en mujeres premenopáusicas con cáncer de mama RH+, exemestano más supresión de la función ovárica redujo la recurrencia frente a tamoxifeno más supresión ovárica (DFS a 5 años 91.1 % vs 87.3 %; HR 0.72; IC 95 % 0.60–0.85; p < 0.001). En SOFT, añadir supresión ovárica a tamoxifeno benefició sobre todo a las mujeres de mayor riesgo que habían recibido quimioterapia. Por ello, en una paciente de 34 años con ganglios positivos que conserva la función ovárica tras la quimioterapia, la supresión ovárica con un inhibidor de aromatasa es la opción preferida (recomendación #3 de ASCO).
+
+*Nota de revisión:* Edición del coordinador: El 91.1 % vs 87.3 % del análisis conjunto SOFT/TEXT compara exemestano + SO frente a tamoxifeno + SO, no frente a tamoxifeno solo.
 
 ---
 
 #### Caso `1b967cdd` — Tier 3 (Versión 1)
-**UUID:** `1b967cdd-31f4-45e0-bfcd-58a78f9995a7` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `1b967cdd-31f4-45e0-bfcd-58a78f9995a7` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #3; ESMO Early Breast Cancer 2024: Sec 4.2.2` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -351,10 +363,12 @@ El análisis conjunto de los ensayos SOFT/TEXT demostró que en mujeres premenop
 **Justificación (Rationale):**
 El ensayo SOFT demostró que añadir supresión de la función ovárica a tamoxifeno en mujeres premenopáusicas tratadas con quimioterapia previa reduce significativamente el riesgo de recurrencia tumoral (DFS a 8 años 83.2 % vs 78.9 %; p = 0.009). La disponibilidad de goserelina en formulación mensual y trimestral facilita la adherencia.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `1a61bac5` — Tier 3 (Versión 1)
-**UUID:** `1a61bac5-c0ae-4a18-b226-60f8a7b14d81` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `1a61bac5-c0ae-4a18-b226-60f8a7b14d81` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #3; ESMO Early Breast Cancer 2024: Sec 4.2.2` | **Subtipos:** `["luminal_a"]`  
 
 **Viñeta:**
@@ -367,7 +381,7 @@ El ensayo SOFT demostró que añadir supresión de la función ovárica a tamoxi
 - **[A]** ✗ Supresión ovárica obligatoria con goserelina mensual más exemestano por 5 años.
   - *Explicación:* Incorrecta. En pacientes con tumores subcentimétricos pN0 grado 1 que no recibieron quimioterapia, la supresión ovárica añade morbilidad sin mejorar la supervivencia.
 - **[B]** ✓ (Correcta) Tamoxifeno 20 mg al día por 5 años sin supresión de la función ovárica.
-  - *Explicación:* Correcta. En el ensayo SOFT (Francis et al.), la cohorte de pacientes premenopáusicas con tumores de bajo riesgo que no requirieron quimioterapia obtuvo una tasa de supervivencia libre de enfermedad superior al 95 % a 8 años con tamoxifeno en monoterapia. La adición de supresión ovárica no aportó beneficio significativo en este subgrupo y sumó toxicidad ósea y climatérica.
+  - *Explicación:* Correcta. En el ensayo SOFT (Francis et al.), las pacientes premenopáusicas de bajo riesgo que no requirieron quimioterapia tuvieron un pronóstico excelente con tamoxifeno solo, y añadir supresión ovárica no aportó un beneficio significativo en este subgrupo, a costa de más toxicidad ósea y climatérica.
 - **[C]** ✗ Observación sin ninguna medicación endocrina.
   - *Explicación:* Incorrecta. Tamoxifeno reduce a la mitad el riesgo de recidiva en tumores hormonodependientes.
 - **[D]** ✗ Inhibidor de la aromatasa en monoterapia con letrozol sin supresión ovárica.
@@ -378,10 +392,12 @@ El ensayo SOFT demostró que añadir supresión de la función ovárica a tamoxi
 **Justificación (Rationale):**
 En el ensayo SOFT, las mujeres premenopáusicas con tumores de bajo riesgo que no requirieron quimioterapia presentaron una excelente supervivencia libre de enfermedad con tamoxifeno solo, sin diferencia estadísticamente significativa frente a exemestano con supresión ovárica, demostrando que el tamoxifeno en monoterapia es el estándar adecuado y bien tolerado en bajo riesgo.
 
+*Nota de revisión:* Edición del coordinador: Se retira 'superior al 95 % a 8 años': cifra ausente del abstract citado.
+
 ---
 
 #### Caso `c805724c` — Tier 1 (Versión 1)
-**UUID:** `c805724c-d70c-4f2c-9367-6d7d31e5f46a` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `c805724c-d70c-4f2c-9367-6d7d31e5f46a` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #10, #13; ESMO Early Breast Cancer 2024: Sec 4.2.1` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -405,10 +421,12 @@ En el ensayo SOFT, las mujeres premenopáusicas con tumores de bajo riesgo que n
 **Justificación (Rationale):**
 El ensayo de fase III monarchE aleatorizó a 5637 pacientes con cáncer de mama temprano RH+/HER2− de alto riesgo (≥4 ganglios positivos, o 1–3 ganglios con tumor ≥5 cm o grado 3) a terapia endocrina con o sin abemaciclib 150 mg dos veces al día por 2 años. Abemaciclib demostró una reducción significativa del riesgo de recurrencia invasiva (iDFS a 2 años 92.2 % vs 88.7 %; HR 0.75; IC 95 % 0.60–0.93; p = 0.01).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `96fff277` — Tier 3 (Versión 1)
-**UUID:** `96fff277-fc0c-40ff-970f-0e10f595818b` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `96fff277-fc0c-40ff-970f-0e10f595818b` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #4, #5; ESMO Early Breast Cancer 2024: Sec 4.2.1` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -432,10 +450,12 @@ El ensayo de fase III monarchE aleatorizó a 5637 pacientes con cáncer de mama 
 **Justificación (Rationale):**
 En entornos de recursos limitados (Tier 3), las pacientes con ganglios positivos sin acceso a inhibidores de CDK4/6 deben recibir un tratamiento endocrino óptimo con inhibidores de aromatasa (letrozol) según BIG 1-98, complementado con ácido zoledrónico adyuvante (metaanálisis EBCTCG: reducción del riesgo de recurrencia ósea y de mortalidad) y valoración de extensión endocrina.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `625a03b3` — Tier 2 (Versión 1)
-**UUID:** `625a03b3-7718-4aed-9550-d08d137d0fc8` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `625a03b3-7718-4aed-9550-d08d137d0fc8` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #11; NCCN Breast Cancer v4.2026: BINV-12` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -459,10 +479,12 @@ En entornos de recursos limitados (Tier 3), las pacientes con ganglios positivos
 **Justificación (Rationale):**
 El ensayo de fase III NATALEE evaluó ribociclib (400 mg/día por 3 años) más un inhibidor de aromatasa en pacientes con cáncer de mama temprano estadio II y III, incluyendo a pacientes con estadio IIA con ganglios negativos (T2 N0) con grado 3 o grado 2 con Ki-67 elevado, demostrando una reducción significativa del 25 % en el riesgo de recurrencia invasiva (iDFS a 3 años 90.4 % vs 87.1 %; HR 0.75; IC 95 % 0.62–0.91; p = 0.003).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `238982cf` — Tier 2 (Versión 1)
-**UUID:** `238982cf-8be5-45e0-ad2e-0d3396c7a272` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `238982cf-8be5-45e0-ad2e-0d3396c7a272` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #15, #16; ESMO Early Breast Cancer 2024: Sec 4.2.3` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -486,10 +508,12 @@ El ensayo de fase III NATALEE evaluó ribociclib (400 mg/día por 3 años) más 
 **Justificación (Rationale):**
 El ensayo de fase III OlympiA demostró que olaparib adyuvante por 1 año en pacientes con cáncer de mama temprano y mutación germinal en BRCA1 o BRCA2 con alto riesgo de recaída mejora significativamente la supervivencia libre de enfermedad invasiva a 3 años (85.9 % vs 77.1 %; p < 0.001). Las guías ASCO (#15–16) priorizan olaparib sobre los CDK4/6 en esta población.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `17243707` — Tier 3 (Versión 1)
-**UUID:** `17243707-65df-4bd5-b15c-2fff57be8b36` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `17243707-65df-4bd5-b15c-2fff57be8b36` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #3; ESMO Early Breast Cancer 2024: Sec 4.2.2` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -513,10 +537,12 @@ El ensayo de fase III OlympiA demostró que olaparib adyuvante por 1 año en pac
 **Justificación (Rationale):**
 En centros con recursos limitados (Tier 3) sin acceso a pruebas germinales de BRCA ni inhibidores de PARP, la conducta curativa estándar se fundamenta en la intensificación de la terapia endocrina con análogos de GnRH e inhibidores de la aromatasa según los ensayos SOFT/TEXT y la protección con bifosfonatos adyuvantes (EBCTCG), coordinando el consejo genético diferido.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `27889ff8` — Tier 1 (Versión 1)
-**UUID:** `27889ff8-29f2-4be4-bc1b-ec86518fdb6e` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `27889ff8-29f2-4be4-bc1b-ec86518fdb6e` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #4; ESMO Early Breast Cancer 2024: Sec 4.2.1` | **Subtipos:** `["luminal_a"]`  
 
 **Viñeta:**
@@ -540,10 +566,12 @@ En centros con recursos limitados (Tier 3) sin acceso a pruebas germinales de BR
 **Justificación (Rationale):**
 La recomendación #4 de la guía ASCO establece que los inhibidores de aromatasa son el tratamiento preferente en posmenopáusicas (ensayo BIG 1-98: HR 0.81; p = 0.003 frente a tamoxifeno), pero reconoce explícitamente a tamoxifeno como alternativa idónea si existen comorbilidades óseas graves o intolerancia, o bien la asociación mandataria de inhibidores de aromatasa con agentes modificadores óseos.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `9ef451a5` — Tier 3 (Versión 1)
-**UUID:** `9ef451a5-39b5-4816-b44a-602004fc2693` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `9ef451a5-39b5-4816-b44a-602004fc2693` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #4; ESMO Early Breast Cancer 2024: Sec 4.2.1` | **Subtipos:** `["luminal_a"]`  
 
 **Viñeta:**
@@ -567,10 +595,12 @@ La recomendación #4 de la guía ASCO establece que los inhibidores de aromatasa
 **Justificación (Rationale):**
 El ensayo colaborativo BIG 1-98 (8010 pacientes) demostró que el tratamiento adyuvante con letrozol durante 5 años en mujeres posmenopáusicas con receptores hormonales positivos produce una reducción estadísticamente significativa del 19 % en eventos de supervivencia libre de enfermedad en comparación con tamoxifeno (HR 0.81; IC 95 % 0.70–0.93; p = 0.003).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `3f060e40` — Tier 3 (Versión 1)
-**UUID:** `3f060e40-5f3f-4334-9f9f-3a146a068ec0` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `3f060e40-5f3f-4334-9f9f-3a146a068ec0` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #5; ESMO Early Breast Cancer 2024: Sec 4.2.1` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -594,10 +624,12 @@ El ensayo colaborativo BIG 1-98 (8010 pacientes) demostró que el tratamiento ad
 **Justificación (Rationale):**
 El ensayo de fase III ATLAS demostró que continuar tamoxifeno hasta 10 años en mujeres con tumores RE positivos reduce en un 16 % el riesgo de recurrencia (HR 0.84; p = 0.002) y disminuye la mortalidad por cáncer de mama a partir del décimo año tras el diagnóstico, consolidando la recomendación #5 de ASCO para pacientes con riesgo intermedio o alto.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `25c9eb89` — Tier 3 (Versión 1)
-**UUID:** `25c9eb89-cf48-478e-a45d-0acfb5904871` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `25c9eb89-cf48-478e-a45d-0acfb5904871` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Early Breast Cancer CPG 2024: Sec 4.2.4; ASCO CPG on Bone-Modifying Agents` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -621,10 +653,12 @@ El ensayo de fase III ATLAS demostró que continuar tamoxifeno hasta 10 años en
 **Justificación (Rationale):**
 El metaanálisis colaborativo del ensayo EBCTCG bifosfonatos sobre 18 766 mujeres demostró que en pacientes posmenopáusicas el tratamiento adyuvante con bifosfonatos reduce significativamente las recurrencias óseas (HR 0.72; IC 95 % 0.60–0.86; p = 0.0002) y la mortalidad por cáncer de mama a 10 años (HR 0.82; IC 95 % 0.73–0.93; p = 0.002), constituyendo una intervención de alto valor y bajo costo disponible en Tier 3.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `2d5fcde6` — Tier 1 (Versión 1)
-**UUID:** `2d5fcde6-31d8-42ef-9704-5f79d3d385fc` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `2d5fcde6-31d8-42ef-9704-5f79d3d385fc` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #6; ESMO Early Breast Cancer 2024: Sec 4.2.1` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -648,10 +682,12 @@ El metaanálisis colaborativo del ensayo EBCTCG bifosfonatos sobre 18 766 mujere
 **Justificación (Rationale):**
 El ensayo USOR 9735 demostró la superioridad en supervivencia global de 4 ciclos de docetaxel más ciclofosfamida (TC) frente a doxorrubicina y ciclofosfamida (AC) (OS a 7 años 87 % vs 82 %; HR 0.69; IC 95 % 0.50–0.97). La guía ASCO (recomendación #6) aconseja el esquema TC libre de antraciclinas en pacientes con riesgo cardíaco o edad avanzada que requieren quimioterapia.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `08928c8f` — Tier 1 (Versión 1)
-**UUID:** `08928c8f-3ee6-4a47-85ea-0f83a3bfa4cd` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `08928c8f-3ee6-4a47-85ea-0f83a3bfa4cd` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0; monarchE Protocol Dose Modification Guidelines` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -675,10 +711,12 @@ El ensayo USOR 9735 demostró la superioridad en supervivencia global de 4 ciclo
 **Justificación (Rationale):**
 En el ensayo monarchE, la diarrea fue el evento adverso más frecuente (predominantemente grado 1-2), presentándose típicamente durante el primer mes de tratamiento. El protocolo demostró que la suspensión temporal hasta grado ≤1 junto con la reducción escalonada de dosis a 100 mg dos veces al día permite mantener la adherencia y el beneficio oncológico sin comprometer la eficacia de iDFS.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `a15056ee` — Tier 1 (Versión 1)
-**UUID:** `a15056ee-d05a-4f79-9279-2ad5e79a8fe6` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `a15056ee-d05a-4f79-9279-2ad5e79a8fe6` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ASCO Living Guideline v2026.1.0: Rec #2, #9; ESMO Early Breast Cancer 2024: Sec 4.1` | **Subtipos:** `["luminal_b_her2neg"]`  
 
 **Viñeta:**
@@ -688,8 +726,6 @@ En el ensayo monarchE, la diarrea fue el evento adverso más frecuente (predomin
 **¿Cuál es la estrategia terapéutica neoadyuvante recomendada para tumores con RE bajo (1–9 %) según las recomendaciones ASCO?**
 
 **Opciones:**
-- **[A]** ✓ (Correcta) Tratar el tumor con quimioterapia neoadyuvante intensiva tipo triple negativo (esquema basado en taxanos, carboplatino y antraciclinas ± inmunoterapia según KEYNOTE-522).
-  - *Explicación:* Correcta. Las guías ASCO (#2 y #9) y ESMO establecen que los tumores con receptores de estrógeno bajos (1–9 %) tienen un comportamiento biológico, molecular y clínico idéntico al cáncer de mama triple negativo, con mínima respuesta endocrina y alta sensibilidad a la quimioterapia con platinos e inmunoterapia. Deben tratarse con regímenes neoadyuvantes tipo triple negativo.
 - **[B]** ✗ Iniciar hormonoterapia neoadyuvante exclusiva con letrozol y goserelina por 6 meses.
   - *Explicación:* Incorrecta. Los tumores con RE 5 % presentan tasas de respuesta endocrina casi nulas y riesgo de progresión rápida bajo hormonoterapia.
 - **[C]** ✗ Solicitar una plataforma de 21 genes (Oncotype DX) en la biopsia antes de decidir el tratamiento sistémico.
@@ -698,9 +734,13 @@ En el ensayo monarchE, la diarrea fue el evento adverso más frecuente (predomin
   - *Explicación:* Incorrecta. El tumor es HER2 negativo (IHC 0).
 - **[E]** ✗ Cirugía radical con mastectomía inmediata sin tratamiento sistémico previo.
   - *Explicación:* Incorrecta. En un tumor cT2 cN1 de alta agresividad biológica, la neoadyuvancia es obligada para mejorar las tasas de erradicación ganglionar.
+- **[A]** ✓ (Correcta) Tratar el tumor con quimioterapia neoadyuvante intensiva tipo triple negativo (esquema basado en taxanos, carboplatino y antraciclinas ± inmunoterapia según KEYNOTE-522).
+  - *Explicación:* Correcta. Las guías ASCO (#2 y #9) y ESMO señalan que los tumores con RE bajo (1–10 %) tienen un comportamiento biológico y clínico similar al triple negativo, con escasa respuesta endocrina y alta quimiosensibilidad, y recomiendan tratarlos con regímenes neoadyuvantes tipo triple negativo. KEYNOTE-522 incluyó tumores con RE <1 %; la adición de pembrolizumab en RE bajo es una extrapolación que las guías aceptan.
 
 **Justificación (Rationale):**
 Las recomendaciones #2 y #9 de la guía ASCO especifican que los carcinomas de mama con expresión de receptores de estrógeno baja (1–10 %) presentan características genómicas del subtipo basal y tasas de pCR similares al cáncer triple negativo, aconsejando regímenes neoadyuvantes tipo triple negativo (antraciclinas, taxanos, carboplatino y pembrolizumab según KEYNOTE-522).
+
+*Nota de revisión:* Edición del coordinador: RE bajo: comportamiento 'similar', no 'idéntico', al triple negativo; KEYNOTE-522 incluyó RE <1 %, su uso en RE bajo es extrapolación aceptada por guías.
 
 ---
 

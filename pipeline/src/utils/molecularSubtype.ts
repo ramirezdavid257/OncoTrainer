@@ -143,10 +143,17 @@ export function extractBiomarkers(input: {
           } else {
             profile.her2_status = 'equivocal';
           }
+        } else if (
+          value.includes('no amplificado') ||
+          value.includes('ish negativo') ||
+          value.includes('fish negativo') ||
+          value.includes('negativo') ||
+          value.includes('0') ||
+          value.includes('1+')
+        ) {
+          profile.her2_status = 'negative';
         } else if (value.includes('3+') || value.includes('positivo') || value.includes('amplificado')) {
           profile.her2_status = 'positive';
-        } else if (value.includes('0') || value.includes('1+') || value.includes('negativo')) {
-          profile.her2_status = 'negative';
         }
       }
     }
@@ -168,10 +175,14 @@ export function extractBiomarkers(input: {
       /(?:ihc|inmunohistoqu[íi]mica)?\s*2\+\s*(?:\(equ[íi]voco\))?\s*(?:sin\s+(?:prueba\s+de\s+)?(?:ish|fish)|pendiente)/i.test(fullText)
     ) {
       profile.her2_status = 'equivocal';
+    } else if (
+      /her2\s*(?:0|1\+|-|negativo|no\s+amplificado)/i.test(fullText) ||
+      /her2[^\n\r.,;]*\bnegativo\b/i.test(fullText) ||
+      /(?:no\s+amplificado|negativo\s+estricto)/i.test(fullText)
+    ) {
+      profile.her2_status = 'negative';
     } else if (/her2\s*(?:3\+|\+|positivo|amplificado)/i.test(fullText)) {
       profile.her2_status = 'positive';
-    } else if (/her2\s*(?:0|1\+|-|negativo|no\s+amplificado)/i.test(fullText)) {
-      profile.her2_status = 'negative';
     }
   }
 

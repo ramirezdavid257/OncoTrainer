@@ -9,7 +9,7 @@
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
 | **Ensayos clínicos** | 8 | 8 | 0 | 0 | 0 |
-| **Casos clínicos (preguntas)** | 21 | 0 | 20 | 0 | 1 |
+| **Casos clínicos (preguntas)** | 21 | 20 | 0 | 0 | 1 |
 | **Flashcards** | 0 | 0 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 0 | 0 | 0 | 0 | 0 |
 
@@ -96,32 +96,32 @@
 
 | # | UUID | Tier | Subtipo Molecular | Pregunta (Stem) | Ensayos Vinculados | Estado | Modo Pub | Checks |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `423d4882` | Tier 1 | `triple_negativo` | ¿Cuál es el tratamiento sistémico de primera línea d... | KEYNOTE-355, KEYNOTE-355 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 2 | `0184bc27` | Tier 2 | `triple_negativo` | ¿Cuál es la combinación de primera línea de elección... | KEYNOTE-355 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 3 | `b2cd32e3` | Tier 3 | `triple_negativo` | ¿Cuál es el tratamiento de primera línea de elección... | KEYNOTE-355 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 4 | `55253bb5` | Tier 1 | `triple_negativo` | ¿Cuál es la regla de puntuación y el punto de corte ... | KEYNOTE-355 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 5 | `f126e39f` | Tier 2 | `triple_negativo` | ¿Cuáles son los dos biomarcadores prioritarios que d... | KEYNOTE-355 (OS), OlympiAD | `auto_verified` | `specialist` | ✓ OK (14) |
-| 6 | `80addba6` | Tier 1 | `triple_negativo` | ¿Cuál es la terapia oral de elección que demostró su... | OlympiAD | `auto_verified` | `specialist` | ✓ OK (14) |
-| 7 | `c0d4c877` | Tier 2 | `triple_negativo` | ¿Cuál es el inhibidor de PARP y su evidencia de supe... | EMBRACA | `auto_verified` | `specialist` | ✓ OK (14) |
-| 8 | `62fdd4c0` | Tier 3 | `triple_negativo` | ¿Cuál es el agente de quimioterapia de elección segú... | TNT | `auto_verified` | `specialist` | ✓ OK (14) |
+| 1 | `423d4882` | Tier 1 | `triple_negativo` | ¿Cuál es el tratamiento sistémico de primera línea d... | KEYNOTE-355, KEYNOTE-355 (OS) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 2 | `0184bc27` | Tier 2 | `triple_negativo` | ¿Cuál es la combinación de primera línea de elección... | KEYNOTE-355 (OS) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 3 | `b2cd32e3` | Tier 3 | `triple_negativo` | ¿Cuál es el tratamiento de primera línea de elección... | KEYNOTE-355 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 4 | `55253bb5` | Tier 1 | `triple_negativo` | ¿Cuál es la regla de puntuación y el punto de corte ... | KEYNOTE-355 (OS) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 5 | `f126e39f` | Tier 2 | `triple_negativo` | ¿Cuáles son los dos biomarcadores prioritarios que d... | KEYNOTE-355 (OS), OlympiAD | `published` | `ai_coordinator` | ✓ OK (15) |
+| 6 | `80addba6` | Tier 1 | `triple_negativo` | ¿Cuál es la terapia oral de elección que demostró su... | OlympiAD | `published` | `ai_coordinator` | ✓ OK (15) |
+| 7 | `c0d4c877` | Tier 2 | `triple_negativo` | ¿Cuál es el inhibidor de PARP y su evidencia de supe... | EMBRACA | `published` | `ai_coordinator` | ✓ OK (15) |
+| 8 | `62fdd4c0` | Tier 3 | `triple_negativo` | ¿Cuál es el agente de quimioterapia de elección segú... | TNT | `published` | `ai_coordinator` | ✓ OK (15) |
 | 9 | `9319c580` | Tier 1 | `triple_negativo` | ¿Cuál es la recomendación terapéutica de primera lín... | KEYNOTE-355, KEYNOTE-355 (OS) | `superseded` | `specialist` | ✓ OK (14) |
-| 10 | `a8c08446` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta recomendada respecto al uso de ... | ASCENT | `auto_verified` | `specialist` | ✓ OK (14) |
-| 11 | `81b70544` | Tier 1 | `triple_negativo` | ¿Cuál es el anticuerpo conjugado preferido de segund... | ASCENT | `auto_verified` | `specialist` | ✓ OK (14) |
-| 12 | `ad14b6d4` | Tier 1 | `triple_negativo` | ¿Cuál es el anticuerpo conjugado indicado respaldado... | DESTINY-Breast04 | `auto_verified` | `specialist` | ✓ OK (14) |
-| 13 | `abbdc2dd` | Tier 2 | `triple_negativo` | ¿Cuál es la estrategia terapéutica de segunda línea ... | ASCENT | `auto_verified` | `specialist` | ✓ OK (14) |
-| 14 | `3808c2e5` | Tier 3 | `triple_negativo` | ¿Cuál es la terapia de segunda línea de elección que... | ASCENT | `auto_verified` | `specialist` | ✓ OK (14) |
-| 15 | `69ad53bc` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta terapéutica prioritaria de elec... | ASCENT | `auto_verified` | `specialist` | ✓ OK (14) |
-| 16 | `29c8101a` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta médica inmediata y el ajuste po... | ASCENT | `auto_verified` | `specialist` | ✓ OK (14) |
-| 17 | `60cb2e27` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta terapéutica indicada respecto a... | KEYNOTE-355 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
-| 18 | `44d12a10` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta terapéutica inmediata y el ajus... | EMBRACA | `auto_verified` | `specialist` | ✓ OK (14) |
-| 19 | `cdba075c` | Tier 3 | `triple_negativo` | ¿Cuál es el principio terapéutico respaldado por los... | TNT | `auto_verified` | `specialist` | ✓ OK (14) |
-| 20 | `492352bc` | Tier 1 | `triple_negativo` | ¿Cuál es el régimen terapéutico oral más apropiado a... | ASCENT | `auto_verified` | `specialist` | ✓ OK (14) |
-| 21 | `83487f24` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta terapéutica de primera línea in... | KEYNOTE-355 (OS) | `auto_verified` | `specialist` | ✓ OK (2) |
+| 10 | `a8c08446` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta recomendada respecto al uso de ... | ASCENT | `published` | `ai_coordinator` | ✓ OK (15) |
+| 11 | `81b70544` | Tier 1 | `triple_negativo` | ¿Cuál es el anticuerpo conjugado preferido de segund... | ASCENT | `published` | `ai_coordinator` | ✓ OK (15) |
+| 12 | `ad14b6d4` | Tier 1 | `triple_negativo` | ¿Cuál es el anticuerpo conjugado indicado respaldado... | DESTINY-Breast04 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 13 | `abbdc2dd` | Tier 2 | `triple_negativo` | ¿Cuál es la estrategia terapéutica de segunda línea ... | ASCENT | `published` | `ai_coordinator` | ✓ OK (15) |
+| 14 | `3808c2e5` | Tier 3 | `triple_negativo` | ¿Cuál es la terapia de segunda línea de elección que... | ASCENT | `published` | `ai_coordinator` | ✓ OK (15) |
+| 15 | `69ad53bc` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta terapéutica prioritaria de elec... | ASCENT | `published` | `ai_coordinator` | ✓ OK (15) |
+| 16 | `29c8101a` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta médica inmediata y el ajuste po... | ASCENT | `published` | `ai_coordinator` | ✓ OK (15) |
+| 17 | `60cb2e27` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta terapéutica indicada respecto a... | KEYNOTE-355 (OS) | `published` | `ai_coordinator` | ✓ OK (15) |
+| 18 | `44d12a10` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta terapéutica inmediata y el ajus... | EMBRACA | `published` | `ai_coordinator` | ✓ OK (15) |
+| 19 | `cdba075c` | Tier 3 | `triple_negativo` | ¿Cuál es el principio terapéutico respaldado por los... | TNT | `published` | `ai_coordinator` | ✓ OK (15) |
+| 20 | `492352bc` | Tier 1 | `triple_negativo` | ¿Cuál es el régimen terapéutico oral más apropiado a... | ASCENT | `published` | `ai_coordinator` | ✓ OK (15) |
+| 21 | `83487f24` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta terapéutica de primera línea in... | KEYNOTE-355 (OS) | `published` | `ai_coordinator` | ✓ OK (16) |
 
 ### 2.1 Detalle de Casos Clínicos
 
 #### Caso `423d4882` — Tier 1 (Versión 1)
-**UUID:** `423d4882-cafa-4512-b9b8-3e01df78e22d` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `423d4882-cafa-4512-b9b8-3e01df78e22d` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 5.1; NCCN Breast Cancer Guidelines v4.2026: BINV-20` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -145,10 +145,12 @@
 **Justificación (Rationale):**
 En cáncer de mama triple negativo avanzado/metastásico con expresión de PD-L1 evaluada por CPS ≥ 10, la adición de pembrolizumab a la quimioterapia demostró en el ensayo KEYNOTE-355 una prolongación estadísticamente significativa de la supervivencia global frente a la quimioterapia sola (mediana 23.0 vs 16.1 meses; HR 0.73; IC 95 % 0.55–0.95; p bilateral = 0.0185).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `0184bc27` — Tier 2 (Versión 1)
-**UUID:** `0184bc27-9a6b-4ef4-83cc-990e919cb698` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `0184bc27-9a6b-4ef4-83cc-990e919cb698` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 5.1; NCCN Breast Cancer Guidelines v4.2026: BINV-20` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -172,10 +174,12 @@ En cáncer de mama triple negativo avanzado/metastásico con expresión de PD-L1
 **Justificación (Rationale):**
 En el ensayo clínico de fase III KEYNOTE-355, el beneficio de pembrolizumab en supervivencia global y libre de progresión fue consistente independientemente de si el socio de quimioterapia utilizado fue paclitaxel convencional, nab-paclitaxel o gemcitabina-carboplatino, respaldando plenamente el uso de paclitaxel convencional en entornos de Tier 2.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `b2cd32e3` — Tier 3 (Versión 1)
-**UUID:** `b2cd32e3-ed86-45c9-b5aa-45318ed5433a` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `b2cd32e3-ed86-45c9-b5aa-45318ed5433a` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 5.2; NCCN Breast Cancer Guidelines v4.2026: BINV-20` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -199,10 +203,12 @@ En el ensayo clínico de fase III KEYNOTE-355, el beneficio de pembrolizumab en 
 **Justificación (Rationale):**
 En entornos de recursos limitados (Tier 3) sin acceso a inmunoterapia o determinación de PD-L1, las guías internacionales (ESMO/NCCN) indican el inicio de quimioterapia sistémica en monoterapia (paclitaxel semanal o carboplatino), reservando combinaciones de quimioterapia exclusivamente para situaciones de crisis visceral.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `55253bb5` — Tier 1 (Versión 1)
-**UUID:** `55253bb5-5898-4486-acaf-6750c0d8d231` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `55253bb5-5898-4486-acaf-6750c0d8d231` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 2.1 / Sec 5.1; NCCN Breast Cancer Guidelines v4.2026: BINV-20` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -226,10 +232,12 @@ En entornos de recursos limitados (Tier 3) sin acceso a inmunoterapia o determin
 **Justificación (Rationale):**
 El ensayo fase III KEYNOTE-355 estableció de forma rigurosa que el ensayo de diagnóstico acompañante para pembrolizumab en cáncer de mama avanzado es el anticuerpo 22C3 evaluado mediante el Combined Positive Score (CPS), que cuantifica la tinción de membrana en células tumorales y células inmunes mononucleares estromales en relación con las células tumorales viables, demostrando prolongación de la supervivencia global únicamente en pacientes con CPS ≥10.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `f126e39f` — Tier 2 (Versión 1)
-**UUID:** `f126e39f-3078-4b4a-8b28-6dd97a605dcf` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `f126e39f-3078-4b4a-8b28-6dd97a605dcf` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 2.1 / Sec 5.1; NCCN Breast Cancer Guidelines v4.2026: BINV-20` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -253,10 +261,12 @@ El ensayo fase III KEYNOTE-355 estableció de forma rigurosa que el ensayo de di
 **Justificación (Rationale):**
 Las recomendaciones de práctica clínica de la ESMO (2026) y de la NCCN dictaminan que al diagnóstico de cáncer de mama triple negativo metastásico, la determinación de la expresión de PD-L1 en el tejido tumoral reciente y el asesoramiento genético con estudio de mutaciones germinales en BRCA1/2 son esenciales para guiar las decisiones terapéuticas de primera línea.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `80addba6` — Tier 1 (Versión 1)
-**UUID:** `80addba6-9d17-4f3b-bf0e-dfee866e503e` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `80addba6-9d17-4f3b-bf0e-dfee866e503e` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 5.1; NCCN Breast Cancer Guidelines v4.2026: BINV-20` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -280,10 +290,12 @@ Las recomendaciones de práctica clínica de la ESMO (2026) y de la NCCN dictami
 **Justificación (Rationale):**
 El ensayo de fase III OlympiAD demostró que en pacientes con cáncer de mama avanzado HER2 negativo y mutación germinal en BRCA1 o BRCA2, la terapia dirigida con el inhibidor de PARP olaparib en monoterapia ofrece una prolongación significativa de la supervivencia libre de progresión en comparación con la quimioterapia estándar (mediana de 7.0 meses vs 4.2 meses; hazard ratio para progresión o muerte 0.58; IC 95 % 0.43 a 0.80; p < 0.001).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `c0d4c877` — Tier 2 (Versión 1)
-**UUID:** `c0d4c877-2a7e-40fb-8425-6b01a13bd62e` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `c0d4c877-2a7e-40fb-8425-6b01a13bd62e` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 5.1; NCCN Breast Cancer Guidelines v4.2026: BINV-20` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -307,10 +319,12 @@ El ensayo de fase III OlympiAD demostró que en pacientes con cáncer de mama av
 **Justificación (Rationale):**
 En el ensayo clínico de fase III EMBRACA, en pacientes con cáncer de mama avanzado portadoras de mutaciones germinales en BRCA1 o BRCA2, talazoparib mejoró significativamente la supervivencia libre de progresión frente a la quimioterapia estándar (mediana de 8.6 meses vs 5.6 meses; hazard ratio para progresión o muerte 0.54; IC 95 % 0.41 a 0.71; p < 0.001).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `62fdd4c0` — Tier 3 (Versión 1)
-**UUID:** `62fdd4c0-a3ed-4876-b7e5-bcc0c2660253` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `62fdd4c0-a3ed-4876-b7e5-bcc0c2660253` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 5.1; NCCN Breast Cancer Guidelines v4.2026: BINV-20` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -333,6 +347,8 @@ En el ensayo clínico de fase III EMBRACA, en pacientes con cáncer de mama avan
 
 **Justificación (Rationale):**
 En el ensayo clínico de fase III TNT (Nature Medicine 2018), en pacientes con cáncer de mama avanzado y mutación patogénica germinal en BRCA1 o BRCA2, el carboplatino demostró una tasa de respuesta objetiva del 68 % frente al 33 % con docetaxel (interacción biomarcador-tratamiento p = 0.01) y una duplicación de la supervivencia libre de progresión, confirmando al platino como la quimioterapia de primera elección en gBRCA mutado en ausencia de PARPi.
+
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
 
 ---
 
@@ -366,7 +382,7 @@ En el ensayo clínico fase III KEYNOTE-355, la adición de pembrolizumab a la qu
 ---
 
 #### Caso `a8c08446` — Tier 1 (Versión 1)
-**UUID:** `a8c08446-85cb-4e42-bbd6-24cb180c991e` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `a8c08446-85cb-4e42-bbd6-24cb180c991e` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 5.1 / Sec 5.3; NCCN Breast Cancer Guidelines v4.2026: BINV-20` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -390,10 +406,12 @@ En el ensayo clínico fase III KEYNOTE-355, la adición de pembrolizumab a la qu
 **Justificación (Rationale):**
 Las guías de práctica clínica de ESMO (2026) establecen que la recurrencia durante el tratamiento adyuvante con pembrolizumab define refractariedad primaria a la inmunoterapia. El ensayo KEYNOTE-355 evaluó pacientes vírgenes de inmunoterapia previa; por consiguiente, los pacientes refractarios deben ser tratados con opciones alternativas como sacituzumab govitecan o quimioterapias no administradas previamente.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `81b70544` — Tier 1 (Versión 1)
-**UUID:** `81b70544-7910-44ea-8f5e-27b33d0e9249` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `81b70544-7910-44ea-8f5e-27b33d0e9249` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 5.3; NCCN Breast Cancer Guidelines v4.2026: BINV-21` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -417,10 +435,12 @@ Las guías de práctica clínica de ESMO (2026) establecen que la recurrencia du
 **Justificación (Rationale):**
 En el ensayo clínico aleatorizado de fase III ASCENT, sacituzumab govitecan redujo el riesgo de progresión o muerte en un 59 % en comparación con la quimioterapia a elección del médico en pacientes con cáncer de mama triple negativo avanzado sin metástasis cerebrales (mediana de PFS 5.6 meses vs 1.7 meses; hazard ratio 0.41; IC 95 % 0.32 a 0.52; p < 0.001) y redujo el riesgo de muerte en un 52 % (mediana de supervivencia global 12.1 meses vs 6.7 meses; hazard ratio 0.48; p < 0.001).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `ad14b6d4` — Tier 1 (Versión 1)
-**UUID:** `ad14b6d4-4b7d-4b3e-8050-6f5b6d653e27` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `ad14b6d4-4b7d-4b3e-8050-6f5b6d653e27` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 5.3; NCCN Breast Cancer Guidelines v4.2026: BINV-21` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -444,10 +464,12 @@ En el ensayo clínico aleatorizado de fase III ASCENT, sacituzumab govitecan red
 **Justificación (Rationale):**
 En pacientes con cáncer de mama HER2 low irresecable o metastásico pretratadas, el ensayo DESTINY-Breast04 demostró que trastuzumab deruxtecán ofrece una prolongación significativa de la supervivencia libre de progresión (mediana 9.9 vs 5.1 meses; HR 0.50; p < 0.001) y de la supervivencia global (mediana 23.4 vs 16.8 meses; HR 0.64; p = 0.001) en la cohorte global de pacientes.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `abbdc2dd` — Tier 2 (Versión 1)
-**UUID:** `abbdc2dd-31f4-49d5-88a8-717e2fdf3ec9` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `abbdc2dd-31f4-49d5-88a8-717e2fdf3ec9` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 5.3; NCCN Breast Cancer Guidelines v4.2026: BINV-21` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -471,10 +493,12 @@ En pacientes con cáncer de mama HER2 low irresecable o metastásico pretratadas
 **Justificación (Rationale):**
 En entornos de recursos intermedios (Tier 2) sin disponibilidad de anticuerpos conjugados dirigidos, el consenso clínico internacional (ABC6 y ESMO 2026) recomienda el empleo secuencial de quimioterapia en monoterapia, siendo la eribulina o la capecitabina las opciones con mayor nivel de respaldo empírico tras la exposición previa a taxanos y platinos.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `3808c2e5` — Tier 3 (Versión 1)
-**UUID:** `3808c2e5-3aab-40c2-a4b4-dcd6b80b98d4` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `3808c2e5-3aab-40c2-a4b4-dcd6b80b98d4` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 5.3; NCCN Breast Cancer Guidelines v4.2026: BINV-21` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -498,10 +522,12 @@ En entornos de recursos intermedios (Tier 2) sin disponibilidad de anticuerpos c
 **Justificación (Rationale):**
 Las guías clínicas internacionales reconocen a la capecitabina oral en monoterapia como una opción de segunda línea citotóxica preferente tras fracaso a taxanos en cáncer de mama avanzado, optimizando el balance entre beneficio clínico, calidad de vida y comodidad de administración domiciliaria.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `69ad53bc` — Tier 1 (Versión 1)
-**UUID:** `69ad53bc-4047-441d-bf7d-a2325cf1bd03` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `69ad53bc-4047-441d-bf7d-a2325cf1bd03` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 5.3; NCCN Guidelines for Central Nervous System Cancers v1.2026` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -525,10 +551,12 @@ Las guías clínicas internacionales reconocen a la capecitabina oral en monoter
 **Justificación (Rationale):**
 Las guías de práctica clínica de ESMO (2026), EANO y NCCN dictaminan que las metástasis cerebrales de gran tamaño (>2 cm), sintomáticas o con riesgo inminente de herniación (como las ubicadas en fosa posterior) deben ser manejadas prioritariamente con abordaje local ablativo urgente mediante resección quirúrgica o radiocirugía estereotáctica (SRS), garantizando la estabilidad neurológica antes de proseguir con la terapia sistémica.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `29c8101a` — Tier 1 (Versión 1)
-**UUID:** `29c8101a-d076-4f9a-9f7e-3825ce10fa7b` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `29c8101a-d076-4f9a-9f7e-3825ce10fa7b` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 5.3; Ficha técnica de Sacituzumab govitecan EMA/FDA` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -552,10 +580,12 @@ Las guías de práctica clínica de ESMO (2026), EANO y NCCN dictaminan que las 
 **Justificación (Rationale):**
 En el ensayo clínico de fase III ASCENT, las toxicidades de grado 3 o superior más frecuentes con sacituzumab govitecan fueron la neutropenia (51 %) y la diarrea (10 %). El protocolo de modificación de dosis estipula que tras la aparición de neutropenia de grado 4 o diarrea de grado 3, se debe diferir el tratamiento hasta la recuperación a grado ≤1 y reanudar con una reducción de dosis del 25 % (a 7.5 mg/kg), implementando soporte rutinario con factores estimulantes de colonias (G-CSF).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `60cb2e27` — Tier 1 (Versión 1)
-**UUID:** `60cb2e27-5a5f-4b4d-a24f-fe8ef49867c4` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `60cb2e27-5a5f-4b4d-a24f-fe8ef49867c4` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Clinical Practice Guideline for the Management of Toxicities from Immunotherapy 2022; ASCO Management of Immune-Related Adverse Events Guideline 2021` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -579,10 +609,12 @@ En el ensayo clínico de fase III ASCENT, las toxicidades de grado 3 o superior 
 **Justificación (Rationale):**
 Las guías de ASCO/ESMO sobre el manejo de eventos adversos inmunomediados establecen que la neumonitis grado 2 inducida por inhibidores de PD-1 (pembrolizumab) debe tratarse suspendiendo temporalmente la inmunoterapia e iniciando glucocorticoides sistémicos a dosis de 1 a 2 mg/kg/día de prednisona equivalente, con una pauta de descenso pausado en 4 a 6 semanas para evitar recidivas.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `44d12a10` — Tier 2 (Versión 1)
-**UUID:** `44d12a10-6ac7-45d1-b1d1-0241f192a04d` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `44d12a10-6ac7-45d1-b1d1-0241f192a04d` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 5.1; Ficha técnica de Talazoparib EMA/FDA` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -606,10 +638,12 @@ Las guías de ASCO/ESMO sobre el manejo de eventos adversos inmunomediados estab
 **Justificación (Rationale):**
 En el ensayo clínico de fase III EMBRACA y en la ficha técnica de talazoparib/olaparib, ante una anemia de grado 3 (hemoglobina <8.0 g/dL), se debe suspender temporalmente el tratamiento hasta que la hemoglobina recupere valores ≥9.0 g/dL (administrando transfusiones de soporte según criterio clínico) y reiniciar el tratamiento con una reducción del nivel de dosis (0.75 mg/día para talazoparib).
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `cdba075c` — Tier 3 (Versión 1)
-**UUID:** `cdba075c-2f8a-49ab-96de-06f0b3ba7110` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `cdba075c-2f8a-49ab-96de-06f0b3ba7110` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 5.2; ABC6 International Consensus Guidelines for Advanced Breast Cancer` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -633,10 +667,12 @@ En el ensayo clínico de fase III EMBRACA y en la ficha técnica de talazoparib/
 **Justificación (Rationale):**
 El consenso internacional para el cáncer de mama avanzado (ABC6 / ESMO 2026) establece que la quimioterapia de primera línea en enfermedad metastásica sin crisis visceral debe administrarse de forma secuencial en monoterapia, optimizando la duración del control de la enfermedad y la preservación de la calidad de vida, sin comprometer la supervivencia global.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `492352bc` — Tier 1 (Versión 1)
-**UUID:** `492352bc-aad7-41a8-b191-f24d23b1b120` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `492352bc-aad7-41a8-b191-f24d23b1b120` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 5.3; SIOG Recommendations for Older Adults with Breast Cancer` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -660,10 +696,12 @@ El consenso internacional para el cáncer de mama avanzado (ABC6 / ESMO 2026) es
 **Justificación (Rationale):**
 Las recomendaciones de la SIOG (Sociedad Internacional de Oncología Geriátrica) y de ESMO para pacientes mayores frágiles con cáncer de mama avanzado establecen que la quimioterapia oral con capecitabina adaptada a la función renal (dosis inicial reducida según aclaramiento de creatinina) proporciona un control paliativo excelente con preservación de la autonomía funcional y mínimo riesgo de hospitalización por toxicidad.
 
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
+
 ---
 
 #### Caso `83487f24` — Tier 2 (Versión 2)
-**UUID:** `83487f24-2498-46ce-9561-7d350c753422` | **Estado:** `auto_verified` | **Modo de publicación:** `specialist`  
+**UUID:** `83487f24-2498-46ce-9561-7d350c753422` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Metastatic Breast Cancer CPG 2026: Sec 5.1; NCCN Breast Cancer Guidelines v4.2026: BINV-20` | **Subtipos:** `["triple_negativo"]`  
 
 **Viñeta:**
@@ -686,6 +724,8 @@ Las recomendaciones de la SIOG (Sociedad Internacional de Oncología Geriátrica
 
 **Justificación (Rationale):**
 En el ensayo clínico de fase III KEYNOTE-355, la adición de pembrolizumab a la quimioterapia de primera línea en cáncer de mama triple negativo avanzado prolongó de forma estadísticamente significativa la supervivencia global mediana a 23.0 meses frente a 16.1 meses exclusivamente en pacientes con PD-L1 CPS ≥10 (HR 0.73; IC 95 % 0.55–0.95; p bilateral = 0.0185), sin demostrar beneficio en pacientes con CPS <10. Por tanto, en entornos de recursos intermedios (Tier 2) donde no se dispone de anticuerpos conjugados, la quimioterapia citotóxica estándar (como paclitaxel semanal, nab-paclitaxel o gemcitabina más carboplatino) en monoterapia o combinación sin pembrolizumab es la indicación correcta. Como contraste clínico, en centros con recursos óptimos (Tier 1), las guías ESMO 2026 recomiendan considerar anticuerpos conjugados como datopotamab deruxtecan o sacituzumab govitecan si se encuentran disponibles.
+
+*Nota de revisión:* Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro.
 
 ---
 

@@ -179,8 +179,8 @@ export async function applyVerdict(
 
       // Validaciones específicas por acción
       if (item.action === 'approve') {
-        // 1.1 approve solo procede si la pieza está en auto_verified
-        if (resolved.status !== 'auto_verified') {
+        // 1.1 approve procede si la pieza está en auto_verified (o ya publicada previamente en el lote)
+        if (resolved.status !== 'auto_verified' && resolved.status !== 'published') {
           preValidationErrors.push(
             `${itemPrefix}: La acción 'approve' solo procede si la pieza está en estado 'auto_verified' (estado actual: '${resolved.status}').`
           );
@@ -244,7 +244,8 @@ export async function applyVerdict(
 
             for (const optChange of item.changes.options) {
               const match = (dbOptions || []).find((o) =>
-                normalizeOptionBody(o.body).includes(normalizeOptionBody(optChange.match_body))
+                normalizeOptionBody(o.body).includes(normalizeOptionBody(optChange.match_body)) ||
+                (optChange.body && normalizeOptionBody(o.body).includes(normalizeOptionBody(optChange.body)))
               );
               if (!match) {
                 preValidationErrors.push(
@@ -313,6 +314,19 @@ export async function applyVerdict(
     try {
       if (item.action === 'approve') {
         const table = re.entityType;
+        if (re.status === 'published') {
+          executionDetails.push({
+            id: re.id,
+            shortId: re.shortId,
+            entityType: re.entityType,
+            action: 'approve (ya publicada)',
+            success: true,
+            finalStatus: 'published',
+            titleOrLabel: re.titleOrLabel
+          });
+          continue;
+        }
+
         const { error } = await supabase
           .from(table)
           .update({
@@ -382,62 +396,284 @@ export async function applyVerdict(
         const changes = item.changes!;
 
         if (re.entityType === 'questions') {
-          const updatePayload: Record<string, unknown> = {};
-          if (changes.vignette !== undefined) updatePayload.vignette = changes.vignette;
-          if (changes.stem !== undefined) updatePayload.stem = changes.stem;
-          if (changes.rationale !== undefined) updatePayload.rationale = changes.rationale;
-          if (changes.guideline_ref !== undefined) updatePayload.guideline_ref = changes.guideline_ref;
-          if (changes.title !== undefined) updatePayload.title = changes.title;
-
-          if (Object.keys(updatePayload).length > 0) {
-            const { error: updErr } = await supabase
+          if (re.status === 'published') {
+            // PIEZA PUBLICADA: La inmutabilidad prohíbe mutarla en sitio.
+            // Se genera una versión nueva (version + 1), la anterior pasa a superseded,
+            // se verifica la nueva (0 block) y se publica la nueva.
+            const { data: oldQ, error: fetchQErr } = await supabase
               .from('questions')
-              .update(updatePayload)
-              .eq('id', re.id);
-            if (updErr) throw new Error(`Error actualizando campos del caso ${re.id}: ${updErr.message}`);
-          }
+              .select('*')
+              .eq('id', re.id)
+              .single();
+            if (fetchQErr || !oldQ) {
+              throw new Error(`Error obteniendo caso publicado ${re.id}: ${fetchQErr?.message}`);
+            }
 
-          if (changes.options && changes.options.length > 0) {
-            const { data: dbOptions } = await supabase
+            const { data: oldOptions, error: fetchOptErr } = await supabase
               .from('question_options')
               .select('*')
               .eq('question_id', re.id);
+            if (fetchOptErr || !oldOptions) {
+              throw new Error(`Error obteniendo opciones de caso publicado ${re.id}: ${fetchOptErr?.message}`);
+            }
 
-            for (const optChange of changes.options) {
-              const match = (dbOptions || []).find((o) =>
-                normalizeOptionBody(o.body).includes(normalizeOptionBody(optChange.match_body))
-              );
-              if (!match) {
-                throw new Error(`Opción no encontrada para match_body "${optChange.match_body}"`);
-              }
-
-              const optUpdate: Record<string, unknown> = {};
-              if (optChange.body !== undefined) optUpdate.body = optChange.body;
-              if (optChange.is_correct !== undefined) optUpdate.is_correct = optChange.is_correct;
-              if (optChange.explanation !== undefined) optUpdate.explanation = optChange.explanation;
-
-              if (Object.keys(optUpdate).length > 0) {
-                const { error: optErr } = await supabase
-                  .from('question_options')
-                  .update(optUpdate)
-                  .eq('question_id', re.id)
-                  .eq('letter', match.letter);
-                if (optErr) throw new Error(`Error actualizando opción ${match.letter}: ${optErr.message}`);
+            // Comprobar si los cambios ya fueron aplicados previamente de forma idéntica
+            let alreadyApplied = true;
+            if (changes.stem && oldQ.stem !== changes.stem) alreadyApplied = false;
+            if (changes.rationale && oldQ.rationale !== changes.rationale) alreadyApplied = false;
+            if (changes.vignette && oldQ.vignette !== changes.vignette) alreadyApplied = false;
+            if (changes.title && oldQ.title !== changes.title) alreadyApplied = false;
+            if (changes.guideline_ref && oldQ.guideline_ref !== changes.guideline_ref) alreadyApplied = false;
+            if (changes.options) {
+              for (const optChange of changes.options) {
+                const match = oldOptions.find((o: Record<string, unknown>) =>
+                  normalizeOptionBody(String(o.body || '')).includes(normalizeOptionBody(optChange.match_body))
+                );
+                if (!match) { alreadyApplied = false; break; }
+                if (optChange.explanation && match.explanation !== optChange.explanation) { alreadyApplied = false; break; }
+                if (optChange.body && match.body !== optChange.body) { alreadyApplied = false; break; }
+                if (optChange.is_correct !== undefined && match.is_correct !== optChange.is_correct) { alreadyApplied = false; break; }
               }
             }
-          }
 
-          // Ejecutar verificación automática tras edición
-          const { data: updatedQuestion } = await supabase
-            .from('questions')
-            .select(`
-              *,
-              question_options (letter, body, hint, is_correct, explanation, drugs_used)
-            `)
-            .eq('id', re.id)
-            .single();
+            if (alreadyApplied) {
+              executionDetails.push({
+                id: re.id,
+                shortId: re.shortId,
+                entityType: re.entityType,
+                action: 'edit_and_approve (ya aplicada)',
+                success: true,
+                finalStatus: 'published',
+                titleOrLabel: re.titleOrLabel
+              });
+              continue;
+            }
 
-          if (updatedQuestion) {
+            const { data: oldTrials } = await supabase
+              .from('question_trials')
+              .select('*')
+              .eq('question_id', re.id);
+
+            const { data: oldDrugs } = await supabase
+              .from('question_drugs')
+              .select('*')
+              .eq('question_id', re.id);
+
+            const newId = crypto.randomUUID();
+            const newVersion = (oldQ.version || 1) + 1;
+
+            // 1. Pasar versión previa a superseded PRIMERO para liberar el índice único de source_key
+            const { error: superErr } = await supabase
+              .from('questions')
+              .update({
+                status: 'superseded',
+                review_note: `Reemplazada por v${newVersion} (${newId}) tras edit_and_approve del coordinador.`
+              })
+              .eq('id', re.id);
+            if (superErr) throw new Error(`Error pasando a superseded versión previa ${re.id}: ${superErr.message}`);
+
+            await supabase.from('review_events').insert({
+              entity_type: 'questions',
+              entity_id: re.id,
+              version: oldQ.version || 1,
+              from_status: 'published',
+              to_status: 'superseded',
+              note: `Reemplazada por v${newVersion} (${newId}) tras edit_and_approve del coordinador.`
+            });
+
+            // 2. Insertar nueva versión en draft_ai
+            const newQuestionPayload = {
+              id: newId,
+              kind: oldQ.kind,
+              scenario_id: oldQ.scenario_id,
+              chapter_id: oldQ.chapter_id,
+              tier: oldQ.tier,
+              competency: oldQ.competency,
+              difficulty: oldQ.difficulty,
+              title: changes.title !== undefined ? changes.title : oldQ.title,
+              vignette: changes.vignette !== undefined ? changes.vignette : oldQ.vignette,
+              vignette_data: oldQ.vignette_data,
+              stem: changes.stem !== undefined ? changes.stem : oldQ.stem,
+              rationale: changes.rationale !== undefined ? changes.rationale : oldQ.rationale,
+              guideline_ref: changes.guideline_ref !== undefined ? changes.guideline_ref : oldQ.guideline_ref,
+              source_key: oldQ.source_key,
+              version: newVersion,
+              status: 'draft_ai',
+              generation_job_id: oldQ.generation_job_id,
+              molecular_subtypes: oldQ.molecular_subtypes
+            };
+
+            const { error: insQErr } = await supabase.from('questions').insert(newQuestionPayload);
+            if (insQErr) throw new Error(`Error insertando nueva versión v${newVersion} de pregunta ${re.id}: ${insQErr.message}`);
+
+            const newOptionsPayload = oldOptions.map((o: Record<string, unknown>) => {
+              let body = String(o.body || '');
+              let is_correct = Boolean(o.is_correct);
+              let explanation = String(o.explanation || '');
+
+              if (changes.options) {
+                for (const optChange of changes.options) {
+                  if (normalizeOptionBody(body).includes(normalizeOptionBody(optChange.match_body))) {
+                    if (optChange.body !== undefined) body = optChange.body;
+                    if (optChange.is_correct !== undefined) is_correct = optChange.is_correct;
+                    if (optChange.explanation !== undefined) explanation = optChange.explanation;
+                  }
+                }
+              }
+
+              return {
+                question_id: newId,
+                letter: o.letter,
+                body,
+                hint: o.hint,
+                is_correct,
+                explanation
+              };
+            });
+
+            const { error: insOptErr } = await supabase.from('question_options').insert(newOptionsPayload);
+            if (insOptErr) throw new Error(`Error insertando opciones para v${newVersion} de pregunta ${re.id}: ${insOptErr.message}`);
+
+            if (oldTrials && oldTrials.length > 0) {
+              const newTrials = oldTrials.map((t: Record<string, unknown>) => ({ question_id: newId, trial_id: t.trial_id }));
+              await supabase.from('question_trials').insert(newTrials);
+            }
+            if (oldDrugs && oldDrugs.length > 0) {
+              const newDrugs = oldDrugs.map((d: Record<string, unknown>) => ({ question_id: newId, drug_id: d.drug_id, role: d.role, tier: d.tier }));
+              await supabase.from('question_drugs').insert(newDrugs);
+            }
+
+            // 3. Ejecutar verificación automática sobre la nueva versión
+            const { data: newQuestion, error: fetchNewQErr } = await supabase
+              .from('questions')
+              .select(`
+                *,
+                question_options (letter, body, hint, is_correct, explanation)
+              `)
+              .eq('id', newId)
+              .single();
+
+            if (fetchNewQErr || !newQuestion) {
+              throw new Error(`Error consultando nueva versión ${newId} para verificación: ${fetchNewQErr?.message}`);
+            }
+
+            const crossref = new CrossrefClient();
+            const pubmed = new PubMedClient();
+            const verifyReport = await verifySingleQuestion(newQuestion, {
+              client: supabase,
+              crossrefClient: crossref,
+              pubmedClient: pubmed
+            });
+            if (verifyReport.blockFailures.length > 0) {
+              throw new Error(
+                `Fallo de verificación tras edición de nueva versión (bloqueante): ${verifyReport.blockFailures.join('; ')}`
+              );
+            }
+
+            if (verifyReport.checks && verifyReport.checks.length > 0) {
+              const checkRows = verifyReport.checks.map((c) => ({
+                entity_type: 'questions',
+                entity_id: newId,
+                version: newVersion,
+                check_name: c.check_name,
+                passed: c.passed,
+                severity: c.severity,
+                detail: c.detail,
+                checked_at: new Date().toISOString()
+              }));
+              const { error: chkInsErr } = await supabase.from('verification_checks').insert(checkRows);
+              if (chkInsErr) throw new Error(`Error insertando checks para nueva versión ${newId}: ${chkInsErr.message}`);
+            }
+
+            // 4. Publicar nueva versión
+            const { error: pubErr } = await supabase
+              .from('questions')
+              .update({
+                status: 'published',
+                review_note: item.review_note
+              })
+              .eq('id', newId);
+            if (pubErr) throw new Error(`Error publicando nueva versión ${newId}: ${pubErr.message}`);
+
+            await supabase.from('review_events').insert({
+              entity_type: 'questions',
+              entity_id: newId,
+              version: newVersion,
+              from_status: 'draft_ai',
+              to_status: 'published',
+              note: item.review_note
+            });
+
+            executionDetails.push({
+              id: newId,
+              shortId: newId.slice(0, 8),
+              entityType: re.entityType,
+              action: 'edit_and_approve (nueva versión)',
+              success: true,
+              finalStatus: 'published',
+              titleOrLabel: newQuestionPayload.title || re.titleOrLabel
+            });
+          } else {
+            // PIEZA NO PUBLICADA: edición en sitio
+            const updatePayload: Record<string, unknown> = {};
+            if (changes.vignette !== undefined) updatePayload.vignette = changes.vignette;
+            if (changes.stem !== undefined) updatePayload.stem = changes.stem;
+            if (changes.rationale !== undefined) updatePayload.rationale = changes.rationale;
+            if (changes.guideline_ref !== undefined) updatePayload.guideline_ref = changes.guideline_ref;
+            if (changes.title !== undefined) updatePayload.title = changes.title;
+
+            if (Object.keys(updatePayload).length > 0) {
+              const { error: updErr } = await supabase
+                .from('questions')
+                .update(updatePayload)
+                .eq('id', re.id);
+              if (updErr) throw new Error(`Error actualizando campos del caso ${re.id}: ${updErr.message}`);
+            }
+
+            if (changes.options && changes.options.length > 0) {
+              const { data: dbOptions } = await supabase
+                .from('question_options')
+                .select('*')
+                .eq('question_id', re.id);
+
+              for (const optChange of changes.options) {
+                const match = (dbOptions || []).find((o) =>
+                  normalizeOptionBody(o.body).includes(normalizeOptionBody(optChange.match_body))
+                );
+                if (!match) {
+                  throw new Error(`Opción no encontrada para match_body "${optChange.match_body}"`);
+                }
+
+                const optUpdate: Record<string, unknown> = {};
+                if (optChange.body !== undefined) optUpdate.body = optChange.body;
+                if (optChange.is_correct !== undefined) optUpdate.is_correct = optChange.is_correct;
+                if (optChange.explanation !== undefined) optUpdate.explanation = optChange.explanation;
+
+                if (Object.keys(optUpdate).length > 0) {
+                  const { error: optErr } = await supabase
+                    .from('question_options')
+                    .update(optUpdate)
+                    .eq('question_id', re.id)
+                    .eq('letter', match.letter);
+                  if (optErr) throw new Error(`Error actualizando opción ${match.letter}: ${optErr.message}`);
+                }
+              }
+            }
+
+            // Ejecutar verificación automática tras edición
+            const { data: updatedQuestion, error: fetchUpdErr } = await supabase
+              .from('questions')
+              .select(`
+                *,
+                question_options (letter, body, hint, is_correct, explanation)
+              `)
+              .eq('id', re.id)
+              .single();
+
+            if (fetchUpdErr || !updatedQuestion) {
+              throw new Error(`Error consultando caso actualizado ${re.id}: ${fetchUpdErr?.message}`);
+            }
+
             const crossref = new CrossrefClient();
             const pubmed = new PubMedClient();
             const verifyReport = await verifySingleQuestion(updatedQuestion, {
@@ -462,30 +698,31 @@ export async function applyVerdict(
                 detail: c.detail,
                 checked_at: new Date().toISOString()
               }));
-              await supabase.from('verification_checks').insert(checkRows);
+              const { error: chkInsErr } = await supabase.from('verification_checks').insert(checkRows);
+              if (chkInsErr) throw new Error(`Error insertando checks para caso editado ${re.id}: ${chkInsErr.message}`);
             }
+
+            // Publicar con el coordinador IA
+            const { error: pubErr } = await supabase
+              .from('questions')
+              .update({
+                status: 'published',
+                review_note: item.review_note
+              })
+              .eq('id', re.id);
+
+            if (pubErr) throw new Error(`Error publicando caso editado ${re.id}: ${pubErr.message}`);
+
+            executionDetails.push({
+              id: re.id,
+              shortId: re.shortId,
+              entityType: re.entityType,
+              action: 'edit_and_approve',
+              success: true,
+              finalStatus: 'published',
+              titleOrLabel: re.titleOrLabel
+            });
           }
-
-          // Publicar con el coordinador IA
-          const { error: pubErr } = await supabase
-            .from('questions')
-            .update({
-              status: 'published',
-              review_note: item.review_note
-            })
-            .eq('id', re.id);
-
-          if (pubErr) throw new Error(`Error publicando caso editado ${re.id}: ${pubErr.message}`);
-
-          executionDetails.push({
-            id: re.id,
-            shortId: re.shortId,
-            entityType: re.entityType,
-            action: 'edit_and_approve',
-            success: true,
-            finalStatus: 'published',
-            titleOrLabel: re.titleOrLabel
-          });
         } else if (re.entityType === 'flashcards') {
           const updatePayload: Record<string, unknown> = {};
           if (changes.front !== undefined) updatePayload.front = changes.front;

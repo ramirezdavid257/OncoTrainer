@@ -8,7 +8,7 @@ Método: regla 21 de AGENTS.md. Los 23 casos ya publicados o aprobados cuentan d
 |---|---|---|
 | NCCN Breast Cancer | v4.2026 (JNCCN 2026;24(7)) — POR VERIFICAR contenido exacto | Neoadyuvancia con doble bloqueo en ≥cT2 o cN+; T-DM1 en residual |
 | ESMO Early Breast Cancer CPG | Loibl S et al. Ann Oncol 2024;35(2):159-182 | Sin actualización de guía temprana en 2026 |
-| Aprobaciones regulatorias 2026 | T-DXd en residual de alto riesgo (DESTINY-Breast05): FDA may-2026, EMA 27-oct-2026 | Solo como respuesta correcta si DB-05 entra al catálogo con DOI publicado; si no, nota |
+| Aprobaciones regulatorias 2026 | T-DXd en residual de alto riesgo (DESTINY-Breast05): FDA may-2026, EMA 27-oct-2026 | **Confirmado (2026-11-01):** publicado en NEJM (Loibl S, et al. N Engl J Med. 2025 Dec 10; doi:10.1056/NEJMoa2514661; PMID 41370739). Entra al catálogo; F5 activa |
 
 ## Recomendaciones → evidencia
 | Recomendación | Ensayo(s) | Familia |
@@ -17,7 +17,7 @@ Método: regla 21 de AGENTS.md. Los 23 casos ya publicados o aprobados cuentan d
 | Esquema con o sin antraciclina (TCH, AC-TH, TCHP, AC-THP) | B-31/N9831, BCIRG-006, TRYPHAENA | F2, F6 |
 | pCR: completar 1 año de bloqueo anti-HER2 | KATHERINE (población), HERA | F3 |
 | Residual invasivo: T-DM1 14 ciclos | KATHERINE | F4 |
-| Residual de alto riesgo (cT4, cN2-3, ypN1-3): T-DXd | DESTINY-Breast05 (condicional) | F5 |
+| Residual de alto riesgo (cT4, cN2-3, ypN1-3): T-DXd | DESTINY-Breast05 | F5 |
 | Cirugía de entrada pN+: doble bloqueo adyuvante (Tier 1) | APHINITY | F6 |
 | pT1 pN0 (≤3 cm): paclitaxel semanal + trastuzumab | APT | F7 |
 | Duración 1 año; 6 meses no inferior; inicio secuencial tardío | HERA, PERSEPHONE | F8 |
@@ -34,7 +34,7 @@ Publicados: KATHERINE, APHINITY, HERA, NSABP B-31/NCCTG N9831, PERSEPHONE, APT.
 | BCIRG-006 | Slamon D, et al. Adjuvant trastuzumab in HER2-positive breast cancer. N Engl J Med. 2011;365(14):1273-1283. | 10.1056/NEJMoa0910383 |
 | ExteNET | Chan A, et al. Neratinib after trastuzumab-based adjuvant therapy in patients with HER2-positive breast cancer (ExteNET). Lancet Oncol. 2016;17(3):367-377. | 10.1016/S1470-2045(15)00551-3 |
 | HannaH | Ismael G, et al. Subcutaneous versus intravenous administration of (neo)adjuvant trastuzumab in patients with HER2-positive, clinical stage I–III breast cancer (HannaH). Lancet Oncol. 2012;13(9):869-878. | 10.1016/S1470-2045(12)70329-7 |
-| DESTINY-Breast05 | Buscar publicación revisada por pares (Crossref + PubMed). Si no existe con DOI → no se importa; F5 se reduce a nota y sus casos pasan a F4 | (por confirmar) |
+| DESTINY-Breast05 | Loibl S, Park YH, Shao Z, et al. Trastuzumab deruxtecan in residual HER2-positive early breast cancer. N Engl J Med. 2025 Dec 10. PMID 41370739. Resultados del abstract: iDFS a 3 años 92.4 % vs 83.7 %; HR 0.47 (IC 95 % 0.34–0.66; P<0.001); EPI relacionada 9.6 % vs 1.6 %, 2 muertes | 10.1056/NEJMoa2514661 |
 Regla: DOI o título no confirmados → no se importa y se reporta.
 
 ## Plan de 100 casos (cuotas por familia; "ya hay" = casos aprobados del lote actual)
@@ -44,7 +44,7 @@ Regla: DOI o título no confirmados → no se importa y se reporta.
 | F2 Esquema neoadyuvante | TCHP / AC-THP (T1); TCH / AC-TH (T2–T3); cardiopatía; adulta mayor | 12 | 0 |
 | F3 pCR | completar 1 año (con o sin pertuzumab según estadio inicial y Tier) | 8 | 2 |
 | F4 Residual no alto riesgo | T-DM1 (T1) frente a completar trastuzumab (T2–T3); con RH+ | 10 | 4 |
-| F5 Residual de alto riesgo | T-DXd (T1, condicional a DB-05) frente a T-DM1 / trastuzumab según Tier | 8 | 0 |
+| F5 Residual de alto riesgo | T-DXd (T1, DESTINY-Breast05) frente a T-DM1 / trastuzumab según Tier | 8 | 0 |
 | F6 Cirugía de entrada pN+ | AC-THP (T1); AC-TH o TCH (T2–T3); sin antraciclina por FEVI límite | 10 | 4 |
 | F7 Bajo riesgo pT1 pN0 | APT en distintas edades y Tiers; pT1a; adulta mayor | 8 | 3 |
 | F8 Duración y secuencia | 1 año; 6 meses (PERSEPHONE); inicio tardío (HERA); desabastecimiento | 8 | 4 |

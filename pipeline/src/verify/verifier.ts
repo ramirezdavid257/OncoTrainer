@@ -36,7 +36,7 @@ export interface VerificationCheckItem {
 
 export interface VerifyQuestionResult {
   questionId: string;
-  finalStatus: 'auto_verified' | 'changes_requested' | 'rejected' | 'draft_ai';
+  finalStatus: 'auto_verified' | 'changes_requested' | 'rejected' | 'draft_ai' | 'published';
   checks: VerificationCheckItem[];
   blockFailures: string[];
   warnings: string[];
@@ -47,7 +47,7 @@ export interface VerifyTrialResult {
   trialId: string;
   acronym: string;
   doi: string;
-  finalStatus: 'auto_verified' | 'changes_requested';
+  finalStatus: 'auto_verified' | 'changes_requested' | 'published';
   checks: VerificationCheckItem[];
   blockFailures: string[];
   warnings: string[];
@@ -73,6 +73,7 @@ export interface VerifyOptions {
   llmClient?: LlmClient;
   maxRegenAttempts?: number;
   duplicateThreshold?: number;
+  all?: boolean;
 }
 
 /**
@@ -614,6 +615,37 @@ export async function verifySingleQuestion(
     );
   }
 
+  // 2b. Check: explanation_polarity (block)
+  // La opción correcta no puede tener una explicación que empiece por "Incorrecta"
+  // y un distractor no puede empezar por "Correcta". Exactamente una opción correcta.
+  const polarityErrors: string[] = [];
+  if (correctOptions.length !== 1) {
+    polarityErrors.push(`Se requiere exactamente 1 opción correcta (tiene ${correctOptions.length})`);
+  }
+  for (const o of questionOpts) {
+    const rawExp = String(o.explanation || '').trim();
+    const exp = rawExp.replace(/^["'«»“”(]+\s*/, '');
+    if (o.is_correct && /^incorrect[ao]/i.test(exp)) {
+      polarityErrors.push(`La opción correcta (${o.letter}) tiene una explicación que empieza por 'Incorrecta'`);
+    }
+    if (!o.is_correct && /^correct[ao]/i.test(exp)) {
+      polarityErrors.push(`El distractor (${o.letter}) tiene una explicación que empieza por 'Correcta'`);
+    }
+  }
+
+  const polarityOk = polarityErrors.length === 0;
+  checks.push({
+    check_name: 'explanation_polarity',
+    passed: polarityOk,
+    severity: 'block',
+    detail: { polarityErrors, totalErrors: polarityErrors.length }
+  });
+  if (!polarityOk) {
+    blockFailures.push(
+      `Polaridad de explicación inválida: ${polarityErrors.join('; ')}.`
+    );
+  }
+
   // 3. Check: scenario_and_tier_in_stem (block)
   const fullEnunciado = `${vignette} ${stem}`.toLowerCase();
   const mentionsTier =
@@ -666,8 +698,8 @@ export async function verifySingleQuestion(
       if (!coherence.coherent) {
         blockFailures.push(coherence.reason || `Conducta de la opción correcta incompatible con Tier ${tier}`);
       }
-    } else if (isNewPiece) {
-      // Pieza nueva (plantilla v2 en adelante): drugs_used es OBLIGATORIO -> block
+    } else if (options.isNewPiece) {
+      // Pieza nueva durante generación en memoria: drugs_used es OBLIGATORIO -> block
       checks.push({
         check_name: 'tier_drugs_available',
         passed: false,
@@ -679,7 +711,7 @@ export async function verifySingleQuestion(
       });
       blockFailures.push("La opción correcta no contiene el campo 'drugs_used' obligatorio en plantillas v2 o superior.");
     } else {
-      // Pieza heredada (v1 o importación previa sin drugs_used) -> warn, no block
+      // Pieza persistida en BD o sin drugs_used en objeto -> warn, no block
       checks.push({
         check_name: 'tier_drugs_available',
         passed: true,
@@ -709,9 +741,15 @@ export async function verifySingleQuestion(
 
   if (declaredSubtypes.length > 0 || (isNewPiece && classification.canClassify)) {
     let subtypesMatch = false;
-    if (classification.canClassify && declaredSubtypes.length > 0) {
-      const setClassified = new Set(classification.subtypes);
-      subtypesMatch = declaredSubtypes.every((st) => setClassified.has(st as MolecularSubtype));
+    if (classification.canClassify && classification.subtypes.length > 0 && declaredSubtypes.length > 0) {
+      // Coincide si los subtipos calculados según la viñeta pertenecen a los declarados,
+      // o si hay intersección (ej. caso específico Luminal B dentro de un escenario Luminal A/B)
+      subtypesMatch =
+        classification.subtypes.every((st) => declaredSubtypes.includes(st)) ||
+        declaredSubtypes.some((st) => classification.subtypes.includes(st as MolecularSubtype));
+    } else if (!classification.canClassify || classification.subtypes.length === 0) {
+      // Si la viñeta no contiene marcadores de biopsia explícitos (ej. toxicidad, seguimiento), se acepta lo declarado
+      subtypesMatch = declaredSubtypes.length > 0;
     }
 
     checks.push({
@@ -1490,6 +1528,8 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
         trialQuery = trialQuery.eq('id', '00000000-0000-0000-0000-000000000000');
       }
     }
+  } else if (options.all) {
+    trialQuery = trialQuery.not('status', 'in', '("superseded","rejected")');
   } else {
     trialQuery = trialQuery.eq('status', 'draft_ai');
   }
@@ -1504,7 +1544,7 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
 
   const { data: draftTrials, error: trialError } = await trialQuery;
   if (trialError) {
-    throw new Error(`Error consultando ensayos en draft_ai: ${trialError.message}`);
+    throw new Error(`Error consultando ensayos: ${trialError.message}`);
   }
 
   for (const t of draftTrials || []) {
@@ -1532,51 +1572,60 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
     }));
     await supabase.from('verification_checks').insert(checkRows);
 
-    let finalStatus: 'auto_verified' | 'changes_requested' = 'changes_requested';
+    const isPublished = t.status === 'published';
+    let finalStatus: 'auto_verified' | 'changes_requested' | 'published' = isPublished ? 'published' : 'changes_requested';
     if (blockFailures.length === 0) {
-      finalStatus = 'auto_verified';
-      await supabase
-        .from('trials')
-        .update({
-          status: 'auto_verified',
-          doi_verified: true,
-          abstract_snapshot: abstractSnapshot,
-          pmid: pmid || t.pmid
-        })
-        .eq('id', t.id);
+      if (!isPublished) {
+        finalStatus = 'auto_verified';
+        await supabase
+          .from('trials')
+          .update({
+            status: 'auto_verified',
+            doi_verified: true,
+            abstract_snapshot: abstractSnapshot,
+            pmid: pmid || t.pmid
+          })
+          .eq('id', t.id);
 
-      await supabase.from('review_events').insert({
-        entity_type: 'trials',
-        entity_id: t.id,
-        version: t.version,
-        from_status: t.status,
-        to_status: 'auto_verified',
-        note: 'Verificación automática de ensayo superada (DOI y PubMed confirmados).'
-      });
+        await supabase.from('review_events').insert({
+          entity_type: 'trials',
+          entity_id: t.id,
+          version: t.version,
+          from_status: t.status,
+          to_status: 'auto_verified',
+          note: 'Verificación automática de ensayo superada (DOI y PubMed confirmados).'
+        });
 
+        console.log(`[pipeline verify] Ensayo '${t.acronym}' -> auto_verified (doi_verified = true)`);
+      } else {
+        console.log(`[pipeline verify] Ensayo '${t.acronym}' (published) -> verificación superada`);
+      }
       report.autoVerified++;
-      console.log(`[pipeline verify] Ensayo '${t.acronym}' -> auto_verified (doi_verified = true)`);
     } else {
-      finalStatus = 'changes_requested';
-      await supabase
-        .from('trials')
-        .update({
-          status: 'changes_requested',
-          review_note: blockFailures.join('\n')
-        })
-        .eq('id', t.id);
+      if (!isPublished) {
+        finalStatus = 'changes_requested';
+        await supabase
+          .from('trials')
+          .update({
+            status: 'changes_requested',
+            review_note: blockFailures.join('\n')
+          })
+          .eq('id', t.id);
 
-      await supabase.from('review_events').insert({
-        entity_type: 'trials',
-        entity_id: t.id,
-        version: t.version,
-        from_status: t.status,
-        to_status: 'changes_requested',
-        note: `Fallos de verificación de ensayo: ${blockFailures.join('; ')}`
-      });
+        await supabase.from('review_events').insert({
+          entity_type: 'trials',
+          entity_id: t.id,
+          version: t.version,
+          from_status: t.status,
+          to_status: 'changes_requested',
+          note: `Fallos de verificación de ensayo: ${blockFailures.join('; ')}`
+        });
 
+        console.log(`[pipeline verify] Ensayo '${t.acronym}' -> changes_requested`);
+      } else {
+        console.log(`[pipeline verify] Ensayo '${t.acronym}' (published) -> falló verificación: ${blockFailures.join('; ')}`);
+      }
       report.changesRequested++;
-      console.log(`[pipeline verify] Ensayo '${t.acronym}' -> changes_requested`);
     }
 
     report.trialResults?.push({
@@ -1613,6 +1662,7 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
       version,
       generation_job_id,
       review_note,
+      molecular_subtypes,
       question_options (letter, body, hint, is_correct, explanation)
     `);
 
@@ -1628,6 +1678,8 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
         query = query.eq('id', '00000000-0000-0000-0000-000000000000');
       }
     }
+  } else if (options.all) {
+    query = query.not('status', 'in', '("superseded","rejected")');
   } else {
     query = query.eq('status', 'draft_ai');
   }
@@ -1656,7 +1708,7 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
 
   const { data: questions, error } = await query;
   if (error) {
-    throw new Error(`Error consultando piezas en draft_ai: ${error.message}`);
+    throw new Error(`Error consultando piezas: ${error.message}`);
   }
 
   report.totalProcessed = (draftTrials?.length ?? 0) + (questions?.length ?? 0);
@@ -1664,7 +1716,8 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
   for (const q of questions || []) {
     let currentQ = q;
     let regensForThisQuestion = 0;
-    let finalStatus: 'auto_verified' | 'changes_requested' | 'rejected' | 'draft_ai' = 'draft_ai';
+    const isPublished = currentQ.status === 'published';
+    let finalStatus: 'auto_verified' | 'changes_requested' | 'rejected' | 'draft_ai' | 'published' = isPublished ? 'published' : 'draft_ai';
     let lastChecks: VerificationCheckItem[] = [];
     let lastBlockFailures: string[] = [];
     let lastWarnings: string[] = [];
@@ -1681,9 +1734,9 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
       (humanEvents && humanEvents.length > 0) ||
       Boolean(currentQ.review_note && currentQ.review_note.includes('Editado en mesa'));
 
-    // Tras una edición humana NO se regenera automáticamente: si un control block falla,
-    // la pieza queda en la cola visible para que el Dr. decida.
-    const effectiveMaxRegens = isHumanEdited ? 0 : maxRegens;
+    // Tras una edición humana, si la pieza está en published, o si options.all es true:
+    // NO se regenera automáticamente.
+    const effectiveMaxRegens = (isHumanEdited || isPublished || options.all) ? 0 : maxRegens;
 
     while (regensForThisQuestion <= effectiveMaxRegens) {
       console.log(`[pipeline verify] Verificando pregunta ${currentQ.id} (intento ${regensForThisQuestion + 1}/${maxRegens + 1})...`);
@@ -1714,30 +1767,35 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
       await supabase.from('verification_checks').insert(checkRows);
 
       if (blockFailures.length === 0) {
-        // ¡Pasa todos los controles bloqueantes! Mover a auto_verified
-        await supabase
-          .from('questions')
-          .update({ status: 'auto_verified' })
-          .eq('id', currentQ.id);
+        if (!isPublished) {
+          // ¡Pasa todos los controles bloqueantes! Mover a auto_verified
+          await supabase
+            .from('questions')
+            .update({ status: 'auto_verified' })
+            .eq('id', currentQ.id);
 
-        await supabase.from('review_events').insert({
-          entity_type: 'questions',
-          entity_id: currentQ.id,
-          version: currentQ.version,
-          from_status: currentQ.status,
-          to_status: 'auto_verified',
-          note: 'Verificación automática superada exitosamente.'
-        });
+          await supabase.from('review_events').insert({
+            entity_type: 'questions',
+            entity_id: currentQ.id,
+            version: currentQ.version,
+            from_status: currentQ.status,
+            to_status: 'auto_verified',
+            note: 'Verificación automática superada exitosamente.'
+          });
 
-        finalStatus = 'auto_verified';
+          finalStatus = 'auto_verified';
+          console.log(`[pipeline verify] Pregunta ${currentQ.id} -> auto_verified`);
+        } else {
+          finalStatus = 'published';
+          console.log(`[pipeline verify] Pregunta ${currentQ.id} (published) -> verificación superada`);
+        }
         report.autoVerified++;
-        console.log(`[pipeline verify] Pregunta ${currentQ.id} -> auto_verified`);
         break;
       }
 
       // Si el fallo es por 'answer_position_balance', se corrige volviendo a mezclar (sin regenerar con el LLM)
       const hasOnlyBalanceFailure = blockFailures.every((f) => f.includes('Desbalance de posición'));
-      if (hasOnlyBalanceFailure && currentQ.scenario_id) {
+      if (hasOnlyBalanceFailure && currentQ.scenario_id && !isPublished && !options.all) {
         console.log(`[pipeline verify] Pregunta ${currentQ.id} falló por 'answer_position_balance'. Corrigiendo mediante remezclado determinista sin LLM...`);
         const { data: sc } = await supabase.from('scenarios').select('slug').eq('id', currentQ.scenario_id).maybeSingle();
         if (sc?.slug) {
@@ -1762,6 +1820,7 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
               version,
               generation_job_id,
               review_note,
+              molecular_subtypes,
               question_options (letter, body, hint, is_correct, explanation)
             `)
             .eq('id', currentQ.id)
@@ -1811,6 +1870,7 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
               version,
               generation_job_id,
               review_note,
+              molecular_subtypes,
               question_options (letter, body, hint, is_correct, explanation)
             `)
             .eq('id', regenResult.newId)
@@ -1823,31 +1883,36 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
         }
       }
 
-      // Si se agotaron los reintentos o es edición humana y sigue fallando
-      finalStatus = 'changes_requested';
-      await supabase
-        .from('questions')
-        .update({
-          status: 'changes_requested',
-          review_note: isHumanEdited
-            ? `Pendiente de decisión médica tras edición humana:\n${blockFailures.join('\n')}`
-            : blockFailures.join('\n')
-        })
-        .eq('id', currentQ.id);
+      // Si se agotaron los reintentos o es edición humana/published/all y sigue fallando
+      if (!isPublished) {
+        finalStatus = 'changes_requested';
+        await supabase
+          .from('questions')
+          .update({
+            status: 'changes_requested',
+            review_note: isHumanEdited
+              ? `Pendiente de decisión médica tras edición humana:\n${blockFailures.join('\n')}`
+              : blockFailures.join('\n')
+          })
+          .eq('id', currentQ.id);
 
-      await supabase.from('review_events').insert({
-        entity_type: 'questions',
-        entity_id: currentQ.id,
-        version: currentQ.version,
-        from_status: currentQ.status,
-        to_status: 'changes_requested',
-        note: isHumanEdited
-          ? `Edición humana no superó verificación (sin regeneración automática): ${blockFailures.join('; ')}`
-          : `Fallos de verificación tras regeneraciones: ${blockFailures.join('; ')}`
-      });
+        await supabase.from('review_events').insert({
+          entity_type: 'questions',
+          entity_id: currentQ.id,
+          version: currentQ.version,
+          from_status: currentQ.status,
+          to_status: 'changes_requested',
+          note: isHumanEdited
+            ? `Edición humana no superó verificación (sin regeneración automática): ${blockFailures.join('; ')}`
+            : `Fallos de verificación tras regeneraciones: ${blockFailures.join('; ')}`
+        });
+        console.log(`[pipeline verify] Pregunta ${currentQ.id} -> changes_requested tras agotar reintentos`);
+      } else {
+        finalStatus = 'published';
+        console.log(`[pipeline verify] Pregunta ${currentQ.id} (published) -> fallaron ${blockFailures.length} controles block (inmutable en BD)`);
+      }
 
       report.changesRequested++;
-      console.log(`[pipeline verify] Pregunta ${currentQ.id} -> changes_requested tras agotar reintentos`);
       break;
     }
 

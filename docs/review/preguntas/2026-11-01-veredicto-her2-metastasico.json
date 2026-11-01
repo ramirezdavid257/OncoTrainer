@@ -1,0 +1,145 @@
+{
+  "scenario": "her2-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-01",
+  "note": "Revisión de preguntas tras la publicación del catálogo de ensayos. Sustituye a los veredictos ola1-sanas (no aplicados).",
+  "items": [
+    {
+      "id": "98c2d14c-95ab-4a4d-8b77-6bba1e9250fa",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "b5281337-ec1d-4b9e-b0a4-8468bf454a3f",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "4788a628-a268-4115-a006-ee6deb7b5d82",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "b11bddea-19d4-432d-8803-982442cbdd5d",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "d893726f-8a44-49bd-9282-d92a03d90421",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "70f6b543-bb5c-44fd-9e54-491bde764873",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "6618ab2d-ff9f-4bac-a50a-17c76ac0e5cf",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "f90913f5-3ed3-4646-bf6b-be6cd0816061",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "eb0b525c-c6f3-4460-999f-e85905f4f30e",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "8db98c95-ce0c-4b7d-8d26-f610267f5e00",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: El HR 0.66 de SG de HER2CLIMB corresponde a la población global, no al subgrupo con metástasis cerebrales.",
+      "changes": {
+        "rationale": "En el ensayo fase III HER2CLIMB, entre las pacientes con metástasis cerebrales (incluidas lesiones activas no tratadas), añadir tucatinib a trastuzumab y capecitabina redujo el riesgo de progresión o muerte (HR 0.48; IC 95 % 0.34–0.69; p < 0.001). En la población global también mejoró la supervivencia global (HR 0.66; p = 0.005).",
+        "options": [
+          {
+            "match_body": "Triplete con tucatinib, trastuzumab y capecitabina",
+            "explanation": "Correcta. En el subgrupo con metástasis cerebrales de HER2CLIMB, tucatinib redujo el riesgo de progresión o muerte (HR 0.48; IC 95 % 0.34–0.69; p < 0.001; mediana de SLP 7.6 vs 5.4 meses). En la población global mejoró además la supervivencia global (HR 0.66; p = 0.005)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "7b5a0e19-7b1b-43db-9c5a-09c882dae91d",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "d517bf7b-b9b0-4e55-9755-ddd7f9223183",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "c80eab38-9c1f-427d-98c7-1792075f3a57",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "03c8d34e-ce8a-4dda-a820-aa99cf8c20d8",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "c53b0c10-b82d-44d6-89d0-10f34f756b76",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: GBG 26 evaluó capecitabina; la extensión a vinorelbina es extrapolación del principio, no resultado del ensayo.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Continuar trastuzumab intravenoso más allá de la progresión",
+            "explanation": "Correcta. El ensayo fase III GBG 26/BIG 03-05 demostró que, tras progresar con trastuzumab, mantenerlo y cambiar la quimioterapia (capecitabina en el ensayo) prolonga el tiempo hasta la progresión frente a la quimioterapia sola (8.2 vs 5.6 meses; HR 0.69; IC 95 % 0.48–0.97; p = 0.0338). En Tier 3, el mismo principio se aplica con un citotóxico no utilizado previamente, como vinorelbina, ya que esta paciente progresó a capecitabina."
+          }
+        ]
+      }
+    },
+    {
+      "id": "13822153-1c9e-4b0e-9381-daa841a1750a",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "c4c55091-be2e-4ae7-992e-b106ef1339a1",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "ed95bd28-b3fb-47b1-ab92-826a332036a8",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "9df3f57a-94f0-434d-b5bd-27a6a1d6713e",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "5a637cab-71a8-4f91-9ce8-6335a4c297d6",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    }
+  ]
+}

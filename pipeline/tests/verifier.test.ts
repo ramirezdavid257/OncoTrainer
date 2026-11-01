@@ -1463,6 +1463,118 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
     });
   });
 
+  describe('explanation_polarity check', () => {
+    const mockCrossref = {
+      getWork: vi.fn().mockResolvedValue({
+        exists: true,
+        doi: KATHERINE_DOI,
+        title: KATHERINE_TITLE
+      })
+    } as unknown as CrossrefClient;
+
+    const mockPubMed = {
+      getArticleByDoi: vi.fn().mockResolvedValue({
+        found: true,
+        doi: KATHERINE_DOI,
+        pmid: '30516102',
+        title: KATHERINE_TITLE,
+        abstract: KATHERINE_ABSTRACT
+      })
+    } as unknown as PubMedClient;
+
+    const mockSupabase = createMockSupabase();
+
+    const baseQuestion = {
+      id: 'q-polarity-test',
+      scenario_id: 'sc-1',
+      tier: 1,
+      stem: '¿Cuál es la conducta adyuvante en carcinoma de mama HER2+ residual en recursos óptimos [Tier 1]?',
+      rationale: `En el ensayo KATHERINE (DOI: ${KATHERINE_DOI}), T-DM1 demostró HR 0.50 (IC 95%: 0.39-0.64; p < 0.001) a 3 años con tasa de 88.3 %.`,
+      guideline_ref: 'NCCN 2024 / ESMO 2024',
+      question_options: [
+        { letter: 'A', body: 'T-DM1 adyuvante por 14 ciclos', is_correct: true, explanation: 'Correcta. Conducta estándar según KATHERINE.' },
+        { letter: 'B', body: 'Trastuzumab monoterapia', is_correct: false, explanation: 'Incorrecta. Inferior a T-DM1 en residual.' },
+        { letter: 'C', body: 'Observación', is_correct: false, explanation: 'Incorrecta. Inadecuado.' },
+        { letter: 'D', body: 'Quimioterapia con antraciclinas', is_correct: false, explanation: 'Incorrecta. Ya recibida.' },
+        { letter: 'E', body: 'Radioterapia exclusiva', is_correct: false, explanation: 'Incorrecta. Requiere terapia sistémica.' }
+      ]
+    };
+
+    it('pregunta válida con polaridad correcta -> pasa explanation_polarity', async () => {
+      const res = await verifySingleQuestion(baseQuestion, {
+        client: mockSupabase,
+        crossrefClient: mockCrossref,
+        pubmedClient: mockPubMed
+      });
+      const polCheck = res.checks.find((c) => c.check_name === 'explanation_polarity');
+      expect(polCheck?.passed).toBe(true);
+    });
+
+    it('opción correcta con "Incorrecta..." -> falla explanation_polarity (block)', async () => {
+      const q = {
+        ...baseQuestion,
+        question_options: [
+          { letter: 'A', body: 'T-DM1 adyuvante por 14 ciclos', is_correct: true, explanation: 'Incorrecta. Conducta estándar.' },
+          { letter: 'B', body: 'Trastuzumab monoterapia', is_correct: false, explanation: 'Incorrecta. Inferior a T-DM1.' },
+          { letter: 'C', body: 'Observación', is_correct: false, explanation: 'Incorrecta. Inadecuado.' },
+          { letter: 'D', body: 'Quimioterapia con antraciclinas', is_correct: false, explanation: 'Incorrecta. Ya recibida.' },
+          { letter: 'E', body: 'Radioterapia exclusiva', is_correct: false, explanation: 'Incorrecta. Requiere terapia sistémica.' }
+        ]
+      };
+      const res = await verifySingleQuestion(q, {
+        client: mockSupabase,
+        crossrefClient: mockCrossref,
+        pubmedClient: mockPubMed
+      });
+      const polCheck = res.checks.find((c) => c.check_name === 'explanation_polarity');
+      expect(polCheck?.passed).toBe(false);
+      expect(res.blockFailures.some((b) => b.includes('Polaridad de explicación inválida'))).toBe(true);
+    });
+
+    it('distractor con "Correcta..." -> falla explanation_polarity (block)', async () => {
+      const q = {
+        ...baseQuestion,
+        question_options: [
+          { letter: 'A', body: 'T-DM1 adyuvante por 14 ciclos', is_correct: true, explanation: 'Correcta. Estándar de guía.' },
+          { letter: 'B', body: 'Trastuzumab monoterapia', is_correct: false, explanation: 'Correcta. Inferior pero posible.' },
+          { letter: 'C', body: 'Observación', is_correct: false, explanation: 'Incorrecta. Inadecuado.' },
+          { letter: 'D', body: 'Quimioterapia con antraciclinas', is_correct: false, explanation: 'Incorrecta. Ya recibida.' },
+          { letter: 'E', body: 'Radioterapia exclusiva', is_correct: false, explanation: 'Incorrecta. Requiere terapia sistémica.' }
+        ]
+      };
+      const res = await verifySingleQuestion(q, {
+        client: mockSupabase,
+        crossrefClient: mockCrossref,
+        pubmedClient: mockPubMed
+      });
+      const polCheck = res.checks.find((c) => c.check_name === 'explanation_polarity');
+      expect(polCheck?.passed).toBe(false);
+      expect(res.blockFailures.some((b) => b.includes('Polaridad de explicación inválida'))).toBe(true);
+    });
+
+    it('pregunta con 2 correctas -> falla explanation_polarity y one_correct_four_distractors', async () => {
+      const q = {
+        ...baseQuestion,
+        question_options: [
+          { letter: 'A', body: 'T-DM1 adyuvante por 14 ciclos', is_correct: true, explanation: 'Correcta. Estándar de guía.' },
+          { letter: 'B', body: 'Trastuzumab monoterapia', is_correct: true, explanation: 'Correcta. Segunda opción.' },
+          { letter: 'C', body: 'Observación', is_correct: false, explanation: 'Incorrecta. Inadecuado.' },
+          { letter: 'D', body: 'Quimioterapia con antraciclinas', is_correct: false, explanation: 'Incorrecta. Ya recibida.' },
+          { letter: 'E', body: 'Radioterapia exclusiva', is_correct: false, explanation: 'Incorrecta. Requiere terapia sistémica.' }
+        ]
+      };
+      const res = await verifySingleQuestion(q, {
+        client: mockSupabase,
+        crossrefClient: mockCrossref,
+        pubmedClient: mockPubMed
+      });
+      const polCheck = res.checks.find((c) => c.check_name === 'explanation_polarity');
+      expect(polCheck?.passed).toBe(false);
+      const strCheck = res.checks.find((c) => c.check_name === 'one_correct_four_distractors');
+      expect(strCheck?.passed).toBe(false);
+    });
+  });
+
 });
 
 });
