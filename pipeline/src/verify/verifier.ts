@@ -13,7 +13,9 @@ import {
   normalizeNumberStr,
   extractRationaleForDoi,
   getAcronymTokens,
-  sentenceMentionsToken
+  sentenceMentionsToken,
+  verifyTextEfficacySentenceBySentence,
+  CatalogTrialEntry
 } from './utils/numbersExtractor';
 import { checkTierCoherenceFromDrugsUsed } from './utils/tierCoherence';
 import { regenerateEntity } from '../generator/regenerator';
@@ -84,6 +86,59 @@ export function extractDoisInText(text: string): string[] {
   return Array.from(new Set(cleaned));
 }
 
+export async function loadCatalogTrials(
+  supabase: SupabaseClient,
+  optionsCatalog?: CatalogTrialEntry[],
+  pubmed?: PubMedClient
+): Promise<CatalogTrialEntry[]> {
+  let list: CatalogTrialEntry[] = [];
+  if (optionsCatalog && optionsCatalog.length > 0) {
+    list = [...optionsCatalog];
+  } else {
+    try {
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const query: any = supabase
+        .from('trials')
+        .select('id, acronym, doi, abstract_snapshot, ci_level, n');
+
+      if (query && typeof query.not === 'function') {
+        const notRes = query.not('abstract_snapshot', 'is', null);
+        if (notRes && typeof notRes.then === 'function') {
+          const { data } = await notRes;
+          list = (data as CatalogTrialEntry[]) || [];
+        } else if (notRes && notRes.data) {
+          list = (notRes.data as CatalogTrialEntry[]) || [];
+        } else if (typeof query.then === 'function') {
+          const { data } = await query;
+          list = (data as CatalogTrialEntry[]) || [];
+        }
+      } else if (query && typeof query.then === 'function') {
+        const { data } = await query;
+        list = (data as CatalogTrialEntry[]) || [];
+      }
+    } catch {
+      list = [];
+    }
+  }
+
+  if (pubmed) {
+    for (const t of list) {
+      if (!t.abstract_snapshot && t.doi) {
+        try {
+          const art = await pubmed.getArticleByDoi(t.doi);
+          if (art?.abstract) {
+            t.abstract_snapshot = art.abstract;
+          }
+        } catch {
+          // ignore
+        }
+      }
+    }
+  }
+
+  return list;
+}
+
 /**
  * Realiza las comprobaciones de verificación sobre un ensayo clínico individual (trials):
  * 1. Comprueba existencia del DOI en Crossref.
@@ -97,6 +152,7 @@ export async function verifySingleTrial(
     client: SupabaseClient;
     crossrefClient: CrossrefClient;
     pubmedClient: PubMedClient;
+    catalogTrials?: CatalogTrialEntry[];
   }
 ): Promise<{
   checks: VerificationCheckItem[];
@@ -225,6 +281,25 @@ export async function verifySingleTrial(
       .map(String)
       .join(' ');
     if (trialFreeTexts) {
+      const trialEntry: CatalogTrialEntry = {
+        id: (trial.id as string) || 'current-trial',
+        acronym: (trial.acronym as string) || '',
+        doi,
+        abstract_snapshot: pubmedArticle.abstract,
+        ci_level: ciLevel,
+        n: trial.n !== null && trial.n !== undefined ? Number(trial.n) : undefined
+      };
+      const allCatalog = options.catalogTrials || [trialEntry];
+      const sentenceCheck = verifyTextEfficacySentenceBySentence(trialFreeTexts, {
+        linkedDois: [doi],
+        catalogTrials: allCatalog.some((c) => c.doi === doi) ? allCatalog : [trialEntry, ...allCatalog],
+        ciLevel,
+        fieldLabel: 'resultados clave'
+      });
+      if (!sentenceCheck.passed) {
+        missingNumbers.push(...sentenceCheck.errorMessages);
+      }
+
       const freeTextCheck = verifyStatisticsInAbstract(
         trialFreeTexts,
         pubmedArticle.abstract,
@@ -239,7 +314,11 @@ export async function verifySingleTrial(
         }
       }
       if (!freeTextCheck.passed) {
-        missingNumbers.push(...freeTextCheck.missingNumbers);
+        for (const m of freeTextCheck.missingNumbers) {
+          if (!missingNumbers.includes(m)) {
+            missingNumbers.push(m);
+          }
+        }
       }
     }
 
@@ -327,6 +406,7 @@ export async function verifySingleTrial(
     trial.design as string,
     trial.primary_endpoint as string,
     trial.key_results as string,
+    trial.results_summary as string,
     trial.practice_change as string
   ];
   const integrity = checkTextIntegrity(trialTexts);
@@ -453,6 +533,7 @@ export async function verifySingleQuestion(
     pubmedClient: PubMedClient;
     duplicateThreshold?: number;
     isNewPiece?: boolean;
+    catalogTrials?: CatalogTrialEntry[];
   }
 ): Promise<{ checks: VerificationCheckItem[]; blockFailures: string[]; warnings: string[] }> {
   const supabase = options.client;
@@ -679,14 +760,6 @@ export async function verifySingleQuestion(
     });
     blockFailures.push('Debe citar al menos un ensayo clínico clave por su DOI.');
   } else {
-    // Obtener información de acrónimos de los ensayos citados para aislar el racional por ensayo
-    const { data: allTrialsDb } = await supabase.from('trials').select('doi, acronym');
-    const trialsInfo: Array<{ doi: string; acronym?: string }> = citedDois.map((d) => {
-      const norm = normalizeDoi(d);
-      const found = allTrialsDb?.find((t) => normalizeDoi(t.doi) === norm);
-      return { doi: d, acronym: found?.acronym };
-    });
-
     // Para cada DOI citado, verificar en Crossref y PubMed
     for (const doi of citedDois) {
       // 5a. Check: doi_exists (block)
@@ -768,40 +841,6 @@ export async function verifySingleQuestion(
             })
             .eq('id', dbTrial.id);
         }
-
-        // Verificar cifras estadísticas (HR, IC, p, tasas, medianas) contra el abstract
-        // Aplica a la justificación y a las explicaciones de las opciones
-        const relevantRationale = extractRationaleForDoi(rationale, doi, citedDois, trialsInfo);
-        const optionsExplanations = (questionOpts || [])
-          .map((o) => (o.explanation as string) || '')
-          .filter(Boolean)
-          .join(' ');
-        const relevantExplanations = extractRationaleForDoi(optionsExplanations, doi, citedDois, trialsInfo);
-        const fullQuestionTextToVerify = `${relevantRationale} ${relevantExplanations}`.trim();
-
-        const numbersCheck = verifyStatisticsInAbstract(
-          fullQuestionTextToVerify,
-          pubmedArticle.abstract,
-          Number(dbTrial?.ci_level || 95),
-          dbTrial?.n ? Number(dbTrial.n) : undefined,
-          question.vignette as string
-        );
-        checks.push({
-          check_name: 'numbers_match_abstract',
-          passed: numbersCheck.passed,
-          severity: 'block',
-          detail: {
-            doi,
-            citedStatisticsCount: numbersCheck.citedStatistics.length,
-            missingNumbers: numbersCheck.missingNumbers
-          }
-        });
-
-        if (!numbersCheck.passed) {
-          blockFailures.push(
-            `Cifras clínicas no encontradas en el abstract oficial de PubMed: ${numbersCheck.missingNumbers.join('; ')}`
-          );
-        }
       }
 
       // 5d. Check: trial_registered (warn)
@@ -821,6 +860,76 @@ export async function verifySingleQuestion(
       if (!isRegistered) {
         warnings.push(`El DOI '${doi}' aún no está registrado en la tabla 'trials'.`);
       }
+    }
+
+    // 5c. Check: numbers_match_abstract (block)
+    // Atribución por frase: cada cifra de eficacia se contrasta con el abstract del ensayo nombrado en esa frase
+    // (acrónimo del catálogo o DOI). Si la frase no nombra ningún ensayo, se usa el ensayo vinculado a la pieza.
+    // Si no hay ninguno, el check falla. Aplica a rationale y a todas las question_options.explanation.
+    const catalogTrials = await loadCatalogTrials(supabase, options.catalogTrials, pubmed);
+
+    for (const doi of citedDois) {
+      if (!catalogTrials.some((ct) => normalizeDoi(ct.doi) === normalizeDoi(doi))) {
+        const art = await pubmed.getArticleByDoi(doi);
+        if (art?.abstract) {
+          catalogTrials.push({
+            id: `doi-${doi}`,
+            acronym: art.title || doi,
+            doi,
+            abstract_snapshot: art.abstract
+          });
+        }
+      }
+    }
+
+    const questionNumbersFailures: string[] = [];
+
+    // 1. Justificación (Rationale)
+    if (rationale) {
+      const ratRes = verifyTextEfficacySentenceBySentence(rationale, {
+        linkedDois: citedDois,
+        catalogTrials,
+        vignetteText: question.vignette as string,
+        ciLevel: 95,
+        fieldLabel: 'justificación'
+      });
+      if (!ratRes.passed) {
+        questionNumbersFailures.push(...ratRes.errorMessages);
+      }
+    }
+
+    // 2. Explicaciones de todas las opciones
+    for (const opt of questionOpts || []) {
+      if (opt.explanation) {
+        const optRes = verifyTextEfficacySentenceBySentence(String(opt.explanation), {
+          linkedDois: citedDois,
+          catalogTrials,
+          vignetteText: question.vignette as string,
+          ciLevel: 95,
+          fieldLabel: `opción ${opt.letter}`
+        });
+        if (!optRes.passed) {
+          questionNumbersFailures.push(...optRes.errorMessages);
+        }
+      }
+    }
+
+    const numbersPassed = questionNumbersFailures.length === 0;
+    checks.push({
+      check_name: 'numbers_match_abstract',
+      passed: numbersPassed,
+      severity: 'block',
+      detail: {
+        citedDois,
+        failuresCount: questionNumbersFailures.length,
+        missingNumbers: questionNumbersFailures
+      }
+    });
+
+    if (!numbersPassed) {
+      blockFailures.push(
+        `Cifras clínicas no encontradas en el abstract oficial de PubMed: ${questionNumbersFailures.join('; ')}`
+      );
     }
 
     // 5e. Check: rationale_contains_doi (warn)
@@ -1079,6 +1188,16 @@ export async function verifySingleFlashcard(
   }
 
   const fcNumbersFailures: string[] = [];
+
+  const sentRes = verifyTextEfficacySentenceBySentence(String(fc.back || ''), {
+    linkedDois: associatedTrials.map((t) => t.doi),
+    catalogTrials: catalogTrials as CatalogTrialEntry[],
+    fieldLabel: 'reverso de flashcard'
+  });
+  if (!sentRes.passed) {
+    fcNumbersFailures.push(...sentRes.errorMessages);
+  }
+
   if (associatedTrials.length > 0) {
     const trialsInfo = associatedTrials.map((at) => ({ doi: at.doi, acronym: at.acronym }));
     for (const t of associatedTrials) {
@@ -1086,7 +1205,12 @@ export async function verifySingleFlashcard(
       const relevantText = extractRationaleForDoi(fcText, t.doi, trialsInfo);
       const numRes = verifyStatisticsInAbstract(relevantText, t.abstract_snapshot, t.ci_level || 95, t.n || undefined);
       if (!numRes.passed) {
-        fcNumbersFailures.push(...numRes.missingNumbers.map((m) => `[${t.acronym}] ${m}`));
+        for (const m of numRes.missingNumbers) {
+          const formatted = `[${t.acronym}] ${m}`;
+          if (!fcNumbersFailures.includes(formatted)) {
+            fcNumbersFailures.push(formatted);
+          }
+        }
       }
     }
   }
@@ -1204,6 +1328,29 @@ export async function verifySingleRouteChapter(
   }
 
   const rcNumbersFailures: string[] = [];
+
+  if (rc.narrative) {
+    const narrRes = verifyTextEfficacySentenceBySentence(String(rc.narrative), {
+      linkedDois: referencedTrials.map((t) => t.doi),
+      catalogTrials: catalogTrials as CatalogTrialEntry[],
+      fieldLabel: 'narrativa del capítulo'
+    });
+    if (!narrRes.passed) {
+      rcNumbersFailures.push(...narrRes.errorMessages);
+    }
+  }
+
+  if (rc.paradigm_shift) {
+    const psRes = verifyTextEfficacySentenceBySentence(String(rc.paradigm_shift), {
+      linkedDois: referencedTrials.map((t) => t.doi),
+      catalogTrials: catalogTrials as CatalogTrialEntry[],
+      fieldLabel: 'cambio de paradigma'
+    });
+    if (!psRes.passed) {
+      rcNumbersFailures.push(...psRes.errorMessages);
+    }
+  }
+
   if (referencedTrials.length > 0) {
     const trialsInfo = referencedTrials.map((rt) => ({ doi: rt.doi, acronym: rt.acronym }));
     for (const t of referencedTrials) {
@@ -1211,7 +1358,12 @@ export async function verifySingleRouteChapter(
       const relevantText = extractRationaleForDoi(rcText, t.doi, trialsInfo);
       const numRes = verifyStatisticsInAbstract(relevantText, t.abstract_snapshot, t.ci_level || 95, t.n || undefined);
       if (!numRes.passed) {
-        rcNumbersFailures.push(...numRes.missingNumbers.map((m) => `[${t.acronym}] ${m}`));
+        for (const m of numRes.missingNumbers) {
+          const formatted = `[${t.acronym}] ${m}`;
+          if (!rcNumbersFailures.includes(formatted)) {
+            rcNumbersFailures.push(formatted);
+          }
+        }
       }
     }
   }
@@ -1297,6 +1449,9 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
     // fallback si tabla trials no existe o está mockeada
   }
 
+  // Precargar catálogo de ensayos clínicos para atribución por frase
+  const catalogTrials = await loadCatalogTrials(supabase, undefined, pubmed);
+
   // ---------------------------------------------------------------------------
   // 1. Verificación de ensayos clínicos (trials) en draft_ai
   // ---------------------------------------------------------------------------
@@ -1345,7 +1500,8 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
     const { checks, blockFailures, warnings, abstractSnapshot, pmid } = await verifySingleTrial(trialWithArms, {
       client: supabase,
       crossrefClient: crossref,
-      pubmedClient: pubmed
+      pubmedClient: pubmed,
+      catalogTrials
     });
 
     const checkRows = checks.map((c) => ({
@@ -1505,7 +1661,8 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
         client: supabase,
         crossrefClient: crossref,
         pubmedClient: pubmed,
-        duplicateThreshold
+        duplicateThreshold,
+        catalogTrials
       });
 
       lastChecks = checks;

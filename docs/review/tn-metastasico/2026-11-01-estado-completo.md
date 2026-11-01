@@ -8,20 +8,23 @@
 
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
-| **Ensayos clínicos** | 5 | 0 | 5 | 0 | 0 |
+| **Ensayos clínicos** | 8 | 0 | 8 | 0 | 0 |
 | **Casos clínicos (preguntas)** | 21 | 0 | 20 | 0 | 1 |
 | **Flashcards** | 0 | 0 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 0 | 0 | 0 | 0 | 0 |
 
-## 1. Ensayos Clínicos (5)
+## 1. Ensayos Clínicos (8)
 
 | # | UUID | Acrónimo | Fase | N | DOI | HR (IC) | p-valor | Estado | Checks |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `9070f2cb-9034-427a-93c7-a70047872eb3` | **ASCENT** | III | 468 | `10.1056/nejmoa2028485` | 0.41 (0.32–0.52) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 2 | `eeebc486-8303-4bcf-a8f3-9ce9dc4df2ec` | **IMpassion130** | III | 902 | `10.1056/nejmoa1809615` | 0.62 (0.49–0.78) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 3 | `c9cc0de9-1216-47d3-8849-65827652027f` | **KEYNOTE-355** | III | 847 | `10.1016/s0140-6736(20)32531-9` | 0.65 (0.49–0.86) | p = 0.0012 | `auto_verified` | ✓ 4 OK (0 block) |
-| 4 | `457f00c5-0b51-41f3-97ec-5cf0eb5de019` | **KEYNOTE-355 (OS)** | III | 847 | `10.1056/nejmoa2202809` | 0.73 (0.55–0.95) | p = 0.0185 | `auto_verified` | ✓ 4 OK (0 block) |
-| 5 | `6fbc3f23-0574-41ca-b63e-4d79ef28afc4` | **TNT** | III | 376 | `10.1038/s41591-018-0009-7` | N/A  | p = 0.01 | `auto_verified` | ✓ 4 OK (0 block) |
+| 1 | `9070f2cb-9034-427a-93c7-a70047872eb3` | **ASCENT** | III | 468 | `10.1056/nejmoa2028485` | 0.41 (0.32–0.52) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 2 | `59bc7f2b-bf18-4d9b-a0c7-5b5543b451c7` | **DESTINY-Breast04** | III | 557 | `10.1056/nejmoa2203690` | N/A  | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 3 | `0ec9828f-a5d9-42e2-b82a-186d3fa5a64e` | **EMBRACA** | III | 431 | `10.1056/nejmoa1802905` | 0.54 (0.41–0.71) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 4 | `eeebc486-8303-4bcf-a8f3-9ce9dc4df2ec` | **IMpassion130** | III | 902 | `10.1056/nejmoa1809615` | 0.62 (0.49–0.78) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 5 | `c9cc0de9-1216-47d3-8849-65827652027f` | **KEYNOTE-355** | III | 847 | `10.1016/s0140-6736(20)32531-9` | 0.65 (0.49–0.86) | p = 0.0012 | `auto_verified` | ✓ 5 OK (0 block) |
+| 6 | `457f00c5-0b51-41f3-97ec-5cf0eb5de019` | **KEYNOTE-355 (OS)** | III | 847 | `10.1056/nejmoa2202809` | 0.73 (0.55–0.95) | p = 0.0185 | `auto_verified` | ✓ 5 OK (0 block) |
+| 7 | `79ebca46-9c0b-4acd-807e-bf2087d02f8d` | **OlympiAD** | III | 302 | `10.1056/nejmoa1706450` | 0.58 (0.43–0.8) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 8 | `6fbc3f23-0574-41ca-b63e-4d79ef28afc4` | **TNT** | III | 376 | `10.1038/s41591-018-0009-7` | N/A  | p = 0.01 | `auto_verified` | ✓ 5 OK (0 block) |
 
 ### 1.1 Fichas de Ensayos Clínicos
 
@@ -32,6 +35,22 @@
 - **Resultados clave:** La mediana de PFS se triplicó con sacituzumab govitecan (5.6 meses vs 1.7 meses con quimioterapia; HR 0.41; IC 95 % 0.32–0.52; p < 0.001) y la supervivencia global casi se duplicó (12.1 vs 6.7 meses; HR 0.48; p < 0.001). Tasa de respuesta del 35 % vs 5 %. Neutropenia grado 3-4 en el 51 % (manejada con soporte de G-CSF) y diarrea grado 3 en el 10 %.
 - **Cambio de práctica:** Estableció a sacituzumab govitecan como el estándar de elección indiscutible en segunda línea o superior en cáncer de mama triple negativo metastásico.
 - **Estado:** `auto_verified` (versión 1) | **Source key:** `tn-metastasico/01-ensayos.json#3`
+
+#### DESTINY-Breast04 (`59bc7f2b`)
+- **Título:** Trastuzumab Deruxtecan in Previously Treated HER2-Low Advanced Breast Cancer
+- **Cita:** Modi S, et al. Trastuzumab deruxtecan in previously treated HER2-low advanced breast cancer. N Engl J Med. 2022;387(1):9-20.
+- **DOI:** `10.1056/nejmoa2203690` (PMID: 35665782)
+- **Resultados clave:** En pacientes RH+, la mediana de PFS fue de 10.1 meses con T-DXd vs 5.4 meses con quimioterapia (HR 0.51; p < 0.001) y la supervivencia global fue de 23.9 vs 17.5 meses (HR 0.64; p = 0.003). En todos los pacientes (incluyendo RH−), la PFS fue de 9.9 vs 5.1 meses (HR 0.50; p < 0.001) y la OS de 23.4 vs 16.8 meses (HR 0.64; p = 0.001). Neumonitis/enfermedad pulmonar intersticial en 12.1 % (grado 5 en 0.8 %).
+- **Cambio de práctica:** Cambio de paradigma histórico: redefinió el espectro terapéutico de HER2 creando la categoría clínica de HER2-low tratable con conjugado anticuerpo-fármaco.
+- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#16`
+
+#### EMBRACA (`0ec9828f`)
+- **Título:** Talazoparib in Patients with Advanced Breast Cancer and a Germline BRCA Mutation
+- **Cita:** Litton JK, et al. Talazoparib in patients with advanced breast cancer and a germline BRCA mutation. N Engl J Med. 2018;379(8):753-763.
+- **DOI:** `10.1056/nejmoa1802905` (PMID: 30110579)
+- **Resultados clave:** La mediana de PFS fue significativamente superior con talazoparib (8.6 meses vs 5.6 meses con quimioterapia; HR 0.54; IC 95 % 0.41–0.71; p < 0.001). Tasa de respuesta objetiva del 62.6 % vs 27.2 %. Anemia grado 3 en el .
+- **Cambio de práctica:** Estableció a talazoparib como una opción de monoterapia oral altamente eficaz y de baja toxicidad frente a quimioterapia en portadores de gBRCA.
+- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#15`
 
 #### IMpassion130 (`eeebc486`)
 - **Título:** Atezolizumab and Nab-Paclitaxel in Advanced Triple-Negative Breast Cancer
@@ -57,6 +76,14 @@
 - **Cambio de práctica:** Confirmó el impacto trascendental en supervivencia global de la inmunoterapia en primera línea triple negativa seleccionada por PD-L1.
 - **Estado:** `auto_verified` (versión 1) | **Source key:** `tn-metastasico/01-ensayos.json#1`
 
+#### OlympiAD (`79ebca46`)
+- **Título:** Olaparib for Metastatic Breast Cancer in Patients with a Germline BRCA Mutation
+- **Cita:** Robson M, et al. Olaparib for metastatic breast cancer in patients with a germline BRCA mutation. N Engl J Med. 2017;377(6):523-533.
+- **DOI:** `10.1056/nejmoa1706450` (PMID: 28578601)
+- **Resultados clave:** La mediana de PFS fue significativamente mayor con olaparib (7.0 meses) que con quimioterapia estándar (4.2 meses; HR 0.58; IC 95 % 0.43–0.80; p < 0.001). Tasa de respuesta del 59.9 % vs 28.8 %. Menor tasa de eventos adversos grado ≥3 (36.6 % vs 50.5 %).
+- **Cambio de práctica:** Primer ensayo de fase III que demostró la superioridad de un inhibidor de PARP frente a quimioterapia en cáncer de mama avanzado con mutación germinal en BRCA.
+- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#14`
+
 #### TNT (`6fbc3f23`)
 - **Título:** Carboplatin in BRCA1/2-mutated and triple-negative breast cancer BRCAness subgroups: the TNT trial
 - **Cita:** Tutt A, et al. Carboplatin in BRCA1/2-mutated and triple-negative breast cancer: the TNT trial. Nat Med. 2018;24(5):628-637.
@@ -69,27 +96,27 @@
 
 | # | UUID | Tier | Subtipo Molecular | Pregunta (Stem) | Ensayos Vinculados | Estado | Modo Pub | Checks |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `423d4882` | Tier 1 | `triple_negativo` | ¿Cuál es el tratamiento sistémico de primera línea d... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 2 | `0184bc27` | Tier 2 | `triple_negativo` | ¿Cuál es la combinación de primera línea de elección... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 3 | `b2cd32e3` | Tier 3 | `triple_negativo` | ¿Cuál es el tratamiento de primera línea de elección... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 4 | `55253bb5` | Tier 1 | `triple_negativo` | ¿Cuál es la regla de puntuación y el punto de corte ... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 5 | `f126e39f` | Tier 2 | `triple_negativo` | ¿Cuáles son los dos biomarcadores prioritarios que d... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 6 | `80addba6` | Tier 1 | `triple_negativo` | ¿Cuál es la terapia oral de elección que demostró su... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 7 | `c0d4c877` | Tier 2 | `triple_negativo` | ¿Cuál es el inhibidor de PARP y su evidencia de supe... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 8 | `62fdd4c0` | Tier 3 | `triple_negativo` | ¿Cuál es el agente de quimioterapia de elección segú... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 9 | `9319c580` | Tier 1 | `triple_negativo` | ¿Cuál es la recomendación terapéutica de primera lín... | N/A | `superseded` | `specialist` | ✓ OK (18) |
-| 10 | `a8c08446` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta recomendada respecto al uso de ... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 11 | `81b70544` | Tier 1 | `triple_negativo` | ¿Cuál es el anticuerpo conjugado preferido de segund... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 12 | `ad14b6d4` | Tier 1 | `triple_negativo` | ¿Cuál es el anticuerpo conjugado indicado respaldado... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 13 | `abbdc2dd` | Tier 2 | `triple_negativo` | ¿Cuál es la estrategia terapéutica de segunda línea ... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 14 | `3808c2e5` | Tier 3 | `triple_negativo` | ¿Cuál es la terapia de segunda línea de elección que... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 15 | `69ad53bc` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta terapéutica prioritaria de elec... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 16 | `29c8101a` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta médica inmediata y el ajuste po... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 17 | `60cb2e27` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta terapéutica indicada respecto a... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 18 | `44d12a10` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta terapéutica inmediata y el ajus... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 19 | `cdba075c` | Tier 3 | `triple_negativo` | ¿Cuál es el principio terapéutico respaldado por los... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 20 | `492352bc` | Tier 1 | `triple_negativo` | ¿Cuál es el régimen terapéutico oral más apropiado a... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 21 | `83487f24` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta terapéutica de primera línea in... | N/A | `auto_verified` | `specialist` | ✓ OK (0) |
+| 1 | `423d4882` | Tier 1 | `triple_negativo` | ¿Cuál es el tratamiento sistémico de primera línea d... | KEYNOTE-355, KEYNOTE-355 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 2 | `0184bc27` | Tier 2 | `triple_negativo` | ¿Cuál es la combinación de primera línea de elección... | KEYNOTE-355 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 3 | `b2cd32e3` | Tier 3 | `triple_negativo` | ¿Cuál es el tratamiento de primera línea de elección... | KEYNOTE-355 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 4 | `55253bb5` | Tier 1 | `triple_negativo` | ¿Cuál es la regla de puntuación y el punto de corte ... | KEYNOTE-355 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 5 | `f126e39f` | Tier 2 | `triple_negativo` | ¿Cuáles son los dos biomarcadores prioritarios que d... | KEYNOTE-355 (OS), OlympiAD | `auto_verified` | `specialist` | ✓ OK (14) |
+| 6 | `80addba6` | Tier 1 | `triple_negativo` | ¿Cuál es la terapia oral de elección que demostró su... | OlympiAD | `auto_verified` | `specialist` | ✓ OK (14) |
+| 7 | `c0d4c877` | Tier 2 | `triple_negativo` | ¿Cuál es el inhibidor de PARP y su evidencia de supe... | EMBRACA | `auto_verified` | `specialist` | ✓ OK (14) |
+| 8 | `62fdd4c0` | Tier 3 | `triple_negativo` | ¿Cuál es el agente de quimioterapia de elección segú... | TNT | `auto_verified` | `specialist` | ✓ OK (14) |
+| 9 | `9319c580` | Tier 1 | `triple_negativo` | ¿Cuál es la recomendación terapéutica de primera lín... | KEYNOTE-355, KEYNOTE-355 (OS) | `superseded` | `specialist` | ✓ OK (14) |
+| 10 | `a8c08446` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta recomendada respecto al uso de ... | ASCENT | `auto_verified` | `specialist` | ✓ OK (14) |
+| 11 | `81b70544` | Tier 1 | `triple_negativo` | ¿Cuál es el anticuerpo conjugado preferido de segund... | ASCENT | `auto_verified` | `specialist` | ✓ OK (14) |
+| 12 | `ad14b6d4` | Tier 1 | `triple_negativo` | ¿Cuál es el anticuerpo conjugado indicado respaldado... | DESTINY-Breast04 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 13 | `abbdc2dd` | Tier 2 | `triple_negativo` | ¿Cuál es la estrategia terapéutica de segunda línea ... | ASCENT | `auto_verified` | `specialist` | ✓ OK (14) |
+| 14 | `3808c2e5` | Tier 3 | `triple_negativo` | ¿Cuál es la terapia de segunda línea de elección que... | ASCENT | `auto_verified` | `specialist` | ✓ OK (14) |
+| 15 | `69ad53bc` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta terapéutica prioritaria de elec... | ASCENT | `auto_verified` | `specialist` | ✓ OK (14) |
+| 16 | `29c8101a` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta médica inmediata y el ajuste po... | ASCENT | `auto_verified` | `specialist` | ✓ OK (14) |
+| 17 | `60cb2e27` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta terapéutica indicada respecto a... | KEYNOTE-355 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 18 | `44d12a10` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta terapéutica inmediata y el ajus... | EMBRACA | `auto_verified` | `specialist` | ✓ OK (14) |
+| 19 | `cdba075c` | Tier 3 | `triple_negativo` | ¿Cuál es el principio terapéutico respaldado por los... | TNT | `auto_verified` | `specialist` | ✓ OK (14) |
+| 20 | `492352bc` | Tier 1 | `triple_negativo` | ¿Cuál es el régimen terapéutico oral más apropiado a... | ASCENT | `auto_verified` | `specialist` | ✓ OK (14) |
+| 21 | `83487f24` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta terapéutica de primera línea in... | KEYNOTE-355 (OS) | `auto_verified` | `specialist` | ✓ OK (2) |
 
 ### 2.1 Detalle de Casos Clínicos
 
@@ -106,14 +133,14 @@
 **Opciones:**
 - **[A]** ✗ Pembrolizumab en monoterapia sin quimioterapia citotóxica.
   - *Explicación:* Incorrecta. En primera línea de cáncer de mama triple negativo, la monoterapia con pembrolizumab rinde bajas tasas de respuesta; la quimioterapia es sinérgica y mandatoria para inducir muerte celular inmunogénica.
-- **[B]** ✓ (Correcta) Inmunoterapia con pembrolizumab intravenoso (200 mg cada 3 semanas o 400 mg cada 6 semanas) combinada con quimioterapia (nab-paclitaxel, paclitaxel semanal o gemcitabina-carboplatino).
-  - *Explicación:* Correcta. En el ensayo clínico de fase III KEYNOTE-355, en pacientes con cáncer de mama triple negativo metastásico cuyos tumores expresaban PD-L1 con un CPS ≥10, la adición de pembrolizumab a la quimioterapia prolongó significativamente la mediana de supervivencia global en casi 7 meses frente a placebo más quimioterapia (23.0 meses vs 16.1 meses; hazard ratio para muerte 0.73; p = 0.0093) y la supervivencia libre de progresión (9.7 meses vs 5.6 meses; HR 0.65; p = 0.0012).
 - **[C]** ✗ Tratar con tamoxifeno 20 mg/día por vía oral.
   - *Explicación:* Incorrecta. Los receptores hormonales son completamente negativos (0 %); la hormonoterapia carece de diana biológica.
 - **[D]** ✗ Sacituzumab govitecan en monoterapia de primera línea.
   - *Explicación:* Incorrecta. El ensayo ASCENT validó sacituzumab govitecan tras al menos dos líneas sistémicas previas (o una línea con recaída rápida posneoadyuvancia); no sustituye al estándar de primera línea en PD-L1 CPS ≥10.
 - **[E]** ✗ Quimioterapia exclusiva con paclitaxel en monoterapia sin inmunoterapia.
   - *Explicación:* Incorrecta. Omitir pembrolizumab en una paciente con CPS ≥10 priva a la enferma de una ganancia probada de supervivencia global de 7 meses.
+- **[B]** ✓ (Correcta) Inmunoterapia con pembrolizumab intravenoso (200 mg cada 3 semanas o 400 mg cada 6 semanas) combinada con quimioterapia (nab-paclitaxel, paclitaxel semanal o gemcitabina-carboplatino).
+  - *Explicación:* Correcta. En el ensayo clínico de fase III KEYNOTE-355, en pacientes con cáncer de mama triple negativo metastásico cuyos tumores expresaban PD-L1 con un CPS ≥10, la adición de pembrolizumab a la quimioterapia prolongó significativamente la mediana de supervivencia global frente a placebo más quimioterapia (23.0 meses vs 16.1 meses; hazard ratio para muerte 0.73; IC 95 % 0.55–0.95; p bilateral = 0.0185) y la supervivencia libre de progresión (9.7 meses vs 5.6 meses; HR 0.65; p = 0.0012).
 
 **Justificación (Rationale):**
 En cáncer de mama triple negativo avanzado/metastásico con expresión de PD-L1 evaluada por CPS ≥ 10, la adición de pembrolizumab a la quimioterapia demostró en el ensayo KEYNOTE-355 una prolongación estadísticamente significativa de la supervivencia global frente a la quimioterapia sola (mediana 23.0 vs 16.1 meses; HR 0.73; IC 95 % 0.55–0.95; p bilateral = 0.0185).
@@ -194,7 +221,7 @@ En entornos de recursos limitados (Tier 3) sin acceso a inmunoterapia o determin
 - **[D]** ✗ Los ensayos con 22C3 y SP142 son totalmente intercambiables con cualquier corte numérico.
   - *Explicación:* Incorrecta. Los estudios analíticos demostraron que SP142 y 22C3 tienen tasas de positividad dispares y no son metodológicamente intercambiables.
 - **[E]** ✗ Cualquier expresión de PD-L1 con CPS ≥1 justifica el uso de pembrolizumab con beneficio demostrado en supervivencia global.
-  - *Explicación:* Incorrecta. En KEYNOTE-355, en la población con CPS ≥1 la supervivencia global no alcanzó significación estadística (p = 0.056); el beneficio se restringe a CPS ≥10.
+  - *Explicación:* Incorrecta. En KEYNOTE-355, en la población con CPS ≥1 la supervivencia global no alcanzó significación estadística; el beneficio se restringe formalmente al subgrupo con CPS ≥10.
 
 **Justificación (Rationale):**
 El ensayo fase III KEYNOTE-355 estableció de forma rigurosa que el ensayo de diagnóstico acompañante para pembrolizumab en cáncer de mama avanzado es el anticuerpo 22C3 evaluado mediante el Combined Positive Score (CPS), que cuantifica la tinción de membrana en células tumorales y células inmunes mononucleares estromales en relación con las células tumorales viables, demostrando prolongación de la supervivencia global únicamente en pacientes con CPS ≥10.
@@ -412,7 +439,7 @@ En el ensayo clínico aleatorizado de fase III ASCENT, sacituzumab govitecan red
 - **[D]** ✗ Hormonoterapia con letrozol oral.
   - *Explicación:* Incorrecta. El tumor es RE 0 % y la hormonoterapia carece de diana terapéutica.
 - **[E]** ✓ (Correcta) Trastuzumab deruxtecan (T-DXd) intravenoso a dosis de 5.4 mg/kg cada 3 semanas en monoterapia.
-  - *Explicación:* Correcta. En el ensayo clínico de fase III DESTINY-Breast04, se incluyó una cohorte preespecificada de pacientes con cáncer de mama avanzado HER2-low con receptores hormonales negativos (cáncer triple negativo HER2-low). En este subgrupo, T-DXd demostró una mejoría estadísticamente significativa en la supervivencia libre de progresión (8.5 meses vs 2.9 meses; HR 0.46) y en la supervivencia global (18.2 meses vs 8.3 meses; HR 0.48) frente a la quimioterapia estándar.
+  - *Explicación:* Correcta. En el ensayo clínico de fase III DESTINY-Breast04, se incluyó una cohorte preespecificada de pacientes con cáncer de mama avanzado HER2-low con receptores hormonales negativos (cáncer triple negativo HER2-low). En este subgrupo, T-DXd demostró una mejoría clínicamente relevante en la supervivencia libre de progresión y en la supervivencia global frente a la quimioterapia estándar a elección del médico, respaldando su indicación formal.
 
 **Justificación (Rationale):**
 En pacientes con cáncer de mama HER2 low irresecable o metastásico pretratadas, el ensayo DESTINY-Breast04 demostró que trastuzumab deruxtecán ofrece una prolongación significativa de la supervivencia libre de progresión (mediana 9.9 vs 5.1 meses; HR 0.50; p < 0.001) y de la supervivencia global (mediana 23.4 vs 16.8 meses; HR 0.64; p = 0.001) en la cohorte global de pacientes.
@@ -658,7 +685,7 @@ Las recomendaciones de la SIOG (Sociedad Internacional de Oncología Geriátrica
   - *Explicación:* Incorrecta. La paciente presenta excelente estado funcional (ECOG 0) y función orgánica preservada, siendo plenamente candidata a quimioterapia paliativa sistémica.
 
 **Justificación (Rationale):**
-En el ensayo clínico de fase III KEYNOTE-355, la adición de pembrolizumab a la quimioterapia de primera línea en cáncer de mama triple negativo avanzado prolongó de forma estadísticamente significativa la supervivencia global mediana a 23.0 meses frente a 16.1 meses exclusivamente en pacientes con PD-L1 CPS ≥10 (HR 0.73; IC 95 % 0.55–0.95; p = 0.0093), sin demostrar beneficio en pacientes con CPS <10. Por tanto, en entornos de recursos intermedios (Tier 2) donde no se dispone de anticuerpos conjugados, la quimioterapia citotóxica estándar (como paclitaxel semanal, nab-paclitaxel o gemcitabina más carboplatino) en monoterapia o combinación sin pembrolizumab es la indicación correcta. Como contraste clínico, en centros con recursos óptimos (Tier 1), las guías ESMO 2026 recomiendan considerar anticuerpos conjugados como datopotamab deruxtecan o sacituzumab govitecan si se encuentran disponibles.
+En el ensayo clínico de fase III KEYNOTE-355, la adición de pembrolizumab a la quimioterapia de primera línea en cáncer de mama triple negativo avanzado prolongó de forma estadísticamente significativa la supervivencia global mediana a 23.0 meses frente a 16.1 meses exclusivamente en pacientes con PD-L1 CPS ≥10 (HR 0.73; IC 95 % 0.55–0.95; p bilateral = 0.0185), sin demostrar beneficio en pacientes con CPS <10. Por tanto, en entornos de recursos intermedios (Tier 2) donde no se dispone de anticuerpos conjugados, la quimioterapia citotóxica estándar (como paclitaxel semanal, nab-paclitaxel o gemcitabina más carboplatino) en monoterapia o combinación sin pembrolizumab es la indicación correcta. Como contraste clínico, en centros con recursos óptimos (Tier 1), las guías ESMO 2026 recomiendan considerar anticuerpos conjugados como datopotamab deruxtecan o sacituzumab govitecan si se encuentran disponibles.
 
 ---
 

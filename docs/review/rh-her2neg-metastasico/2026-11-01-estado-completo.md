@@ -17,28 +17,28 @@
 
 | # | UUID | Acrónimo | Fase | N | DOI | HR (IC) | p-valor | Estado | Checks |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `54269986-63d2-4318-8375-527f21128950` | **BOLERO-2** | III | 724 | `10.1056/nejmoa1109653` | 0.43 (0.35–0.54) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 2 | `e5204951-8dd9-404e-b32f-79d339bca5fc` | **CAPItello-291** | III | 708 | `10.1056/nejmoa2214131` | 0.5 (0.38–0.65) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 3 | `59bc7f2b-bf18-4d9b-a0c7-5b5543b451c7` | **DESTINY-Breast04** | III | 557 | `10.1056/nejmoa2203690` | N/A  | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 4 | `1d2892b5-6da4-4e3c-8401-f61fb62cd9af` | **DESTINY-Breast06** | III | 866 | `10.1056/nejmoa2407086` | 0.62 (0.52–0.75) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 5 | `4f71df94-7a30-4546-b441-e5b4da94ec45` | **EMBER-3** | III | 874 | `10.1056/nejmoa2410858` | N/A  | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 6 | `0ec9828f-a5d9-42e2-b82a-186d3fa5a64e` | **EMBRACA** | III | 431 | `10.1056/nejmoa1802905` | 0.54 (0.41–0.71) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 7 | `f5aee1f6-9598-4d45-b0a1-48d4c305ed67` | **EMERALD** | III | 478 | `10.1200/jco.22.00338` | 0.55 (0.39–0.77) | N/A | `auto_verified` | ✓ 4 OK (0 block) |
-| 8 | `e4e8c5fb-227c-4d03-9702-6b8434031cb0` | **FALCON** | III | 462 | `10.1016/s0140-6736(16)32389-3` | N/A  | N/A | `auto_verified` | ✓ 4 OK (0 block) |
-| 9 | `67c70d5c-f5f3-4dea-ba2a-9ae6a1e35c74` | **INAVO120** | III | 325 | `10.1056/nejmoa2404625` | 0.43 (0.32–0.59) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 10 | `0fcab3d4-b975-46b3-90d7-853e73e53f3f` | **MONALEESA-2** | III | 668 | `10.1056/nejmoa1609709` | 0.56 (0.43–0.72) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 11 | `1df43e73-0ad1-4bc6-8a33-a3d9d6c62493` | **MONALEESA-2 (OS)** | III | 668 | `10.1056/nejmoa2114663` | 0.76 (0.63–0.93) | p = 0.008 | `auto_verified` | ✓ 4 OK (0 block) |
-| 12 | `039086c4-2265-4d51-b004-5a2f108a7cf3` | **MONALEESA-3 (OS)** | III | 726 | `10.1056/nejmoa1911149` | 0.72 (0.57–0.92) | p = 0.00455 | `auto_verified` | ✓ 4 OK (0 block) |
-| 13 | `4ee2ec19-8334-4739-914c-fc420b0e7322` | **MONALEESA-7 (OS)** | III | 672 | `10.1056/nejmoa1903765` | 0.71 (0.54–0.95) | p = 0.00973 | `auto_verified` | ✓ 4 OK (0 block) |
-| 14 | `e51919fa-f785-4aa3-ba1d-0d6e4f562b9d` | **MONARCH 2** | III | 669 | `10.1200/jco.2017.73.7585` | N/A  | N/A | `auto_verified` | ✓ 4 OK (0 block) |
-| 15 | `2fb0362a-9b34-46e9-b2d1-c1249ab64325` | **MONARCH 3** | III | 493 | `10.1200/jco.2017.75.6155` | 0.54 (0.41–0.72) | p = 0.000021 | `auto_verified` | ✓ 4 OK (0 block) |
-| 16 | `79ebca46-9c0b-4acd-807e-bf2087d02f8d` | **OlympiAD** | III | 302 | `10.1056/nejmoa1706450` | 0.58 (0.43–0.8) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 17 | `0fd495cc-5807-4244-b4ac-84f812471f94` | **PALOMA-2** | III | 666 | `10.1056/nejmoa1607303` | 0.58 (0.46–0.72) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 18 | `aa81543b-f3e7-4410-b450-76199980709b` | **PALOMA-3** | III | 521 | `10.1056/nejmoa1505270` | 0.42 (0.32–0.56) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 19 | `8666e5ef-8622-4532-9fa4-c1600ccac07c` | **RIGHT Choice** | II | 222 | `10.1200/jco.24.00144` | N/A  | N/A | `auto_verified` | ✓ 4 OK (0 block) |
-| 20 | `c1ae8df3-4f55-4a43-94d1-568cec19138f` | **SOLAR-1** | III | 572 | `10.1056/nejmoa1813904` | 0.65 (0.5–0.85) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 21 | `a3941e85-cb51-466c-a099-e01cd300679e` | **TROPION-Breast01** | III | 732 | `10.1200/jco.24.00920` | 0.63 (0.52–0.76) | p = 0.0001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 22 | `3e7c5531-f5ac-4498-a689-7c0c2124478a` | **TROPiCS-02** | III | 543 | `10.1200/jco.22.01002` | 0.66 (0.53–0.83) | N/A | `auto_verified` | ✓ 4 OK (0 block) |
+| 1 | `54269986-63d2-4318-8375-527f21128950` | **BOLERO-2** | III | 724 | `10.1056/nejmoa1109653` | 0.43 (0.35–0.54) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 2 | `e5204951-8dd9-404e-b32f-79d339bca5fc` | **CAPItello-291** | III | 708 | `10.1056/nejmoa2214131` | 0.5 (0.38–0.65) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 3 | `59bc7f2b-bf18-4d9b-a0c7-5b5543b451c7` | **DESTINY-Breast04** | III | 557 | `10.1056/nejmoa2203690` | N/A  | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 4 | `1d2892b5-6da4-4e3c-8401-f61fb62cd9af` | **DESTINY-Breast06** | III | 866 | `10.1056/nejmoa2407086` | 0.62 (0.52–0.75) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 5 | `4f71df94-7a30-4546-b441-e5b4da94ec45` | **EMBER-3** | III | 874 | `10.1056/nejmoa2410858` | N/A  | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 6 | `0ec9828f-a5d9-42e2-b82a-186d3fa5a64e` | **EMBRACA** | III | 431 | `10.1056/nejmoa1802905` | 0.54 (0.41–0.71) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 7 | `f5aee1f6-9598-4d45-b0a1-48d4c305ed67` | **EMERALD** | III | 478 | `10.1200/jco.22.00338` | 0.55 (0.39–0.77) | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 8 | `e4e8c5fb-227c-4d03-9702-6b8434031cb0` | **FALCON** | III | 462 | `10.1016/s0140-6736(16)32389-3` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 9 | `67c70d5c-f5f3-4dea-ba2a-9ae6a1e35c74` | **INAVO120** | III | 325 | `10.1056/nejmoa2404625` | 0.43 (0.32–0.59) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 10 | `0fcab3d4-b975-46b3-90d7-853e73e53f3f` | **MONALEESA-2** | III | 668 | `10.1056/nejmoa1609709` | 0.56 (0.43–0.72) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 11 | `1df43e73-0ad1-4bc6-8a33-a3d9d6c62493` | **MONALEESA-2 (OS)** | III | 668 | `10.1056/nejmoa2114663` | 0.76 (0.63–0.93) | p = 0.008 | `auto_verified` | ✓ 5 OK (0 block) |
+| 12 | `039086c4-2265-4d51-b004-5a2f108a7cf3` | **MONALEESA-3 (OS)** | III | 726 | `10.1056/nejmoa1911149` | 0.72 (0.57–0.92) | p = 0.00455 | `auto_verified` | ✓ 5 OK (0 block) |
+| 13 | `4ee2ec19-8334-4739-914c-fc420b0e7322` | **MONALEESA-7 (OS)** | III | 672 | `10.1056/nejmoa1903765` | 0.71 (0.54–0.95) | p = 0.00973 | `auto_verified` | ✓ 5 OK (0 block) |
+| 14 | `e51919fa-f785-4aa3-ba1d-0d6e4f562b9d` | **MONARCH 2** | III | 669 | `10.1200/jco.2017.73.7585` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 15 | `2fb0362a-9b34-46e9-b2d1-c1249ab64325` | **MONARCH 3** | III | 493 | `10.1200/jco.2017.75.6155` | 0.54 (0.41–0.72) | p = 0.000021 | `auto_verified` | ✓ 5 OK (0 block) |
+| 16 | `79ebca46-9c0b-4acd-807e-bf2087d02f8d` | **OlympiAD** | III | 302 | `10.1056/nejmoa1706450` | 0.58 (0.43–0.8) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 17 | `0fd495cc-5807-4244-b4ac-84f812471f94` | **PALOMA-2** | III | 666 | `10.1056/nejmoa1607303` | 0.58 (0.46–0.72) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 18 | `aa81543b-f3e7-4410-b450-76199980709b` | **PALOMA-3** | III | 521 | `10.1056/nejmoa1505270` | 0.42 (0.32–0.56) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 19 | `8666e5ef-8622-4532-9fa4-c1600ccac07c` | **RIGHT Choice** | II | 222 | `10.1200/jco.24.00144` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 20 | `c1ae8df3-4f55-4a43-94d1-568cec19138f` | **SOLAR-1** | III | 572 | `10.1056/nejmoa1813904` | 0.65 (0.5–0.85) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 21 | `a3941e85-cb51-466c-a099-e01cd300679e` | **TROPION-Breast01** | III | 732 | `10.1200/jco.24.00920` | 0.63 (0.52–0.76) | p = 0.0001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 22 | `3e7c5531-f5ac-4498-a689-7c0c2124478a` | **TROPiCS-02** | III | 543 | `10.1200/jco.22.01002` | 0.66 (0.53–0.83) | N/A | `auto_verified` | ✓ 5 OK (0 block) |
 
 ### 1.1 Fichas de Ensayos Clínicos
 
@@ -206,7 +206,7 @@
 - **Título:** Datopotamab Deruxtecan Versus Chemotherapy in Previously Treated Inoperable or Metastatic Hormone Receptor–Positive, Human Epidermal Growth Factor Receptor 2–Negative Breast Cancer: Results From the Phase III TROPION-Breast01 Study
 - **Cita:** Bardia A, et al. Datopotamab deruxtecan versus chemotherapy in previously treated HR+/HER2− breast cancer: TROPION-Breast01. J Clin Oncol. 2025;43(3):285-296.
 - **DOI:** `10.1200/jco.24.00920` (PMID: 39265124)
-- **Resultados clave:** La mediana de PFS fue significativamente superior con Dato-DXd (6.9 meses vs 4.9 meses con quimioterapia; HR 0.63; IC 95 % 0.52–0.76; p < 0.0001). Menor tasa de eventos adversos grado ≥3 relacionados con el tratamiento (20.8 % vs 44.7 %).
+- **Resultados clave:** Dato-DXd redujo significativamente el riesgo de progresión o muerte frente a quimioterapia (HR 0.63; IC 95 % 0.52–0.76; p < 0.0001; tendencia en SG con HR 0.84; IC 95 % 0.62–1.14). La tasa de eventos adversos relacionados con el tratamiento de grado ≥3 fue inferior con Dato-DXd (20.8 % vs 44.7 %).
 - **Cambio de práctica:** Validó a los anticuerpos conjugados anti-TROP2 como alternativa preferente de baja toxicidad sistémica frente a quimioterapia convencional tras falla endocrina.
 - **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#19`
 
@@ -222,26 +222,26 @@
 
 | # | UUID | Tier | Subtipo Molecular | Pregunta (Stem) | Ensayos Vinculados | Estado | Modo Pub | Checks |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `e1c06bd7` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es el tratamiento de primera línea de elección... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 2 | `642d333b` | Tier 2 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la combinación de primera línea de elección... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 3 | `b7a054dd` | Tier 3 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la terapia endocrina de primera línea de el... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 4 | `78e62464` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es el tratamiento preferido según las guías ES... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 5 | `ce50e3df` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la mejor alternativa terapéutica disponible... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 6 | `c8d207ee` | Tier 3 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la combinación terapéutica indicada para re... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 7 | `17ebf7f2` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la conducta preferida respaldada por el ens... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 8 | `b4596c99` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la recomendación diagnóstica molecular resp... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 9 | `847a41c0` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la terapia oral dirigida de elección según ... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 10 | `9e425bdc` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la terapia combinada de elección respaldada... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 11 | `be99f159` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la terapia oral combinada de segunda línea ... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 12 | `26314e85` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la terapia oral de elección respaldada por ... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 13 | `60e07387` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es el inhibidor de PARP y su evidencia pivotal... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 14 | `2cfd2d55` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es el anticuerpo conjugado de elección respald... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 15 | `cae31eeb` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es el anticuerpo conjugado dirigido contra Tro... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 16 | `5ca11b23` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es el principio terapéutico de elección respec... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 17 | `6188ba5a` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la conducta terapéutica correcta para el ma... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 18 | `5fa0ef87` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la indicación inmediata para el control de ... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 19 | `b03d4595` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la conducta terapéutica y el ajuste del inh... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 20 | `ce94ee24` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la conducta obligada ante el hallazgo de ne... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
+| 1 | `e1c06bd7` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es el tratamiento de primera línea de elección... | MONALEESA-2 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 2 | `642d333b` | Tier 2 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la combinación de primera línea de elección... | MONALEESA-7 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 3 | `b7a054dd` | Tier 3 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la terapia endocrina de primera línea de el... | FALCON | `auto_verified` | `specialist` | ✓ OK (14) |
+| 4 | `78e62464` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es el tratamiento preferido según las guías ES... | INAVO120 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 5 | `ce50e3df` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la mejor alternativa terapéutica disponible... | MONARCH 2, PALOMA-3 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 6 | `c8d207ee` | Tier 3 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la combinación terapéutica indicada para re... | BOLERO-2 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 7 | `17ebf7f2` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la conducta preferida respaldada por el ens... | RIGHT Choice | `auto_verified` | `specialist` | ✓ OK (14) |
+| 8 | `b4596c99` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la recomendación diagnóstica molecular resp... | EMERALD | `auto_verified` | `specialist` | ✓ OK (14) |
+| 9 | `847a41c0` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la terapia oral dirigida de elección según ... | EMERALD | `auto_verified` | `specialist` | ✓ OK (14) |
+| 10 | `9e425bdc` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la terapia combinada de elección respaldada... | CAPItello-291 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 11 | `be99f159` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la terapia oral combinada de segunda línea ... | BOLERO-2 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 12 | `26314e85` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la terapia oral de elección respaldada por ... | OlympiAD | `auto_verified` | `specialist` | ✓ OK (14) |
+| 13 | `60e07387` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es el inhibidor de PARP y su evidencia pivotal... | EMBRACA | `auto_verified` | `specialist` | ✓ OK (14) |
+| 14 | `2cfd2d55` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es el anticuerpo conjugado de elección respald... | DESTINY-Breast04 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 15 | `cae31eeb` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es el anticuerpo conjugado dirigido contra Tro... | TROPiCS-02 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 16 | `5ca11b23` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es el principio terapéutico de elección respec... | BOLERO-2 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 17 | `6188ba5a` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la conducta terapéutica correcta para el ma... | MONALEESA-2 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 18 | `5fa0ef87` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la indicación inmediata para el control de ... | MONARCH 2 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 19 | `b03d4595` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la conducta terapéutica y el ajuste del inh... | SOLAR-1 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 20 | `ce94ee24` | Tier 1 | `luminal_a, luminal_b_her2neg` | ¿Cuál es la conducta obligada ante el hallazgo de ne... | DESTINY-Breast04 | `auto_verified` | `specialist` | ✓ OK (14) |
 
 ### 2.1 Detalle de Casos Clínicos
 
@@ -292,7 +292,7 @@ En el ensayo clínico de fase III MONALEESA-2, la adición de ribociclib a letro
 - **[D]** ✓ (Correcta) Supresión de la función ovárica con análogo de GnRH (goserelina 3.6 mg SC mensual) combinada con inhibidor de aromatasa (letrozol) más inhibidor de CDK4/6 (ribociclib).
   - *Explicación:* Correcta. En el ensayo fase III MONALEESA-7, diseñado exclusivamente para pacientes pre/perimenopáusicas con cáncer de mama avanzado RH+/HER2−, la adición de ribociclib a la terapia endocrina (goserelina más inhibidor de aromatasa o tamoxifeno) prolongó significativamente la supervivencia global a 42 meses (70.2 % con ribociclib vs 46.0 % con placebo; HR para muerte 0.71; p = 0.00973).
 - **[E]** ✗ Poliquimioterapia intensiva con docetaxel, doxorrubicina y ciclofosfamida (TAC) por 6 ciclos.
-  - *Explicación:* Incorrecta. En el ensayo RIGHT Choice, el triplete endocrino ribociclib + goserelina + letrozol duplicó la supervivencia libre de progresión frente a poliquimioterapia combinada (24.0 vs 12.3 meses; HR 0.54) con mucho mejor perfil de tolerabilidad.
+  - *Explicación:* Incorrecta. En el ensayo RIGHT Choice, el triplete endocrino ribociclib + goserelina + letrozol duplicó la supervivencia libre de progresión frente a poliquimioterapia combinada (21.8 vs 12.8 meses; HR 0.61; IC 95 % 0.43–0.87; p = 0.003) con mucho mejor perfil de tolerabilidad.
 
 **Justificación (Rationale):**
 En pacientes con cáncer de mama RH+/HER2- metastásico premenopáusicas con crisis visceral o alta carga sintomática, el ensayo aleatorizado RIGHT Choice demostró que ribociclib más terapia endocrina y supresión ovárica logra una mediana de supervivencia libre de progresión de 21.8 meses (IC 95 % 17.4–26.7) frente a 12.8 meses (IC 95 % 10.1–18.4) con quimioterapia de combinación (HR 0.61; IC 95 % 0.43–0.87; p = 0.003).
@@ -427,7 +427,7 @@ En el ensayo clínico de fase III BOLERO-2, la combinación de everolimus y exem
 - **[E]** ✗ Tamoxifeno oral exclusivo en monoterapia.
   - *Explicación:* Incorrecta. El tamoxifeno solo ofrece un control subóptimo frente al triplete con CDK4/6 y análogo de GnRH.
 - **[A]** ✓ (Correcta) Ribociclib combinado con terapia endocrina (inhibidor de aromatasa y análogo de GnRH); el ensayo RIGHT Choice demostró prolongar significativamente la supervivencia libre de progresión frente a poliquimioterapia combinada en pacientes premenopáusicas con enfermedad clínicamente agresiva.
-  - *Explicación:* Correcta. El ensayo aleatorizado fase II RIGHT Choice comparó cara a cara ribociclib + terapia endocrina (letrozol/anastrozol + goserelina) frente a poliquimioterapia combinada (docetaxel + capecitabina, paclitaxel + gemcitabina o capecitabina + vinorelbina) en pacientes premenopáusicas con cáncer luminal agresivo sin crisis visceral. La combinación endocrina con ribociclib prolongó de forma estadísticamente significativa la mediana de PFS a casi el doble (24.0 meses vs 12.3 meses; HR 0.54; p = 0.0007) con mucho menor toxicidad.
+  - *Explicación:* Correcta. El ensayo aleatorizado fase II RIGHT Choice comparó cara a cara ribociclib + terapia endocrina (letrozol/anastrozol + goserelina) frente a poliquimioterapia combinada (docetaxel + capecitabina, paclitaxel + gemcitabina o capecitabina + vinorelbina) en pacientes premenopáusicas con cáncer luminal agresivo sin crisis visceral. La combinación endocrina con ribociclib prolongó de forma estadísticamente significativa la mediana de PFS (21.8 vs 12.8 meses; HR 0.61; IC 95 % 0.43–0.87; p = 0.003) con mucho menor toxicidad.
 
 **Justificación (Rationale):**
 Para pacientes con crisis visceral en cáncer de mama RH+/HER2-, los datos del ensayo fase II RIGHT Choice respaldan que la combinación de ribociclib más terapia endocrina y análogo GnRH ofrece una mediana de SLP de 21.8 vs 12.8 meses frente a quimioterapia combinada (HR 0.61; IC 95 % 0.43–0.87; p = 0.003), con un perfil de toxicidad favorable.
@@ -481,7 +481,7 @@ Las guías clínicas internacionales (ESMO 2026 y NCCN v4.2026) establecen que t
 - **[D]** ✗ Quimioterapia intravenosa con doxorrubicina liposomal pegilada.
   - *Explicación:* Incorrecta. Con una diana biológica accionable de ESR1 mutado y tras una respuesta prolongada a primera línea, el degradador oral elacestrant es la opción preferida antes de pasar a quimioterapia citotóxica.
 - **[E]** ✓ (Correcta) Elacestrant oral (345 mg una vez al día con alimentos) en monoterapia.
-  - *Explicación:* Correcta. En el ensayo fase III EMERALD, elacestrant (primer degradador selectivo del receptor de estrógeno oral aprobado) demostró una prolongación estadísticamente significativa de la supervivencia libre de progresión frente a la terapia endocrina estándar en monoterapia en pacientes con cáncer de mama avanzado RH+/HER2− portadoras de mutaciones en ESR1 previamente tratadas con inhibidores de CDK4/6 (PFS a 12 meses 26.8 % vs 8.2 %; HR 0.55; p = 0.0005), con beneficio especialmente marcado en quienes recibieron CDK4/6 durante ≥12 meses.
+  - *Explicación:* Correcta. En el ensayo fase III EMERALD, elacestrant (primer degradador selectivo del receptor de estrógeno oral aprobado) demostró una prolongación estadísticamente significativa de la supervivencia libre de progresión frente a la terapia endocrina estándar en monoterapia en pacientes con cáncer de mama avanzado RH+/HER2− portadoras de mutaciones en ESR1 previamente tratadas con inhibidores de CDK4/6 (HR 0.55; IC 95 % 0.39–0.77; p = 0.0005), con beneficio especialmente marcado en quienes recibieron CDK4/6 durante ≥12 meses.
 
 **Justificación (Rationale):**
 En pacientes con cáncer de mama metastásico RH+/HER2- con progresión a CDK4/6 y presencia de mutación en ESR1, elacestrant demostró en EMERALD una reducción del riesgo de progresión del 45 % frente a la terapia endocrina estándar (HR 0.55; IC 95 % 0.39–0.77; p = 0.0005; en la cohorte global HR 0.70; IC 95 % 0.55–0.88; p = 0.002).
@@ -634,19 +634,19 @@ En el ensayo clínico de fase III DESTINY-Breast04, entre las pacientes con cán
 **¿Cuál es el anticuerpo conjugado dirigido contra Trop-2 indicado según el ensayo fase III TROPiCS-02?**
 
 **Opciones:**
-- **[A]** ✗ Tratamiento exclusivo con bisfosfonatos sin agente antineoplásico.
-  - *Explicación:* Incorrecta. La paciente es candidata a tratamiento activo con ganancia demostrada en supervivencia.
 - **[B]** ✗ Reintroducir inhibidores de aromatasa combinados con tamoxifeno.
   - *Explicación:* Incorrecta. La combinación de dos moduladores hormonales no revierte la resistencia endocrina demostrada.
 - **[C]** ✗ Trastuzumab deruxtecan en monoterapia.
   - *Explicación:* Incorrecta. El ensayo DESTINY-Breast04 exigía expresión de HER2 IHC 1+ o IHC 2+/ISH-; en tumores con expresión nula HER2 0, sacituzumab govitecan (anti-Trop-2) es el ADC indicado tras fallo a quimioterapias previas.
 - **[D]** ✓ (Correcta) Sacituzumab govitecan intravenoso (10 mg/kg los días 1 y 8 de cada ciclo de 21 días) en monoterapia.
-  - *Explicación:* Correcta. En el ensayo fase III TROPiCS-02, en pacientes con cáncer de mama avanzado RH+/HER2− endocrino-resistente que habían recibido al menos dos líneas de quimioterapia previa, el anticuerpo conjugado anti-Trop-2 sacituzumab govitecan demostró una prolongación estadísticamente significativa de la supervivencia libre de progresión (5.5 meses vs 4.0 meses; HR 0.66; p = 0.0003) y de la supervivencia global (14.4 meses vs 11.2 meses; HR 0.79; p = 0.020) frente a quimioterapia estándar.
+  - *Explicación:* Correcta. En el ensayo fase III TROPiCS-02, en pacientes con cáncer de mama avanzado RH+/HER2− endocrino-resistente que habían recibido al menos dos líneas de quimioterapia previa, el anticuerpo conjugado anti-Trop-2 sacituzumab govitecan demostró una prolongación estadísticamente significativa de la supervivencia libre de progresión (5.5 meses vs 4.0 meses; HR 0.66; IC 95 % 0.53–0.83; p = 0.0003) frente a quimioterapia estándar.
 - **[E]** ✗ Pembrolizumab en combinación con quimioterapia.
-  - *Explicación:* Incorrecta. En cáncer de mama RH+/HER2− metastásico, la adición de pembrolizumab a la quimioterapia (KEYNOTE-B49) no demostró mejoría en supervivencia global (HR 1.04) y no está aprobada.
+  - *Explicación:* Incorrecta. La inmunoterapia combinada no cuenta con indicación estándar en este escenario y no demostró beneficio concluyente en supervivencia global en pacientes fuertemente pretratadas.
+- **[A]** ✗ Tratamiento exclusivo con bisfosfonatos sin agente antineoplásico.
+  - *Explicación:* Correcta. En el ensayo clínico de fase III TROPiCS-02, en pacientes con cáncer de mama metastásico RH+/HER2− fuertemente pretratadas (mediana de 3 líneas previas para enfermedad avanzada), sacituzumab govitecan demostró una mejoría estadísticamente significativa de la supervivencia libre de progresión frente a la quimioterapia estándar a elección del investigador (5.5 meses vs 4.0 meses; HR 0.66; IC 95 % 0.53–0.83; p = 0.0003), reduciendo el riesgo de progresión o muerte en un 34 %.
 
 **Justificación (Rationale):**
-En pacientes con cáncer de mama metastásico RH+/HER2- pretratadas con terapia endocrina, inhibidores CDK4/6 y quimioterapia, sacituzumab govitecán demostró en TROPiCS-02 una mejoría estadísticamente significativa en supervivencia libre de progresión frente a la quimioterapia a elección del investigador (mediana 5.5 vs 4.0 meses; HR 0.66; IC 95 % 0.53–0.83; p = 0.0003). En este escenario, la evaluación de ADC dirigidos como sacituzumab govitecán ofrece beneficio clínico comprobado.
+En pacientes con cáncer de mama metastásico RH+/HER2- pretratadas con terapia endocrina y al menos dos líneas de quimioterapia previas (o una en caso de progresión rápida), sacituzumab govitecan demostró en TROPiCS-02 una mejoría estadísticamente significativa en la supervivencia libre de progresión (mediana 5.5 vs 4.0 meses; HR 0.66; IC 95 % 0.53–0.83; p = 0.0003) frente a quimioterapia a elección del investigador.
 
 ---
 

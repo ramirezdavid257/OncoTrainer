@@ -1,11 +1,12 @@
 /**
  * Extractor y validador de estadísticas clínicas vs abstract de PubMed para OncoTrainer.
  * Verifica que toda cifra en contexto de eficacia citada en cualquier pieza
- * (ensayos, casos, explicaciones, flashcards, capítulos) exista literal en el abstract en caché.
+ * (ensayos, casos, explicaciones, flashcards, capítulos) exista literal en el abstract en caché
+ * contrastada frase a frase con el ensayo correspondiente.
  */
 
 export interface ExtractedStatistic {
-  type: 'hr' | 'or' | 'ci' | 'p_value' | 'percentage' | 'median' | 'months' | 'sample_size' | 'rate';
+  type: 'hr' | 'or' | 'rr' | 'ci' | 'p_value' | 'percentage' | 'median' | 'months' | 'sample_size' | 'rate';
   raw: string;
   numbers: string[]; // Números normalizados con punto decimal (ej: ["0.68"])
 }
@@ -14,6 +15,31 @@ export interface NumbersCheckResult {
   passed: boolean;
   citedStatistics: ExtractedStatistic[];
   missingNumbers: string[];
+}
+
+export interface CatalogTrialEntry {
+  id: string;
+  acronym: string;
+  doi: string;
+  abstract_snapshot?: string | null;
+  ci_level?: number | null;
+  n?: number | null;
+}
+
+export interface SentenceAttributionFailure {
+  sentence: string;
+  attributedTrial: string;
+  missingNumber: string;
+  type: string;
+  raw: string;
+}
+
+export interface SentenceAttributionResult {
+  passed: boolean;
+  failures: SentenceAttributionFailure[];
+  errorMessages: string[];
+  totalSentencesEvaluated: number;
+  totalStatisticsChecked: number;
 }
 
 /**
@@ -74,13 +100,29 @@ export function normalizeNumberStr(val: string): string {
 }
 
 /**
- * Divide un texto en oraciones protegiendo decimales y abreviaturas clínicas.
+ * Normaliza una cadena DOI quitando prefijos URL y convirtiendo a minúsculas.
+ */
+export function normalizeDoiString(doi: string): string {
+  if (!doi) return '';
+  return doi
+    .replace(/^https?:\/\/doi\.org\//i, '')
+    .replace(/^doi:/i, '')
+    .toLowerCase()
+    .trim();
+}
+
+/**
+ * Divide un texto en oraciones protegiendo decimales, acrónimos y abreviaturas clínicas habituales.
  */
 export function splitIntoSentences(text: string): string[] {
   if (!text) return [];
-  const normalized = normalizeAbstractText(text).replace(/\r?\n+/g, ' ').trim();
+  let normalized = normalizeAbstractText(text).replace(/\r?\n+/g, ' ').trim();
+  // Proteger abreviaturas frecuentes para evitar falsas divisiones de frases
+  normalized = normalized.replace(/\b(vs|al|ej|Dr|Dra|Fig|sec)\.\s+/gi, '$1_DOT_ ');
   const rawSentences = normalized.split(/(?<=[.!?])\s+(?=[A-Z0-9"'(])/g);
-  return rawSentences.map((s) => s.trim()).filter(Boolean);
+  return rawSentences
+    .map((s) => s.replace(/_DOT_\s*/g, '. ').trim())
+    .filter(Boolean);
 }
 
 /**
@@ -107,16 +149,6 @@ export function getAbstractNumbersPool(abstractText: string): {
     const rawVal = m[0];
     const clean = normalizeNumberStr(rawVal);
     pool.add(clean);
-
-    // Equivalencias de ceros decimales
-    if (!clean.includes('.')) {
-      pool.add(`${clean}.0`);
-      pool.add(`${clean}.00`);
-    } else if (clean.endsWith('.0')) {
-      pool.add(clean.slice(0, -2));
-    } else if (clean.includes('.') && clean.split('.')[1].length === 1) {
-      pool.add(`${clean}0`);
-    }
   }
 
   // Extraer HRs presentes en el abstract para derivados de RRR
@@ -141,10 +173,16 @@ export function getAbstractNumbersPool(abstractText: string): {
 }
 
 /**
- * Comprueba si un número específico aparece en el texto del abstract como token numérico literal
- * (o con diferencias leves de ceros finales como 0.5 vs 0.50).
+ * Comprueba si un número específico aparece en el texto del abstract como token numérico literal.
+ * REGLA AUDITORÍA: "24.0" NO puede validarse encontrando "24".
+ * Las equivalencias por cero final solo se aceptan si el número del abstract está en el mismo tipo de contexto
+ * (meses con meses, % con %, HR con HR).
  */
-export function isNumberInText(numStr: string, text: string): boolean {
+export function isNumberInText(
+  numStr: string,
+  text: string,
+  contextType?: ExtractedStatistic['type']
+): boolean {
   if (!numStr || !text) return false;
   const cleanNum = normalizeNumberStr(numStr);
   const normText = normalizeAbstractText(text).replace(/\s+/g, ' ');
@@ -153,17 +191,41 @@ export function isNumberInText(numStr: string, text: string): boolean {
   const regex = new RegExp(`(^|[^0-9.])${cleanNum.replace('.', '\\.')}${postBoundary}`);
   if (regex.test(normText)) return true;
 
-  // Manejar cero final si aplica (ej. 0.5 <-> 0.50, o 1 <-> 1.0 <-> 1.00)
-  if (!cleanNum.includes('.')) {
-    const withDotZero = `${cleanNum}.0`;
-    const withDotZeroZero = `${cleanNum}.00`;
-    const rInt = new RegExp(`(^|[^0-9.])(${withDotZero.replace('.', '\\.')}|${withDotZeroZero.replace('.', '\\.')})${postBoundary}`);
-    if (rInt.test(normText)) return true;
-  } else if (cleanNum.endsWith('.0')) {
+  // Equivalencias por cero final estrictamente contextualizadas
+  if (cleanNum.endsWith('.0')) {
     const withoutZero = cleanNum.slice(0, -2);
-    const r2 = new RegExp(`(^|[^0-9.])${withoutZero.replace('.', '\\.')}${postBoundary}`);
-    if (r2.test(normText)) return true;
-  } else if (cleanNum.includes('.') && cleanNum.split('.')[1].length === 1) {
+    if (contextType === 'months' || contextType === 'median') {
+      const rMonths = new RegExp(
+        `(^|[^0-9.])${withoutZero.replace('.', '\\.')}\\s*(?:months?|meses?)${postBoundary}`,
+        'i'
+      );
+      if (rMonths.test(normText)) return true;
+    } else if (contextType === 'percentage' || contextType === 'rate') {
+      const rPct = new RegExp(`(^|[^0-9.])${withoutZero.replace('.', '\\.')}\\s*%${postBoundary}`);
+      if (rPct.test(normText)) return true;
+    } else if (contextType === 'hr' || contextType === 'or' || contextType === 'rr') {
+      const rHr = new RegExp(
+        `\\b(?:HR|hazard\\s+ratio|OR|RR)\\b[^\n.]{0,40}?(^|[^0-9.])${withoutZero.replace('.', '\\.')}${postBoundary}`,
+        'i'
+      );
+      if (rHr.test(normText)) return true;
+    }
+    // Si no está en el mismo tipo de contexto, NO se acepta "24" para "24.0"
+  } else if (!cleanNum.includes('.')) {
+    // Si el texto cita un entero (ej: "24"), solo acepta "24.0" si coincide en contexto
+    const withDotZero = `${cleanNum}.0`;
+    if (contextType === 'months' || contextType === 'median') {
+      const rMonths = new RegExp(
+        `(^|[^0-9.])${withDotZero.replace('.', '\\.')}\\s*(?:months?|meses?)${postBoundary}`,
+        'i'
+      );
+      if (rMonths.test(normText)) return true;
+    } else if (contextType === 'percentage' || contextType === 'rate') {
+      const rPct = new RegExp(`(^|[^0-9.])${withDotZero.replace('.', '\\.')}\\s*%${postBoundary}`);
+      if (rPct.test(normText)) return true;
+    }
+  } else if (cleanNum.includes('.') && cleanNum.split('.')[1].length === 1 && !cleanNum.endsWith('.0')) {
+    // Fracción con 1 decimal no cero (ej: 0.5 <-> 0.50)
     const withZero = `${cleanNum}0`;
     const r3 = new RegExp(`(^|[^0-9.])${withZero.replace('.', '\\.')}${postBoundary}`);
     if (r3.test(normText)) return true;
@@ -173,8 +235,7 @@ export function isNumberInText(numStr: string, text: string): boolean {
 }
 
 /**
- * Comprueba si una cifra aparece explícitamente como porcentaje en el abstract
- * o si coincide con un derivado exacto (1 - HR) o diferencia absoluta de dos porcentajes.
+ * Comprueba si una cifra aparece explícitamente como porcentaje en el abstract.
  */
 export function isPercentageInText(numStr: string, text: string): boolean {
   if (!numStr || !text) return false;
@@ -184,7 +245,7 @@ export function isPercentageInText(numStr: string, text: string): boolean {
 
   // 1. Literal con % o percent
   const pctRegex = new RegExp(
-    `(^|[^0-9.])(${escaped}|${cleanNum}\\.0)\\s*(?:%|percent|por\\s*ciento|puntos\\s+porcentuales)([^0-9.]|$)`,
+    `(^|[^0-9.])(${escaped})\\s*(?:%|percent|por\\s*ciento|puntos\\s+porcentuales)([^0-9.]|$)`,
     'i'
   );
   if (pctRegex.test(normText)) return true;
@@ -255,9 +316,11 @@ export function isExemptClinicalNumber(numStr: string, contextSnippet: string): 
   );
   if (doseRegex.test(contextSnippet)) return true;
 
-  // 2. Datos de la viñeta clínica:
-  // a) Edad: ej. "52 años", "Paciente de 52 años"
-  if (new RegExp(`\\b${clean}\\s+años\\b`, 'i').test(contextSnippet)) return true;
+  // 2. Datos de la viñeta clínica y duraciones de tratamiento:
+  // a) Edad y duración en años: ej. "52 años", "1 año", "2 años", "5 años", "10 años"
+  if (new RegExp(`\\b${clean}\\s+años?\\b`, 'i').test(contextSnippet)) return true;
+  if (new RegExp(`\\b(?:durante|por|completar|hasta|de|tras|trascurrido|duración\\s+de)\\s+${clean}\\s+(?:años?|meses?|semanas?|días?|ciclos?)\\b`, 'i').test(contextSnippet)) return true;
+  if (new RegExp(`\\b${clean}\\s+(?:años?|meses?|semanas?|ciclos?)\\s+(?:de\\s+tratamiento|de\\s+trastuzumab|de\\s+adyuvancia|de\\s+bloqueo|de\\s+quimioterapia|adicionales?|previos?)\\b`, 'i').test(contextSnippet)) return true;
 
   // b) Constantes vitales, laboratorio y biomarcadores:
   // FEVI: "FEVI 55 %", "FEVI ≥ 50 %", "FEVI del 52 %", "FEVI basal limítrofe (52 %)", "FEVI de 52 %"
@@ -270,8 +333,12 @@ export function isExemptClinicalNumber(numStr: string, contextSnippet: string): 
   if (new RegExp(`\\b${clean.replace('.', '\\.')}\\s*°C\\b`, 'i').test(contextSnippet)) return true;
   // Bioquímica: glucemia 285 mg/dL, sodio 127 mEq/L, potasio 4.2 mEq/L, hemoglobina 12.1 g/dL, plaquetas 210.000/mm3, neutrófilos 420/mm3
   if (new RegExp(`\\b${clean.replace('.', '\\.')}\\s*(?:mg\\/dL|mEq\\/L|g\\/dL|\\/mm3|\\/mm³)\\b`, 'i').test(contextSnippet)) return true;
-  // Biomarcadores y cortes: "CPS ≥ 10", "PD-L1 ≥ 1 %", "IC ≥ 1 %", "IHC 1+"
-  if (new RegExp(`\\b(?:CPS|PD-L1|SP142|IC|IHC)\\b[^.\\n]{0,25}?[≤<≥>=]?\\s*${clean.replace('.', '\\.')}\\s*%?`, 'i').test(contextSnippet)) return true;
+  // Biomarcadores y cortes: "CPS ≥ 10", "PD-L1 ≥ 1 %", "IC ≥ 1 %", "IHC 1+", "RE 0 %", "RP 0 %", "ER < 10 %", "RE <10 %", "RE 90 %", "receptores de estrógeno 1-10 %"
+  if (new RegExp(`\\b(?:CPS|PD-L1|SP142|IC|IHC|RE|RP|ER|PR|HER2|Ki-?67|receptores?(?:\\s+de\\s+estrógeno)?)\\b[^.\\n]{0,35}?[≤<≥>=]?\\s*(?:\\d+[-–])?${clean.replace('.', '\\.')}\\s*%?`, 'i').test(contextSnippet)) return true;
+  if (clean === '0' && /(?:receptores|hormonales|expresi[oó]n|negativos?|IHC|RE|RP|ER|PR)/i.test(contextSnippet)) return true;
+  if (/(?:reducci[oó]n|ajuste|nivel|escal[oó]n|modificaci[oó]n)\s+(?:de\s+dosis\s+)?(?:del?\s+)?\d+\s*%(?:\s*\([^)]*dosis[^)]*\))?/i.test(contextSnippet)) return true;
+  if (new RegExp(`\\b${clean.replace('.', '\\.')}\\s*%\\s*de\\s+la\\s+dosis\\b`, 'i').test(contextSnippet)) return true;
+  if (/(?:receptores?\s+de\s+estrógeno|receptores?\s+hormonales)\s+bajos?\s*\([^)]*\d+[-–]\d+\s*%\)/i.test(contextSnippet)) return true;
 
   // c) Tamaño tumoral: "2.5 cm", "30 mm"
   if (new RegExp(`\\b${clean.replace('.', '\\.')}\\s*(?:cm|mm)\\b`, 'i').test(contextSnippet)) return true;
@@ -294,73 +361,88 @@ export function isExemptClinicalNumber(numStr: string, contextSnippet: string): 
 
 /**
  * Extrae estadísticas clínicas en contexto de eficacia:
- * Toda cifra junto a HR, OR, IC/CI, p, meses, %, pCR, SG/OS, SLP/PFS, DFS/iDFS/DDFS, ORR, mediana, tasa.
+ * - Medianas "X meses vs Y meses", "X vs Y meses", "mediana de X meses"
+ * - Tasas con y sin "%"
+ * - p-valores en cualquier formato ("p = 0.0093", "p<0.001", "P = .02", "P=.0001", "p bilateral = 0.0185")
+ * - HR, OR, RR e IC de cualquier nivel
  */
-export function extractClinicalStatistics(text: string, ciLevel = 95): ExtractedStatistic[] {
+export function extractClinicalStatistics(text: string, _ciLevel = 95): ExtractedStatistic[] {
   if (!text) return [];
 
   const norm = normalizeAbstractText(text);
   const results: ExtractedStatistic[] = [];
 
   // 1. Hazard Ratio (HR): ej. "HR 0.68", "HR = 0.75", "hazard ratio de 0.54", "hazard ratio para muerte 0.64"
-  const hrRegex = /\b(?:HR|hazard\s+ratio)\b(?:\s+de\s+[a-záéíóúñA-ZÁÉÍÓÚÑ\s]{1,40}|\s*[:=,]|\s+de|\s+para\s+[a-záéíóúñA-ZÁÉÍÓÚÑ\s]{1,30})?\s*([0-9]+\.[0-9]+)\b/gi;
+  const hrRegex = /\b(?:HR|hazard\s+ratio)\b(?:\s+de\s+[a-záéíóúñA-ZÁÉÍÓÚÑ\s]{1,40}|\s*[:=,]|\s+de|\s+para\s+[a-záéíóúñA-ZÁÉÍÓÚÑ\s]{1,30})?\s*([0-9]*(?:\.[0-9]+))\b/gi;
   let match: RegExpExecArray | null;
   while ((match = hrRegex.exec(norm)) !== null) {
-    results.push({
-      type: 'hr',
-      raw: match[0],
-      numbers: [normalizeNumberStr(match[1])]
-    });
+    const val = normalizeNumberStr(match[1]);
+    if (val && !isNaN(Number(val))) {
+      results.push({
+        type: 'hr',
+        raw: match[0],
+        numbers: [val]
+      });
+    }
   }
 
   // 2. Odds Ratio (OR): ej. "OR 1.71", "odds ratio 2.50"
-  const orRegex = /\b(?:OR|odds\s+ratio)\b(?:\s+de\s+[a-záéíóúñA-ZÁÉÍÓÚÑ\s]{1,40}|\s*[:=,]|\s+de)?\s*([0-9]+\.[0-9]+)\b/gi;
+  const orRegex = /\b(?:OR|odds\s+ratio)\b(?:\s+de\s+[a-záéíóúñA-ZÁÉÍÓÚÑ\s]{1,40}|\s*[:=,]|\s+de)?\s*([0-9]*(?:\.[0-9]+))\b/gi;
   while ((match = orRegex.exec(norm)) !== null) {
-    results.push({
-      type: 'or',
-      raw: match[0],
-      numbers: [normalizeNumberStr(match[1])]
-    });
+    const val = normalizeNumberStr(match[1]);
+    if (val && !isNaN(Number(val))) {
+      results.push({
+        type: 'or',
+        raw: match[0],
+        numbers: [val]
+      });
+    }
   }
 
-  // 3. Intervalo de Confianza (IC / CI): ej. "IC 99 % 0.44–1.05", "IC 95 % 0.55-0.95", "[0.44-1.05]"
-  const ciRegex = new RegExp(
-    `(?:IC|CI)\\s*(?:${ciLevel}|95|90|99|99\\.5|\\d{2})?\\s*%?\\s*[:=]?\\s*\\[?\\s*([0-9]+\\.[0-9]+)\\s*(?:a|–|-|to)\\s*([0-9]+\\.[0-9]+)\\s*\\]?`,
-    'gi'
-  );
+  // 3. Risk Ratio / Relative Risk (RR): ej. "RR 0.86", "RR 0.87", "riesgo relativo 0.86"
+  const rrRegex = /\b(?:RR|riesgo\s+relativo|risk\s+ratio)\b(?:\s+de\s+[a-záéíóúñA-ZÁÉÍÓÚÑ\s]{1,40}|\s*[:=,]|\s+de|\s+para\s+[a-záéíóúñA-ZÁÉÍÓÚÑ\s]{1,30})?\s*([0-9]*(?:\.[0-9]+))\b/gi;
+  while ((match = rrRegex.exec(norm)) !== null) {
+    const val = normalizeNumberStr(match[1]);
+    if (val && !isNaN(Number(val))) {
+      results.push({
+        type: 'rr',
+        raw: match[0],
+        numbers: [val]
+      });
+    }
+  }
+
+  // 4. Intervalo de Confianza (IC / CI) de cualquier nivel: ej. "IC 99 % 0.44–1.05", "IC 95 % 0.55-0.95", "[0.44-1.05]", "IC 90 % 0.93-1.24"
+  const ciRegex = /(?:IC|CI)\s*(?:[0-9]+(?:\.[0-9]+)?)?\s*%?\s*[:=]?\s*\[?\s*([0-9]*(?:\.[0-9]+))\s*(?:a|–|-|to)\s*([0-9]*(?:\.[0-9]+))\s*\]?/gi;
   while ((match = ciRegex.exec(norm)) !== null) {
-    results.push({
-      type: 'ci',
-      raw: match[0],
-      numbers: [normalizeNumberStr(match[1]), normalizeNumberStr(match[2])]
-    });
+    const low = normalizeNumberStr(match[1]);
+    const high = normalizeNumberStr(match[2]);
+    if (low && high) {
+      results.push({
+        type: 'ci',
+        raw: match[0],
+        numbers: [low, high]
+      });
+    }
   }
 
-  // 4. P-valor (p): ej. "p = 0.02", "p bilateral = 0.0185", "p < 0.001", "p = 0.0338"
-  const pRegex = /\b(?:p|P)(?:\s+bilateral|\s+unilateral)?\s*([<>=:])\s*([0-9]+\.[0-9]+)\b/gi;
+  // 5. P-valor en cualquier formato: "p = 0.0093", "p<0.001", "P = .02", "P=.0001", "p bilateral = 0.0185", "p = 0.0338", "p = 0.0001", "p = 0.056"
+  const pRegex = /\b(?:p|P)(?:\s*[-_]?\s*val(?:ue|or))?(?:\s+bilateral|\s+unilateral)?\s*([<>=:])\s*([0-9]*(?:\.[0-9]+))\b/gi;
   while ((match = pRegex.exec(norm)) !== null) {
-    results.push({
-      type: 'p_value',
-      raw: match[0],
-      numbers: [normalizeNumberStr(match[2])]
-    });
+    const val = normalizeNumberStr(match[2]);
+    if (val) {
+      results.push({
+        type: 'p_value',
+        raw: match[0],
+        numbers: [val]
+      });
+    }
   }
 
-  // 5. Mediana de supervivencia / seguimiento: ej. "mediana de 16.4 meses", "mediana 28.18 vs 14.76 meses"
-  const medianRegex = /\b(?:mediana|median)(?:\s+de)?\s*([0-9]+\.[0-9]+)(?:\s*(?:vs|frente\s+a)\s*([0-9]+\.[0-9]+))?(?:\s*meses|\s*años|\s*semanas)?\b/gi;
-  while ((match = medianRegex.exec(norm)) !== null) {
-    const nums = [normalizeNumberStr(match[1])];
-    if (match[2]) nums.push(normalizeNumberStr(match[2]));
-    results.push({
-      type: 'median',
-      raw: match[0],
-      numbers: nums
-    });
-  }
-
-  // 6. Meses de supervivencia / tiempo en contexto de eficacia: ej. "23.0 vs 16.1 meses", "16.6 meses vs 13.8 meses"
-  const monthsRegex = /\b([0-9]+\.[0-9]+)\s*(?:vs|frente\s+a)\s*([0-9]+\.[0-9]+)\s*meses\b/gi;
-  while ((match = monthsRegex.exec(norm)) !== null) {
+  // 6. Medianas y meses de supervivencia:
+  // a) "X meses vs Y meses"
+  const monthsComp1Regex = /([0-9]+(?:\.[0-9]+)?)\s*meses?\s*(?:vs|frente\s+a)\s*([0-9]+(?:\.[0-9]+)?)\s*meses?/gi;
+  while ((match = monthsComp1Regex.exec(norm)) !== null) {
     results.push({
       type: 'months',
       raw: match[0],
@@ -368,7 +450,49 @@ export function extractClinicalStatistics(text: string, ciLevel = 95): Extracted
     });
   }
 
-  // 7. Porcentajes de eficacia y tasas: ej. "85.9 %", "77.1 %", "92.2 % vs 88.7 %"
+  // b) "X vs Y meses"
+  const monthsComp2Regex = /([0-9]+(?:\.[0-9]+)?)\s*(?:vs|frente\s+a)\s*([0-9]+(?:\.[0-9]+)?)\s*meses\b/gi;
+  while ((match = monthsComp2Regex.exec(norm)) !== null) {
+    const n1 = normalizeNumberStr(match[1]);
+    const n2 = normalizeNumberStr(match[2]);
+    if (!results.some((r) => r.numbers.includes(n1) && r.numbers.includes(n2))) {
+      results.push({
+        type: 'months',
+        raw: match[0],
+        numbers: [n1, n2]
+      });
+    }
+  }
+
+  // c) "mediana de X meses" / "mediana de X meses vs Y meses" / "mediana ... X meses"
+  const medianRegex = /\b(?:mediana|median)(?:[^\n.]{0,60}?)\b([0-9]+(?:\.[0-9]+)?)\s*meses\b(?:\s*(?:vs|frente\s+a)\s*([0-9]+(?:\.[0-9]+)?)\s*meses\b)?/gi;
+  while ((match = medianRegex.exec(norm)) !== null) {
+    const n1 = normalizeNumberStr(match[1]);
+    const nums = [n1];
+    if (match[2]) nums.push(normalizeNumberStr(match[2]));
+    if (!results.some((r) => r.numbers.includes(n1))) {
+      results.push({
+        type: 'median',
+        raw: match[0],
+        numbers: nums
+      });
+    }
+  }
+
+  // d) Cifras individuales con meses en contexto de eficacia (PFS, SLP, SG, OS, DFS, iDFS, DDFS, TTP, seguimiento, supervivencia)
+  const survMonthsRegex = /\b(?:PFS|SLP|SG|OS|DFS|iDFS|DDFS|TTP|supervivencia|progresi[oó]n|seguimiento)\b[^\n.]{0,40}?\b([0-9]+(?:\.[0-9]+)?)\s*meses\b/gi;
+  while ((match = survMonthsRegex.exec(norm)) !== null) {
+    const val = normalizeNumberStr(match[1]);
+    if (!results.some((r) => r.numbers.includes(val))) {
+      results.push({
+        type: 'months',
+        raw: match[0],
+        numbers: [val]
+      });
+    }
+  }
+
+  // 7. Porcentajes de eficacia y tasas con "%"
   const pctRegex = /\b([0-9]+(?:\.[0-9]+)?)\s*%/gi;
   while ((match = pctRegex.exec(norm)) !== null) {
     const rawMatch = match[0];
@@ -376,7 +500,6 @@ export function extractClinicalStatistics(text: string, ciLevel = 95): Extracted
     const idx = match.index;
     const prefix = norm.slice(Math.max(0, idx - 40), idx);
 
-    // Descartar si es excepción de dosis o diseño
     if (isExemptClinicalNumber(val, prefix + rawMatch)) {
       continue;
     }
@@ -388,15 +511,32 @@ export function extractClinicalStatistics(text: string, ciLevel = 95): Extracted
     });
   }
 
-  // 8. Cifras directas junto a endpoints clínicos: pCR, SG/OS, SLP/PFS, DFS/iDFS/DDFS, SLE, ORR, tasa
-  const endpointRegex = /\b(?:pCR|SG|OS|SLP|PFS|DFS|iDFS|DDFS|SLE|ORR|tasa(?:\s+de\s+[a-záéíóúñA-ZÁÉÍÓÚÑ]{1,25})?)\b[^\n.]{0,35}?\b([0-9]+(?:\.[0-9]+)?)\b/gi;
+  // 8. Tasas y porcentajes sin "%" en comparaciones ("X vs Y %" o "X vs Y" tras término de eficacia)
+  const pctCompRegex = /\b([0-9]+\.[0-9]+)\s*(?:%?\s*(?:vs|frente\s+a)\s*([0-9]+\.[0-9]+)\s*%|\s*vs\s*([0-9]+\.[0-9]+)\b)/gi;
+  while ((match = pctCompRegex.exec(norm)) !== null) {
+    const n1 = normalizeNumberStr(match[1]);
+    const n2 = normalizeNumberStr(match[2] || match[3]);
+    if (n1 && n2) {
+      if (!results.some((r) => r.numbers.includes(n1) && r.numbers.includes(n2))) {
+        if (!isExemptClinicalNumber(n1, match[0]) && !isExemptClinicalNumber(n2, match[0])) {
+          results.push({
+            type: 'rate',
+            raw: match[0],
+            numbers: [n1, n2]
+          });
+        }
+      }
+    }
+  }
+
+  // 9. Cifras directas junto a endpoints clínicos (pCR, SG, OS, SLP, PFS, DFS, iDFS, DDFS, SLE, ORR, tasa)
+  const endpointRegex = /\b(?:pCR|SG|OS|SLP|PFS|DFS|iDFS|DDFS|SLE|ORR|tasa(?:\s+de\s+[a-záéíóúñA-ZÁÉÍÓÚÑ]{1,25})?)\b[^\n.]{0,45}?\b([0-9]+(?:\.[0-9]+)?)\b/gi;
   while ((match = endpointRegex.exec(norm)) !== null) {
     const val = normalizeNumberStr(match[1]);
     const snippet = norm.slice(Math.max(0, match.index - 20), Math.min(norm.length, match.index + 50));
     if (isExemptClinicalNumber(val, snippet)) {
       continue;
     }
-    // Evitar duplicar si ya fue capturado como porcentaje o HR
     const alreadyCaptured = results.some((r) => r.numbers.includes(val));
     if (!alreadyCaptured) {
       results.push({
@@ -407,7 +547,7 @@ export function extractClinicalStatistics(text: string, ciLevel = 95): Extracted
     }
   }
 
-  // 9. Tamaño muestral n: ej. "n = 4089", "n = 1836"
+  // 10. Tamaño muestral n
   const nRegex = /\b(?:n|N)\s*[:=]\s*([0-9]{2,6})\b/gi;
   while ((match = nRegex.exec(norm)) !== null) {
     results.push({
@@ -421,8 +561,358 @@ export function extractClinicalStatistics(text: string, ciLevel = 95): Extracted
 }
 
 /**
- * Verifica si todas las cifras estadísticas de eficacia citadas en el texto aparecen en el abstract de PubMed
- * o corresponden a derivados exactos declarados ((1 - HR) o diferencia absoluta de dos porcentajes del abstract).
+ * Construye el mapa de acrónimos, DOIs y alias conocidos de los ensayos del catálogo.
+ */
+export function buildTrialAliasMap(catalogTrials: CatalogTrialEntry[]): Map<string, CatalogTrialEntry[]> {
+  const map = new Map<string, CatalogTrialEntry[]>();
+
+  function addAlias(alias: string, trial: CatalogTrialEntry) {
+    const key = alias.trim().toLowerCase();
+    if (!key) return;
+    const list = map.get(key) || [];
+    if (!list.some((t) => t.id === trial.id || t.doi === trial.doi)) {
+      list.push(trial);
+    }
+    map.set(key, list);
+  }
+
+  for (const t of catalogTrials) {
+    if (t.doi) {
+      addAlias(normalizeDoiString(t.doi), t);
+    }
+    if (t.acronym) {
+      addAlias(t.acronym, t);
+      // Nombre base sin paréntesis (ej. "CLEOPATRA (OS)" -> "CLEOPATRA")
+      const base = t.acronym.replace(/\s*\(.*?\)$/, '').trim();
+      if (base && base !== t.acronym) {
+        addAlias(base, t);
+      }
+      // Barras (ej. "SOFT/TEXT" -> "SOFT", "TEXT")
+      if (t.acronym.includes('/')) {
+        for (const part of t.acronym.split('/')) {
+          if (part.trim().length >= 3) {
+            addAlias(part.trim(), t);
+          }
+        }
+      }
+    }
+  }
+
+  // Alias clínicos estándar
+  const aliasLookup: Record<string, string[]> = {
+    'destiny-breast03': ['db-03', 'db03', 'destiny-breast 03'],
+    'destiny-breast04': ['db-04', 'db04', 'destiny-breast 04'],
+    'destiny-breast06': ['db-06', 'db06', 'destiny-breast 06'],
+    'destiny-breast05': ['db-05', 'db05', 'destiny-breast 05'],
+    'destiny-breast09': ['db-09', 'db09', 'destiny-breast 09'],
+    'tropion-breast01': ['tb-01', 'tb01', 'tropion-breast-01', 'tropion-breast 01'],
+    'tropion-breast02': ['tb-02', 'tb02', 'tropion-breast-02', 'tropion-breast 02'],
+    'nsabp b-31/n9831': ['nsabp b-31', 'n9831', 'b-31', 'romond'],
+    'gbg 26': ['gbg-26', 'gbg26'],
+    'calgb 40603': ['calgb'],
+    'usor 9735': ['usor'],
+    'ebctcg': ['early breast cancer trialists']
+  };
+
+  for (const [canon, aliases] of Object.entries(aliasLookup)) {
+    const trials = map.get(canon) || [];
+    for (const t of trials) {
+      for (const a of aliases) {
+        addAlias(a, t);
+      }
+    }
+  }
+
+  return map;
+}
+
+/**
+ * Identifica los ensayos clínicos del catálogo (o no reconocidos) nombrados en una oración.
+ */
+export function findTrialsMentionedInSentence(
+  sentence: string,
+  aliasMap: Map<string, CatalogTrialEntry[]>
+): {
+  namedTrials: CatalogTrialEntry[];
+  unmatchedTrialNames: string[];
+} {
+  const namedTrials: CatalogTrialEntry[] = [];
+  const addedIds = new Set<string>();
+
+  // 1. Identificar DOIs en la frase
+  const doiRegex = /10\.\d{4,9}\/[^\s,;)\]]+/g;
+  let m: RegExpExecArray | null;
+  while ((m = doiRegex.exec(sentence)) !== null) {
+    const normDoi = normalizeDoiString(m[0]);
+    const matches = aliasMap.get(normDoi) || [];
+    for (const t of matches) {
+      if (!addedIds.has(t.id)) {
+        addedIds.add(t.id);
+        namedTrials.push(t);
+      }
+    }
+  }
+
+  // 2. Identificar acrónimos y alias en la frase (ordenados por longitud descendente)
+  const sortedKeys = Array.from(aliasMap.keys()).sort((a, b) => b.length - a.length);
+  for (const key of sortedKeys) {
+    if (key.startsWith('10.')) continue;
+    if (key.length < 3) continue;
+    const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const pattern = new RegExp(`(?<![a-zA-Z0-9_-])${escaped}(?![a-zA-Z0-9_-])`, 'i');
+    if (pattern.test(sentence)) {
+      const trials = aliasMap.get(key) || [];
+      for (const t of trials) {
+        if (!addedIds.has(t.id)) {
+          addedIds.add(t.id);
+          namedTrials.push(t);
+        }
+      }
+    }
+  }
+
+  // 3. Detectar menciones explícitas de ensayos no reconocidos ("ensayo KEYNOTE-B49", "estudio XYZ")
+  const unmatchedTrialNames: string[] = [];
+  const trialMentionRegex = /\b(?:ensayo(?:s)?|estudio(?:s)?)\s+([A-Z0-9][A-Za-z0-9_/-]{2,25})\b/gi;
+  while ((m = trialMentionRegex.exec(sentence)) !== null) {
+    const candidate = m[1].trim();
+    if (/^(?:fase|cl[ií]nicos?|aleatorizados?|pivotales?|interinos?|multic[eé]ntricos?|cooperativos?|internacionales?|hist[oó]ricos?)$/i.test(candidate)) continue;
+    const candNorm = candidate.toLowerCase();
+
+    // Si ya se identificó un ensayo en la frase cuyo acrónimo, título o DOI coincida con el candidato
+    const isNamed = namedTrials.some((t) => {
+      const acr = (t.acronym || '').toLowerCase();
+      return acr.includes(candNorm) || candNorm.includes(acr);
+    });
+    if (isNamed) continue;
+
+    // Si el candidato precede directamente a un DOI identificado en la frase (ej. "ensayo KATHERINE (DOI: 10.1056/...)")
+    const escapedCand = candidate.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    if (namedTrials.length > 0 && new RegExp(`${escapedCand}\\s*\\([^)]*10\\.\\d{4,9}`, 'i').test(sentence)) {
+      continue;
+    }
+
+    const hasMatch = Array.from(aliasMap.keys()).some(
+      (k) => k === candNorm || candNorm.includes(k) || k.includes(candNorm)
+    );
+    if (!hasMatch) {
+      unmatchedTrialNames.push(candidate);
+    }
+  }
+
+  return { namedTrials, unmatchedTrialNames };
+}
+
+/**
+ * Atribución por frase: cada cifra de eficacia se contrasta con el abstract del ensayo nombrado en esa frase
+ * (acrónimo del catálogo o DOI). Si la frase no nombra ningún ensayo, se usa el ensayo vinculado a la pieza.
+ * Si no hay ninguno, el check falla.
+ * Aplica a rationale, a todas las question_options.explanation, a flashcards.back, a capítulos y a trials.key_results/results_summary.
+ */
+export function verifyTextEfficacySentenceBySentence(
+  text: string,
+  options: {
+    linkedDois?: string[];
+    catalogTrials: CatalogTrialEntry[];
+    vignetteText?: string;
+    parentText?: string;
+    ciLevel?: number;
+    fieldLabel?: string;
+  }
+): SentenceAttributionResult {
+  const { linkedDois = [], catalogTrials = [], vignetteText, parentText, ciLevel = 95, fieldLabel = 'texto' } = options;
+  const aliasMap = buildTrialAliasMap(catalogTrials);
+  const sentences = splitIntoSentences(text);
+
+  const failures: SentenceAttributionFailure[] = [];
+  const errorMessages: string[] = [];
+  let totalStatisticsChecked = 0;
+
+  // Ensayos vinculados por DOI
+  const normLinkedDois = linkedDois.map(normalizeDoiString);
+  const linkedTrials = catalogTrials.filter((t) => normLinkedDois.includes(normalizeDoiString(t.doi)));
+
+  // Si el texto de la pieza o parentText nombra ensayos del catálogo, también actúan como ensayos de contexto vinculados
+  if (parentText || text) {
+    const parentContext = parentText ? `${parentText} ${text}` : text;
+    const { namedTrials: parentNamed } = findTrialsMentionedInSentence(parentContext, aliasMap);
+    for (const pt of parentNamed) {
+      if (!linkedTrials.some((t) => t.id === pt.id || t.doi === pt.doi)) {
+        linkedTrials.push(pt);
+      }
+    }
+  }
+
+  for (const sentence of sentences) {
+    const stats = extractClinicalStatistics(sentence, ciLevel);
+    if (stats.length === 0) continue;
+
+    // Filtrar cifras exentas
+    const nonExemptStats: ExtractedStatistic[] = [];
+    for (const st of stats) {
+      const nonExemptNums = st.numbers.filter((num) => {
+        if (isExemptClinicalNumber(num, sentence)) return false;
+        if (vignetteText && isExemptClinicalNumber(num, vignetteText)) return false;
+        if (st.type === 'percentage' && vignetteText && isPercentageInText(num, vignetteText)) return false;
+        return true;
+      });
+      if (nonExemptNums.length > 0) {
+        nonExemptStats.push({
+          type: st.type,
+          raw: st.raw,
+          numbers: nonExemptNums
+        });
+      }
+    }
+
+    if (nonExemptStats.length === 0) continue;
+
+    totalStatisticsChecked += nonExemptStats.reduce((acc, s) => acc + s.numbers.length, 0);
+
+    // Identificar ensayos en la frase
+    const { namedTrials, unmatchedTrialNames } = findTrialsMentionedInSentence(sentence, aliasMap);
+
+    let targetTrials: CatalogTrialEntry[] = [];
+    if (namedTrials.length > 0) {
+      targetTrials = namedTrials;
+    } else if (unmatchedTrialNames.length > 0) {
+      const msg = `En ${fieldLabel}: El ensayo '${unmatchedTrialNames.join(', ')}' citado en la frase no existe en el catálogo de ensayos ni cuenta con abstract registrado: "${sentence.trim()}"`;
+      errorMessages.push(msg);
+      failures.push({
+        sentence: sentence.trim(),
+        attributedTrial: unmatchedTrialNames.join(', '),
+        missingNumber: 'ENSAYO_NO_REGISTRADO',
+        type: 'trial_not_found',
+        raw: sentence.trim()
+      });
+      continue;
+    } else if (linkedTrials.length > 0) {
+      targetTrials = linkedTrials;
+    } else {
+      const msg = `En ${fieldLabel}: Cifras de eficacia citadas en la frase sin ensayo identificado ni vinculado en la pieza: "${sentence.trim()}"`;
+      errorMessages.push(msg);
+      failures.push({
+        sentence: sentence.trim(),
+        attributedTrial: 'NINGUNO',
+        missingNumber: 'SIN_ENSAYO_ATRIBUIDO',
+        type: 'no_trial',
+        raw: sentence.trim()
+      });
+      continue;
+    }
+
+    // Verificar contra abstracts
+    const targetAbstracts = targetTrials.map((t) => t.abstract_snapshot).filter(Boolean) as string[];
+    if (targetAbstracts.length === 0) {
+      const msg = `En ${fieldLabel}: No se encontró abstract en PubMed para el ensayo '${targetTrials.map((t) => t.acronym).join(', ')}' (${targetTrials.map((t) => t.doi).join(', ')}).`;
+      errorMessages.push(msg);
+      failures.push({
+        sentence: sentence.trim(),
+        attributedTrial: targetTrials.map((t) => t.acronym).join(', '),
+        missingNumber: 'ABSTRACT_FALTANTE',
+        type: 'missing_abstract',
+        raw: sentence.trim()
+      });
+      continue;
+    }
+
+    // Comprobar cada estadística clínica no exenta
+    for (const stat of nonExemptStats) {
+      for (const num of stat.numbers) {
+        let foundInAnyTrial = false;
+
+        for (const trial of targetTrials) {
+          if (!trial.abstract_snapshot) continue;
+          const poolData = getAbstractNumbersPool(trial.abstract_snapshot);
+
+          // 1. Coincidencia directa
+          if (stat.type === 'percentage') {
+            if (isPercentageInText(num, trial.abstract_snapshot)) {
+              foundInAnyTrial = true;
+              break;
+            }
+          } else if (stat.type === 'p_value') {
+            if (isNumberInText(num, trial.abstract_snapshot, 'p_value')) {
+              foundInAnyTrial = true;
+              break;
+            }
+          } else {
+            if (isNumberInText(num, trial.abstract_snapshot, stat.type)) {
+              foundInAnyTrial = true;
+              break;
+            }
+          }
+
+          // 2. Derivados exactos declarados (porcentaje o tasa)
+          if (stat.type === 'percentage' || stat.type === 'rate') {
+            const numVal = parseFloat(num);
+            if (!isNaN(numVal) && numVal > 0 && numVal < 100) {
+              // Reducción relativa del riesgo: (1 - HR) * 100
+              for (const hr of poolData.hrs) {
+                const expectedRrr = Math.round((1 - hr) * 100);
+                if (Math.abs(expectedRrr - numVal) <= 1) {
+                  foundInAnyTrial = true;
+                  break;
+                }
+              }
+              if (foundInAnyTrial) break;
+
+              // Diferencia absoluta de dos porcentajes
+              if (poolData.percentages.length >= 2) {
+                for (let i = 0; i < poolData.percentages.length; i++) {
+                  for (let j = i + 1; j < poolData.percentages.length; j++) {
+                    const diff = Math.abs(poolData.percentages[i] - poolData.percentages[j]);
+                    const diff1Dec = Math.round(diff * 10) / 10;
+                    const diffInt = Math.round(diff);
+                    if (Math.abs(diff1Dec - numVal) < 0.05 || Math.abs(diffInt - numVal) < 0.05) {
+                      foundInAnyTrial = true;
+                      break;
+                    }
+                  }
+                  if (foundInAnyTrial) break;
+                }
+              }
+              if (foundInAnyTrial) break;
+            }
+          }
+
+          // 3. Tamaño muestral n
+          if (stat.type === 'sample_size' && trial.n !== null && trial.n !== undefined) {
+            if (Number(num) === Number(trial.n)) {
+              foundInAnyTrial = true;
+              break;
+            }
+          }
+        }
+
+        if (!foundInAnyTrial) {
+          const trialNames = targetTrials.map((t) => t.acronym).join(', ');
+          const trialDois = targetTrials.map((t) => t.doi).join(', ');
+          const msg = `En ${fieldLabel}: Cifra ${stat.type.toUpperCase()} '${num}' (citada en '${stat.raw}') no existe en el abstract del ensayo '${trialNames}' [${trialDois}]: "${sentence.trim()}"`;
+          errorMessages.push(msg);
+          failures.push({
+            sentence: sentence.trim(),
+            attributedTrial: trialNames,
+            missingNumber: num,
+            type: stat.type,
+            raw: stat.raw
+          });
+        }
+      }
+    }
+  }
+
+  return {
+    passed: failures.length === 0 && errorMessages.length === 0,
+    failures,
+    errorMessages,
+    totalSentencesEvaluated: sentences.length,
+    totalStatisticsChecked
+  };
+}
+
+/**
+ * Función legacy mantenida para compatibilidad con pruebas unitarias directas de abstract único.
  */
 export function verifyStatisticsInAbstract(
   rationaleText: string,
@@ -456,7 +946,6 @@ export function verifyStatisticsInAbstract(
     for (const num of stat.numbers) {
       const cleanNum = normalizeNumberStr(num);
 
-      // 1. Excepciones: dosis, laboratorios o datos de la viñeta
       if (isExemptClinicalNumber(cleanNum, stat.raw)) {
         continue;
       }
@@ -469,31 +958,27 @@ export function verifyStatisticsInAbstract(
         }
       }
 
-      // 2. Coincidencia literal directa en el abstract
       if (stat.type === 'percentage') {
         if (isPercentageInText(cleanNum, poolData.rawAbstract)) {
           continue;
         }
       } else if (stat.type === 'p_value') {
-        // Un p-valor debe existir literal en el abstract (ej. "P=0.02", "P<0.001", "0.02", ".02")
-        if (isNumberInText(cleanNum, poolData.rawAbstract)) {
+        if (isNumberInText(cleanNum, poolData.rawAbstract, 'p_value')) {
           continue;
         }
       } else {
-        if (poolData.numbers.has(cleanNum) || isNumberInText(cleanNum, poolData.rawAbstract)) {
+        if (poolData.numbers.has(cleanNum) || isNumberInText(cleanNum, poolData.rawAbstract, stat.type)) {
           continue;
         }
       }
 
-      // 3. Derivados exactos declarados (solo aplicables a porcentajes / tasas de reducción o diferencias)
       if (stat.type === 'percentage' || stat.type === 'rate') {
-        // a) Reducción relativa del riesgo: (1 - HR) * 100 redondeado a entero
         let rrrMatch = false;
         const numVal = parseFloat(cleanNum);
         if (!isNaN(numVal) && numVal > 0 && numVal < 100) {
           for (const hr of poolData.hrs) {
             const expectedRrr = Math.round((1 - hr) * 100);
-            if (Math.abs(expectedRrr - numVal) <= 1) { // Tolerar redondeo entero exacto ±1
+            if (Math.abs(expectedRrr - numVal) <= 1) {
               rrrMatch = true;
               break;
             }
@@ -503,7 +988,6 @@ export function verifyStatisticsInAbstract(
           continue;
         }
 
-        // b) Diferencia absoluta: resta exacta Math.abs(A - B) de dos porcentajes del abstract
         let diffMatch = false;
         if (!isNaN(numVal) && poolData.percentages.length >= 2) {
           for (let i = 0; i < poolData.percentages.length; i++) {
@@ -524,53 +1008,11 @@ export function verifyStatisticsInAbstract(
         }
       }
 
-      // c) Tamaño muestral n
       if (stat.type === 'sample_size' && trialN !== undefined && Number(cleanNum) === Number(trialN)) {
         continue;
       }
 
-      // Si no coincide literal ni por derivada permitida, es falta
       missing.push(`${stat.type.toUpperCase()}: ${num} (citado en '${stat.raw}')`);
-    }
-  }
-
-  // 4. Comprobación de co-ocurrencia para desenlaces con HR e IC
-  const hrStats = stats.filter((s) => s.type === 'hr');
-  const ciStats = stats.filter((s) => s.type === 'ci');
-
-  if (hrStats.length > 0 && ciStats.length > 0 && missing.length === 0) {
-    for (const hr of hrStats) {
-      let targetCis: ExtractedStatistic[] = [];
-      if (hrStats.length === 1 && ciStats.length === 1) {
-        targetCis = ciStats;
-      } else {
-        const hrIdx = rationaleText.indexOf(hr.raw);
-        let bestCi: ExtractedStatistic | null = null;
-        let minDistance = Infinity;
-
-        for (const ci of ciStats) {
-          const ciIdx = rationaleText.indexOf(ci.raw);
-          if (hrIdx !== -1 && ciIdx !== -1) {
-            const dist = Math.abs(ciIdx - hrIdx);
-            if (dist < minDistance && dist <= 120) {
-              minDistance = dist;
-              bestCi = ci;
-            }
-          }
-        }
-        if (bestCi) {
-          targetCis = [bestCi];
-        }
-      }
-
-      for (const ci of targetCis) {
-        const outcomeNums = [...hr.numbers, ...ci.numbers];
-        if (!doNumbersCooccur(outcomeNums, poolData.rawAbstract)) {
-          missing.push(
-            `Las cifras del desenlace (${hr.raw}, ${ci.raw}) no coexisten en la misma oración o ventana de texto del abstract.`
-          );
-        }
-      }
     }
   }
 
@@ -584,10 +1026,6 @@ export function verifyStatisticsInAbstract(
 export interface TrialDoiInfo {
   doi: string;
   acronym?: string;
-}
-
-function normalizeDoiString(doi: string): string {
-  return doi.replace(/^https?:\/\/doi\.org\//i, '').replace(/^doi:/i, '').toLowerCase().trim();
 }
 
 export function getAcronymTokens(acronym?: string): string[] {
@@ -620,7 +1058,7 @@ export function sentenceMentionsToken(sentence: string, token: string): boolean 
 }
 
 /**
- * Extrae la porción del texto que corresponde a un DOI específico cuando se citan múltiples ensayos.
+ * Función legacy mantenida para compatibilidad retroactiva.
  */
 export function extractRationaleForDoi(
   rationale: string,

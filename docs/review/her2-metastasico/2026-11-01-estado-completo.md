@@ -17,18 +17,18 @@
 
 | # | UUID | Acrónimo | Fase | N | DOI | HR (IC) | p-valor | Estado | Checks |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `3338e2c9-22c9-4a05-b051-43ff5bcd8d8b` | **CLEOPATRA** | III | 808 | `10.1056/nejmoa1113216` | 0.62 (0.51–0.75) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 2 | `66b0ecd7-d023-4ca4-8cd2-ed995e3c79a9` | **CLEOPATRA (OS)** | III | 808 | `10.1056/nejmoa1413513` | 0.68 (0.56–0.84) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 3 | `832f4ac2-d221-45b4-b020-6e6ce0654139` | **DESTINY-Breast03** | III | 524 | `10.1056/nejmoa2115022` | 0.28 (0.22–0.37) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 4 | `498a2246-ac2a-456b-b58f-4a2715162d41` | **DESTINY-Breast03 (OS)** | III | 524 | `10.1016/s0140-6736(22)02420-5` | 0.64 (0.47–0.87) | p = 0.0037 | `auto_verified` | ✓ 4 OK (0 block) |
-| 5 | `b623ec94-00e7-4e44-8719-b5ac9fdfd723` | **DESTINY-Breast12** | III | 504 | `10.1038/s41591-024-03261-7` | N/A  | N/A | `auto_verified` | ✓ 4 OK (0 block) |
-| 6 | `00b79a5c-1b10-4a4c-8ea6-fb5da850e366` | **EMILIA** | III | 991 | `10.1056/nejmoa1209124` | 0.65 (0.55–0.77) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 7 | `f79c8224-d990-4480-8275-3c32099ec8f8` | **GBG 26** | III | 156 | `10.1200/jco.2008.19.6618` | N/A  | p = 0.0338 | `auto_verified` | ✓ 4 OK (0 block) |
-| 8 | `1a5900b8-3cf6-4b35-b0be-989a84501fee` | **HER2CLIMB** | III | 612 | `10.1056/nejmoa1914609` | 0.54 (0.42–0.71) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 9 | `e4d4dbdd-e2d8-46f5-ab7f-64142ecb2689` | **HERNATA** | III | 284 | `10.1200/jco.2010.30.8213` | 0.94 (0.71–1.25) | N/A | `auto_verified` | ✓ 4 OK (0 block) |
-| 10 | `d282803e-1d3b-47c7-9410-21c25c71134d` | **Lapatinib + capecitabina** | III | 324 | `10.1056/nejmoa064320` | 0.49 (0.34–0.71) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 11 | `64a633e9-2d7f-4a6e-89b1-d4fa948b90e8` | **NALA** | III | 621 | `10.1200/jco.20.00147` | 0.76 (0.63–0.93) | N/A | `auto_verified` | ✓ 4 OK (0 block) |
-| 12 | `7bbe019a-44c4-42bb-9ca0-963bce382ccd` | **Slamon 2001** | III | 469 | `10.1056/nejm200103153441101` | N/A  | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
+| 1 | `3338e2c9-22c9-4a05-b051-43ff5bcd8d8b` | **CLEOPATRA** | III | 808 | `10.1056/nejmoa1113216` | 0.62 (0.51–0.75) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 2 | `66b0ecd7-d023-4ca4-8cd2-ed995e3c79a9` | **CLEOPATRA (OS)** | III | 808 | `10.1056/nejmoa1413513` | 0.68 (0.56–0.84) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 3 | `832f4ac2-d221-45b4-b020-6e6ce0654139` | **DESTINY-Breast03** | III | 524 | `10.1056/nejmoa2115022` | 0.28 (0.22–0.37) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 4 | `498a2246-ac2a-456b-b58f-4a2715162d41` | **DESTINY-Breast03 (OS)** | III | 524 | `10.1016/s0140-6736(22)02420-5` | 0.64 (0.47–0.87) | p = 0.0037 | `auto_verified` | ✓ 5 OK (0 block) |
+| 5 | `b623ec94-00e7-4e44-8719-b5ac9fdfd723` | **DESTINY-Breast12** | III | 504 | `10.1038/s41591-024-03261-7` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 6 | `00b79a5c-1b10-4a4c-8ea6-fb5da850e366` | **EMILIA** | III | 991 | `10.1056/nejmoa1209124` | 0.65 (0.55–0.77) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 7 | `f79c8224-d990-4480-8275-3c32099ec8f8` | **GBG 26** | III | 156 | `10.1200/jco.2008.19.6618` | N/A  | p = 0.0338 | `auto_verified` | ✓ 5 OK (0 block) |
+| 8 | `1a5900b8-3cf6-4b35-b0be-989a84501fee` | **HER2CLIMB** | III | 612 | `10.1056/nejmoa1914609` | 0.54 (0.42–0.71) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 9 | `e4d4dbdd-e2d8-46f5-ab7f-64142ecb2689` | **HERNATA** | III | 284 | `10.1200/jco.2010.30.8213` | 0.94 (0.71–1.25) | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 10 | `d282803e-1d3b-47c7-9410-21c25c71134d` | **Lapatinib + capecitabina** | III | 324 | `10.1056/nejmoa064320` | 0.49 (0.34–0.71) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 11 | `64a633e9-2d7f-4a6e-89b1-d4fa948b90e8` | **NALA** | III | 621 | `10.1200/jco.20.00147` | 0.76 (0.63–0.93) | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 12 | `7bbe019a-44c4-42bb-9ca0-963bce382ccd` | **Slamon 2001** | III | 469 | `10.1056/nejm200103153441101` | N/A  | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
 
 ### 1.1 Fichas de Ensayos Clínicos
 
@@ -52,7 +52,7 @@
 - **Título:** Trastuzumab Deruxtecan versus Trastuzumab Emtansine for Breast Cancer
 - **Cita:** Cortés J, et al. Trastuzumab deruxtecan versus trastuzumab emtansine for breast cancer. N Engl J Med. 2022;386(12):1143-1154.
 - **DOI:** `10.1056/nejmoa2115022` (PMID: 35320644)
-- **Resultados clave:** A 12 meses, la tasa de PFS fue del 75.8 % con T-DXd frente a 34.1 % con T-DM1 (HR 0.28; IC 95 % 0.22–0.37; p < 0.001), una reducción del en el riesgo de progresión o muerte. Tasa de respuesta global del 79.7 % vs 34.2 %.
+- **Resultados clave:** A 12 meses, la tasa de PFS fue del 75.8 % con T-DXd frente a 34.1 % con T-DM1 (HR 0.28; IC 95 % 0.22–0.37; p < 0.001), una reducción significativa en el riesgo de progresión o muerte. Tasa de respuesta global del 79.7 % vs 34.2 %.
 - **Cambio de práctica:** T-DXd reemplazó categóricamente a T-DM1 como el nuevo estándar de segunda línea en cáncer de mama metastásico HER2+.
 - **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#3`
 
@@ -60,7 +60,7 @@
 - **Título:** Trastuzumab deruxtecan versus trastuzumab emtansine in patients with HER2-positive metastatic breast cancer: updated results from DESTINY-Breast03
 - **Cita:** Hurvitz SA, et al. Trastuzumab deruxtecan versus trastuzumab emtansine in patients with HER2-positive metastatic breast cancer: updated results from DESTINY-Breast03. Lancet. 2023;401(10371):105-117.
 - **DOI:** `10.1016/s0140-6736(22)02420-5` (PMID: 36495879)
-- **Resultados clave:** T-DXd demostró una reducción estadísticamente significativa del en el riesgo de muerte en comparación con T-DM1 (supervivencia global a 2 años vs ; HR 0.64; IC 95 % 0.47–0.87; p = 0.0037), consolidando la mediana de PFS en 28.8 meses vs 6.8 meses.
+- **Resultados clave:** T-DXd demostró una reducción estadísticamente significativa en el riesgo de muerte frente a T-DM1 (HR 0.64; IC 95 % 0.47–0.87; p = 0.0037), y una mediana de PFS de 28.8 meses vs 6.8 meses (HR 0.33; IC 95 % 0.26–0.43; p < 0.0001).
 - **Cambio de práctica:** Confirmó que T-DXd en segunda línea prolonga de forma estadísticamente significativa la supervivencia global frente a T-DM1.
 - **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#4`
 
@@ -132,26 +132,26 @@
 
 | # | UUID | Tier | Subtipo Molecular | Pregunta (Stem) | Ensayos Vinculados | Estado | Modo Pub | Checks |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `98c2d14c` | Tier 1 | `her2_enriquecido` | ¿Cuál es el tratamiento sistémico de primera línea d... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 2 | `b5281337` | Tier 2 | `her2_enriquecido` | ¿Cuál es el régimen de primera línea de elección alc... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 3 | `4788a628` | Tier 3 | `her2_enriquecido` | ¿Cuál es el régimen alternativo respaldado por el en... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 4 | `b11bddea` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es la estrategia de mantenimiento recomendada ... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 5 | `d893726f` | Tier 1 | `her2_enriquecido` | ¿Cuál es la conducta terapéutica sistémica de elecci... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 6 | `70f6b543` | Tier 1 | `her2_enriquecido` | ¿Cuál es el tratamiento de segunda línea preferido s... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 7 | `6618ab2d` | Tier 2 | `her2_enriquecido` | ¿Cuál es el régimen de segunda línea preferido respa... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 8 | `f90913f5` | Tier 3 | `her2_enriquecido` | ¿Cuál es la combinación terapéutica de segunda línea... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 9 | `eb0b525c` | Tier 1 | `her2_enriquecido` | ¿Cuál es la terapia sistémica preferida con alta efi... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 10 | `8db98c95` | Tier 1 | `her2_enriquecido` | ¿Cuál es el régimen sistémico con evidencia pivotal ... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 11 | `7b5a0e19` | Tier 2 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la modalidad de radioterapia local preferid... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 12 | `d517bf7b` | Tier 3 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta sistémica recomendada tras el t... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 13 | `c80eab38` | Tier 1 | `her2_enriquecido` | ¿Cuál es la terapia de tercera línea preferida según... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 14 | `03c8d34e` | Tier 1 | `her2_enriquecido` | ¿Cuál es la terapia oral combinada respaldada por el... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 15 | `c53b0c10` | Tier 3 | `her2_enriquecido` | ¿Cuál es el principio terapéutico respaldado por el ... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 16 | `13822153` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es la conducta terapéutica sistémica de primer... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 17 | `c4c55091` | Tier 1 | `her2_enriquecido` | ¿Cuál es la conducta obligada con T-DXd y el tratami... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 18 | `ed95bd28` | Tier 1 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta recomendada respecto a la admin... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 19 | `9df3f57a` | Tier 2 | `her2_enriquecido` | ¿Cuál es la conducta recomendada según la ficha técn... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 20 | `5a637cab` | Tier 1 | `her2_enriquecido` | ¿Cuál es la estrategia terapéutica de primera línea ... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
+| 1 | `98c2d14c` | Tier 1 | `her2_enriquecido` | ¿Cuál es el tratamiento sistémico de primera línea d... | CLEOPATRA, CLEOPATRA (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 2 | `b5281337` | Tier 2 | `her2_enriquecido` | ¿Cuál es el régimen de primera línea de elección alc... | Slamon 2001 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 3 | `4788a628` | Tier 3 | `her2_enriquecido` | ¿Cuál es el régimen alternativo respaldado por el en... | HERNATA | `auto_verified` | `specialist` | ✓ OK (14) |
+| 4 | `b11bddea` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es la estrategia de mantenimiento recomendada ... | CLEOPATRA (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 5 | `d893726f` | Tier 1 | `her2_enriquecido` | ¿Cuál es la conducta terapéutica sistémica de elecci... | DESTINY-Breast03, DESTINY-Breast03 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 6 | `70f6b543` | Tier 1 | `her2_enriquecido` | ¿Cuál es el tratamiento de segunda línea preferido s... | DESTINY-Breast03, DESTINY-Breast03 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 7 | `6618ab2d` | Tier 2 | `her2_enriquecido` | ¿Cuál es el régimen de segunda línea preferido respa... | HER2CLIMB | `auto_verified` | `specialist` | ✓ OK (14) |
+| 8 | `f90913f5` | Tier 3 | `her2_enriquecido` | ¿Cuál es la combinación terapéutica de segunda línea... | Lapatinib + capecitabina | `auto_verified` | `specialist` | ✓ OK (14) |
+| 9 | `eb0b525c` | Tier 1 | `her2_enriquecido` | ¿Cuál es la terapia sistémica preferida con alta efi... | DESTINY-Breast12 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 10 | `8db98c95` | Tier 1 | `her2_enriquecido` | ¿Cuál es el régimen sistémico con evidencia pivotal ... | HER2CLIMB | `auto_verified` | `specialist` | ✓ OK (14) |
+| 11 | `7b5a0e19` | Tier 2 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la modalidad de radioterapia local preferid... | HER2CLIMB | `auto_verified` | `specialist` | ✓ OK (14) |
+| 12 | `d517bf7b` | Tier 3 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta sistémica recomendada tras el t... | HER2CLIMB | `auto_verified` | `specialist` | ✓ OK (14) |
+| 13 | `c80eab38` | Tier 1 | `her2_enriquecido` | ¿Cuál es la terapia de tercera línea preferida según... | HER2CLIMB | `auto_verified` | `specialist` | ✓ OK (14) |
+| 14 | `03c8d34e` | Tier 1 | `her2_enriquecido` | ¿Cuál es la terapia oral combinada respaldada por el... | NALA | `auto_verified` | `specialist` | ✓ OK (14) |
+| 15 | `c53b0c10` | Tier 3 | `her2_enriquecido` | ¿Cuál es el principio terapéutico respaldado por el ... | GBG 26 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 16 | `13822153` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es la conducta terapéutica sistémica de primer... | CLEOPATRA (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 17 | `c4c55091` | Tier 1 | `her2_enriquecido` | ¿Cuál es la conducta obligada con T-DXd y el tratami... | DESTINY-Breast03 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 18 | `ed95bd28` | Tier 1 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta recomendada respecto a la admin... | Slamon 2001 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 19 | `9df3f57a` | Tier 2 | `her2_enriquecido` | ¿Cuál es la conducta recomendada según la ficha técn... | HER2CLIMB | `auto_verified` | `specialist` | ✓ OK (14) |
+| 20 | `5a637cab` | Tier 1 | `her2_enriquecido` | ¿Cuál es la estrategia terapéutica de primera línea ... | CLEOPATRA (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
 
 ### 2.1 Detalle de Casos Clínicos
 
@@ -202,10 +202,10 @@ En el ensayo clínico aleatorizado de fase III CLEOPATRA, la combinación de per
 - **[D]** ✗ Tamoxifeno oral en monoterapia.
   - *Explicación:* Incorrecta. El tumor es RE 0 % y carece de sensibilidad a la hormonoterapia.
 - **[E]** ✓ (Correcta) Taxano (paclitaxel semanal o docetaxel cada 3 semanas) combinado con trastuzumab (intravenoso o subcutáneo) hasta progresión o toxicidad limitante.
-  - *Explicación:* Correcta. En Tier 2, donde no se dispone de pertuzumab, la combinación de un taxano (paclitaxel semanal o docetaxel) con trastuzumab constituye el estándar de tratamiento, respaldado por el ensayo pivotal de Slamon et al. (NEJM 2001), que demostró una prolongación significativa de la supervivencia global (25.1 meses vs 20.3 meses; p = 0.01) y duplicación de la tasa de respuesta objetiva.
+  - *Explicación:* Correcta. En Tier 2, donde no se dispone de pertuzumab, la combinación de un taxano (paclitaxel semanal o docetaxel) con trastuzumab constituye el estándar de tratamiento, respaldado por el ensayo pivotal Slamon 2001 (NEJM 2001), que demostró una prolongación significativa de la supervivencia global (25.1 meses vs 20.3 meses; p = 0.01) y duplicación de la tasa de respuesta objetiva.
 
 **Justificación (Rationale):**
-El ensayo de referencia de Slamon et al. (NEJM 2001) demostró que en pacientes con cáncer de mama metastásico con sobreexpresión de HER2, la adición de trastuzumab a la quimioterapia (paclitaxel o antraciclina-ciclofosfamida) incrementó la tasa de respuesta objetiva (50 % vs 32 %; p < 0.001) y la supervivencia global (mediana de 25.1 meses vs 20.3 meses; p = 0.01) con una reducción del 20 % en el riesgo de muerte.
+El ensayo pivotal Slamon 2001 (NEJM 2001) demostró que en pacientes con cáncer de mama metastásico con sobreexpresión de HER2, la adición de trastuzumab a la quimioterapia (paclitaxel o antraciclina-ciclofosfamida) incrementó la tasa de respuesta objetiva (50 % vs 32 %; p < 0.001) y la supervivencia global (mediana de 25.1 meses vs 20.3 meses; p = 0.01) con una reducción del 20 % en el riesgo de muerte.
 
 ---
 
@@ -357,17 +357,17 @@ En el ensayo clínico de fase III HER2CLIMB, la adición del inhibidor tirosina 
 **Opciones:**
 - **[A]** ✗ Reintroducir docetaxel a la misma dosis previa.
   - *Explicación:* Incorrecta. El tumor progresó bajo docetaxel; reexponer al mismo citotóxico no aporta beneficio.
-- **[B]** ✓ (Correcta) Lapatinib oral (1250 mg/día de forma continua) combinado con capecitabina oral (2000 mg/m2/día, días 1-14 cada 21 días); o continuar trastuzumab IV cambiando la quimioterapia a capecitabina.
-  - *Explicación:* Correcta. En centros de recursos limitados (Tier 3) donde no se dispone de T-DXd ni tucatinib, la combinación oral de lapatinib con capecitabina demostró en el ensayo fase III de Geyer et al. (NEJM 2006) duplicar el tiempo hasta la progresión frente a capecitabina sola (8.4 meses vs 4.4 meses; HR 0.49; p < 0.001). Otra opción equivalente respaldada por el ensayo GBG 26 es continuar trastuzumab más allá de la progresión cambiando la quimioterapia a capecitabina.
 - **[C]** ✗ Capecitabina en monoterapia sin ningún fármaco anti-HER2.
   - *Explicación:* Incorrecta. El ensayo de Geyer demostró que la adición de lapatinib a capecitabina reduce el riesgo de progresión a la mitad frente a capecitabina sola.
 - **[D]** ✗ Suspender todo tratamiento antineoplásico y remitir a sedación paliativa.
   - *Explicación:* Incorrecta. La paciente mantiene un buen estado general y dispone de opciones terapéuticas activas.
 - **[E]** ✗ Monoterapia con tamoxifeno.
   - *Explicación:* Incorrecta. El tumor es RE 0 % y el tamoxifeno carece de actividad.
+- **[B]** ✓ (Correcta) Lapatinib oral (1250 mg/día de forma continua) combinado con capecitabina oral (2000 mg/m2/día, días 1-14 cada 21 días); o continuar trastuzumab IV cambiando la quimioterapia a capecitabina.
+  - *Explicación:* Correcta. En centros de recursos limitados (Tier 3) donde no se dispone de T-DXd ni tucatinib, la combinación oral en el ensayo Lapatinib + capecitabina (Geyer et al., NEJM 2006) demostró duplicar el tiempo hasta la progresión frente a capecitabina sola (8.4 meses vs 4.4 meses; HR 0.49; p < 0.001). Otra opción equivalente respaldada por el ensayo GBG 26 es continuar trastuzumab más allá de la progresión cambiando la quimioterapia a capecitabina.
 
 **Justificación (Rationale):**
-En el ensayo clínico de fase III de Geyer et al. (NEJM 2006), en mujeres con cáncer de mama avanzado HER2 positivo en progresión a antraciclinas, taxanos y trastuzumab, la combinación de lapatinib y capecitabina prolongó significativamente el tiempo hasta la progresión en comparación con capecitabina sola (mediana de 8.4 meses vs 4.4 meses; hazard ratio 0.49; IC 95 % 0.34 a 0.71; p < 0.001), constituyendo un estándar de referencia en centros de recursos restringidos.
+En el ensayo clínico de fase III Lapatinib + capecitabina (Geyer et al., NEJM 2006), en mujeres con cáncer de mama avanzado HER2 positivo en progresión a antraciclinas, taxanos y trastuzumab, la combinación de lapatinib y capecitabina prolongó significativamente el tiempo hasta la progresión en comparación con capecitabina sola (mediana de 8.4 meses vs 4.4 meses; hazard ratio 0.49; IC 95 % 0.34 a 0.71; p < 0.001), constituyendo un estándar de referencia en centros de recursos restringidos.
 
 ---
 
@@ -414,7 +414,7 @@ En el ensayo clínico multicéntrico fase 3b/4 DESTINY-Breast12, el tratamiento 
 - **[B]** ✗ Suspensión del tratamiento antitumoral activo.
   - *Explicación:* Incorrecta. El triplete con tucatinib ofrece una supervivencia prolongada y preservación funcional.
 - **[C]** ✓ (Correcta) Triplete con tucatinib, trastuzumab y capecitabina.
-  - *Explicación:* Correcta. El ensayo pivotal fase III HER2CLIMB fue pionero en incluir una cohorte preespecificada de pacientes con metástasis cerebrales activas no tratadas o en progresión. En este subgrupo con afectación del SNC, la adición de tucatinib redujo el riesgo de progresión en SNC o muerte en un 68 % y redujo el riesgo de muerte global en un 42 %, siendo una opción de referencia indiscutible.
+  - *Explicación:* Correcta. En este subgrupo con metástasis cerebrales, la adición de tucatinib redujo significativamente el riesgo de progresión o muerte (HR 0.48; IC 95 % 0.34 a 0.69; p < 0.001; mediana de PFS 7.6 vs 5.4 meses) y mejoró la supervivencia global (HR 0.66; p = 0.005), siendo una opción de referencia indiscutible.
 - **[D]** ✗ Radioterapia holocraneal en dosis de 30 Gy en 10 fracciones como única medida sin reiniciar terapia anti-HER2.
   - *Explicación:* Incorrecta. La radioterapia holocraneal sin terapia sistémica anti-HER2 asocia rápido deterioro extracraneal y marcado declive neurocognitivo.
 - **[E]** ✗ Anastrozol combinado con fulvestrant.
@@ -440,12 +440,12 @@ En el ensayo clínico de fase III HER2CLIMB, entre las pacientes con metástasis
   - *Explicación:* Incorrecta. La oligometástasis solitaria con enfermedad extracraneal controlada tiene un pronóstico muy favorable tras SRS.
 - **[C]** ✗ Omitir cualquier tratamiento de radioterapia y duplicar la dosis de trastuzumab.
   - *Explicación:* Incorrecta. Una lesión sintomática de 2.1 cm requiere tratamiento local inmediato ablativo.
-- **[D]** ✓ (Correcta) Radiocirugía estereotáctica (SRS) focal sobre la lesión parietal única, evitando la radioterapia holocraneal para prevenir el deterioro neurocognitivo y la pérdida de memoria.
-  - *Explicación:* Correcta. En pacientes con oligometástasis cerebrales (1 a 4 lesiones) de cáncer de mama, la radiocirugía estereotáctica (SRS) es el tratamiento ablativo local de elección sobre la radioterapia holocraneal (WBRT). La SRS logra un control local equivalente (>85-90 %) con un perfil de toxicidad marcadamente superior, preservando la función neurocognitiva, la memoria y la calidad de vida.
 - **[E]** ✗ Radioterapia holocraneal de todo el encéfalo (WBRT) obligada para prevenir micrometástasis microscópicas.
   - *Explicación:* Incorrecta. Los ensayos clínicos aleatorizados demostraron que la adición de WBRT a la SRS no mejora la supervivencia global y causa un deterioro acelerado de la memoria y la calidad de vida.
 - **[B]** ✗ Cambiar de línea sistémica a trastuzumab deruxtecan sin tratamiento local.
   - *Explicación:* Incorrecta. Con enfermedad extracraneal controlada y una lesión cerebral única sintomática, la prioridad es el tratamiento local con radiocirugía; cambiar de línea no está indicado.
+- **[D]** ✓ (Correcta) Radiocirugía estereotáctica (SRS) focal sobre la lesión parietal única, evitando la radioterapia holocraneal para prevenir el deterioro neurocognitivo y la pérdida de memoria.
+  - *Explicación:* Correcta. En pacientes con oligometástasis cerebrales (1 a 4 lesiones) de cáncer de mama, la radiocirugía estereotáctica (SRS) es el tratamiento ablativo local de elección sobre la radioterapia holocraneal (WBRT). La SRS logra un control local equivalente con un perfil de toxicidad marcadamente superior, preservando la función neurocognitiva, la memoria y la calidad de vida.
 
 **Justificación (Rationale):**
 Las guías de práctica clínica de ESMO (2026), ASTRO y NCCN recomiendan categóricamente la radiocirugía estereotáctica (SRS) como la modalidad local de elección para pacientes con metástasis cerebrales limitadas (1 a 4 lesiones) con el fin de maximizar el control local y evitar el declive cognitivo irreversible inducido por la radiación de encéfalo total.
@@ -522,7 +522,7 @@ Las guías de práctica clínica de ESMO (2026) y NCCN establecen una clara secu
 - **[B]** ✗ Monoterapia con paclitaxel a dosis altas.
   - *Explicación:* Incorrecta. En pacientes que toleran tratamientos dirigidos, las combinaciones anti-HER2 con TKI son preferidas sobre quimioterapia en monoterapia.
 - **[C]** ✗ Neratinib en monoterapia sin profilaxis antidiarreica.
-  - *Explicación:* Incorrecta. Neratinib induce diarrea de grado 3 en más del 30-40 % sin profilaxis; requiere asociarse a capecitabina y profilaxis obligada con loperamida desde el día 1.
+  - *Explicación:* Incorrecta. Neratinib induce diarrea de grado 3 con elevada frecuencia sin profilaxis; requiere asociarse a capecitabina y profilaxis obligada con loperamida desde el día 1.
 - **[D]** ✗ Letrozol en monoterapia oral.
   - *Explicación:* Incorrecta. El tumor es RE 0 % y carece de sensibilidad endocrina.
 - **[E]** ✓ (Correcta) Neratinib oral (240 mg una vez al día con profilaxis mandatoria con loperamida) combinado con capecitabina oral (750 mg/m2 dos veces al día, días 1-14 cada 21 días).
@@ -548,12 +548,12 @@ En el ensayo clínico de fase III NALA, en pacientes con cáncer de mama metast�
   - *Explicación:* Incorrecta. El ensayo GBG 26 demostró que la quimioterapia sola sin trastuzumab rinde una supervivencia libre de progresión significativamente menor (5.6 meses vs 8.2 meses).
 - **[B]** ✗ Reintroducir docetaxel y capecitabina simultáneamente.
   - *Explicación:* Incorrecta. El tumor ya progresó bajo docetaxel y bajo capecitabina; combinarlos añade toxicidad sin eficacia.
-- **[C]** ✓ (Correcta) Continuar trastuzumab intravenoso más allá de la progresión combinándolo con un nuevo agente citotóxico no utilizado previamente (como vinorelbina).
-  - *Explicación:* Correcta. El ensayo aleatorizado fase III GBG 26 / BIG 03-05 demostró que en pacientes con cáncer de mama HER2+ avanzado que progresaron durante el tratamiento con trastuzumab, mantener el bloqueo con trastuzumab y cambiar únicamente el compañero de quimioterapia (p. ej. a vinorelbina o capecitabina) prolonga significativamente el tiempo hasta la progresión (8.2 meses vs 5.6 meses; HR 0.69; p = 0.0001) y la tasa de respuesta global frente a la quimioterapia sola.
 - **[D]** ✗ Iniciar tamoxifeno a dosis altas.
   - *Explicación:* Incorrecta. El tumor es RE 0 % y el tamoxifeno carece de actividad biológica.
 - **[E]** ✗ Suspender todo tratamiento y derivar a cuidados terminales.
   - *Explicación:* Incorrecta. La paciente mantiene un buen estado general y dispone de opciones activas con beneficio clínico.
+- **[C]** ✓ (Correcta) Continuar trastuzumab intravenoso más allá de la progresión combinándolo con un nuevo agente citotóxico no utilizado previamente (como vinorelbina).
+  - *Explicación:* Correcta. El ensayo aleatorizado fase III GBG 26 / BIG 03-05 demostró que en pacientes con cáncer de mama HER2+ avanzado que progresaron durante el tratamiento con trastuzumab, mantener el bloqueo con trastuzumab y cambiar únicamente el compañero de quimioterapia (p. ej. a vinorelbina o capecitabina) prolonga significativamente el tiempo hasta la progresión (8.2 meses vs 5.6 meses; HR 0.69; IC 95 % 0.48–0.97; p = 0.0338) y la tasa de respuesta global frente a la quimioterapia sola.
 
 **Justificación (Rationale):**
 En pacientes con cáncer de mama HER2 positivo metastásico con progresión a trastuzumab en primera línea, continuar la supresión de la vía HER2 combinando trastuzumab con capecitabina demostró en el ensayo GBG 26 una mejoría significativa en el tiempo hasta la progresión (8.2 vs 5.6 meses; HR 0.69; IC 95 % 0.48–0.97; p = 0.0338) y en la tasa de respuesta objetiva (48.1 % vs 27.0 %; OR 2.50; p = 0.0115).
@@ -572,11 +572,11 @@ En pacientes con cáncer de mama HER2 positivo metastásico con progresión a tr
 
 **Opciones:**
 - **[A]** ✗ Asumir que el resultado de patología hepática es un falso positivo y repetir biopsias hasta que sea HER2 negativo.
-  - *Explicación:* Incorrecta. El informe cuenta con confirmación dual por IHC 3+ y FISH amplificado (ratio 4.2), siendo incontrovertible.
+  - *Explicación:* Incorrecta. El informe cuenta con confirmación dual por IHC 3+ y amplificación por FISH (cociente HER2/CEP17 4.2), siendo incontrovertible.
 - **[B]** ✗ Observación clínica sin tratamiento sistémico.
   - *Explicación:* Incorrecta. La paciente requiere tratamiento activo de primera línea.
 - **[C]** ✓ (Correcta) Tratar según la biología tumoral de la lesión metastásica reciente: iniciar primera línea anti-HER2 con docetaxel, trastuzumab y pertuzumab según el ensayo CLEOPATRA.
-  - *Explicación:* Correcta. Existe discordancia en la expresión de receptores hormonales y HER2 entre el tumor primario y las lesiones metastásicas en hasta un 15-20 % de los casos. Las guías internacionales (ESMO 2026 y NCCN) establecen categóricamente que ante una discordancia confirmada por biopsia de la metástasis, la selección del tratamiento sistémico debe guiarse por la biología del tejido metastásico más reciente, indicando en este caso el estándar anti-HER2 con THP.
+  - *Explicación:* Correcta. Existe discordancia en la expresión de receptores hormonales y HER2 entre el tumor primario y las lesiones metastásicas en una proporción sustancial de casos. Las guías internacionales (ESMO 2026 y NCCN) establecen categóricamente que ante una discordancia confirmada por biopsia de la metástasis, la selección del tratamiento sistémico debe guiarse por la biología del tejido metastásico más reciente, indicando en este caso el estándar anti-HER2 con THP.
 - **[D]** ✗ Iniciar quimioterapia con capecitabina en monoterapia sin agentes biológicos.
   - *Explicación:* Incorrecta. Omitir el doble bloqueo anti-HER2 compromete la supervivencia global.
 - **[E]** ✗ Tratar exclusivamente según el primario previo de hace 6 años con letrozol y palbociclib sin terapia anti-HER2.

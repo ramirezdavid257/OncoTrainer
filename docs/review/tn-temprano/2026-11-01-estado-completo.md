@@ -8,23 +8,25 @@
 
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
-| **Ensayos clínicos** | 8 | 0 | 8 | 0 | 0 |
+| **Ensayos clínicos** | 10 | 0 | 10 | 0 | 0 |
 | **Casos clínicos (preguntas)** | 20 | 0 | 20 | 0 | 0 |
 | **Flashcards** | 0 | 0 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 0 | 0 | 0 | 0 | 0 |
 
-## 1. Ensayos Clínicos (8)
+## 1. Ensayos Clínicos (10)
 
 | # | UUID | Acrónimo | Fase | N | DOI | HR (IC) | p-valor | Estado | Checks |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `e8d86a88-fc1f-4c22-b103-a7480e03c942` | **BrighTNess** | III | 634 | `10.1016/s1470-2045(18)30111-6` | N/A  | p = 0.0001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 2 | `b0f9203c-1c7a-44e9-9078-7c65d112c9f5` | **CALGB 40603** | II | 443 | `10.1200/jco.2014.57.0572` | N/A  | N/A | `auto_verified` | ✓ 4 OK (0 block) |
-| 3 | `27d428bf-5330-4d60-a72b-cf91075177c0` | **CREATE-X** | III | 910 | `10.1056/nejmoa1612645` | 0.7 (0.53–0.92) | p = 0.01 | `auto_verified` | ✓ 4 OK (0 block) |
-| 4 | `416ab87a-7633-434a-9e10-2fbd93583dfa` | **EA1131** | III | 408 | `10.1200/jco.21.00976` | N/A  | N/A | `auto_verified` | ✓ 4 OK (0 block) |
-| 5 | `4df36c83-b3d2-4443-907e-e8fedb7d497c` | **EBCTCG dosis densas** | III | 37298 | `10.1016/s0140-6736(18)33137-4` | 0.86 (0.82–0.91) | p = 0.0001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 6 | `0ea27d0b-a6e6-4702-a169-7e29c814eb3f` | **KEYNOTE-522 (EFS)** | III | 1174 | `10.1056/nejmoa2112651` | 0.63 (0.48–0.82) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 7 | `41c9bb92-6363-4c2d-ab47-c71fcceb5736` | **KEYNOTE-522 (OS)** | III | 1174 | `10.1056/nejmoa2409932` | N/A  | N/A | `auto_verified` | ✓ 4 OK (0 block) |
-| 8 | `3de38ca7-eebe-4d46-b05f-582d2dcbe12c` | **SYSUCC-001** | III | 434 | `10.1001/jama.2020.23370` | 0.64 (0.42–0.95) | N/A | `auto_verified` | ✓ 4 OK (0 block) |
+| 1 | `e8d86a88-fc1f-4c22-b103-a7480e03c942` | **BrighTNess** | III | 634 | `10.1016/s1470-2045(18)30111-6` | N/A  | p = 0.0001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 2 | `b0f9203c-1c7a-44e9-9078-7c65d112c9f5` | **CALGB 40603** | II | 443 | `10.1200/jco.2014.57.0572` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 3 | `27d428bf-5330-4d60-a72b-cf91075177c0` | **CREATE-X** | III | 910 | `10.1056/nejmoa1612645` | 0.7 (0.53–0.92) | p = 0.01 | `auto_verified` | ✓ 5 OK (0 block) |
+| 4 | `416ab87a-7633-434a-9e10-2fbd93583dfa` | **EA1131** | III | 408 | `10.1200/jco.21.00976` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 5 | `4df36c83-b3d2-4443-907e-e8fedb7d497c` | **EBCTCG dosis densas** | III | 37298 | `10.1016/s0140-6736(18)33137-4` | 0.86 (0.82–0.91) | p = 0.0001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 6 | `0ea27d0b-a6e6-4702-a169-7e29c814eb3f` | **KEYNOTE-522 (EFS)** | III | 1174 | `10.1056/nejmoa2112651` | 0.63 (0.48–0.82) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 7 | `41c9bb92-6363-4c2d-ab47-c71fcceb5736` | **KEYNOTE-522 (OS)** | III | 1174 | `10.1056/nejmoa2409932` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 8 | `d067dfb8-43f0-4019-b941-d79ddd4fd77c` | **KEYNOTE-522 (pCR)** | III | 1174 | `10.1056/nejmoa1910549` | N/A  | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 9 | `1ef24630-1e99-4add-9b56-c27543b34471` | **OlympiA** | III | 1836 | `10.1056/nejmoa2105215` | 0.58 (0.44–1.05) | p = 0.02 | `auto_verified` | ✓ 5 OK (0 block) |
+| 10 | `3de38ca7-eebe-4d46-b05f-582d2dcbe12c` | **SYSUCC-001** | III | 434 | `10.1001/jama.2020.23370` | 0.64 (0.42–0.95) | N/A | `auto_verified` | ✓ 5 OK (0 block) |
 
 ### 1.1 Fichas de Ensayos Clínicos
 
@@ -48,7 +50,7 @@
 - **Título:** Adjuvant Capecitabine for Breast Cancer after Preoperative Chemotherapy
 - **Cita:** Masuda N, et al. Adjuvant capecitabine for breast cancer after preoperative chemotherapy. N Engl J Med. 2017;376(22):2147-2159.
 - **DOI:** `10.1056/nejmoa1612645` (PMID: 28564564)
-- **Resultados clave:** En el subgrupo de cáncer de mama triple negativo , la capecitabina adyuvante produjo un beneficio marcado en DFS (HR 0.58; IC 95 % 0.39–0.87) y una reducción significativa del en el riesgo de muerte (supervivencia global HR 0.52; IC 95 % 0.30–0.90).
+- **Resultados clave:** En el subgrupo de cáncer de mama triple negativo, la capecitabina adyuvante produjo un beneficio marcado en DFS (HR 0.58; IC 95 % 0.39–0.87) y una reducción significativa en el riesgo de muerte (supervivencia global HR 0.52; IC 95 % 0.30–0.90).
 - **Cambio de práctica:** Estableció a la capecitabina adyuvante por 6 a 8 ciclos como estándar de cuidado ante enfermedad residual postneoadyuvancia sin inmunoterapia previa.
 - **Estado:** `auto_verified` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#3`
 
@@ -84,6 +86,22 @@
 - **Cambio de práctica:** Consolidación definitiva del beneficio en supervivencia global del esquema neoadyuvante y adyuvante con pembrolizumab.
 - **Estado:** `auto_verified` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#2`
 
+#### KEYNOTE-522 (pCR) (`d067dfb8`)
+- **Título:** Pembrolizumab for Early Triple-Negative Breast Cancer
+- **Cita:** Schmid P, et al. Pembrolizumab for early triple-negative breast cancer. N Engl J Med. 2020;382(9):810-821.
+- **DOI:** `10.1056/nejmoa1910549` (PMID: 32101663)
+- **Resultados clave:** La tasa de respuesta patológica completa fue significativamente mayor en el grupo de pembrolizumab más quimioterapia (64.8 %; IC 95 % 59.9–69.5) frente a placebo más quimioterapia (51.2 %; IC 95 % 44.1–58.3; p < 0.001). El beneficio se observó independientemente de la expresión tumoral de PD-L1.
+- **Cambio de práctica:** Estableció el régimen neoadyuvante con pembrolizumab, carboplatino, taxano y antraciclina como estándar en estadios II–III.
+- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#12`
+
+#### OlympiA (`1ef24630`)
+- **Título:** Adjuvant Olaparib for Patients with BRCA1- or BRCA2-Mutated Breast Cancer
+- **Cita:** Tutt ANJ, et al. Adjuvant olaparib for patients with BRCA1- or BRCA2-mutated breast cancer. N Engl J Med. 2021;384(25):2394-2405.
+- **DOI:** `10.1056/nejmoa2105215` (PMID: 34081848)
+- **Resultados clave:** A 3 años, la supervivencia libre de enfermedad invasiva (iDFS) fue 85.9 % con olaparib vs 77.1 % con placebo (HR 0.58; IC 99.5 % 0.41–0.82; p < 0.001). Supervivencia libre de enfermedad a distancia (DDFS): 87.5 % vs 80.4 % (HR 0.57; IC 99.5 % 0.39–0.83; p < 0.001). Supervivencia global (SG): HR 0.68 (IC 99 % 0.44–1.05; p = 0.02), no significativa en el análisis interino.
+- **Cambio de práctica:** Estableció a olaparib por 1 año como estándar adyuvante obligado en pacientes con variantes germinales en BRCA1/2 y alto riesgo.
+- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#5`
+
 #### SYSUCC-001 (`3de38ca7`)
 - **Título:** Effect of Capecitabine Maintenance Therapy Using Lower Dosage and Higher Frequency vs Observation on Disease-Free Survival Among Patients With Early-Stage Triple-Negative Breast Cancer Who Had Received Standard Treatment: The SYSUCC-001 Randomized Clinical Trial
 - **Cita:** Wang X, et al. Effect of capecitabine maintenance therapy vs observation on DFS in early TNBC: SYSUCC-001. JAMA. 2021;325(1):50-58.
@@ -96,26 +114,26 @@
 
 | # | UUID | Tier | Subtipo Molecular | Pregunta (Stem) | Ensayos Vinculados | Estado | Modo Pub | Checks |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `de7437dc` | Tier 2 | `triple_negativo` | ¿Cuál es el esquema de tratamiento neoadyuvante de e... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 2 | `3eca99be` | Tier 3 | `triple_negativo` | ¿Cuál es la mejor estrategia de quimioterapia neoady... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 3 | `c565e4c1` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta terapéutica adyuvante más recom... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 4 | `3f16af81` | Tier 3 | `triple_negativo` | ¿Cuál es la terapia adyuvante posquirúrgica indicada... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 5 | `a5b7a7c8` | Tier 2 | `triple_negativo` | ¿Cuál es la terapia adyuvante dirigida de elección r... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 6 | `79cf91cd` | Tier 3 | `triple_negativo` | ¿Cuál es la conducta terapéutica sistémica adecuada ... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 7 | `5423c943` | Tier 2 | `triple_negativo` | ¿Cuál es la recomendación sustentada en la evidencia... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 8 | `399229b5` | Tier 3 | `triple_negativo` | ¿Cuál es el esquema de administración de quimioterap... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 9 | `a4d79395` | Tier 3 | `triple_negativo` | ¿Cuál es la estrategia de mantenimiento respaldada p... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 10 | `8be3e676` | Tier 3 | `triple_negativo` | ¿Cuál es la conducta adyuvante recomendada basada en... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 11 | `bef25c8f` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta diagnóstica y terapéutica corre... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 12 | `e92e5177` | Tier 3 | `triple_negativo` | ¿Cuál es la conducta médica inmediata y el ajuste de... | N/A | `auto_verified` | `specialist` | ✗ 1 BLOCK |
-| 13 | `62db5a11` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta más adecuada en relación con la... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 14 | `ab69fac2` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta correcta fundamentada en el aná... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 15 | `dfbc1966` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta diagnóstica y terapéutica prior... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 16 | `fe74560a` | Tier 3 | `triple_negativo` | ¿Cuál es la conducta recomendada respecto a la admin... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 17 | `69a8317a` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta adyuvante recomendada respecto ... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 18 | `12af9165` | Tier 3 | `triple_negativo` | ¿Cuál es la recomendación sistémica adyuvante estánd... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 19 | `c75f5a11` | Tier 1 | `triple_negativo` | ¿Cuál es el tratamiento inmunosupresor sistémico de ... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 20 | `5837a04f` | Tier 1 | `triple_negativo` | ¿Cuál es el régimen de quimioterapia más prudente y ... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
+| 1 | `de7437dc` | Tier 2 | `triple_negativo` | ¿Cuál es el esquema de tratamiento neoadyuvante de e... | KEYNOTE-522 (pCR), KEYNOTE-522 (EFS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 2 | `3eca99be` | Tier 3 | `triple_negativo` | ¿Cuál es la mejor estrategia de quimioterapia neoady... | BrighTNess, CALGB 40603 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 3 | `c565e4c1` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta terapéutica adyuvante más recom... | KEYNOTE-522 (EFS), KEYNOTE-522 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 4 | `3f16af81` | Tier 3 | `triple_negativo` | ¿Cuál es la terapia adyuvante posquirúrgica indicada... | CREATE-X | `auto_verified` | `specialist` | ✓ OK (14) |
+| 5 | `a5b7a7c8` | Tier 2 | `triple_negativo` | ¿Cuál es la terapia adyuvante dirigida de elección r... | OlympiA | `auto_verified` | `specialist` | ✓ OK (14) |
+| 6 | `79cf91cd` | Tier 3 | `triple_negativo` | ¿Cuál es la conducta terapéutica sistémica adecuada ... | CREATE-X | `auto_verified` | `specialist` | ✓ OK (14) |
+| 7 | `5423c943` | Tier 2 | `triple_negativo` | ¿Cuál es la recomendación sustentada en la evidencia... | KEYNOTE-522 (EFS), KEYNOTE-522 (OS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 8 | `399229b5` | Tier 3 | `triple_negativo` | ¿Cuál es el esquema de administración de quimioterap... | EBCTCG dosis densas | `auto_verified` | `specialist` | ✓ OK (14) |
+| 9 | `a4d79395` | Tier 3 | `triple_negativo` | ¿Cuál es la estrategia de mantenimiento respaldada p... | SYSUCC-001 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 10 | `8be3e676` | Tier 3 | `triple_negativo` | ¿Cuál es la conducta adyuvante recomendada basada en... | EA1131, CREATE-X | `auto_verified` | `specialist` | ✓ OK (14) |
+| 11 | `bef25c8f` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta diagnóstica y terapéutica corre... | KEYNOTE-522 (pCR) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 12 | `e92e5177` | Tier 3 | `triple_negativo` | ¿Cuál es la conducta médica inmediata y el ajuste de... | CREATE-X | `auto_verified` | `specialist` | ✓ OK (14) |
+| 13 | `62db5a11` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta más adecuada en relación con la... | KEYNOTE-522 (pCR), KEYNOTE-522 (EFS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 14 | `ab69fac2` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta correcta fundamentada en el aná... | KEYNOTE-522 (pCR), KEYNOTE-522 (EFS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 15 | `dfbc1966` | Tier 2 | `triple_negativo` | ¿Cuál es la conducta diagnóstica y terapéutica prior... | KEYNOTE-522 (EFS) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 16 | `fe74560a` | Tier 3 | `triple_negativo` | ¿Cuál es la conducta recomendada respecto a la admin... | BrighTNess | `auto_verified` | `specialist` | ✓ OK (14) |
+| 17 | `69a8317a` | Tier 1 | `triple_negativo` | ¿Cuál es la conducta adyuvante recomendada respecto ... | EBCTCG dosis densas | `auto_verified` | `specialist` | ✓ OK (14) |
+| 18 | `12af9165` | Tier 3 | `triple_negativo` | ¿Cuál es la recomendación sistémica adyuvante estánd... | EBCTCG dosis densas | `auto_verified` | `specialist` | ✓ OK (14) |
+| 19 | `c75f5a11` | Tier 1 | `triple_negativo` | ¿Cuál es el tratamiento inmunosupresor sistémico de ... | KEYNOTE-522 (pCR) | `auto_verified` | `specialist` | ✓ OK (14) |
+| 20 | `5837a04f` | Tier 1 | `triple_negativo` | ¿Cuál es el régimen de quimioterapia más prudente y ... | BrighTNess | `auto_verified` | `specialist` | ✓ OK (14) |
 
 ### 2.1 Detalle de Casos Clínicos
 
@@ -325,13 +343,13 @@ En el ensayo KEYNOTE-522, la intervención evaluada consistió en la administrac
   - *Explicación:* Incorrecta. La capecitabina en monoterapia no es el tratamiento de primera elección tras cirugía de entrada en pacientes de alto riesgo con axila positiva.
 - **[C]** ✗ Iniciar hormonoterapia con tamoxifeno por 5 años.
   - *Explicación:* Incorrecta. En ausencia de expresión de receptores hormonales el tamoxifeno carece de eficacia biológica.
-- **[D]** ✓ (Correcta) Quimioterapia en dosis densas: doxorrubicina y ciclofosfamida (AC) cada 2 semanas con soporte de G-CSF por 4 ciclos, seguido de paclitaxel cada 2 semanas con G-CSF por 4 ciclos.
-  - *Explicación:* Correcta. El metaanálisis a nivel de paciente individual del grupo EBCTCG (Lancet 2019, 37.298 mujeres en 26 ensayos) demostró que la quimioterapia en dosis densas (cada 2 semanas frente a cada 3 semanas) reduce significativamente la recurrencia a 10 años (28.0 % vs 31.4 %; RR 0.86; p < 0.0001) y la mortalidad por cáncer de mama (18.9 % vs 21.3 %; RR 0.87; p < 0.0001), beneficio especialmente evidente en tumores con receptores hormonales negativos.
 - **[E]** ✗ Quimioterapia convencional AC-T administrada cada 3 semanas por considerarse más segura y de igual eficacia.
   - *Explicación:* Incorrecta. El metaanálisis de EBCTCG confirmó la superioridad oncológica del intervalo de 2 semanas con soporte de factor estimulante sobre el intervalo convencional de 3 semanas.
+- **[D]** ✓ (Correcta) Quimioterapia en dosis densas: doxorrubicina y ciclofosfamida (AC) cada 2 semanas con soporte de G-CSF por 4 ciclos, seguido de paclitaxel cada 2 semanas con G-CSF por 4 ciclos.
+  - *Explicación:* Correcta. El metaanálisis a nivel de paciente individual del ensayo EBCTCG dosis densas (Lancet 2019, 37 298 mujeres en 26 ensayos) demostró que la quimioterapia en dosis densas (cada 2 semanas frente a cada 3 semanas) reduce significativamente la recurrencia a 10 años (28.0 % vs 31.4 %; RR 0.86; p < 0.0001) y la mortalidad por cáncer de mama (18.9 % vs 21.3 %; RR 0.87; p < 0.0001), beneficio especialmente evidente en tumores con receptores hormonales negativos.
 
 **Justificación (Rationale):**
-En el metaanálisis del Early Breast Cancer Trialists' Collaborative Group (EBCTCG 2019) que incluyó a 37.298 mujeres en 26 ensayos aleatorizados, la quimioterapia con aumento de densidad de dosis (cada 2 semanas con soporte de G-CSF) redujo el riesgo de recurrencia a 10 años en comparación con el esquema estándar cada 3 semanas (28.0 % vs 31.4 %; RR 0.86; IC 95 % 0.82 a 0.89; p < 0.0001) y la mortalidad por cáncer de mama a 10 años (18.9 % vs 21.3 %; RR 0.87; IC 95 % 0.83 a 0.92; p < 0.0001).
+En el metaanálisis del ensayo EBCTCG dosis densas (Lancet 2019) que incluyó a 37 298 mujeres en 26 ensayos aleatorizados, la quimioterapia con aumento de densidad de dosis (cada 2 semanas con soporte de G-CSF) redujo el riesgo de recurrencia a 10 años en comparación con el esquema estándar cada 3 semanas (28.0 % vs 31.4 %; RR 0.86; IC 95 % 0.82 a 0.89; p < 0.0001) y la mortalidad por cáncer de mama a 10 años (18.9 % vs 21.3 %; RR 0.87; IC 95 % 0.83 a 0.92; p < 0.0001).
 
 ---
 
@@ -488,7 +506,7 @@ El ensayo de fase III KEYNOTE-522 restringió estrictamente su población diana 
 - **[C]** ✗ Realizar mastectomía urgente de rescate.
   - *Explicación:* Incorrecta. En enfermedad localmente avanzada (cT3 cN2) la cirugía de entrada está contraindicada por altas tasas de márgenes positivos y recurrencia.
 - **[D]** ✓ (Correcta) Iniciar de inmediato el esquema neoadyuvante KEYNOTE-522 con pembrolizumab y quimioterapia sin esperar el resultado de PD-L1, ya que el beneficio en pCR y EFS es independiente del estado de PD-L1.
-  - *Explicación:* Correcta. En el ensayo KEYNOTE-522, la adición de pembrolizumab incrementó significativamente la respuesta patológica completa tanto en pacientes con tumores PD-L1 positivos (pCR 68.9 % vs 54.9 %) como en tumores PD-L1 negativos (pCR 45.3 % vs 30.3 %). Por tanto, la determinación de PD-L1 no es necesaria ni condiciona la indicación en enfermedad temprana.
+  - *Explicación:* Correcta. En el ensayo KEYNOTE-522, la adición de pembrolizumab incrementó significativamente la respuesta patológica completa tanto en pacientes con tumores PD-L1 positivos como en tumores PD-L1 negativos. Por tanto, la determinación de PD-L1 no es necesaria ni condiciona la indicación en enfermedad temprana.
 - **[E]** ✗ Iniciar hormonoterapia neoadyuvante con inhibidor de aromatasa mientras se espera el informe.
   - *Explicación:* Incorrecta. El tumor es RE 0 % y un retraso con hormonoterapia ineficaz expone a progresión tumoral acelerada.
 

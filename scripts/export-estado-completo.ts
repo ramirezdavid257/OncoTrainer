@@ -55,9 +55,19 @@ async function main() {
 
     // 5. Ensayos clínicos: buscar los que correspondan al escenario por source_key o vinculados a preguntas/flashcards
     const linkedTrialIds = new Set<string>();
-    for (const q of questions || []) {
-      for (const tid of q.trial_ids || []) linkedTrialIds.add(tid);
+
+    const { data: qTrials } = await sb
+      .from('question_trials')
+      .select('question_id, trial_id')
+      .in('question_id', (questions || []).map((q: any) => q.id));
+    const questionTrialsMap = new Map<string, string[]>();
+    for (const qt of qTrials || []) {
+      linkedTrialIds.add(qt.trial_id);
+      const list = questionTrialsMap.get(qt.question_id) || [];
+      list.push(qt.trial_id);
+      questionTrialsMap.set(qt.question_id, list);
     }
+
     for (const fc of flashcards || []) {
       if (fc.trial_id) linkedTrialIds.add(fc.trial_id);
     }
@@ -81,15 +91,22 @@ async function main() {
       allTrials = tData || [];
     }
 
-    // 6. Obtener checks para cada entidad
+    // 6. Obtener checks para cada entidad (más recientes por check_name)
     async function getChecks(entityType: string, id: string, version: number) {
       const { data: cRows } = await sb
         .from('verification_checks')
-        .select('check_name, severity, passed, detail')
+        .select('check_name, severity, passed, detail, checked_at')
         .eq('entity_type', entityType)
         .eq('entity_id', id)
-        .eq('version', version);
-      return cRows || [];
+        .eq('version', version)
+        .order('checked_at', { ascending: false });
+      const latestMap = new Map<string, any>();
+      for (const row of cRows || []) {
+        if (!latestMap.has(row.check_name)) {
+          latestMap.set(row.check_name, row);
+        }
+      }
+      return Array.from(latestMap.values());
     }
 
     // Contadores de estado
@@ -183,7 +200,7 @@ async function main() {
 
       const subtypes = Array.isArray(q.molecular_subtypes) ? q.molecular_subtypes.join(', ') : 'N/A';
       const stemShort = q.stem.length > 55 ? q.stem.slice(0, 52) + '...' : q.stem;
-      const trialAcronyms = (q.trial_ids || []).map((tid: string) => {
+      const trialAcronyms = (questionTrialsMap.get(q.id) || []).map((tid: string) => {
         const found = allTrials.find((at) => at.id === tid);
         return found ? found.acronym : tid.slice(0, 8);
       }).join(', ') || 'N/A';

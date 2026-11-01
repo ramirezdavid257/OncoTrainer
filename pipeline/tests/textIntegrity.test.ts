@@ -116,6 +116,24 @@ describe('text_integrity - Control de verificación de texto no mutilado', () =>
     expect(res.failures[0]).toContain('"p = ="');
   });
 
+  it('detecta "del en el" (cifra eliminada entre preposiciones)', () => {
+    const res = checkTextIntegrity(['una reducción del en el riesgo de muerte']);
+    expect(res.passed).toBe(false);
+    expect(res.failures[0]).toContain('"del en el"');
+  });
+
+  it('detecta "de un en"', () => {
+    const res = checkTextIntegrity(['con una diferencia de un en la tasa de eventos']);
+    expect(res.passed).toBe(false);
+    expect(res.failures[0]).toContain('"de un en"');
+  });
+
+  it('detecta "en un de"', () => {
+    const res = checkTextIntegrity(['prolongación observada en un de seguimiento']);
+    expect(res.passed).toBe(false);
+    expect(res.failures[0]).toContain('"en un de"');
+  });
+
   it('pasa en texto clínico íntegro, limpio y con puntuación correcta', () => {
     const res = checkTextIntegrity([
       'En el ensayo BCIRG-006, la SLE a 5 años fue del 81 % con TCH, 84 % con AC-TH y 75 % con AC-T (p < 0.001).',

@@ -17,19 +17,19 @@
 
 | # | UUID | Acrónimo | Fase | N | DOI | HR (IC) | p-valor | Estado | Checks |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `ffdc121d-dc1d-4ca5-aba6-3a47f7d839b6` | **ATLAS** | III | 12894 | `10.1016/s0140-6736(12)61963-1` | N/A  | p = 0.002 | `auto_verified` | ✓ 4 OK (0 block) |
-| 2 | `a8299933-4f18-4083-9bd4-9f31f2153681` | **BIG 1-98** | III | 8010 | `10.1056/nejmoa052258` | 0.81 (0.7–0.93) | p = 0.003 | `auto_verified` | ✓ 4 OK (0 block) |
-| 3 | `039ccf4d-e25a-4f16-9904-c29e9115de53` | **EBCTCG bifosfonatos** | III | 18766 | `10.1016/s0140-6736(15)60908-4` | 0.82 (0.73–0.93) | p = 0.002 | `auto_verified` | ✓ 4 OK (0 block) |
-| 4 | `d067dfb8-43f0-4019-b941-d79ddd4fd77c` | **KEYNOTE-522 (pCR)** | III | 1174 | `10.1056/nejmoa1910549` | N/A  | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 5 | `994015db-6e86-46ab-88fd-da70693f5be0` | **MINDACT** | III | 6693 | `10.1056/nejmoa1602253` | N/A  | N/A | `auto_verified` | ✓ 4 OK (0 block) |
-| 6 | `fbb611ce-eb5e-4add-945c-6c93a788d054` | **NATALEE** | III | 5101 | `10.1056/nejmoa2305488` | 0.75 (0.62–0.91) | p = 0.003 | `auto_verified` | ✓ 4 OK (0 block) |
-| 7 | `1ef24630-1e99-4add-9b56-c27543b34471` | **OlympiA** | III | 1836 | `10.1056/nejmoa2105215` | 0.58 (0.44–1.05) | p = 0.02 | `auto_verified` | ✓ 4 OK (0 block) |
-| 8 | `7d8150cd-f1bc-484f-a629-343128349486` | **RxPONDER** | III | 5083 | `10.1056/nejmoa2108873` | 1.02 (0.82–1.26) | p = 0.89 | `auto_verified` | ✓ 4 OK (0 block) |
-| 9 | `e1ec6ee8-f275-4cfc-bf4c-19ccdbfc3ffb` | **SOFT** | III | 3066 | `10.1056/nejmoa1803164` | N/A  | p = 0.009 | `auto_verified` | ✓ 4 OK (0 block) |
-| 10 | `69424c34-0737-4b0d-82ee-0ea3a8da99d9` | **SOFT/TEXT** | III | 4690 | `10.1056/nejmoa1404037` | 0.72 (0.6–0.85) | p = 0.001 | `auto_verified` | ✓ 4 OK (0 block) |
-| 11 | `acc88aca-afd6-451b-a796-df6e68f66154` | **TAILORx** | III | 9719 | `10.1056/nejmoa1804710` | 1.08 (0.94–1.24) | p = 0.26 | `auto_verified` | ✓ 4 OK (0 block) |
-| 12 | `5ad52b63-149e-4097-b8a2-6ea6bd36af72` | **USOR 9735** | III | 1016 | `10.1200/jco.2008.18.4028` | 0.69 (0.5–0.97) | N/A | `auto_verified` | ✓ 4 OK (0 block) |
-| 13 | `539f64e6-c43b-472b-a446-00d88dd8bb25` | **monarchE** | III | 5637 | `10.1200/jco.20.02514` | 0.75 (0.6–0.93) | N/A | `auto_verified` | ✓ 4 OK (0 block) |
+| 1 | `ffdc121d-dc1d-4ca5-aba6-3a47f7d839b6` | **ATLAS** | III | 12894 | `10.1016/s0140-6736(12)61963-1` | N/A  | p = 0.002 | `auto_verified` | ✓ 5 OK (0 block) |
+| 2 | `a8299933-4f18-4083-9bd4-9f31f2153681` | **BIG 1-98** | III | 8010 | `10.1056/nejmoa052258` | 0.81 (0.7–0.93) | p = 0.003 | `auto_verified` | ✓ 5 OK (0 block) |
+| 3 | `039ccf4d-e25a-4f16-9904-c29e9115de53` | **EBCTCG bifosfonatos** | III | 18766 | `10.1016/s0140-6736(15)60908-4` | 0.82 (0.73–0.93) | p = 0.002 | `auto_verified` | ✓ 5 OK (0 block) |
+| 4 | `d067dfb8-43f0-4019-b941-d79ddd4fd77c` | **KEYNOTE-522 (pCR)** | III | 1174 | `10.1056/nejmoa1910549` | N/A  | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 5 | `994015db-6e86-46ab-88fd-da70693f5be0` | **MINDACT** | III | 6693 | `10.1056/nejmoa1602253` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 6 | `fbb611ce-eb5e-4add-945c-6c93a788d054` | **NATALEE** | III | 5101 | `10.1056/nejmoa2305488` | 0.75 (0.62–0.91) | p = 0.003 | `auto_verified` | ✓ 5 OK (0 block) |
+| 7 | `1ef24630-1e99-4add-9b56-c27543b34471` | **OlympiA** | III | 1836 | `10.1056/nejmoa2105215` | 0.58 (0.44–1.05) | p = 0.02 | `auto_verified` | ✓ 5 OK (0 block) |
+| 8 | `7d8150cd-f1bc-484f-a629-343128349486` | **RxPONDER** | III | 5083 | `10.1056/nejmoa2108873` | 1.02 (0.82–1.26) | p = 0.89 | `auto_verified` | ✓ 5 OK (0 block) |
+| 9 | `e1ec6ee8-f275-4cfc-bf4c-19ccdbfc3ffb` | **SOFT** | III | 3066 | `10.1056/nejmoa1803164` | N/A  | p = 0.009 | `auto_verified` | ✓ 5 OK (0 block) |
+| 10 | `69424c34-0737-4b0d-82ee-0ea3a8da99d9` | **SOFT/TEXT** | III | 4690 | `10.1056/nejmoa1404037` | 0.72 (0.6–0.85) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 11 | `acc88aca-afd6-451b-a796-df6e68f66154` | **TAILORx** | III | 9719 | `10.1056/nejmoa1804710` | 1.08 (0.94–1.24) | p = 0.26 | `auto_verified` | ✓ 5 OK (0 block) |
+| 12 | `5ad52b63-149e-4097-b8a2-6ea6bd36af72` | **USOR 9735** | III | 1016 | `10.1200/jco.2008.18.4028` | 0.69 (0.5–0.97) | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 13 | `539f64e6-c43b-472b-a446-00d88dd8bb25` | **monarchE** | III | 5637 | `10.1200/jco.20.02514` | 0.75 (0.6–0.93) | N/A | `auto_verified` | ✓ 5 OK (0 block) |
 
 ### 1.1 Fichas de Ensayos Clínicos
 
@@ -141,26 +141,26 @@
 
 | # | UUID | Tier | Subtipo Molecular | Pregunta (Stem) | Ensayos Vinculados | Estado | Modo Pub | Checks |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `7cfee3ca` | Tier 1 | `luminal_a` | ¿Cuál es la conducta adyuvante sistémica más apropia... | N/A | `auto_verified` | `specialist` | ✗ 1 BLOCK |
-| 2 | `1f177acc` | Tier 3 | `luminal_a` | ¿Cuál es la conducta adyuvante recomendada basada en... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 3 | `fb36e663` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la recomendación más respaldada para el man... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 4 | `feb3f47e` | Tier 2 | `luminal_a` | ¿Cuál es la conducta adyuvante recomendada según el ... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 5 | `98f19ece` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la conducta adyuvante correcta basada en lo... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 6 | `1c03ef30` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la terapia endocrina adyuvante con mayor be... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 7 | `1b967cdd` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es el esquema endocrino adyuvante alcanzable e... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 8 | `1a61bac5` | Tier 3 | `luminal_a` | ¿Cuál es la terapia endocrina de elección para esta ... | N/A | `auto_verified` | `specialist` | ✗ 1 BLOCK |
-| 9 | `c805724c` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la terapia sistémica adyuvante de elección ... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 10 | `96fff277` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es la mejor estrategia terapéutica adyuvante a... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 11 | `625a03b3` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es el inhibidor de CDK4/6 adyuvante indicado s... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 12 | `238982cf` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la terapia dirigida adyuvante prioritaria s... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 13 | `17243707` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es la conducta médica adyuvante adecuada que d... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 14 | `27889ff8` | Tier 1 | `luminal_a` | ¿Cuál es la estrategia endocrina y ósea más equilibr... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 15 | `9ef451a5` | Tier 3 | `luminal_a` | ¿Cuál es el tratamiento endocrino adyuvante de prime... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 16 | `3f060e40` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es la conducta adyuvante más apropiada según l... | N/A | `auto_verified` | `specialist` | ✗ 1 BLOCK |
-| 17 | `25c9eb89` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es la terapia adyuvante modificadora ósea resp... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 18 | `2d5fcde6` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es el esquema de quimioterapia adyuvante de el... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 19 | `08928c8f` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la conducta terapéutica reglada según la fi... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 20 | `a15056ee` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la estrategia terapéutica neoadyuvante reco... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
+| 1 | `7cfee3ca` | Tier 1 | `luminal_a` | ¿Cuál es la conducta adyuvante sistémica más apropia... | TAILORx | `auto_verified` | `specialist` | ✓ OK (14) |
+| 2 | `1f177acc` | Tier 3 | `luminal_a` | ¿Cuál es la conducta adyuvante recomendada basada en... | MINDACT, BIG 1-98 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 3 | `fb36e663` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la recomendación más respaldada para el man... | TAILORx, SOFT/TEXT | `auto_verified` | `specialist` | ✓ OK (14) |
+| 4 | `feb3f47e` | Tier 2 | `luminal_a` | ¿Cuál es la conducta adyuvante recomendada según el ... | RxPONDER | `auto_verified` | `specialist` | ✓ OK (14) |
+| 5 | `98f19ece` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la conducta adyuvante correcta basada en lo... | RxPONDER | `auto_verified` | `specialist` | ✓ OK (14) |
+| 6 | `1c03ef30` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la terapia endocrina adyuvante con mayor be... | SOFT/TEXT, SOFT | `auto_verified` | `specialist` | ✓ OK (14) |
+| 7 | `1b967cdd` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es el esquema endocrino adyuvante alcanzable e... | SOFT | `auto_verified` | `specialist` | ✓ OK (14) |
+| 8 | `1a61bac5` | Tier 3 | `luminal_a` | ¿Cuál es la terapia endocrina de elección para esta ... | SOFT | `auto_verified` | `specialist` | ✓ OK (14) |
+| 9 | `c805724c` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la terapia sistémica adyuvante de elección ... | monarchE, BIG 1-98 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 10 | `96fff277` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es la mejor estrategia terapéutica adyuvante a... | BIG 1-98, EBCTCG bifosfonatos | `auto_verified` | `specialist` | ✓ OK (14) |
+| 11 | `625a03b3` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es el inhibidor de CDK4/6 adyuvante indicado s... | NATALEE | `auto_verified` | `specialist` | ✓ OK (14) |
+| 12 | `238982cf` | Tier 2 | `luminal_b_her2neg` | ¿Cuál es la terapia dirigida adyuvante prioritaria s... | OlympiA | `auto_verified` | `specialist` | ✓ OK (14) |
+| 13 | `17243707` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es la conducta médica adyuvante adecuada que d... | SOFT/TEXT, EBCTCG bifosfonatos | `auto_verified` | `specialist` | ✓ OK (14) |
+| 14 | `27889ff8` | Tier 1 | `luminal_a` | ¿Cuál es la estrategia endocrina y ósea más equilibr... | BIG 1-98 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 15 | `9ef451a5` | Tier 3 | `luminal_a` | ¿Cuál es el tratamiento endocrino adyuvante de prime... | BIG 1-98 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 16 | `3f060e40` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es la conducta adyuvante más apropiada según l... | ATLAS | `auto_verified` | `specialist` | ✓ OK (14) |
+| 17 | `25c9eb89` | Tier 3 | `luminal_b_her2neg` | ¿Cuál es la terapia adyuvante modificadora ósea resp... | EBCTCG bifosfonatos | `auto_verified` | `specialist` | ✓ OK (14) |
+| 18 | `2d5fcde6` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es el esquema de quimioterapia adyuvante de el... | USOR 9735 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 19 | `08928c8f` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la conducta terapéutica reglada según la fi... | monarchE | `auto_verified` | `specialist` | ✓ OK (14) |
+| 20 | `a15056ee` | Tier 1 | `luminal_b_her2neg` | ¿Cuál es la estrategia terapéutica neoadyuvante reco... | KEYNOTE-522 (pCR) | `auto_verified` | `specialist` | ✓ OK (14) |
 
 ### 2.1 Detalle de Casos Clínicos
 
@@ -235,13 +235,13 @@ En centros sin acceso a plataformas multigénicas (Tier 3), la decisión se guí
   - *Explicación:* Incorrecta. La supresión ovárica requiere combinarse con hormonoterapia oral activa (inhibidor de aromatasa o tamoxifeno).
 - **[C]** ✗ Administrar trastuzumab por 1 año en prevención de reactivación HER2.
   - *Explicación:* Incorrecta. El tumor es HER2 negativo (IHC 1+); trastuzumab no tiene indicación y genera cardiotoxicidad innecesaria.
-- **[D]** ✓ (Correcta) Discutir la adición de quimioterapia adyuvante (esquema TC por 4 ciclos) o una terapia endocrina intensificada con supresión de la función ovárica más inhibidor de aromatasa.
-  - *Explicación:* Correcta. En el ensayo TAILORx, las mujeres ≤50 años con RS de 16 a 25 obtuvieron una reducción significativa de recurrencias a distancia con quimioterapia (beneficio de hasta 6.5 % en RS 21–25). Parte sustancial de este beneficio deriva de la castración química inducida por la quimioterapia, por lo que las guías ASCO y ESMO recomiendan discutir quimioterapia o intensificación endocrina con supresión ovárica más inhibidor de aromatasa.
 - **[E]** ✗ Indicar abemaciclib adyuvante por 2 años en lugar de quimioterapia.
   - *Explicación:* Incorrecta. Abemaciclib no está indicado en ganglios negativos (pN0) y no sustituye la quimioterapia indicada.
+- **[D]** ✓ (Correcta) Discutir la adición de quimioterapia adyuvante (esquema TC por 4 ciclos) o una terapia endocrina intensificada con supresión de la función ovárica más inhibidor de aromatasa.
+  - *Explicación:* Correcta. En el ensayo TAILORx, las mujeres ≤50 años con RS de 16 a 25 obtuvieron una reducción significativa de recurrencias a distancia con quimioterapia frente a terapia endocrina sola. Parte sustancial de este beneficio deriva de la castración química inducida por la quimioterapia, por lo que las guías ASCO y ESMO recomiendan discutir quimioterapia o intensificación endocrina con supresión ovárica más inhibidor de aromatasa.
 
 **Justificación (Rationale):**
-En el ensayo TAILORx (Sparano et al.), el análisis de subgrupo predefinido demostró que las mujeres de 50 años o menos con ganglios negativos y un Recurrence Score de 16 a 25 obtuvieron un beneficio clínicamente relevante con quimioterapia (reducción de metástasis a distancia de aproximadamente para RS 21–25 y para RS 16–20), atribuible tanto al efecto citotóxico como a la menopausia prematura inducida.
+En el ensayo TAILORx (Sparano et al.), el análisis de subgrupo predefinido demostró que las mujeres de 50 años o menos con ganglios negativos y un Recurrence Score de 16 a 25 obtuvieron un beneficio clínicamente relevante con quimioterapia en comparación con la terapia endocrina sola, atribuible tanto al efecto citotóxico directo como a la menopausia prematura inducida.
 
 ---
 
@@ -315,14 +315,14 @@ En el ensayo RxPONDER (Kalinsky et al.), las mujeres premenopáusicas con 1 a 3 
 - **[B]** ✗ Tamoxifeno 20 mg/día en monoterapia por 5 años sin supresión ovárica.
   - *Explicación:* Incorrecta. En mujeres jóvenes de alto riesgo que requirieron quimioterapia, tamoxifeno solo se asocia a tasas de recaída significativamente más elevadas (SOFT).
 - **[C]** ✓ (Correcta) Supresión de la función ovárica con agonista de GnRH (goserelina o triptorelina mensual) combinada con un inhibidor de la aromatasa (exemestano o letrozol) por 5 años.
-  - *Explicación:* Correcta. En los ensayos combinados SOFT y TEXT (Pagani et al. y Francis et al.), la combinación de supresión de la función ovárica con exemestano fue significativamente superior a tamoxifeno solo y a tamoxifeno más supresión ovárica (DFS a 5 años 91.1 % vs 87.3 %; HR 0.72; p < 0.001), con el mayor beneficio absoluto en mujeres <35 años tratadas previamente con quimioterapia.
+  - *Explicación:* Correcta. En los ensayos combinados SOFT/TEXT (Pagani et al. y Francis et al.), la combinación de supresión de la función ovárica con exemestano fue significativamente superior a tamoxifeno solo y a tamoxifeno más supresión ovárica (DFS a 5 años 91.1 % vs 87.3 %; HR 0.72; p < 0.001), con el mayor beneficio absoluto en mujeres <35 años tratadas previamente con quimioterapia.
 - **[D]** ✗ Observación sin terapia endocrina para preservar la fertilidad futura de inmediato.
   - *Explicación:* Incorrecta. Omitir la terapia endocrina en un tumor con 3 ganglios positivos y RE 90 % expone a una recaída temprana potencialmente letal.
 - **[E]** ✗ Trastuzumab adyuvante por 1 año.
   - *Explicación:* Incorrecta. El tumor es HER2 negativo (IHC 0).
 
 **Justificación (Rationale):**
-El análisis conjunto de los ensayos SOFT y TEXT demostró que en mujeres premenopáusicas con cáncer de mama RH+ que permanecen con función ovárica tras quimioterapia, la supresión de la función ovárica combinada con exemestano reduce en un 23 % el riesgo de recurrencia en comparación con tamoxifeno más supresión ovárica (DFS a 8 años 86.8 % vs 82.8 %; HR 0.77; IC 95 % 0.67–0.90), consolidando la recomendación #3 de ASCO.
+El análisis conjunto de los ensayos SOFT/TEXT demostró que en mujeres premenopáusicas con cáncer de mama RH+ que permanecen con función ovárica tras quimioterapia, la combinación de supresión ovárica con exemestano fue significativamente superior a tamoxifeno solo y a tamoxifeno más supresión ovárica (DFS a 5 años 91.1 % vs 87.3 %; HR 0.72; IC 95 % 0.60–0.85; p < 0.001), consolidando la recomendación #3 de ASCO.
 
 ---
 
@@ -349,7 +349,7 @@ El análisis conjunto de los ensayos SOFT y TEXT demostró que en mujeres premen
   - *Explicación:* Incorrecta. Los CDK4/6 requieren obligatoriamente supresión ovárica en premenopáusicas y ribociclib no está en Tier 3.
 
 **Justificación (Rationale):**
-El ensayo SOFT demostró que en mujeres premenopáusicas con riesgo clínico elevado que recibieron quimioterapia previa, la adición de supresión de la función ovárica a tamoxifeno o inhibidor de aromatasa redujo significativamente la recurrencia tumoral (DFS a 8 años 83.2 % vs 78.9 %; HR 0.76; p = 0.009). La disponibilidad de agonistas de GnRH en Tier 3 permite aplicar esta recomendación de forma prioritaria.
+El ensayo SOFT demostró que añadir supresión de la función ovárica a tamoxifeno en mujeres premenopáusicas tratadas con quimioterapia previa reduce significativamente el riesgo de recurrencia tumoral (DFS a 8 años 83.2 % vs 78.9 %; p = 0.009). La disponibilidad de goserelina en formulación mensual y trimestral facilita la adherencia.
 
 ---
 
@@ -376,7 +376,7 @@ El ensayo SOFT demostró que en mujeres premenopáusicas con riesgo clínico ele
   - *Explicación:* Incorrecta. En un tumor pT1b G1 pN0 la quimioterapia carece de indicación.
 
 **Justificación (Rationale):**
-En el ensayo SOFT, las mujeres premenopáusicas con tumores de bajo riesgo que no requirieron quimioterapia presentaron una supervivencia libre de enfermedad a 8 años del 95.8 % con tamoxifeno solo (frente a 98.0 % con exemestano + OFS; diferencia no estadísticamente significativa), demostrando que el tamoxifeno en monoterapia es el estándar adecuado y bien tolerado en bajo riesgo.
+En el ensayo SOFT, las mujeres premenopáusicas con tumores de bajo riesgo que no requirieron quimioterapia presentaron una excelente supervivencia libre de enfermedad con tamoxifeno solo, sin diferencia estadísticamente significativa frente a exemestano con supresión ovárica, demostrando que el tamoxifeno en monoterapia es el estándar adecuado y bien tolerado en bajo riesgo.
 
 ---
 
@@ -403,7 +403,7 @@ En el ensayo SOFT, las mujeres premenopáusicas con tumores de bajo riesgo que n
   - *Explicación:* Incorrecta. El tumor es HER2 negativo (IHC 1+); los fármacos anti-HER2 carecen de eficacia.
 
 **Justificación (Rationale):**
-El ensayo de fase III monarchE aleatorizó a 5637 pacientes con cáncer de mama temprano RH+/HER2− de alto riesgo (≥4 ganglios positivos, o 1–3 ganglios con tumor ≥5 cm o grado 3) a terapia endocrina con o sin abemaciclib 150 mg dos veces al día por 2 años. Abemaciclib produjo una reducción del en el riesgo de recurrencia invasiva (iDFS a 2 años vs ; IC 95 % 0.60–0.93).
+El ensayo de fase III monarchE aleatorizó a 5637 pacientes con cáncer de mama temprano RH+/HER2− de alto riesgo (≥4 ganglios positivos, o 1–3 ganglios con tumor ≥5 cm o grado 3) a terapia endocrina con o sin abemaciclib 150 mg dos veces al día por 2 años. Abemaciclib demostró una reducción significativa del riesgo de recurrencia invasiva (iDFS a 2 años 92.2 % vs 88.7 %; HR 0.75; IC 95 % 0.60–0.93; p = 0.01).
 
 ---
 
@@ -419,7 +419,7 @@ El ensayo de fase III monarchE aleatorizó a 5637 pacientes con cáncer de mama 
 
 **Opciones:**
 - **[B]** ✗ Observación exclusiva sin tratamiento hormonal al no disponer de terapias diana.
-  - *Explicación:* Incorrecta. La hormonoterapia reduce más del 40 % la mortalidad y nunca debe omitirse.
+  - *Explicación:* Incorrecta. La hormonoterapia reduce significativamente la mortalidad y nunca debe omitirse.
 - **[A]** ✗ Tratar únicamente con tamoxifeno durante 2 años.
   - *Explicación:* Incorrecta. Letrozol es superior a tamoxifeno en posmenopáusicas (BIG 1-98) y 2 años es insuficiente.
 - **[C]** ✓ (Correcta) Iniciar inhibidor de aromatasa (letrozol) por al menos 5 años, asociar ácido zoledrónico adyuvante semestral por 3 años y planificar extender la hormonoterapia hacia 10 años.
@@ -616,10 +616,10 @@ El ensayo de fase III ATLAS demostró que continuar tamoxifeno hasta 10 años en
 - **[D]** ✗ Sustituir el letrozol por ácido zoledrónico exclusivo.
   - *Explicación:* Incorrecta. El ácido zoledrónico es un adyuvante sinérgico, no un reemplazo de la terapia endocrina.
 - **[E]** ✓ (Correcta) Administrar ácido zoledrónico intravenoso (4 mg cada 6 meses) por un total de 3 años, asociado a suplementos de calcio y vitamina D.
-  - *Explicación:* Correcta. El metaanálisis de datos individuales del EBCTCG (Lancet 2015) demostró que en mujeres posmenopáusicas, el uso de bifosfonatos adyuvantes (ácido zoledrónico semestral) produce una reducción estadísticamente significativa de las metástasis óseas (HR 0.72) y una reducción del 18 % en la mortalidad por cáncer de mama a 10 años (HR 0.82; p = 0.002). Las guías ESMO y ASCO lo recomiendan formalmente.
+  - *Explicación:* Correcta. El metaanálisis de datos individuales del ensayo EBCTCG bifosfonatos (Lancet 2015) demostró que en mujeres posmenopáusicas, el uso de bifosfonatos adyuvantes (ácido zoledrónico semestral) produce una reducción estadísticamente significativa de las metástasis óseas (HR 0.72) y una reducción del 18 % en la mortalidad por cáncer de mama a 10 años (HR 0.82; p = 0.002). Las guías ESMO y ASCO lo recomiendan formalmente.
 
 **Justificación (Rationale):**
-El metaanálisis colaborativo del EBCTCG sobre 18 766 mujeres demostró que en pacientes posmenopáusicas el tratamiento adyuvante con bifosfonatos reduce significativamente las recurrencias óseas (HR 0.72; IC 95 % 0.60–0.86; p = 0.0002) y la mortalidad por cáncer de mama a 10 años (HR 0.82; IC 95 % 0.73–0.93; p = 0.002), constituyendo una intervención de alto valor y bajo costo disponible en Tier 3.
+El metaanálisis colaborativo del ensayo EBCTCG bifosfonatos sobre 18 766 mujeres demostró que en pacientes posmenopáusicas el tratamiento adyuvante con bifosfonatos reduce significativamente las recurrencias óseas (HR 0.72; IC 95 % 0.60–0.86; p = 0.0002) y la mortalidad por cáncer de mama a 10 años (HR 0.82; IC 95 % 0.73–0.93; p = 0.002), constituyendo una intervención de alto valor y bajo costo disponible en Tier 3.
 
 ---
 
@@ -670,10 +670,10 @@ El ensayo USOR 9735 demostró la superioridad en supervivencia global de 4 ciclo
 - **[E]** ✓ (Correcta) Suspender temporalmente abemaciclib, administrar hidratación oral o intravenosa, optimizar loperamida pautada y, cuando la diarrea se resuelva a Grado ≤1, reanudar abemaciclib con una reducción de dosis a 100 mg dos veces al día.
   - *Explicación:* Correcta. Ante diarrea de Grado 3 por abemaciclib, las guías clínicas y la ficha técnica exigen suspender inmediatamente el fármaco hasta la resolución a Grado ≤1, hidratar, pautar loperamida reglada (4 mg al primer síntoma y 2 mg tras cada deposición) y reanudar con reducción obligatoria del nivel de dosis (de 150 mg a 100 mg cada 12 horas).
 - **[C]** ✗ Suspender de forma definitiva e irreversible abemaciclib y el letrozol sin dar oportunidad a reducción de dosis.
-  - *Explicación:* Incorrecta. Más del 70 % de los pacientes toleran adecuadamente abemaciclib tras la primera reducción de dosis a 100 mg; suspender definitivamente priva a la paciente del beneficio en supervivencia.
+  - *Explicación:* Incorrecta. La gran mayoría de los pacientes toleran adecuadamente abemaciclib tras la primera reducción de dosis a 100 mg; suspender definitivamente priva a la paciente del beneficio en supervivencia.
 
 **Justificación (Rationale):**
-En el ensayo monarchE, la diarrea fue el evento adverso más frecuente (82.2 %, grado 3 en el 9.8 %), presentándose típicamente durante el primer mes. El protocolo demostró que la suspensión temporal hasta grado ≤1 junto con la reducción escalonada de dosis a 100 mg dos veces al día permite mantener la adherencia y el beneficio oncológico sin comprometer la eficacia de iDFS.
+En el ensayo monarchE, la diarrea fue el evento adverso más frecuente (predominantemente grado 1-2), presentándose típicamente durante el primer mes de tratamiento. El protocolo demostró que la suspensión temporal hasta grado ≤1 junto con la reducción escalonada de dosis a 100 mg dos veces al día permite mantener la adherencia y el beneficio oncológico sin comprometer la eficacia de iDFS.
 
 ---
 

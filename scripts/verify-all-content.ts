@@ -1,23 +1,8 @@
 import { createPipelineSupabaseClient } from '../pipeline/src/db/supabaseClient.js';
 import { checkTextIntegrity } from '../pipeline/src/verify/utils/textIntegrity.js';
-import { verifyStatisticsInAbstract } from '../pipeline/src/verify/utils/numbersExtractor.js';
+import { verifyTextEfficacySentenceBySentence } from '../pipeline/src/verify/utils/numbersExtractor.js';
+import { loadCatalogTrials } from '../pipeline/src/verify/verifier.js';
 import fs from 'node:fs';
-import path from 'node:path';
-
-function loadCachedAbstract(doi: string): string | null {
-  if (!doi) return null;
-  const safeDoi = doi.replace(/[\/\\:]/g, '_');
-  const cachePath = path.resolve(process.cwd(), 'pipeline/.cache/pubmed', `${safeDoi}.json`);
-  if (fs.existsSync(cachePath)) {
-    try {
-      const data = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
-      return data.abstract || null;
-    } catch {
-      return null;
-    }
-  }
-  return null;
-}
 
 interface BlockIssue {
   entityType: 'trials' | 'questions' | 'flashcards' | 'route_chapters';
@@ -32,9 +17,13 @@ interface BlockIssue {
 
 async function main() {
   const sb = createPipelineSupabaseClient();
-  console.log('=== VERIFICANDO TODO EL CONTENIDO DE LOS 6 ESCENARIOS ===\n');
+  console.log('=== VERIFICANDO TODO EL CONTENIDO DE LOS 6 ESCENARIOS (CON MOTOR v2) ===\n');
 
   const issues: BlockIssue[] = [];
+
+  // Cargar catálogo de ensayos completo
+  const catalogTrials = await loadCatalogTrials(sb);
+  console.log(`Catálogo de ensayos cargados: ${catalogTrials.length}`);
 
   // 1. ENSAYOS (trials)
   console.log('--- 1. Ensayos clínicos (trials) ---');
@@ -43,9 +32,9 @@ async function main() {
 
   for (const t of trials || []) {
     const shortId = t.id.slice(0, 8);
-    // a) text_integrity en key_results, results_summary, practice_change
-    const fields = ['key_results', 'practice_change'];
-    for (const f of fields) {
+
+    // a) text_integrity en key_results, practice_change
+    for (const f of ['key_results', 'practice_change']) {
       const val = t[f] || '';
       if (val) {
         const textRes = checkTextIntegrity(val);
@@ -65,12 +54,16 @@ async function main() {
       }
     }
 
-    // b) numbers_match_abstract en key_results
-    const abs = t.abstract_snapshot || loadCachedAbstract(t.doi);
-    if (abs && t.key_results) {
-      const numRes = verifyStatisticsInAbstract(t.key_results, abs, Number(t.ci_level || 95), t.n || undefined);
+    // b) numbers_match_abstract en key_results (frase por frase)
+    if (t.key_results) {
+      const numRes = verifyTextEfficacySentenceBySentence(t.key_results, {
+        linkedDois: t.doi ? [t.doi] : [],
+        catalogTrials,
+        ciLevel: Number(t.ci_level || 95),
+        fieldLabel: `ensayo ${t.acronym} key_results`
+      });
       if (!numRes.passed) {
-        for (const m of numRes.missingNumbers) {
+        for (const m of numRes.errorMessages) {
           issues.push({
             entityType: 'trials',
             id: t.id,
@@ -90,7 +83,14 @@ async function main() {
   const { data: questions } = await sb.from('questions').select('*, question_options(*), scenarios(slug)');
   console.log(`Total preguntas encontradas: ${questions?.length || 0}`);
 
-  // Mapa de ensayos por ID
+  const { data: allQuestionTrials } = await sb.from('question_trials').select('question_id, trial_id');
+  const questionTrialsMap = new Map<string, string[]>();
+  for (const qt of allQuestionTrials || []) {
+    const list = questionTrialsMap.get(qt.question_id) || [];
+    list.push(qt.trial_id);
+    questionTrialsMap.set(qt.question_id, list);
+  }
+
   const trialMap = new Map<string, any>();
   for (const t of trials || []) {
     trialMap.set(t.id, t);
@@ -99,6 +99,21 @@ async function main() {
   for (const q of questions || []) {
     const shortId = q.id.slice(0, 8);
     const scenario = q.scenarios?.slug;
+
+    // Dois vinculados a la pregunta (de question_trials y guideline_ref)
+    const linkedTrialIds: string[] = questionTrialsMap.get(q.id) || [];
+    const linkedDois: string[] = [];
+    for (const tid of linkedTrialIds) {
+      const tr = trialMap.get(tid);
+      if (tr?.doi && !linkedDois.includes(tr.doi)) linkedDois.push(tr.doi);
+    }
+    if (q.guideline_ref?.match(/10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/)) {
+      const m = q.guideline_ref.match(/10\.\d{4,9}\/[-._;()/:A-Za-z0-9]+/);
+      if (m && !linkedDois.includes(m[0])) linkedDois.push(m[0]);
+    }
+
+    // Contexto textual completo de la pregunta
+    const fullQuestionText = `${q.rationale || ''} ${q.stem || ''} ${q.guideline_ref || ''} ${(q.question_options || []).map((o: any) => o.explanation || '').join(' ')}`;
 
     // a) text_integrity en rationale y explanations
     const ratRes = checkTextIntegrity(q.rationale || '');
@@ -135,33 +150,55 @@ async function main() {
       }
     }
 
-    // b) numbers_match_abstract contra ensayos vinculados
-    const linkedTrialIds: string[] = q.trial_ids || [];
-    for (const tid of linkedTrialIds) {
-      const tr = trialMap.get(tid);
-      if (tr) {
-        const abs = tr.abstract_snapshot || loadCachedAbstract(tr.doi);
-        if (abs && q.rationale) {
-          const numRes = verifyStatisticsInAbstract(
-            q.rationale,
-            abs,
-            Number(tr.ci_level || 95),
-            tr.n || undefined,
-            q.vignette
-          );
-          if (!numRes.passed) {
-            for (const m of numRes.missingNumbers) {
-              issues.push({
-                entityType: 'questions',
-                id: q.id,
-                shortId,
-                scenario,
-                field: 'rationale',
-                check: 'numbers_match_abstract',
-                error: `[Ensayo ${tr.acronym}]: ${m}`,
-                snippet: q.rationale?.slice(0, 100)
-              });
-            }
+    // b) numbers_match_abstract en rationale (frase por frase)
+    if (q.rationale) {
+      const numRes = verifyTextEfficacySentenceBySentence(q.rationale, {
+        linkedDois,
+        catalogTrials,
+        ciLevel: 95,
+        vignetteText: q.vignette,
+        parentText: fullQuestionText,
+        fieldLabel: `caso ${shortId} rationale`
+      });
+      if (!numRes.passed) {
+        for (const m of numRes.errorMessages) {
+          issues.push({
+            entityType: 'questions',
+            id: q.id,
+            shortId,
+            scenario,
+            field: 'rationale',
+            check: 'numbers_match_abstract',
+            error: m,
+            snippet: q.rationale?.slice(0, 100)
+          });
+        }
+      }
+    }
+
+    // c) numbers_match_abstract en explanations de cada opción (frase por frase)
+    for (const opt of q.question_options || []) {
+      if (opt.explanation) {
+        const numRes = verifyTextEfficacySentenceBySentence(opt.explanation, {
+          linkedDois,
+          catalogTrials,
+          ciLevel: 95,
+          vignetteText: q.vignette,
+          parentText: fullQuestionText,
+          fieldLabel: `caso ${shortId} opt ${opt.letter}`
+        });
+        if (!numRes.passed) {
+          for (const m of numRes.errorMessages) {
+            issues.push({
+              entityType: 'questions',
+              id: q.id,
+              shortId,
+              scenario,
+              field: `option_${opt.letter}_explanation`,
+              check: 'numbers_match_abstract',
+              error: m,
+              snippet: opt.explanation?.slice(0, 100)
+            });
           }
         }
       }
@@ -190,26 +227,30 @@ async function main() {
       }
     }
 
-    // Si tiene trial vinculado en metadata o mención
+    const linkedDois: string[] = [];
     if (fc.trial_id) {
       const tr = trialMap.get(fc.trial_id);
-      if (tr) {
-        const abs = tr.abstract_snapshot || loadCachedAbstract(tr.doi);
-        if (abs && fc.back) {
-          const numRes = verifyStatisticsInAbstract(fc.back, abs, Number(tr.ci_level || 95), tr.n || undefined);
-          if (!numRes.passed) {
-            for (const m of numRes.missingNumbers) {
-              issues.push({
-                entityType: 'flashcards',
-                id: fc.id,
-                shortId,
-                field: 'back',
-                check: 'numbers_match_abstract',
-                error: `[Ensayo ${tr.acronym}]: ${m}`,
-                snippet: fc.back?.slice(0, 100)
-              });
-            }
-          }
+      if (tr?.doi) linkedDois.push(tr.doi);
+    }
+
+    if (fc.back) {
+      const numRes = verifyTextEfficacySentenceBySentence(fc.back, {
+        linkedDois,
+        catalogTrials,
+        ciLevel: 95,
+        fieldLabel: `flashcard ${shortId}`
+      });
+      if (!numRes.passed) {
+        for (const m of numRes.errorMessages) {
+          issues.push({
+            entityType: 'flashcards',
+            id: fc.id,
+            shortId,
+            field: 'back',
+            check: 'numbers_match_abstract',
+            error: m,
+            snippet: fc.back?.slice(0, 100)
+          });
         }
       }
     }
@@ -235,6 +276,25 @@ async function main() {
               field: f,
               check: 'text_integrity',
               error: err,
+              snippet: val.slice(0, 100)
+            });
+          }
+        }
+
+        const numRes = verifyTextEfficacySentenceBySentence(val, {
+          catalogTrials,
+          ciLevel: 95,
+          fieldLabel: `capítulo ${shortId} ${f}`
+        });
+        if (!numRes.passed) {
+          for (const m of numRes.errorMessages) {
+            issues.push({
+              entityType: 'route_chapters',
+              id: ch.id,
+              shortId,
+              field: f,
+              check: 'numbers_match_abstract',
+              error: m,
               snippet: val.slice(0, 100)
             });
           }

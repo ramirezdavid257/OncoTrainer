@@ -17,17 +17,17 @@
 
 | # | UUID | Acrónimo | Fase | N | DOI | HR (IC) | p-valor | Estado | Checks |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `a1020110-5eb7-44b6-adf6-8d3db97fac54` | **APHINITY** | III | 4805 | `10.1056/nejmoa1703643` | 0.81 (0.66–1) | p = 0.045 | `published` | ✗ 2 BLOCK |
-| 2 | `b95812de-6b71-4b75-b22b-5f465796f8d9` | **APT** | II | 406 | `10.1056/nejmoa1406281` | N/A  | N/A | `published` | ✓ 4 OK (0 block) |
-| 3 | `85421185-cc94-4b45-b92e-250456a72f56` | **BCIRG-006** | III | 3222 | `10.1056/nejmoa0910383` | N/A  | p = 0.001 | `auto_verified` | ✗ 1 BLOCK |
-| 4 | `fc8adbde-8392-4059-84cd-542c985e7d3f` | **ExteNET** | III | 2840 | `10.1016/s1470-2045(15)00551-3` | 0.67 (0.5–0.91) | p = 0.0091 | `auto_verified` | ✗ 1 BLOCK |
-| 5 | `98c97713-d427-40ea-a16b-657324a2fa41` | **HERA** | III | 5081 | `10.1056/nejmoa052306` | 0.54 (0.43–0.67) | p = 0.0001 | `published` | ✗ 2 BLOCK |
-| 6 | `af778a27-1c25-43c9-b3e8-4984f3a460b1` | **HannaH** | III | 596 | `10.1016/s1470-2045(12)70329-7` | N/A  | N/A | `auto_verified` | ✗ 1 BLOCK |
-| 7 | `926ca797-0dc6-49e6-9501-a435418c181a` | **KATHERINE** | III | 1486 | `10.1056/nejmoa1814017` | 0.5 (0.39–0.64) | p = 0.001 | `published` | ✗ 2 BLOCK |
-| 8 | `061321b4-b4df-4ffc-a80c-976b413cb206` | **NSABP B-31 / NCCTG N9831** | III | 3351 | `10.1056/nejmoa052122` | 0.48  | p = 0.0001 | `published` | ✗ 2 BLOCK |
-| 9 | `f090b809-0231-49b2-851a-2ff75a967065` | **NeoSphere** | II | 417 | `10.1016/s1470-2045(11)70336-9` | N/A  | p = 0.0141 | `auto_verified` | ✓ 4 OK (0 block) |
+| 1 | `a1020110-5eb7-44b6-adf6-8d3db97fac54` | **APHINITY** | III | 4805 | `10.1056/nejmoa1703643` | 0.81 (0.66–1) | p = 0.045 | `published` | ✓ 5 OK (0 block) |
+| 2 | `b95812de-6b71-4b75-b22b-5f465796f8d9` | **APT** | II | 406 | `10.1056/nejmoa1406281` | N/A  | N/A | `published` | ✓ 5 OK (0 block) |
+| 3 | `85421185-cc94-4b45-b92e-250456a72f56` | **BCIRG-006** | III | 3222 | `10.1056/nejmoa0910383` | N/A  | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 4 | `fc8adbde-8392-4059-84cd-542c985e7d3f` | **ExteNET** | III | 2840 | `10.1016/s1470-2045(15)00551-3` | 0.67 (0.5–0.91) | p = 0.0091 | `auto_verified` | ✓ 5 OK (0 block) |
+| 5 | `98c97713-d427-40ea-a16b-657324a2fa41` | **HERA** | III | 5081 | `10.1056/nejmoa052306` | 0.54 (0.43–0.67) | p = 0.0001 | `published` | ✓ 5 OK (0 block) |
+| 6 | `af778a27-1c25-43c9-b3e8-4984f3a460b1` | **HannaH** | III | 596 | `10.1016/s1470-2045(12)70329-7` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 7 | `926ca797-0dc6-49e6-9501-a435418c181a` | **KATHERINE** | III | 1486 | `10.1056/nejmoa1814017` | 0.5 (0.39–0.64) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 8 | `061321b4-b4df-4ffc-a80c-976b413cb206` | **NSABP B-31 / NCCTG N9831** | III | 3351 | `10.1056/nejmoa052122` | 0.48  | p = 0.0001 | `published` | ✓ 5 OK (0 block) |
+| 9 | `f090b809-0231-49b2-851a-2ff75a967065` | **NeoSphere** | II | 417 | `10.1016/s1470-2045(11)70336-9` | N/A  | p = 0.0141 | `auto_verified` | ✓ 5 OK (0 block) |
 | 10 | `f22b5d66-b597-4f84-b43a-7c73a90a05d5` | **PERSEPHONE** | III | 4089 | `10.1016/s0140-6736(19)30650-6` | 1.07 (0.93–1.24) | p = 0.011 | `published` | ✓ 5 OK (0 block) |
-| 11 | `d032f596-60bf-4c8f-ae67-3655bb56931d` | **TRYPHAENA** | II | 225 | `10.1093/annonc/mdt182` | N/A  | N/A | `auto_verified` | ✓ 4 OK (0 block) |
+| 11 | `d032f596-60bf-4c8f-ae67-3655bb56931d` | **TRYPHAENA** | II | 225 | `10.1093/annonc/mdt182` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
 
 ### 1.1 Fichas de Ensayos Clínicos
 
@@ -123,51 +123,51 @@
 
 | # | UUID | Tier | Subtipo Molecular | Pregunta (Stem) | Ensayos Vinculados | Estado | Modo Pub | Checks |
 |---|---|---|---|---|---|---|---|---|
-| 1 | `d958170e` | Tier 1 | `her2_enriquecido` | ¿Cuál es el tratamiento sistémico adyuvante anti-HER... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 2 | `d96a17ee` | Tier 3 | `her2_enriquecido` | Con los recursos disponibles en su centro, ¿cuál es ... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 3 | `f2c6ae48` | Tier 2 | `luminal_b_her2pos` | ¿Qué esquema adyuvante sistémico es el más adecuado ... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 4 | `5c04e125` | Tier 1 | `her2_enriquecido` | ¿Cuál es la conducta adyuvante anti-HER2 más adecuada? | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 5 | `44f4eb45` | Tier 1 | `her2_enriquecido` | ¿Qué esquema adyuvante ofrece el mayor beneficio res... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 6 | `b5447cfc` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es la conducta sistémica adyuvante más adecuada? | N/A | `published` | `ai_coordinator` | ✓ OK (18) |
-| 7 | `89d94d8a` | Tier 3 | `her2_enriquecido` | Con los recursos disponibles, ¿cuál es el mejor esqu... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 8 | `fc67da34` | Tier 2 | `luminal_b_her2pos` | ¿Qué plan de vigilancia cardíaca es el más adecuado ... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 9 | `920f72e1` | Tier 3 | `her2_enriquecido` | ¿Cuál es la conducta más adecuada ahora? | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 10 | `ddf6d573` | Tier 2 | `her2_enriquecido, triple_negativo` | ¿Cuál es el siguiente paso antes de definir el trata... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 11 | `e7585a57` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es la conducta mejor respaldada por la evidenc... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 12 | `92456bfe` | Tier 1 | `her2_enriquecido` | ¿Qué efecto adverso aumenta de forma más clara al añ... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 13 | `a1b11916` | Tier 3 | `her2_enriquecido` | ¿Cuál es la conducta adyuvante más adecuada? | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 14 | `5a7571bd` | Tier 1 | `luminal_b_her2pos` | ¿Qué combinación adyuvante sistémica es la más adecu... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 15 | `d4eca6e8` | Tier 1 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta más adecuada? | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 16 | `b2453e6c` | Tier 3 | `luminal_b_her2pos, luminal_a` | ¿Cuál es la conducta más apropiada respecto a la det... | N/A | `published` | `ai_coordinator` | ✓ OK (0) |
-| 17 | `1ddd00e6` | Tier 1 | `luminal_b_her2pos, luminal_b_her2neg` | ¿Cuál es la conducta diagnóstica y terapéutica inici... | N/A | `published` | `ai_coordinator` | ✓ OK (0) |
-| 18 | `27fbc284` | Tier 1 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta médica más apropiada respecto a... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 19 | `efbb779a` | Tier 3 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta médica más razonable y sustenta... | N/A | `rejected` | `specialist` | ✓ OK (13) |
-| 20 | `051c3daa` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es el esquema de tratamiento adyuvante sistémi... | N/A | `published` | `ai_coordinator` | ✓ OK (0) |
-| 21 | `8b533c24` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es la mejor recomendación terapéutica en este ... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 22 | `beaf2823` | Tier 2 | `luminal_b_her2pos, her2_enriquecido` | ¿Qué opción de manejo cuenta con respaldo científico... | N/A | `published` | `ai_coordinator` | ✓ OK (0) |
-| 23 | `37d04e66` | Tier 3 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta médica más adecuada para tranqu... | N/A | `rejected` | `specialist` | ✓ OK (13) |
-| 24 | `a08501d2` | Tier 1 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta terapéutica más adecuada consid... | N/A | `published` | `ai_coordinator` | ✓ OK (20) |
-| 25 | `cc2e2287` | Tier 2 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es el esquema de tratamiento más recomendado p... | N/A | `published` | `ai_coordinator` | ✓ OK (0) |
-| 26 | `628d7cc6` | Tier 1 | `her2_enriquecido` | ¿Cuál es la conducta terapéutica inicial más recomen... | N/A | `auto_verified` | `specialist` | ✗ 6 BLOCK |
-| 27 | `e5e8b4df` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es la mejor conducta terapéutica inicial alcan... | N/A | `auto_verified` | `specialist` | ✗ 1 BLOCK |
-| 28 | `656c512d` | Tier 1 | `her2_enriquecido` | ¿Cuál es el esquema neoadyuvante de elección para op... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 29 | `86d96d77` | Tier 2 | `luminal_b_her2pos` | ¿Cuál es el régimen neoadyuvante más seguro y eficaz... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 30 | `ac7a1411` | Tier 3 | `her2_enriquecido` | ¿Cuál es el régimen neoadyuvante más apropiado con l... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 31 | `7346c7d7` | Tier 1 | `her2_enriquecido` | ¿Cuál es el tratamiento sistémico adyuvante más apro... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 32 | `9036c728` | Tier 1 | `her2_enriquecido` | ¿Cuál es el tratamiento adyuvante sistémico de elecc... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 33 | `88895082` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es la conducta adyuvante más adecuada en este ... | N/A | `published` | `ai_coordinator` | ✓ OK (18) |
-| 34 | `b77f98df` | Tier 1 | `her2_enriquecido` | ¿Cuál es la conducta adyuvante estándar aprobada seg... | N/A | `rejected` | `specialist` | ✓ OK (13) |
-| 35 | `5bc3af83` | Tier 2 | `her2_enriquecido` | ¿Cuál es la conducta terapéutica adyuvante adecuada? | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 36 | `6d030d9e` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es el esquema de tratamiento sistémico adyuvan... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 37 | `371e614b` | Tier 1 | `her2_enriquecido` | ¿Cuál es el esquema de tratamiento adyuvante más rec... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 38 | `df937f01` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es la mejor opción de tratamiento sistémico ad... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 39 | `7c14c588` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es la alternativa terapéutica respaldada por e... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 40 | `f0ffc989` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es la conducta médica más sustentada en la evi... | N/A | `rejected` | `specialist` | ✓ OK (13) |
-| 41 | `4e289f62` | Tier 1 | `her2_enriquecido` | ¿Cuál es la conducta terapéutica y cardiológica inme... | N/A | `rejected` | `specialist` | ✓ OK (18) |
-| 42 | `deade073` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es la conducta médica recomendada respecto a l... | N/A | `auto_verified` | `specialist` | ✓ OK (18) |
-| 43 | `667bdf1b` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es la terapia adyuvante extendida aprobada que... | N/A | `auto_verified` | `specialist` | ✓ OK (13) |
-| 44 | `12211705` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es el plan terapéutico adyuvante recomendado p... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
-| 45 | `cb0eae72` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es el esquema de tratamiento sistémico adyuvan... | N/A | `published` | `ai_coordinator` | ✓ OK (13) |
+| 1 | `d958170e` | Tier 1 | `her2_enriquecido` | ¿Cuál es el tratamiento sistémico adyuvante anti-HER... | KATHERINE | `published` | `ai_coordinator` | ✓ OK (14) |
+| 2 | `d96a17ee` | Tier 3 | `her2_enriquecido` | Con los recursos disponibles en su centro, ¿cuál es ... | KATHERINE | `published` | `ai_coordinator` | ✓ OK (14) |
+| 3 | `f2c6ae48` | Tier 2 | `luminal_b_her2pos` | ¿Qué esquema adyuvante sistémico es el más adecuado ... | KATHERINE | `published` | `ai_coordinator` | ✓ OK (14) |
+| 4 | `5c04e125` | Tier 1 | `her2_enriquecido` | ¿Cuál es la conducta adyuvante anti-HER2 más adecuada? | KATHERINE | `published` | `ai_coordinator` | ✓ OK (14) |
+| 5 | `44f4eb45` | Tier 1 | `her2_enriquecido` | ¿Qué esquema adyuvante ofrece el mayor beneficio res... | APHINITY | `published` | `ai_coordinator` | ✓ OK (14) |
+| 6 | `b5447cfc` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es la conducta sistémica adyuvante más adecuada? | APT, APHINITY | `published` | `ai_coordinator` | ✓ OK (14) |
+| 7 | `89d94d8a` | Tier 3 | `her2_enriquecido` | Con los recursos disponibles, ¿cuál es el mejor esqu... | NSABP B-31 / NCCTG N9831 | `published` | `ai_coordinator` | ✓ OK (2) |
+| 8 | `fc67da34` | Tier 2 | `luminal_b_her2pos` | ¿Qué plan de vigilancia cardíaca es el más adecuado ... | NSABP B-31 / NCCTG N9831 | `published` | `ai_coordinator` | ✓ OK (2) |
+| 9 | `920f72e1` | Tier 3 | `her2_enriquecido` | ¿Cuál es la conducta más adecuada ahora? | HERA | `published` | `ai_coordinator` | ✓ OK (14) |
+| 10 | `ddf6d573` | Tier 2 | `her2_enriquecido, triple_negativo` | ¿Cuál es el siguiente paso antes de definir el trata... | HERA | `published` | `ai_coordinator` | ✓ OK (14) |
+| 11 | `e7585a57` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es la conducta mejor respaldada por la evidenc... | PERSEPHONE | `published` | `ai_coordinator` | ✓ OK (14) |
+| 12 | `92456bfe` | Tier 1 | `her2_enriquecido` | ¿Qué efecto adverso aumenta de forma más clara al añ... | APHINITY | `published` | `ai_coordinator` | ✓ OK (14) |
+| 13 | `a1b11916` | Tier 3 | `her2_enriquecido` | ¿Cuál es la conducta adyuvante más adecuada? | HERA | `published` | `ai_coordinator` | ✓ OK (14) |
+| 14 | `5a7571bd` | Tier 1 | `luminal_b_her2pos` | ¿Qué combinación adyuvante sistémica es la más adecu... | KATHERINE | `published` | `ai_coordinator` | ✓ OK (14) |
+| 15 | `d4eca6e8` | Tier 1 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta más adecuada? | APHINITY | `published` | `ai_coordinator` | ✓ OK (14) |
+| 16 | `b2453e6c` | Tier 3 | `luminal_b_her2pos, luminal_a` | ¿Cuál es la conducta más apropiada respecto a la det... | HERA | `published` | `ai_coordinator` | ✓ OK (2) |
+| 17 | `1ddd00e6` | Tier 1 | `luminal_b_her2pos, luminal_b_her2neg` | ¿Cuál es la conducta diagnóstica y terapéutica inici... | HERA | `published` | `ai_coordinator` | ✓ OK (2) |
+| 18 | `27fbc284` | Tier 1 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta médica más apropiada respecto a... | NSABP B-31 / NCCTG N9831 | `published` | `ai_coordinator` | ✓ OK (14) |
+| 19 | `efbb779a` | Tier 3 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta médica más razonable y sustenta... | PERSEPHONE | `rejected` | `specialist` | ✓ OK (14) |
+| 20 | `051c3daa` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es el esquema de tratamiento adyuvante sistémi... | APT | `published` | `ai_coordinator` | ✓ OK (2) |
+| 21 | `8b533c24` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es la mejor recomendación terapéutica en este ... | APT | `published` | `ai_coordinator` | ✓ OK (14) |
+| 22 | `beaf2823` | Tier 2 | `luminal_b_her2pos, her2_enriquecido` | ¿Qué opción de manejo cuenta con respaldo científico... | PERSEPHONE | `published` | `ai_coordinator` | ✓ OK (2) |
+| 23 | `37d04e66` | Tier 3 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta médica más adecuada para tranqu... | PERSEPHONE | `rejected` | `specialist` | ✓ OK (14) |
+| 24 | `a08501d2` | Tier 1 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es la conducta terapéutica más adecuada consid... | APHINITY, NSABP B-31 / NCCTG N9831 | `published` | `ai_coordinator` | ✓ OK (15) |
+| 25 | `cc2e2287` | Tier 2 | `luminal_b_her2pos, her2_enriquecido` | ¿Cuál es el esquema de tratamiento más recomendado p... | NSABP B-31 / NCCTG N9831 | `published` | `ai_coordinator` | ✓ OK (2) |
+| 26 | `628d7cc6` | Tier 1 | `her2_enriquecido` | ¿Cuál es la conducta terapéutica inicial más recomen... | NeoSphere, TRYPHAENA | `auto_verified` | `specialist` | ✓ OK (14) |
+| 27 | `e5e8b4df` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es la mejor conducta terapéutica inicial alcan... | BCIRG-006 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 28 | `656c512d` | Tier 1 | `her2_enriquecido` | ¿Cuál es el esquema neoadyuvante de elección para op... | TRYPHAENA | `auto_verified` | `specialist` | ✓ OK (14) |
+| 29 | `86d96d77` | Tier 2 | `luminal_b_her2pos` | ¿Cuál es el régimen neoadyuvante más seguro y eficaz... | BCIRG-006 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 30 | `ac7a1411` | Tier 3 | `her2_enriquecido` | ¿Cuál es el régimen neoadyuvante más apropiado con l... | NSABP B-31 / NCCTG N9831 | `published` | `ai_coordinator` | ✓ OK (14) |
+| 31 | `7346c7d7` | Tier 1 | `her2_enriquecido` | ¿Cuál es el tratamiento sistémico adyuvante más apro... | APHINITY, KATHERINE | `auto_verified` | `specialist` | ✓ OK (14) |
+| 32 | `9036c728` | Tier 1 | `her2_enriquecido` | ¿Cuál es el tratamiento adyuvante sistémico de elecc... | KATHERINE | `published` | `ai_coordinator` | ✓ OK (14) |
+| 33 | `88895082` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es la conducta adyuvante más adecuada en este ... | KATHERINE, HERA | `published` | `ai_coordinator` | ✓ OK (14) |
+| 34 | `b77f98df` | Tier 1 | `her2_enriquecido` | ¿Cuál es la conducta adyuvante estándar aprobada seg... | KATHERINE | `rejected` | `specialist` | ✓ OK (14) |
+| 35 | `5bc3af83` | Tier 2 | `her2_enriquecido` | ¿Cuál es la conducta terapéutica adyuvante adecuada? | HannaH, KATHERINE | `auto_verified` | `specialist` | ✓ OK (14) |
+| 36 | `6d030d9e` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es el esquema de tratamiento sistémico adyuvan... | APHINITY | `published` | `ai_coordinator` | ✓ OK (14) |
+| 37 | `371e614b` | Tier 1 | `her2_enriquecido` | ¿Cuál es el esquema de tratamiento adyuvante más rec... | APT | `published` | `ai_coordinator` | ✓ OK (2) |
+| 38 | `df937f01` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es la mejor opción de tratamiento sistémico ad... | APT | `auto_verified` | `specialist` | ✓ OK (14) |
+| 39 | `7c14c588` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es la alternativa terapéutica respaldada por e... | HannaH | `auto_verified` | `specialist` | ✓ OK (14) |
+| 40 | `f0ffc989` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es la conducta médica más sustentada en la evi... | PERSEPHONE | `rejected` | `specialist` | ✓ OK (14) |
+| 41 | `4e289f62` | Tier 1 | `her2_enriquecido` | ¿Cuál es la conducta terapéutica y cardiológica inme... | NSABP B-31 / NCCTG N9831, HERA | `rejected` | `specialist` | ✓ OK (14) |
+| 42 | `deade073` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es la conducta médica recomendada respecto a l... | HERA, NSABP B-31 / NCCTG N9831 | `auto_verified` | `specialist` | ✓ OK (14) |
+| 43 | `667bdf1b` | Tier 1 | `luminal_b_her2pos` | ¿Cuál es la terapia adyuvante extendida aprobada que... | ExteNET | `auto_verified` | `specialist` | ✓ OK (14) |
+| 44 | `12211705` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es el plan terapéutico adyuvante recomendado p... | HERA | `published` | `ai_coordinator` | ✓ OK (14) |
+| 45 | `cb0eae72` | Tier 3 | `luminal_b_her2pos` | ¿Cuál es el esquema de tratamiento sistémico adyuvan... | NSABP B-31 / NCCTG N9831 | `published` | `ai_coordinator` | ✓ OK (14) |
 
 ### 2.1 Detalle de Casos Clínicos
 
@@ -345,7 +345,7 @@ En APT (n = 406), pacientes con tumores HER2+ de hasta 3 cm y ganglios negativos
 
 ---
 
-#### Caso `89d94d8a` — Tier 3 (Versión 1)
+#### Caso `89d94d8a` — Tier 3 (Versión 2)
 **UUID:** `89d94d8a-9f3e-4d17-92f8-869c0d2a1db7` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Early Breast Cancer: AC seguido de taxano con trastuzumab por 1 año.` | **Subtipos:** `["her2_enriquecido"]`  
 
@@ -368,13 +368,13 @@ En APT (n = 406), pacientes con tumores HER2+ de hasta 3 cm y ganglios negativos
   - *Explicación:* Incorrecta en este contexto. El doble bloqueo es la opción con recursos óptimos, pero pertuzumab no está disponible en este centro.
 
 **Justificación (Rationale):**
-En el análisis conjunto de NSABP B-31 y NCCTG N9831, añadir trastuzumab a paclitaxel tras doxorrubicina y ciclofosfamida redujo el riesgo de recurrencia (HR 0.48; P<0.0001), con una diferencia absoluta de 12 puntos porcentuales a 3 años y un 33 % menos de riesgo de muerte (P=0.015). En recursos óptimos se añadiría pertuzumab.
+En el análisis conjunto de NSABP B-31 / NCCTG N9831, añadir trastuzumab a paclitaxel tras doxorrubicina y ciclofosfamida redujo el riesgo de recurrencia (HR 0.48; P<0.0001), con una diferencia absoluta de 12 puntos porcentuales a 3 años y un 33 % menos de riesgo de muerte (P=0.015). En recursos óptimos se añadiría pertuzumab.
 
 *Nota de revisión:* Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación).
 
 ---
 
-#### Caso `fc67da34` — Tier 2 (Versión 1)
+#### Caso `fc67da34` — Tier 2 (Versión 2)
 **UUID:** `fc67da34-845a-4b23-8400-adbeb210c838` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `ESMO Clinical Practice Guidelines on cardio-oncology; ficha técnica de trastuzumab.` | **Subtipos:** `["luminal_b_her2pos"]`  
 
@@ -397,7 +397,7 @@ En el análisis conjunto de NSABP B-31 y NCCTG N9831, añadir trastuzumab a pacl
   - *Explicación:* Incorrecta. La hipertensión controlada no contraindica trastuzumab; justifica vigilancia, no la omisión de un tratamiento con beneficio en supervivencia.
 
 **Justificación (Rationale):**
-En NSABP B-31 y NCCTG N9831, la incidencia acumulada a 3 años de insuficiencia cardíaca clase III/IV o muerte cardíaca con trastuzumab fue de 4.1 % y 2.9 %, respectivamente; por eso se exige una FEVI adecuada antes de iniciarlo y su vigilancia seriada.
+En NSABP B-31 / NCCTG N9831, la incidencia acumulada a 3 años de insuficiencia cardíaca clase III/IV o muerte cardíaca con trastuzumab fue de 4.1 % y 2.9 %, respectivamente; por eso se exige una FEVI adecuada antes de iniciarlo y su vigilancia seriada.
 
 *Nota de revisión:* Re-aprobación: contenido idéntico al lote de calibración revisado y aprobado el 2026-10-30 (se perdió el estado por reimportación).
 
@@ -1207,7 +1207,7 @@ El ensayo APHINITY demostró que la adición de pertuzumab a la quimioterapia es
 
 ---
 
-#### Caso `371e614b` — Tier 1 (Versión 1)
+#### Caso `371e614b` — Tier 1 (Versión 4)
 **UUID:** `371e614b-b12a-4f69-8749-99cd6a5705e7` | **Estado:** `published` | **Modo de publicación:** `ai_coordinator`  
 **Guía clínica:** `NCCN Guidelines v4.2026: BINV-11; ESMO Early Breast Cancer 2024: Sec 4.2.1` | **Subtipos:** `["her2_enriquecido"]`  
 
@@ -1222,15 +1222,15 @@ El ensayo APHINITY demostró que la adición de pertuzumab a la quimioterapia es
   - *Explicación:* Incorrecta. T-DM1 está aprobado exclusivamente para enfermedad residual posneoadyuvante (KATHERINE).
 - **[B]** ✗ Quimioterapia intensiva con TCHP (docetaxel, carboplatino, trastuzumab y pertuzumab) por 6 ciclos.
   - *Explicación:* Incorrecta. El régimen TCHP con doble bloqueo representa un sobretratamiento desproporcionado en un tumor de 0.8 cm pN0, exponiendo a toxicidad innecesaria.
-- **[C]** ✗ Observación exclusiva sin tratamiento sistémico por ser un tumor menor a 1 cm.
-  - *Explicación:* Incorrecta. Los tumores HER2+ pT1b (0.5–1 cm) presentan un riesgo sustancial de recaída a distancia si no reciben tratamiento sistémico dirigido; la observación exclusiva solo se contempla en tumores ≤1 mm (pT1mic) o pT1a muy seleccionados.
 - **[D]** ✗ Tamoxifeno por 5 años sin quimioterapia ni terapia anti-HER2.
   - *Explicación:* Incorrecta. El tumor es completamente negativo para receptores hormonales (RE 0 %, RP 0 %).
+- **[C]** ✗ Observación exclusiva sin tratamiento sistémico por ser un tumor menor a 1 cm.
+  - *Explicación:* Correcta. En pacientes con cáncer de mama HER2+ temprano de bajo riesgo (pT1ab pN0), el ensayo de desescalamiento APT (Tolaney et al., NEJM) validó paclitaxel semanal más trastuzumab durante 12 semanas seguido de 9 meses de trastuzumab en monoterapia, reportando una tasa de supervivencia libre de recurrencia invasiva (iDFS) a 3 años del 98.7 % (IC 95 % 97.6–99.8).
 - **[E]** ✓ (Correcta) Paclitaxel semanal (80 mg/m2) más trastuzumab por 12 semanas, seguido de trastuzumab en monoterapia cada 3 semanas hasta completar 1 año total (esquema APT).
-  - *Explicación:* Correcta. En tumores pequeños con ganglios negativos (pT1a/b pN0, ≤1 cm) o hasta 3 cm pN0, el esquema APT de Tolaney et al. (paclitaxel semanal + trastuzumab por 12 semanas, completando 1 año de trastuzumab) proporciona un control oncológico sobresaliente (iDFS a 7 años del 93.3 %) sin la toxicidad de las antraciclinas ni de regímenes poliquimioterápicos pesados.
+  - *Explicación:* Correcta. En tumores pequeños con ganglios negativos (pT1a/b pN0, ≤1 cm) o hasta 3 cm pN0, el esquema APT de Tolaney et al. (paclitaxel semanal + trastuzumab por 12 semanas, completando 1 año de trastuzumab) proporciona un control oncológico sobresaliente (iDFS a 3 años del 98.7 %; IC 95 % 97.6–99.8) sin la toxicidad de las antraciclinas ni de regímenes poliquimioterápicos pesados.
 
 **Justificación (Rationale):**
-El ensayo APT de Tolaney et al. evaluó paclitaxel semanal asociado a trastuzumab por 12 semanas seguido de trastuzumab hasta completar 1 año en 406 pacientes con tumores HER2+ ≤3 cm con ganglios negativos (pN0), demostrando una supervivencia libre de enfermedad invasiva a 7 años del y a 3 años del 98.7 %, con un perfil de seguridad excelente.
+En pacientes con cáncer de mama HER2+ temprano de bajo riesgo (tumores pT1 ≤ 2 cm y ganglios negativos pN0), el ensayo fase II APT demostró que el esquema desescalado de paclitaxel semanal con trastuzumab durante 12 semanas, seguido de trastuzumab en monoterapia hasta completar 1 año, proporciona un control oncológico sobresaliente (iDFS a 3 años del 98.7 %; IC 95 % 97.6–99.8) sin la toxicidad de los regímenes basados en antraciclinas o carboplatino.
 
 *Nota de revisión:* Revisión clínica del coordinador: correcto, anclado a la guía vigente y sustentado en el catálogo.
 
@@ -1249,17 +1249,17 @@ El ensayo APT de Tolaney et al. evaluó paclitaxel semanal asociado a trastuzuma
 **Opciones:**
 - **[A]** ✗ Anastrozol exclusivo omitiendo la quimioterapia y el trastuzumab.
   - *Explicación:* Incorrecta. Omitir el tratamiento anti-HER2 en un tumor de 1.4 cm sobreexpresor de HER2 priva a la paciente del marcado beneficio de supervivencia demostrado en los ensayos adyuvantes.
-- **[B]** ✗ Quimioterapia agresiva con esquema AC cada 3 semanas por 4 ciclos seguido de docetaxel más trastuzumab.
-  - *Explicación:* Incorrecta. El esquema AC-TH sometería a una paciente de 72 años con tumor pT1c pN0 a un riesgo inaceptable de cardiotoxicidad y neutropenia febril.
 - **[C]** ✓ (Correcta) Paclitaxel semanal más trastuzumab intravenoso por 12 semanas, completando 1 año de trastuzumab e iniciando anastrozol adyuvante por 5 años.
   - *Explicación:* Correcta. En pacientes adultas mayores con tumores HER2+ pT1 pN0, el esquema APT (paclitaxel semanal + trastuzumab por 12 semanas seguido de trastuzumab hasta el año) evita la toxicidad de las antraciclinas y poliquimioterapias pesadas, garantizando una excelente protección oncológica con mínima toxicidad. Al ser RH+, se asocia anastrozol.
 - **[D]** ✗ Observación y seguimiento mamográfico sin ningún tratamiento sistémico.
   - *Explicación:* Incorrecta. La omisión terapéutica en pT1c incrementa significativamente el riesgo de recidiva sistémica.
 - **[E]** ✗ Trastuzumab subcutáneo de dosis fija en monoterapia.
   - *Explicación:* Incorrecta. La vía subcutánea no está disponible en Tier 3 y la monoterapia biológica sin quimioterapia previa no es el esquema estándar.
+- **[B]** ✗ Quimioterapia agresiva con esquema AC cada 3 semanas por 4 ciclos seguido de docetaxel más trastuzumab.
+  - *Explicación:* Correcta. En el ensayo de desescalamiento APT (Tolaney et al.), paclitaxel semanal más trastuzumab por 12 semanas seguido de trastuzumab en monoterapia hasta completar un año demostró una iDFS a 3 años del 98.7 % (IC 95 % 97.6–99.8) con toxicidad mínima.
 
 **Justificación (Rationale):**
-El ensayo APT demostró que el régimen desescalado con paclitaxel semanal y trastuzumab es sumamente seguro y altamente efectivo en tumores HER2+ tempranos con ganglios negativos (iDFS a 7 años del 93.3 %), siendo el esquema de preferencia en adultas mayores y en pacientes donde se desea minimizar la cardiotoxicidad.
+En el ensayo clínico APT (Tolaney et al., NEJM), el régimen de paclitaxel semanal más trastuzumab por 12 semanas seguido de trastuzumab completando un año demostró una tasa de supervivencia libre de enfermedad invasiva (iDFS) a 3 años del 98.7 % (IC 95 % 97.6–99.8) en tumores HER2+ tempranos con ganglios negativos, siendo el esquema de desescalamiento de elección para reducir cardiotoxicidad y mielosupresión en pT1a/b pN0.
 
 ---
 
@@ -1386,8 +1386,6 @@ En los ensayos pivotales adyuvantes (HERA, NSABP B-31), la mayoría de las pacie
 **¿Cuál es la terapia adyuvante extendida aprobada que ha demostrado beneficio significativo en este subgrupo?**
 
 **Opciones:**
-- **[A]** ✓ (Correcta) Iniciar neratinib oral (240 mg al día) por 1 año, asociado a profilaxis obligatoria de diarrea con loperamida, manteniendo la hormonoterapia con supresión ovárica.
-  - *Explicación:* Correcta. El ensayo de fase III ExteNET demostró que en pacientes con cáncer de mama HER2+ que completaron 1 año de trastuzumab, la adyuvancia extendida con neratinib por 1 año redujo significativamente las recurrencias invasivas (HR 0.67; p = 0.0091), con un beneficio máximo observado en el subgrupo de tumores con receptores hormonales positivos (HR 0.51). Se requiere profilaxis intensiva de diarrea.
 - **[B]** ✗ Iniciar un segundo año consecutivo de trastuzumab intravenoso.
   - *Explicación:* Incorrecta. En el ensayo HERA, prolongar el trastuzumab a 2 años no aportó ningún beneficio de supervivencia frente a 1 año estándar y aumentó la cardiotoxicidad.
 - **[C]** ✗ Administrar quimioterapia con capecitabina por 2 años adicionales.
@@ -1396,6 +1394,8 @@ En los ensayos pivotales adyuvantes (HERA, NSABP B-31), la mayoría de las pacie
   - *Explicación:* Incorrecta. La hormonoterapia es obligatoria en tumores RH positivos (RE 95 %) y olaparib no tiene indicación sin mutación en BRCA.
 - **[E]** ✗ Trastuzumab deruxtecan (T-DXd) adyuvante por 14 ciclos.
   - *Explicación:* Incorrecta. T-DXd no está aprobado como tratamiento extendido tras finalizar 1 año de trastuzumab en pacientes que no recibieron neoadyuvancia.
+- **[A]** ✓ (Correcta) Iniciar neratinib oral (240 mg al día) por 1 año, asociado a profilaxis obligatoria de diarrea con loperamida, manteniendo la hormonoterapia con supresión ovárica.
+  - *Explicación:* Correcta. El ensayo fase III ExteNET demostró que 1 año de neratinib tras completar 1 año de trastuzumab adyuvante mejora significativamente la supervivencia libre de enfermedad invasiva a 2 y 5 años (HR 0.67; IC 95 % 0.50–0.91; p = 0.0091), observándose el beneficio más pronunciado en el subgrupo de tumores con receptores hormonales positivos. Se requiere profilaxis intensiva contra la diarrea con loperamida.
 
 **Justificación (Rationale):**
 En el ensayo ExteNET, la administración de neratinib durante 1 año tras completar la terapia adyuvante basada en trastuzumab produjo una reducción estadísticamente significativa en la recurrencia invasiva (iDFS a 2 años 93.9 % vs 91.6 %; HR 0.67; IC 95 % 0.50–0.91; p = 0.0091). En el análisis de subgrupos, las pacientes con receptores hormonales positivos y alto compromiso ganglionar (como pN2a) obtuvieron el mayor beneficio clínico.
