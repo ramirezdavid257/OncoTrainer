@@ -66,6 +66,7 @@ export interface VerifyOptions {
   jobId?: string;
   limit?: number;
   scenarioSlug?: string;
+  entityId?: string;
   client?: SupabaseClient;
   crossrefClient?: CrossrefClient;
   pubmedClient?: PubMedClient;
@@ -1475,13 +1476,28 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
       version,
       generation_job_id,
       trial_arms(label, description, is_control)
-    `)
-    .eq('status', 'draft_ai')
-    .order('created_at', { ascending: true });
+    `);
+
+  if (options.entityId) {
+    if (options.entityId.length === 36) {
+      trialQuery = trialQuery.eq('id', options.entityId);
+    } else {
+      const { data: idList } = await supabase.from('trials').select('id');
+      const matched = idList?.filter((r) => r.id.toLowerCase().startsWith(options.entityId!.toLowerCase())) || [];
+      if (matched.length > 0) {
+        trialQuery = trialQuery.in('id', matched.map((m) => m.id));
+      } else {
+        trialQuery = trialQuery.eq('id', '00000000-0000-0000-0000-000000000000');
+      }
+    }
+  } else {
+    trialQuery = trialQuery.eq('status', 'draft_ai');
+  }
 
   if (options.jobId) {
     trialQuery = trialQuery.eq('generation_job_id', options.jobId);
   }
+  trialQuery = trialQuery.order('created_at', { ascending: true });
   if (options.limit && options.limit > 0) {
     trialQuery = trialQuery.limit(options.limit);
   }
@@ -1598,9 +1614,23 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
       generation_job_id,
       review_note,
       question_options (letter, body, hint, is_correct, explanation)
-    `)
-    .eq('status', 'draft_ai')
-    .order('created_at', { ascending: true });
+    `);
+
+  if (options.entityId) {
+    if (options.entityId.length === 36) {
+      query = query.eq('id', options.entityId);
+    } else {
+      const { data: qList } = await supabase.from('questions').select('id');
+      const matched = qList?.filter((r) => r.id.toLowerCase().startsWith(options.entityId!.toLowerCase())) || [];
+      if (matched.length > 0) {
+        query = query.in('id', matched.map((m) => m.id));
+      } else {
+        query = query.eq('id', '00000000-0000-0000-0000-000000000000');
+      }
+    }
+  } else {
+    query = query.eq('status', 'draft_ai');
+  }
 
   let targetScenarioId: string | undefined;
   if (options.scenarioSlug) {
@@ -1619,6 +1649,7 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
   if (options.jobId) {
     query = query.eq('generation_job_id', options.jobId);
   }
+  query = query.order('created_at', { ascending: true });
   if (options.limit && options.limit > 0) {
     query = query.limit(options.limit);
   }

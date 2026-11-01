@@ -8,7 +8,7 @@
 
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
-| **Ensayos clínicos** | 11 | 7 | 4 | 0 | 0 |
+| **Ensayos clínicos** | 11 | 11 | 0 | 0 | 0 |
 | **Casos clínicos (preguntas)** | 45 | 30 | 10 | 0 | 5 |
 | **Flashcards** | 30 | 30 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 5 | 5 | 0 | 0 | 0 |
@@ -19,15 +19,15 @@
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | `a1020110-5eb7-44b6-adf6-8d3db97fac54` | **APHINITY** | III | 4805 | `10.1056/nejmoa1703643` | 0.81 (0.66–1) | p = 0.045 | `published` | ✓ 5 OK (0 block) |
 | 2 | `b95812de-6b71-4b75-b22b-5f465796f8d9` | **APT** | II | 406 | `10.1056/nejmoa1406281` | N/A  | N/A | `published` | ✓ 5 OK (0 block) |
-| 3 | `85421185-cc94-4b45-b92e-250456a72f56` | **BCIRG-006** | III | 3222 | `10.1056/nejmoa0910383` | N/A  | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 4 | `fc8adbde-8392-4059-84cd-542c985e7d3f` | **ExteNET** | III | 2840 | `10.1016/s1470-2045(15)00551-3` | 0.67 (0.5–0.91) | p = 0.0091 | `auto_verified` | ✓ 5 OK (0 block) |
+| 3 | `85421185-cc94-4b45-b92e-250456a72f56` | **BCIRG-006** | III | 3222 | `10.1056/nejmoa0910383` | N/A  | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 4 | `fc8adbde-8392-4059-84cd-542c985e7d3f` | **ExteNET** | III | 2840 | `10.1016/s1470-2045(15)00551-3` | 0.67 (0.5–0.91) | p = 0.0091 | `published` | ✓ 5 OK (0 block) |
 | 5 | `98c97713-d427-40ea-a16b-657324a2fa41` | **HERA** | III | 5081 | `10.1056/nejmoa052306` | 0.54 (0.43–0.67) | p = 0.0001 | `published` | ✓ 5 OK (0 block) |
-| 6 | `af778a27-1c25-43c9-b3e8-4984f3a460b1` | **HannaH** | III | 596 | `10.1016/s1470-2045(12)70329-7` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 6 | `af778a27-1c25-43c9-b3e8-4984f3a460b1` | **HannaH** | III | 596 | `10.1016/s1470-2045(12)70329-7` | N/A  | N/A | `published` | ✓ 5 OK (0 block) |
 | 7 | `926ca797-0dc6-49e6-9501-a435418c181a` | **KATHERINE** | III | 1486 | `10.1056/nejmoa1814017` | 0.5 (0.39–0.64) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
 | 8 | `061321b4-b4df-4ffc-a80c-976b413cb206` | **NSABP B-31 / NCCTG N9831** | III | 3351 | `10.1056/nejmoa052122` | 0.48  | p = 0.0001 | `published` | ✓ 5 OK (0 block) |
 | 9 | `f090b809-0231-49b2-851a-2ff75a967065` | **NeoSphere** | II | 417 | `10.1016/s1470-2045(11)70336-9` | N/A  | p = 0.0141 | `published` | ✓ 5 OK (0 block) |
 | 10 | `f22b5d66-b597-4f84-b43a-7c73a90a05d5` | **PERSEPHONE** | III | 4089 | `10.1016/s0140-6736(19)30650-6` | 1.07 (0.93–1.24) | p = 0.011 | `published` | ✓ 5 OK (0 block) |
-| 11 | `d032f596-60bf-4c8f-ae67-3655bb56931d` | **TRYPHAENA** | II | 225 | `10.1093/annonc/mdt182` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 11 | `d032f596-60bf-4c8f-ae67-3655bb56931d` | **TRYPHAENA** | II | 225 | `10.1093/annonc/mdt182` | N/A  | N/A | `published` | ✓ 5 OK (0 block) |
 
 ### 1.1 Fichas de Ensayos Clínicos
 
@@ -53,7 +53,7 @@
 - **DOI:** `10.1056/nejmoa0910383` (PMID: 21991949)
 - **Resultados clave:** A 5 años, la supervivencia libre de enfermedad estimada fue del 75 % con AC-T, 84 % con AC-TH y 81 % con TCH. La supervivencia global fue del 87 %, 92 % y 91 %, respectivamente. La insuficiencia cardíaca congestiva y disfunción cardíaca fueron significativamente mayores con AC-TH frente a TCH (p < 0.001).
 - **Cambio de práctica:** Estableció el régimen sin antraciclinas TCH como alternativa estándar con similar eficacia oncológica y menor toxicidad cardíaca.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-temprano/01-ensayos.json#8`
+- **Estado:** `published` (versión 1) | **Source key:** `her2-temprano/01-ensayos.json#8`
 
 #### ExteNET (`fc8adbde`)
 - **Título:** Neratinib after trastuzumab-based adjuvant therapy in patients with HER2-positive breast cancer (ExteNET): a multicentre, randomised, double-blind, placebo-controlled, phase 3 trial
@@ -61,7 +61,7 @@
 - **DOI:** `10.1016/s1470-2045(15)00551-3` (PMID: 26874901)
 - **Resultados clave:** A 2 años, la iDFS fue del 93.9 % con neratinib vs 91.6 % con placebo (HR 0.67; IC 95 % 0.50–0.91; p = 0.0091). Diarrea grado 3 en 40 % de pacientes con neratinib vs 2 % con placebo.
 - **Cambio de práctica:** Neratinib adyuvante extendido por 1 año tras trastuzumab en pacientes seleccionadas de alto riesgo con receptores hormonales positivos.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-temprano/01-ensayos.json#9`
+- **Estado:** `published` (versión 1) | **Source key:** `her2-temprano/01-ensayos.json#9`
 
 #### HERA (`98c97713`)
 - **Título:** Trastuzumab after Adjuvant Chemotherapy in HER2-Positive Breast Cancer
@@ -77,7 +77,7 @@
 - **DOI:** `10.1016/s1470-2045(12)70329-7` (PMID: 22884505)
 - **Resultados clave:** La relación geométrica de concentraciones séricas mínimas pre-dosis (Ctrough) fue 1.33 (IC 90 % 1.24–1.44), demostrando no inferioridad farmacocinética. La tasa de pCR fue del 45.4 % con trastuzumab SC vs 40.7 % con trastuzumab IV (diferencia 4.7 %; IC 95 % -4.0 a 13.4). Perfil de seguridad comparable sin incremento de cardiotoxicidad.
 - **Cambio de práctica:** Aprobación de la formulación subcutánea de dosis fija de trastuzumab (600 mg), reduciendo tiempos de infusión y optimizando recursos de hospital de día.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-temprano/01-ensayos.json#10`
+- **Estado:** `published` (versión 1) | **Source key:** `her2-temprano/01-ensayos.json#10`
 
 #### KATHERINE (`926ca797`)
 - **Título:** Trastuzumab Emtansine for Residual Invasive HER2-Positive Breast Cancer
@@ -117,7 +117,7 @@
 - **DOI:** `10.1093/annonc/mdt182` (PMID: 23704196)
 - **Resultados clave:** Las tasas de respuesta patológica completa (ypT0/is) fueron del 61.6 % en el brazo A (FEC+HP concurrente seguido de THP), 57.3 % en el brazo B (FEC secuencial seguido de THP) y 66.2 % en el brazo C (TCHP sin antraciclinas). Se observó disfunción sistólica sintomática del ventrículo izquierdo en el 2.7 % de las pacientes (brazo B).
 - **Cambio de práctica:** Consolidó el régimen TCHP (docetaxel, carboplatino, trastuzumab, pertuzumab) como estándar neoadyuvante altamente eficaz sin toxicidad acumulativa por antraciclinas.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-temprano/01-ensayos.json#7`
+- **Estado:** `published` (versión 1) | **Source key:** `her2-temprano/01-ensayos.json#7`
 
 ## 2. Casos Clínicos (45)
 

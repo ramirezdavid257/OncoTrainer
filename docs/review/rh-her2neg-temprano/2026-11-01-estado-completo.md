@@ -8,7 +8,7 @@
 
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
-| **Ensayos clínicos** | 13 | 11 | 2 | 0 | 0 |
+| **Ensayos clínicos** | 13 | 13 | 0 | 0 | 0 |
 | **Casos clínicos (preguntas)** | 20 | 0 | 20 | 0 | 0 |
 | **Flashcards** | 0 | 0 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 0 | 0 | 0 | 0 | 0 |
@@ -17,8 +17,8 @@
 
 | # | UUID | Acrónimo | Fase | N | DOI | HR (IC) | p-valor | Estado | Checks |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `ffdc121d-dc1d-4ca5-aba6-3a47f7d839b6` | **ATLAS** | III | 12894 | `10.1016/s0140-6736(12)61963-1` | N/A  | p = 0.002 | `auto_verified` | ✓ 5 OK (0 block) |
-| 2 | `a8299933-4f18-4083-9bd4-9f31f2153681` | **BIG 1-98** | III | 8010 | `10.1056/nejmoa052258` | 0.81 (0.7–0.93) | p = 0.003 | `auto_verified` | ✓ 5 OK (0 block) |
+| 1 | `ffdc121d-dc1d-4ca5-aba6-3a47f7d839b6` | **ATLAS** | III | 12894 | `10.1016/s0140-6736(12)61963-1` | N/A  | p = 0.002 | `published` | ✓ 5 OK (0 block) |
+| 2 | `a8299933-4f18-4083-9bd4-9f31f2153681` | **BIG 1-98** | III | 8010 | `10.1056/nejmoa052258` | 0.81 (0.7–0.93) | p = 0.003 | `published` | ✓ 5 OK (0 block) |
 | 3 | `039ccf4d-e25a-4f16-9904-c29e9115de53` | **EBCTCG bifosfonatos** | III | 18766 | `10.1016/s0140-6736(15)60908-4` | 0.82 (0.73–0.93) | p = 0.002 | `published` | ✓ 5 OK (0 block) |
 | 4 | `d067dfb8-43f0-4019-b941-d79ddd4fd77c` | **KEYNOTE-522 (pCR)** | III | 1174 | `10.1056/nejmoa1910549` | N/A  | p = 0.001 | `published` | ✓ 5 OK (0 block) |
 | 5 | `994015db-6e86-46ab-88fd-da70693f5be0` | **MINDACT** | III | 6693 | `10.1056/nejmoa1602253` | N/A  | N/A | `published` | ✓ 5 OK (0 block) |
@@ -39,7 +39,7 @@
 - **DOI:** `10.1016/s0140-6736(12)61963-1` (PMID: 23219286)
 - **Resultados clave:** En pacientes con receptores de estrógeno positivos, continuar tamoxifeno a 10 años redujo significativamente el riesgo de recurrencia (617 vs 711 recurrencias; p = 0.002) y la mortalidad por cáncer de mama (331 vs 397 muertes; p = 0.01), con una reducción de la mortalidad particularmente pronunciada a partir del año 10 (RR 0.71; IC 95 % 0.58–0.88).
 - **Cambio de práctica:** Fundamentó la hormonoterapia extendida a 10 años con tamoxifeno en pacientes premenopáusicas o intolerantes a inhibidores de aromatasa con riesgo residual.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#9`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#9`
 
 #### BIG 1-98 (`a8299933`)
 - **Título:** A Comparison of Letrozole and Tamoxifen in Postmenopausal Women with Early Breast Cancer
@@ -47,7 +47,7 @@
 - **DOI:** `10.1056/nejmoa052258` (PMID: 16382061)
 - **Resultados clave:** Letrozol redujo significativamente el riesgo de eventos de DFS frente a tamoxifeno (DFS a 5 años 84.0 % vs 81.4 %; HR 0.81; IC 95 % 0.70–0.93; p = 0.003), con una reducción significativa en el riesgo de recurrencia a distancia (HR 0.73; IC 95 % 0.60–0.88; p = 0.001).
 - **Cambio de práctica:** Estableció a los inhibidores de la aromatasa como la hormonoterapia adyuvante de primera elección en mujeres posmenopáusicas.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#8`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#8`
 
 #### EBCTCG bifosfonatos (`039ccf4d`)
 - **Título:** Adjuvant bisphosphonate treatment in early breast cancer: meta-analyses of individual patient data from randomised trials

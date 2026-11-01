@@ -8,7 +8,7 @@
 
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
-| **Ensayos clínicos** | 8 | 7 | 1 | 0 | 0 |
+| **Ensayos clínicos** | 8 | 8 | 0 | 0 | 0 |
 | **Casos clínicos (preguntas)** | 21 | 0 | 20 | 0 | 1 |
 | **Flashcards** | 0 | 0 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 0 | 0 | 0 | 0 | 0 |
@@ -19,7 +19,7 @@
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | `9070f2cb-9034-427a-93c7-a70047872eb3` | **ASCENT** | III | 468 | `10.1056/nejmoa2028485` | 0.41 (0.32–0.52) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
 | 2 | `59bc7f2b-bf18-4d9b-a0c7-5b5543b451c7` | **DESTINY-Breast04** | III | 557 | `10.1056/nejmoa2203690` | N/A  | p = 0.001 | `published` | ✓ 5 OK (0 block) |
-| 3 | `0ec9828f-a5d9-42e2-b82a-186d3fa5a64e` | **EMBRACA** | III | 431 | `10.1056/nejmoa1802905` | 0.54 (0.41–0.71) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 3 | `0ec9828f-a5d9-42e2-b82a-186d3fa5a64e` | **EMBRACA** | III | 431 | `10.1056/nejmoa1802905` | 0.54 (0.41–0.71) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
 | 4 | `eeebc486-8303-4bcf-a8f3-9ce9dc4df2ec` | **IMpassion130** | III | 902 | `10.1056/nejmoa1809615` | 0.62 (0.49–0.78) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
 | 5 | `c9cc0de9-1216-47d3-8849-65827652027f` | **KEYNOTE-355** | III | 847 | `10.1016/s0140-6736(20)32531-9` | 0.65 (0.49–0.86) | p = 0.0012 | `published` | ✓ 5 OK (0 block) |
 | 6 | `457f00c5-0b51-41f3-97ec-5cf0eb5de019` | **KEYNOTE-355 (OS)** | III | 847 | `10.1056/nejmoa2202809` | 0.73 (0.55–0.95) | p = 0.0185 | `published` | ✓ 5 OK (0 block) |
@@ -50,7 +50,7 @@
 - **DOI:** `10.1056/nejmoa1802905` (PMID: 30110579)
 - **Resultados clave:** La mediana de PFS fue significativamente superior con talazoparib (8.6 meses vs 5.6 meses con quimioterapia; HR 0.54; IC 95 % 0.41–0.71; p < 0.001). Tasa de respuesta objetiva del 62.6 % vs 27.2 % (odds ratio 5.0; IC 95 % 2.9–8.8; p < 0.001). Los eventos adversos hematológicos de grado 3-4 (principalmente anemia) se presentaron en el 55 % con talazoparib vs 38 % con quimioterapia.
 - **Cambio de práctica:** Estableció a talazoparib como una opción de monoterapia oral altamente eficaz y de baja toxicidad frente a quimioterapia en portadores de gBRCA.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#15`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#15`
 
 #### IMpassion130 (`eeebc486`)
 - **Título:** Atezolizumab and Nab-Paclitaxel in Advanced Triple-Negative Breast Cancer

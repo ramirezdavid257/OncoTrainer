@@ -48,7 +48,10 @@ do $$ begin
   end;
 end $$;
 
--- Con sesión de editor y DOI verificado debe pasar
+-- Con sesión de editor y DOI verificado debe pasar (requiere check registrado para la versión actual)
+insert into public.verification_checks (entity_type, entity_id, version, check_name, passed, severity)
+values ('trials', '30000000-0000-0000-0000-000000000001', 1, 'doi_exists', true, 'block');
+
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000e1', false);
 update public.trials set doi_verified = true, status = 'published' where acronym = 'KATHERINE';
 select set_config('request.jwt.claim.sub', '', false);
@@ -117,6 +120,10 @@ do $$ begin
 end $$;
 
 insert into public.question_trials values ('40000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000001');
+
+insert into public.verification_checks (entity_type, entity_id, version, check_name, passed, severity)
+values ('questions', '40000000-0000-0000-0000-000000000001', 1, 'options_count', true, 'block');
+
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000e1', false);
 update public.questions set status = 'published', review_note = 'Revisada' where id = '40000000-0000-0000-0000-000000000001';
 select set_config('request.jwt.claim.sub', '', false);
@@ -448,6 +455,9 @@ insert into public.question_options (question_id, letter, body, is_correct, expl
 -- Vincular ensayo KATHERINE (publicado y doi_verified = true)
 insert into public.question_trials values ('40000000-0000-0000-0000-000000000002', '30000000-0000-0000-0000-000000000001');
 
+insert into public.verification_checks (entity_type, entity_id, version, check_name, passed, severity)
+values ('questions', '40000000-0000-0000-0000-000000000002', 1, 'options_count', true, 'block');
+
 -- Autopublicar por el sistema (auth.uid() = null o service_role)
 update public.questions
    set status = 'published', publication_mode = 'ai_verified', review_note = 'Aprobado por revisores IA (gemini-3.5-flash / gpt-4o-mini)'
@@ -484,6 +494,9 @@ insert into public.question_options (question_id, letter, body, is_correct, expl
 
 insert into public.question_trials values ('40000000-0000-0000-0000-000000000003', '30000000-0000-0000-0000-000000000002');
 
+insert into public.verification_checks (entity_type, entity_id, version, check_name, passed, severity)
+values ('questions', '40000000-0000-0000-0000-000000000003', 1, 'options_count', true, 'block');
+
 do $$ begin
   begin
     update public.questions set status = 'published' where id = '40000000-0000-0000-0000-000000000003';
@@ -510,6 +523,9 @@ insert into public.question_trials values
   ('40000000-0000-0000-0000-000000000005', '30000000-0000-0000-0000-000000000001'), -- KATHERINE (publicado)
   ('40000000-0000-0000-0000-000000000005', '30000000-0000-0000-0000-000000000002'); -- BORRADOR (in_review)
 
+insert into public.verification_checks (entity_type, entity_id, version, check_name, passed, severity)
+values ('questions', '40000000-0000-0000-0000-000000000005', 1, 'options_count', true, 'block');
+
 do $$ begin
   begin
     update public.questions set status = 'published' where id = '40000000-0000-0000-0000-000000000005';
@@ -521,6 +537,10 @@ end $$;
 
 -- Caso 2c: pieza con human_edited_at no puede autopublicarse
 update public.questions set status = 'auto_verified', human_edited_at = now() where id = '40000000-0000-0000-0000-000000000002';
+
+insert into public.verification_checks (entity_type, entity_id, version, check_name, passed, severity)
+values ('questions', '40000000-0000-0000-0000-000000000002', 2, 'options_count', true, 'block');
+
 do $$ begin
   begin
     update public.questions set status = 'published', publication_mode = 'ai_verified' where id = '40000000-0000-0000-0000-000000000002';
@@ -608,6 +628,10 @@ insert into public.question_options (question_id, letter, body, is_correct, expl
 insert into public.question_trials (question_id, trial_id) values
   ('40000000-0000-0000-0000-000000000010', '30000000-0000-0000-0000-000000000010');
 
+insert into public.verification_checks (entity_type, entity_id, version, check_name, passed, severity) values
+  ('trials', '30000000-0000-0000-0000-000000000010', 1, 'doi_exists', true, 'block'),
+  ('questions', '40000000-0000-0000-0000-000000000010', 1, 'options_count', true, 'block');
+
 -- Publicar como coordinador IA ('00000000-0000-0000-0000-0000000000ea')
 select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000ea', false);
 
@@ -645,6 +669,9 @@ select set_config('request.jwt.claim.sub', '', false);
 insert into public.trials (id, acronym, title, year, doi, doi_verified, status) values
   ('30000000-0000-0000-0000-000000000011', 'ALTTO', 'Lapatinib Adjuvant', 2016, '10.1200/jco.2015.62.1797', true, 'draft_ai');
 
+insert into public.verification_checks (entity_type, entity_id, version, check_name, passed, severity)
+values ('trials', '30000000-0000-0000-0000-000000000011', 1, 'doi_exists', true, 'block');
+
 do $$ begin
   begin
     update public.trials set status = 'published' where id = '30000000-0000-0000-0000-000000000011';
@@ -675,6 +702,9 @@ insert into public.question_options (question_id, letter, body, is_correct, expl
 
 insert into public.question_trials (question_id, trial_id) values
   ('40000000-0000-0000-0000-000000000011', '30000000-0000-0000-0000-000000000011');
+
+insert into public.verification_checks (entity_type, entity_id, version, check_name, passed, severity)
+values ('questions', '40000000-0000-0000-0000-000000000011', 1, 'options_count', true, 'block');
 
 update public.questions set status = 'published' where id = '40000000-0000-0000-0000-000000000011';
 
@@ -788,6 +818,205 @@ end $$;
 
 reset role;
 select 'ok  trigger de publicación rechaza piezas con checks block fallados en su versión actual';
+
+-- 7d. Gate v2: fila vieja fallida + fila nueva aprobada en trials -> publica
+reset role;
+select set_config('request.jwt.claim.sub', '00000000-0000-0000-0000-0000000000e1', false);
+set role authenticated;
+
+insert into public.trials (
+  id, acronym, title, year, phase, n, population, design, primary_endpoint,
+  hr, ci_low, ci_high, ci_level, p_value, citation, doi, doi_verified, status, version
+) values (
+  '30000000-0000-0000-0000-000000000089', 'GATE-TEST-OLD-FAIL', 'Gate Test Old Fail',
+  2024, 'III', 300, 'Población', 'Diseño', 'PFS',
+  0.70, 0.55, 0.88, 95, '< 0.01', 'NEJM 2024', '10.1056/gate-test-old-fail', true, 'auto_verified', 1
+);
+
+insert into public.verification_checks (entity_type, entity_id, version, check_name, passed, severity, checked_at)
+values
+  ('trials', '30000000-0000-0000-0000-000000000089', 1, 'numbers_match_abstract', false, 'block', now() - interval '2 hours'),
+  ('trials', '30000000-0000-0000-0000-000000000089', 1, 'numbers_match_abstract', true, 'block', now() - interval '1 hour');
+
+update public.trials set status = 'published' where id = '30000000-0000-0000-0000-000000000089';
+
+do $$
+declare
+  st public.content_status;
+begin
+  select status into st from public.trials where id = '30000000-0000-0000-0000-000000000089';
+  assert st = 'published', 'FALLO: trial con fila vieja fallida y fila nueva aprobada debió publicarse';
+end $$;
+
+-- 7e. Gate v2: fila vieja aprobada + fila nueva fallida en trials -> bloquea
+insert into public.trials (
+  id, acronym, title, year, phase, n, population, design, primary_endpoint,
+  hr, ci_low, ci_high, ci_level, p_value, citation, doi, doi_verified, status, version
+) values (
+  '30000000-0000-0000-0000-00000000008a', 'GATE-TEST-NEW-FAIL', 'Gate Test New Fail',
+  2024, 'III', 300, 'Población', 'Diseño', 'PFS',
+  0.70, 0.55, 0.88, 95, '< 0.01', 'NEJM 2024', '10.1056/gate-test-new-fail', true, 'auto_verified', 1
+);
+
+insert into public.verification_checks (entity_type, entity_id, version, check_name, passed, severity, checked_at)
+values
+  ('trials', '30000000-0000-0000-0000-00000000008a', 1, 'numbers_match_abstract', true, 'block', now() - interval '2 hours'),
+  ('trials', '30000000-0000-0000-0000-00000000008a', 1, 'numbers_match_abstract', false, 'block', now() - interval '1 hour');
+
+do $$
+declare
+  failed boolean := false;
+begin
+  begin
+    update public.trials set status = 'published' where id = '30000000-0000-0000-0000-00000000008a';
+  exception when others then
+    if sqlerrm ilike '%controles de verificación bloqueantes fallidos%' then
+      failed := true;
+    else
+      raise;
+    end if;
+  end;
+  assert failed, 'FALLO: trial con fila nueva fallida debió bloquear la publicación';
+end $$;
+
+-- 7f. Gate v2: sin checks registrados en trials -> bloquea
+insert into public.trials (
+  id, acronym, title, year, phase, n, population, design, primary_endpoint,
+  hr, ci_low, ci_high, ci_level, p_value, citation, doi, doi_verified, status, version
+) values (
+  '30000000-0000-0000-0000-00000000008b', 'GATE-TEST-NO-CHECKS', 'Gate Test No Checks',
+  2024, 'III', 300, 'Población', 'Diseño', 'PFS',
+  0.70, 0.55, 0.88, 95, '< 0.01', 'NEJM 2024', '10.1056/gate-test-no-checks', true, 'auto_verified', 1
+);
+
+do $$
+declare
+  failed boolean := false;
+begin
+  begin
+    update public.trials set status = 'published' where id = '30000000-0000-0000-0000-00000000008b';
+  exception when others then
+    if sqlerrm ilike '%no tiene controles de verificación registrados en su versión actual%' then
+      failed := true;
+    else
+      raise;
+    end if;
+  end;
+  assert failed, 'FALLO: trial sin checks debió bloquear con mensaje específico';
+end $$;
+
+-- 7g. Gate v2: mismo comportamiento en questions
+-- 7g1: pregunta con fila vieja fallida + fila nueva aprobada -> publica
+insert into public.questions (
+  id, scenario_id, kind, tier, competency, difficulty, title, vignette, stem, rationale, status, version
+)
+select
+  '40000000-0000-0000-0000-000000000089', s.id, 'clinical_case', 1, 'treatment_selection', 1,
+  'Caso vieja fallida nueva aprobada', 'Viñeta', 'Pregunta', 'Justificación', 'auto_verified', 1
+from public.scenarios s where s.slug = 'her2-temprano';
+
+insert into public.question_options (question_id, letter, body, is_correct, explanation) values
+  ('40000000-0000-0000-0000-000000000089', 'A', 'Op A', true, 'Just A'),
+  ('40000000-0000-0000-0000-000000000089', 'B', 'Op B', false, 'Just B'),
+  ('40000000-0000-0000-0000-000000000089', 'C', 'Op C', false, 'Just C'),
+  ('40000000-0000-0000-0000-000000000089', 'D', 'Op D', false, 'Just D'),
+  ('40000000-0000-0000-0000-000000000089', 'E', 'Op E', false, 'Just E');
+
+insert into public.question_trials (question_id, trial_id) values
+  ('40000000-0000-0000-0000-000000000089', '30000000-0000-0000-0000-000000000011');
+
+insert into public.verification_checks (entity_type, entity_id, version, check_name, passed, severity, checked_at)
+values
+  ('questions', '40000000-0000-0000-0000-000000000089', 1, 'near_duplicate', false, 'block', now() - interval '2 hours'),
+  ('questions', '40000000-0000-0000-0000-000000000089', 1, 'near_duplicate', true, 'block', now() - interval '1 hour');
+
+update public.questions set status = 'published' where id = '40000000-0000-0000-0000-000000000089';
+
+do $$
+declare
+  st public.content_status;
+begin
+  select status into st from public.questions where id = '40000000-0000-0000-0000-000000000089';
+  assert st = 'published', 'FALLO: pregunta con fila vieja fallida y nueva aprobada debió publicarse';
+end $$;
+
+-- 7g2: pregunta con fila vieja aprobada + fila nueva fallida -> bloquea
+insert into public.questions (
+  id, scenario_id, kind, tier, competency, difficulty, title, vignette, stem, rationale, status, version
+)
+select
+  '40000000-0000-0000-0000-00000000008a', s.id, 'clinical_case', 1, 'treatment_selection', 1,
+  'Caso vieja aprobada nueva fallida', 'Viñeta', 'Pregunta', 'Justificación', 'auto_verified', 1
+from public.scenarios s where s.slug = 'her2-temprano';
+
+insert into public.question_options (question_id, letter, body, is_correct, explanation) values
+  ('40000000-0000-0000-0000-00000000008a', 'A', 'Op A', true, 'Just A'),
+  ('40000000-0000-0000-0000-00000000008a', 'B', 'Op B', false, 'Just B'),
+  ('40000000-0000-0000-0000-00000000008a', 'C', 'Op C', false, 'Just C'),
+  ('40000000-0000-0000-0000-00000000008a', 'D', 'Op D', false, 'Just D'),
+  ('40000000-0000-0000-0000-00000000008a', 'E', 'Op E', false, 'Just E');
+
+insert into public.question_trials (question_id, trial_id) values
+  ('40000000-0000-0000-0000-00000000008a', '30000000-0000-0000-0000-000000000011');
+
+insert into public.verification_checks (entity_type, entity_id, version, check_name, passed, severity, checked_at)
+values
+  ('questions', '40000000-0000-0000-0000-00000000008a', 1, 'near_duplicate', true, 'block', now() - interval '2 hours'),
+  ('questions', '40000000-0000-0000-0000-00000000008a', 1, 'near_duplicate', false, 'block', now() - interval '1 hour');
+
+do $$
+declare
+  failed boolean := false;
+begin
+  begin
+    update public.questions set status = 'published' where id = '40000000-0000-0000-0000-00000000008a';
+  exception when others then
+    if sqlerrm ilike '%controles de verificación bloqueantes fallidos%' then
+      failed := true;
+    else
+      raise;
+    end if;
+  end;
+  assert failed, 'FALLO: pregunta con fila nueva fallida debió bloquear la publicación';
+end $$;
+
+-- 7g3: pregunta sin checks -> bloquea
+insert into public.questions (
+  id, scenario_id, kind, tier, competency, difficulty, title, vignette, stem, rationale, status, version
+)
+select
+  '40000000-0000-0000-0000-00000000008b', s.id, 'clinical_case', 1, 'treatment_selection', 1,
+  'Caso sin checks', 'Viñeta', 'Pregunta', 'Justificación', 'auto_verified', 1
+from public.scenarios s where s.slug = 'her2-temprano';
+
+insert into public.question_options (question_id, letter, body, is_correct, explanation) values
+  ('40000000-0000-0000-0000-00000000008b', 'A', 'Op A', true, 'Just A'),
+  ('40000000-0000-0000-0000-00000000008b', 'B', 'Op B', false, 'Just B'),
+  ('40000000-0000-0000-0000-00000000008b', 'C', 'Op C', false, 'Just C'),
+  ('40000000-0000-0000-0000-00000000008b', 'D', 'Op D', false, 'Just D'),
+  ('40000000-0000-0000-0000-00000000008b', 'E', 'Op E', false, 'Just E');
+
+insert into public.question_trials (question_id, trial_id) values
+  ('40000000-0000-0000-0000-00000000008b', '30000000-0000-0000-0000-000000000011');
+
+do $$
+declare
+  failed boolean := false;
+begin
+  begin
+    update public.questions set status = 'published' where id = '40000000-0000-0000-0000-00000000008b';
+  exception when others then
+    if sqlerrm ilike '%no tiene controles de verificación registrados en su versión actual%' then
+      failed := true;
+    else
+      raise;
+    end if;
+  end;
+  assert failed, 'FALLO: pregunta sin checks debió bloquear con mensaje específico';
+end $$;
+
+reset role;
+select 'ok  gate v2: evalúa solo el check más reciente por checked_at y exige al menos un check';
 
 -- 8. Clave estable de importación (source_key) única por escenario en questions y global en trials
 reset role;

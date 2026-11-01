@@ -8,7 +8,7 @@
 
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
-| **Ensayos clínicos** | 12 | 11 | 1 | 0 | 0 |
+| **Ensayos clínicos** | 12 | 12 | 0 | 0 | 0 |
 | **Casos clínicos (preguntas)** | 20 | 0 | 20 | 0 | 0 |
 | **Flashcards** | 0 | 0 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 0 | 0 | 0 | 0 | 0 |
@@ -21,7 +21,7 @@
 | 2 | `66b0ecd7-d023-4ca4-8cd2-ed995e3c79a9` | **CLEOPATRA (OS)** | III | 808 | `10.1056/nejmoa1413513` | 0.68 (0.56–0.84) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
 | 3 | `832f4ac2-d221-45b4-b020-6e6ce0654139` | **DESTINY-Breast03** | III | 524 | `10.1056/nejmoa2115022` | 0.28 (0.22–0.37) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
 | 4 | `498a2246-ac2a-456b-b58f-4a2715162d41` | **DESTINY-Breast03 (OS)** | III | 524 | `10.1016/s0140-6736(22)02420-5` | 0.64 (0.47–0.87) | p = 0.0037 | `published` | ✓ 5 OK (0 block) |
-| 5 | `b623ec94-00e7-4e44-8719-b5ac9fdfd723` | **DESTINY-Breast12** | III | 504 | `10.1038/s41591-024-03261-7` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 5 | `b623ec94-00e7-4e44-8719-b5ac9fdfd723` | **DESTINY-Breast12** | III | 504 | `10.1038/s41591-024-03261-7` | N/A  | N/A | `published` | ✓ 5 OK (0 block) |
 | 6 | `00b79a5c-1b10-4a4c-8ea6-fb5da850e366` | **EMILIA** | III | 991 | `10.1056/nejmoa1209124` | 0.65 (0.55–0.77) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
 | 7 | `f79c8224-d990-4480-8275-3c32099ec8f8` | **GBG 26** | III | 156 | `10.1200/jco.2008.19.6618` | N/A  | p = 0.0338 | `published` | ✓ 5 OK (0 block) |
 | 8 | `1a5900b8-3cf6-4b35-b0be-989a84501fee` | **HER2CLIMB** | III | 612 | `10.1056/nejmoa1914609` | 0.54 (0.42–0.71) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
@@ -70,7 +70,7 @@
 - **DOI:** `10.1038/s41591-024-03261-7` (PMID: 39271844)
 - **Resultados clave:** A 12 meses, la tasa de PFS en la cohorte con metástasis cerebrales fue del 61.6 % (IC 95 % 54.9–67.6) y la PFS en el sistema nervioso central fue del 58.9 % (IC 95 % 51.9–65.3). En la cohorte sin metástasis cerebrales, la tasa de respuesta objetiva fue del 62.7 % (IC 95 % 56.5–68.8). Los eventos adversos de grado ≥3 ocurrieron en el 51 % de pacientes con metástasis cerebrales y en el 49 % sin metástasis cerebrales.
 - **Cambio de práctica:** Validó a T-DXd como tratamiento sistémico de referencia con excelente actividad sobre metástasis cerebrales activas y estables en segunda línea.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#7`
+- **Estado:** `published` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#7`
 
 #### EMILIA (`00b79a5c`)
 - **Título:** Trastuzumab Emtansine for HER2-Positive Advanced Breast Cancer

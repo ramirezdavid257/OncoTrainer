@@ -255,13 +255,34 @@ async function main(): Promise<void> {
         scenarioSlug = args[scIdx + 1];
       }
 
-      console.log(`=== PIPELINE VERIFY: Verificando piezas en draft_ai (escenario: ${scenarioSlug || 'todos'}, job: ${jobId || 'todos'}, limit: ${limit || 'sin límite'}) ===`);
-      const report = await verifyDraftAi({ jobId, limit, scenarioSlug });
+      let entityId: string | undefined;
+      const idIdx = args.indexOf('--id');
+      if (idIdx !== -1 && args[idIdx + 1]) {
+        entityId = args[idIdx + 1];
+      }
+
+      console.log(`=== PIPELINE VERIFY: Verificando piezas (id: ${entityId || 'todas'}, escenario: ${scenarioSlug || 'todos'}, job: ${jobId || 'todos'}, limit: ${limit || 'sin límite'}) ===`);
+      const report = await verifyDraftAi({ jobId, limit, scenarioSlug, entityId });
 
       console.log(`\nTotal procesadas:   ${report.totalProcessed}`);
       console.log(`Pasan auto_verified: ${report.autoVerified}`);
       console.log(`Requieren cambios:  ${report.changesRequested}`);
       console.log(`Regeneradas:        ${report.regenerated}`);
+
+      if (report.trialResults && report.trialResults.length > 0) {
+        console.log('\n--- Ensayos Clínicos Verificados ---');
+        for (const tr of report.trialResults) {
+          console.log(`* Ensayo ${tr.acronym} (${tr.trialId}) -> ${tr.finalStatus.toUpperCase()}`);
+          if (tr.blockFailures.length > 0) {
+            console.log('  Fallos bloqueantes:');
+            tr.blockFailures.forEach((f) => console.log(`   [BLOCK] ${f}`));
+          }
+          if (tr.warnings.length > 0) {
+            console.log('  Advertencias:');
+            tr.warnings.forEach((w) => console.log(`   [WARN]  ${w}`));
+          }
+        }
+      }
 
       for (const r of report.results) {
         console.log(`\n* Pregunta ${r.questionId} -> ${r.finalStatus.toUpperCase()} (regeneraciones: ${r.regenerationsCount})`);

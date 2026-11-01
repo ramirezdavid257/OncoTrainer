@@ -8,7 +8,7 @@
 
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
-| **Ensayos clínicos** | 22 | 20 | 2 | 0 | 0 |
+| **Ensayos clínicos** | 22 | 22 | 0 | 0 | 0 |
 | **Casos clínicos (preguntas)** | 20 | 0 | 20 | 0 | 0 |
 | **Flashcards** | 0 | 0 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 0 | 0 | 0 | 0 | 0 |
@@ -21,8 +21,8 @@
 | 2 | `e5204951-8dd9-404e-b32f-79d339bca5fc` | **CAPItello-291** | III | 708 | `10.1056/nejmoa2214131` | 0.5 (0.38–0.65) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
 | 3 | `59bc7f2b-bf18-4d9b-a0c7-5b5543b451c7` | **DESTINY-Breast04** | III | 557 | `10.1056/nejmoa2203690` | N/A  | p = 0.001 | `published` | ✓ 5 OK (0 block) |
 | 4 | `1d2892b5-6da4-4e3c-8401-f61fb62cd9af` | **DESTINY-Breast06** | III | 866 | `10.1056/nejmoa2407086` | 0.62 (0.52–0.75) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
-| 5 | `4f71df94-7a30-4546-b441-e5b4da94ec45` | **EMBER-3** | III | 874 | `10.1056/nejmoa2410858` | N/A  | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 6 | `0ec9828f-a5d9-42e2-b82a-186d3fa5a64e` | **EMBRACA** | III | 431 | `10.1056/nejmoa1802905` | 0.54 (0.41–0.71) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 5 | `4f71df94-7a30-4546-b441-e5b4da94ec45` | **EMBER-3** | III | 874 | `10.1056/nejmoa2410858` | N/A  | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 6 | `0ec9828f-a5d9-42e2-b82a-186d3fa5a64e` | **EMBRACA** | III | 431 | `10.1056/nejmoa1802905` | 0.54 (0.41–0.71) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
 | 7 | `f5aee1f6-9598-4d45-b0a1-48d4c305ed67` | **EMERALD** | III | 478 | `10.1200/jco.22.00338` | 0.55 (0.39–0.77) | N/A | `published` | ✓ 5 OK (0 block) |
 | 8 | `e4e8c5fb-227c-4d03-9702-6b8434031cb0` | **FALCON** | III | 462 | `10.1016/s0140-6736(16)32389-3` | N/A  | N/A | `published` | ✓ 5 OK (0 block) |
 | 9 | `67c70d5c-f5f3-4dea-ba2a-9ae6a1e35c74` | **INAVO120** | III | 325 | `10.1056/nejmoa2404625` | 0.43 (0.32–0.59) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
@@ -80,7 +80,7 @@
 - **DOI:** `10.1056/nejmoa2410858` (PMID: 39660834)
 - **Resultados clave:** Imlunestrant demostró una prolongación estadísticamente significativa de la PFS frente a la terapia endocrina estándar en pacientes con mutaciones en ESR1 (mediana 5.5 meses vs 3.8 meses; diferencia en tiempo medio restringido de 2.6 meses; IC 95 % 1.2–3.9; p < 0.001) y un perfil de tolerabilidad oral favorable sin bradicardia ni toxicidad visual limitante.
 - **Cambio de práctica:** Consolidación de los SERD orales de segunda generación como monoterapia o en combinación con CDK4/6 en resistencia endocrina con mutación en ESR1.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#13`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#13`
 
 #### EMBRACA (`0ec9828f`)
 - **Título:** Talazoparib in Patients with Advanced Breast Cancer and a Germline BRCA Mutation
@@ -88,7 +88,7 @@
 - **DOI:** `10.1056/nejmoa1802905` (PMID: 30110579)
 - **Resultados clave:** La mediana de PFS fue significativamente superior con talazoparib (8.6 meses vs 5.6 meses con quimioterapia; HR 0.54; IC 95 % 0.41–0.71; p < 0.001). Tasa de respuesta objetiva del 62.6 % vs 27.2 % (odds ratio 5.0; IC 95 % 2.9–8.8; p < 0.001). Los eventos adversos hematológicos de grado 3-4 (principalmente anemia) se presentaron en el 55 % con talazoparib vs 38 % con quimioterapia.
 - **Cambio de práctica:** Estableció a talazoparib como una opción de monoterapia oral altamente eficaz y de baja toxicidad frente a quimioterapia en portadores de gBRCA.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#15`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#15`
 
 #### EMERALD (`f5aee1f6`)
 - **Título:** Elacestrant (oral selective estrogen receptor degrader) Versus Standard Endocrine Therapy for Estrogen Receptor-Positive, Human Epidermal Growth Factor Receptor 2-Negative Advanced Breast Cancer: Results From the Randomized, Open-Label, Phase III EMERALD Trial
