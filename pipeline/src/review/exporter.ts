@@ -164,6 +164,16 @@ function formatCheckReason(detail: unknown, passed: boolean): string {
   return passed ? 'OK' : 'Fallo de verificación';
 }
 
+function formatPValueForDisplay(val: string | null | undefined): string {
+  if (!val) return 'p = N/A';
+  const raw = String(val).trim();
+  const clean = raw.replace(/^[<>=:\s]+/, '').split(/\s+/)[0].trim();
+  if (raw.startsWith('<') || clean === '0.001' || clean === '0.0001') {
+    return `p < ${clean}`;
+  }
+  return `p = ${clean}`;
+}
+
 export async function exportReviewBatch(options: ExportReviewOptions): Promise<ExportReviewResult> {
   const root = getRepoRoot();
   const supabase = options.supabase || createPipelineSupabaseClient();
@@ -608,7 +618,7 @@ function renderBatchMarkdown(params: {
       lines.push(`- **Fase:** ${t.phase || 'N/A'} | **N:** ${t.n || 'N/A'} | **Diseño:** ${t.design || 'N/A'}`);
       lines.push(`- **Población:** ${t.population || 'N/A'}`);
       lines.push(`- **Endpoint primario:** ${t.primary_endpoint || 'N/A'}`);
-      lines.push(`- **Resultados:** HR = ${t.hr ?? 'N/A'} (IC ${t.ci_level}%: ${t.ci_low ?? 'N/A'}–${t.ci_high ?? 'N/A'}, p = ${t.p_value ?? 'N/A'})`);
+      lines.push(`- **Resultados:** HR = ${t.hr ?? 'N/A'} (IC ${t.ci_level}%: ${t.ci_low ?? 'N/A'}–${t.ci_high ?? 'N/A'}, ${formatPValueForDisplay(t.p_value)})`);
       if (t.key_results) lines.push(`- **Key Results:** ${t.key_results}`);
       if (t.practice_change) lines.push(`- **Cambio de práctica:** ${t.practice_change}`);
 

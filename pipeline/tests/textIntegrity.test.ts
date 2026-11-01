@@ -21,7 +21,7 @@ describe('text_integrity - Control de verificación de texto no mutilado', () =>
   });
 
   it('detecta "p )"', () => {
-    const res = checkTextIntegrity(['HR 0.73; IC 95 % 0.55–0.95; p ), una ganancia de vida']);
+    const res = checkTextIntegrity(['HR 0.73 (p ), una ganancia de vida']);
     expect(res.passed).toBe(false);
     expect(res.failures[0]).toContain('"p )"');
   });
@@ -60,6 +60,60 @@ describe('text_integrity - Control de verificación de texto no mutilado', () =>
     const res = checkTextIntegrity(['iDFS a 7 años )']);
     expect(res.passed).toBe(false);
     expect(res.failures[0]).toContain('espacio antes de ")"');
+  });
+
+  it('detecta "vs ;"', () => {
+    const res = checkTextIntegrity(['iDFS a 2 años vs ; con terapia endocrina']);
+    expect(res.passed).toBe(false);
+    expect(res.failures[0]).toContain('"vs ;"');
+  });
+
+  it('detecta "; ;"', () => {
+    const res = checkTextIntegrity(['HR 0.42; ; p < 0.001']);
+    expect(res.passed).toBe(false);
+    expect(res.failures[0]).toContain('"; ;"');
+  });
+
+  it('detecta "; p )"', () => {
+    const res = checkTextIntegrity(['HR 1.06; p ) y se asoció con mayor toxicidad']);
+    expect(res.passed).toBe(false);
+    expect(res.failures[0]).toContain('"; p )"');
+  });
+
+  it('detecta "( ;"', () => {
+    const res = checkTextIntegrity(['quimioterapia redujo el riesgo ( ; p = 0.27)']);
+    expect(res.passed).toBe(false);
+    expect(res.failures[0]).toContain('"( ;"');
+  });
+
+  it('detecta "del ;"', () => {
+    const res = checkTextIntegrity(['reducción absoluta del ;']);
+    expect(res.passed).toBe(false);
+    expect(res.failures[0]).toContain('"del ;"');
+  });
+
+  it('detecta "diferencia ;"', () => {
+    const res = checkTextIntegrity(['con una diferencia ; en la tasa de pCR']);
+    expect(res.passed).toBe(false);
+    expect(res.failures[0]).toContain('"diferencia ;"');
+  });
+
+  it('detecta "la meses"', () => {
+    const res = checkTextIntegrity(['la meses vs 3.2 meses']);
+    expect(res.passed).toBe(false);
+    expect(res.failures[0]).toContain('"la meses"');
+  });
+
+  it('detecta "% vs )"', () => {
+    const res = checkTextIntegrity(['tasa de respuesta del 68.0 % vs )']);
+    expect(res.passed).toBe(false);
+    expect(res.failures[0]).toContain('"% vs )"');
+  });
+
+  it('detecta "p = ="', () => {
+    const res = checkTextIntegrity(['supervivencia global (p = = 0.0037)']);
+    expect(res.passed).toBe(false);
+    expect(res.failures[0]).toContain('"p = ="');
   });
 
   it('pasa en texto clínico íntegro, limpio y con puntuación correcta', () => {

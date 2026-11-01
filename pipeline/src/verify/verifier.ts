@@ -219,17 +219,27 @@ export async function verifySingleTrial(
       }
     }
 
-    // key_results
-    if (trial.key_results) {
-      const stats = extractClinicalStatistics(String(trial.key_results), ciLevel);
-      for (const s of stats) {
+    // key_results y results_summary (texto libre del ensayo)
+    const trialFreeTexts = [trial.key_results, trial.results_summary]
+      .filter(Boolean)
+      .map(String)
+      .join(' ');
+    if (trialFreeTexts) {
+      const freeTextCheck = verifyStatisticsInAbstract(
+        trialFreeTexts,
+        pubmedArticle.abstract,
+        ciLevel,
+        trial.n !== null && trial.n !== undefined ? Number(trial.n) : undefined
+      );
+      for (const s of freeTextCheck.citedStatistics) {
         for (const num of s.numbers) {
-          if (isNumberInText(num, pubmedArticle.abstract)) {
+          if (!freeTextCheck.missingNumbers.some((m) => m.includes(num))) {
             verifiedNumbers.push(`${s.type}: ${num}`);
-          } else {
-            missingNumbers.push(`${s.type}: ${num} (de '${s.raw}')`);
           }
         }
+      }
+      if (!freeTextCheck.passed) {
+        missingNumbers.push(...freeTextCheck.missingNumbers);
       }
     }
 
@@ -744,7 +754,7 @@ export async function verifySingleQuestion(
         // Actualizar abstract_snapshot en trials si el ensayo ya existe en la base de datos
         const { data: dbTrial } = await supabase
           .from('trials')
-          .select('id, abstract_snapshot, pmid')
+          .select('id, abstract_snapshot, pmid, ci_level, n')
           .eq('doi', doi)
           .maybeSingle();
 
@@ -760,9 +770,22 @@ export async function verifySingleQuestion(
         }
 
         // Verificar cifras estadísticas (HR, IC, p, tasas, medianas) contra el abstract
-        // Si hay múltiples ensayos citados en la justificación, aislar la sección correspondiente a este DOI
+        // Aplica a la justificación y a las explicaciones de las opciones
         const relevantRationale = extractRationaleForDoi(rationale, doi, citedDois, trialsInfo);
-        const numbersCheck = verifyStatisticsInAbstract(relevantRationale, pubmedArticle.abstract);
+        const optionsExplanations = (questionOpts || [])
+          .map((o) => (o.explanation as string) || '')
+          .filter(Boolean)
+          .join(' ');
+        const relevantExplanations = extractRationaleForDoi(optionsExplanations, doi, citedDois, trialsInfo);
+        const fullQuestionTextToVerify = `${relevantRationale} ${relevantExplanations}`.trim();
+
+        const numbersCheck = verifyStatisticsInAbstract(
+          fullQuestionTextToVerify,
+          pubmedArticle.abstract,
+          Number(dbTrial?.ci_level || 95),
+          dbTrial?.n ? Number(dbTrial.n) : undefined,
+          question.vignette as string
+        );
         checks.push({
           check_name: 'numbers_match_abstract',
           passed: numbersCheck.passed,

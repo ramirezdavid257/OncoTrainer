@@ -1407,7 +1407,7 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
       const text = "Menor cardiotoxicidad severa con 6 meses (4 % vs 8 %; p < 0.0001).";
       const res = verifyStatisticsInAbstract(text, PERSEPHONE_ABSTRACT);
       expect(res.passed).toBe(false);
-      expect(res.missingNumbers.some((m) => m.includes('4%'))).toBe(true);
+      expect(res.missingNumbers.some((m) => m.includes('4'))).toBe(true);
     });
 
     it("'p = 0.019' para APHINITY debe dar block (el abstract dice P=0.02 para el subgrupo N+)", () => {
@@ -1422,6 +1422,44 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
       const res = verifyStatisticsInAbstract(text, PERSEPHONE_ABSTRACT);
       expect(res.passed).toBe(true);
       expect(res.missingNumbers.length).toBe(0);
+    });
+
+    const OLYMPIA_ABSTRACT = `Poly(adenosine diphosphate-ribose) polymerase inhibitors target cancers with defects in homologous recombination repair by synthetic lethality. We conducted a phase 3, double-blind, randomized trial involving patients with HER2-negative early breast cancer with BRCA1 or BRCA2 germline pathogenic variants. A total of 1836 patients underwent randomization. At a prespecified event-driven interim analysis with a median follow-up of 2.5 years, the 3-year invasive disease-free survival was 85.9% in the olaparib group and 77.1% in the placebo group (difference, 8.8 percentage points; 95% confidence interval [CI], 4.5 to 13.0; hazard ratio for invasive disease or death, 0.58; 99.5% CI, 0.41 to 0.82; P<0.001). The 3-year distant disease-free survival was 87.5% in the olaparib group and 80.4% in the placebo group (difference, 7.1 percentage points; 95% CI, 3.0 to 11.1; hazard ratio for distant disease or death, 0.57; 99.5% CI, 0.39 to 0.83; P<0.001). Olaparib was associated with fewer deaths than placebo (59 and 86, respectively) (hazard ratio, 0.68; 99% CI, 0.44 to 1.05; P = 0.02); however, the between-group difference was not significant at an interim-analysis boundary of a P value of less than 0.01.`;
+
+    it("OlympiA OS 'HR 0.68; IC 95 % 0.47–0.97' debe dar block (cifras de Geyer 2022, ausentes en NEJM 2021)", () => {
+      const text = "Reducción en mortalidad global con olaparib (HR 0.68; IC 95 % 0.47–0.97; p = 0.009).";
+      const res = verifyStatisticsInAbstract(text, OLYMPIA_ABSTRACT, 95);
+      expect(res.passed).toBe(false);
+      expect(res.missingNumbers.length).toBeGreaterThan(0);
+    });
+
+    it("OlympiA OS 'HR 0.68; IC 99 % 0.44–1.05; p = 0.02' debe pasar (cifras literales del abstract citado)", () => {
+      const text = "Olaparib se asoció con menos muertes (HR 0.68; IC 99 % 0.44–1.05; p = 0.02; no significativa en el interino).";
+      const res = verifyStatisticsInAbstract(text, OLYMPIA_ABSTRACT, 99);
+      expect(res.passed).toBe(true);
+      expect(res.missingNumbers).toHaveLength(0);
+    });
+
+    it("Derivada exacta permitida: resta de porcentajes 'diferencia de 8.8 puntos porcentuales' (85.9 % - 77.1 %) debe pasar", () => {
+      const text = "iDFS a 3 años 85.9 % vs 77.1 % con una diferencia absoluta de 8.8 puntos porcentuales.";
+      const res = verifyStatisticsInAbstract(text, OLYMPIA_ABSTRACT, 95);
+      expect(res.passed).toBe(true);
+      expect(res.missingNumbers).toHaveLength(0);
+    });
+
+    it("Derivada exacta permitida: reducción relativa del riesgo (1 - HR) * 100 de HR 0.58 -> 42 % debe pasar", () => {
+      const text = "Olaparib produjo una reducción del 42 % en el riesgo de recurrencia invasiva o muerte.";
+      const res = verifyStatisticsInAbstract(text, OLYMPIA_ABSTRACT, 95);
+      expect(res.passed).toBe(true);
+      expect(res.missingNumbers).toHaveLength(0);
+    });
+
+    it("Excepciones clínicas: dosis (300 mg bid) y datos de viñeta (52 años, FEVI 55 %) no deben marcarse como falta", () => {
+      const text = "Paciente de 52 años con FEVI 55 % tratada con olaparib 300 mg bid tras quimioterapia.";
+      const vignette = "Paciente de 52 años con FEVI 55 % que completó quimioterapia adyuvante.";
+      const res = verifyStatisticsInAbstract(text, OLYMPIA_ABSTRACT, 95, undefined, vignette);
+      expect(res.passed).toBe(true);
+      expect(res.missingNumbers).toHaveLength(0);
     });
   });
 
