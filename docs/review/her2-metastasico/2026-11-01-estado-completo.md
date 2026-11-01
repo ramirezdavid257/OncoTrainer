@@ -8,7 +8,7 @@
 
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
-| **Ensayos clínicos** | 12 | 0 | 12 | 0 | 0 |
+| **Ensayos clínicos** | 12 | 11 | 1 | 0 | 0 |
 | **Casos clínicos (preguntas)** | 20 | 0 | 20 | 0 | 0 |
 | **Flashcards** | 0 | 0 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 0 | 0 | 0 | 0 | 0 |
@@ -17,18 +17,18 @@
 
 | # | UUID | Acrónimo | Fase | N | DOI | HR (IC) | p-valor | Estado | Checks |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `3338e2c9-22c9-4a05-b051-43ff5bcd8d8b` | **CLEOPATRA** | III | 808 | `10.1056/nejmoa1113216` | 0.62 (0.51–0.75) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 2 | `66b0ecd7-d023-4ca4-8cd2-ed995e3c79a9` | **CLEOPATRA (OS)** | III | 808 | `10.1056/nejmoa1413513` | 0.68 (0.56–0.84) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 3 | `832f4ac2-d221-45b4-b020-6e6ce0654139` | **DESTINY-Breast03** | III | 524 | `10.1056/nejmoa2115022` | 0.28 (0.22–0.37) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 4 | `498a2246-ac2a-456b-b58f-4a2715162d41` | **DESTINY-Breast03 (OS)** | III | 524 | `10.1016/s0140-6736(22)02420-5` | 0.64 (0.47–0.87) | p = 0.0037 | `auto_verified` | ✓ 5 OK (0 block) |
+| 1 | `3338e2c9-22c9-4a05-b051-43ff5bcd8d8b` | **CLEOPATRA** | III | 808 | `10.1056/nejmoa1113216` | 0.62 (0.51–0.75) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 2 | `66b0ecd7-d023-4ca4-8cd2-ed995e3c79a9` | **CLEOPATRA (OS)** | III | 808 | `10.1056/nejmoa1413513` | 0.68 (0.56–0.84) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 3 | `832f4ac2-d221-45b4-b020-6e6ce0654139` | **DESTINY-Breast03** | III | 524 | `10.1056/nejmoa2115022` | 0.28 (0.22–0.37) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 4 | `498a2246-ac2a-456b-b58f-4a2715162d41` | **DESTINY-Breast03 (OS)** | III | 524 | `10.1016/s0140-6736(22)02420-5` | 0.64 (0.47–0.87) | p = 0.0037 | `published` | ✓ 5 OK (0 block) |
 | 5 | `b623ec94-00e7-4e44-8719-b5ac9fdfd723` | **DESTINY-Breast12** | III | 504 | `10.1038/s41591-024-03261-7` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
-| 6 | `00b79a5c-1b10-4a4c-8ea6-fb5da850e366` | **EMILIA** | III | 991 | `10.1056/nejmoa1209124` | 0.65 (0.55–0.77) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 7 | `f79c8224-d990-4480-8275-3c32099ec8f8` | **GBG 26** | III | 156 | `10.1200/jco.2008.19.6618` | N/A  | p = 0.0338 | `auto_verified` | ✓ 5 OK (0 block) |
-| 8 | `1a5900b8-3cf6-4b35-b0be-989a84501fee` | **HER2CLIMB** | III | 612 | `10.1056/nejmoa1914609` | 0.54 (0.42–0.71) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 9 | `e4d4dbdd-e2d8-46f5-ab7f-64142ecb2689` | **HERNATA** | III | 284 | `10.1200/jco.2010.30.8213` | 0.94 (0.71–1.25) | N/A | `auto_verified` | ✓ 5 OK (0 block) |
-| 10 | `d282803e-1d3b-47c7-9410-21c25c71134d` | **Lapatinib + capecitabina** | III | 324 | `10.1056/nejmoa064320` | 0.49 (0.34–0.71) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 11 | `64a633e9-2d7f-4a6e-89b1-d4fa948b90e8` | **NALA** | III | 621 | `10.1200/jco.20.00147` | 0.76 (0.63–0.93) | N/A | `auto_verified` | ✓ 5 OK (0 block) |
-| 12 | `7bbe019a-44c4-42bb-9ca0-963bce382ccd` | **Slamon 2001** | III | 469 | `10.1056/nejm200103153441101` | N/A  | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 6 | `00b79a5c-1b10-4a4c-8ea6-fb5da850e366` | **EMILIA** | III | 991 | `10.1056/nejmoa1209124` | 0.65 (0.55–0.77) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 7 | `f79c8224-d990-4480-8275-3c32099ec8f8` | **GBG 26** | III | 156 | `10.1200/jco.2008.19.6618` | N/A  | p = 0.0338 | `published` | ✓ 5 OK (0 block) |
+| 8 | `1a5900b8-3cf6-4b35-b0be-989a84501fee` | **HER2CLIMB** | III | 612 | `10.1056/nejmoa1914609` | 0.54 (0.42–0.71) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 9 | `e4d4dbdd-e2d8-46f5-ab7f-64142ecb2689` | **HERNATA** | III | 284 | `10.1200/jco.2010.30.8213` | 0.94 (0.71–1.25) | N/A | `published` | ✓ 5 OK (0 block) |
+| 10 | `d282803e-1d3b-47c7-9410-21c25c71134d` | **Lapatinib + capecitabina** | III | 324 | `10.1056/nejmoa064320` | 0.49 (0.34–0.71) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 11 | `64a633e9-2d7f-4a6e-89b1-d4fa948b90e8` | **NALA** | III | 621 | `10.1200/jco.20.00147` | 0.76 (0.63–0.93) | N/A | `published` | ✓ 5 OK (0 block) |
+| 12 | `7bbe019a-44c4-42bb-9ca0-963bce382ccd` | **Slamon 2001** | III | 469 | `10.1056/nejm200103153441101` | N/A  | p = 0.001 | `published` | ✓ 5 OK (0 block) |
 
 ### 1.1 Fichas de Ensayos Clínicos
 
@@ -38,7 +38,7 @@
 - **DOI:** `10.1056/nejmoa1113216` (PMID: 22149875)
 - **Resultados clave:** Mediana de supervivencia libre de progresión (PFS): 18.5 meses con pertuzumab más trastuzumab y docetaxel vs 12.4 meses con placebo más trastuzumab y docetaxel (HR 0.62; IC 95 % 0.51–0.75; p < 0.001).
 - **Cambio de práctica:** Estableció el triplete docetaxel + trastuzumab + pertuzumab (THP) como el estándar de oro universal de primera línea.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#1`
+- **Estado:** `published` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#1`
 
 #### CLEOPATRA (OS) (`66b0ecd7`)
 - **Título:** Pertuzumab, Trastuzumab, and Docetaxel in HER2-Positive Metastatic Breast Cancer
@@ -46,7 +46,7 @@
 - **DOI:** `10.1056/nejmoa1413513` (PMID: 25693012)
 - **Resultados clave:** La mediana de supervivencia global alcanzó una cifra histórica de 56.5 meses en el grupo pertuzumab frente a 40.8 meses en el grupo placebo, una prolongación de 15.7 meses en la supervivencia de pacientes con cáncer de mama metastásico (HR 0.68; IC 95 % 0.56–0.84; p < 0.001).
 - **Cambio de práctica:** Consolidó el beneficio indiscutible y duradero del doble bloqueo en primera línea.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#2`
+- **Estado:** `published` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#2`
 
 #### DESTINY-Breast03 (`832f4ac2`)
 - **Título:** Trastuzumab Deruxtecan versus Trastuzumab Emtansine for Breast Cancer
@@ -54,7 +54,7 @@
 - **DOI:** `10.1056/nejmoa2115022` (PMID: 35320644)
 - **Resultados clave:** A 12 meses, la tasa de PFS fue del 75.8 % con T-DXd frente a 34.1 % con T-DM1 (HR 0.28; IC 95 % 0.22–0.37; p < 0.001), una reducción significativa en el riesgo de progresión o muerte. Tasa de respuesta global del 79.7 % vs 34.2 %.
 - **Cambio de práctica:** T-DXd reemplazó categóricamente a T-DM1 como el nuevo estándar de segunda línea en cáncer de mama metastásico HER2+.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#3`
+- **Estado:** `published` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#3`
 
 #### DESTINY-Breast03 (OS) (`498a2246`)
 - **Título:** Trastuzumab deruxtecan versus trastuzumab emtansine in patients with HER2-positive metastatic breast cancer: updated results from DESTINY-Breast03
@@ -62,13 +62,13 @@
 - **DOI:** `10.1016/s0140-6736(22)02420-5` (PMID: 36495879)
 - **Resultados clave:** T-DXd demostró una reducción estadísticamente significativa en el riesgo de muerte frente a T-DM1 (HR 0.64; IC 95 % 0.47–0.87; p = 0.0037), y una mediana de PFS de 28.8 meses vs 6.8 meses (HR 0.33; IC 95 % 0.26–0.43; p < 0.0001).
 - **Cambio de práctica:** Confirmó que T-DXd en segunda línea prolonga de forma estadísticamente significativa la supervivencia global frente a T-DM1.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#4`
+- **Estado:** `published` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#4`
 
 #### DESTINY-Breast12 (`b623ec94`)
 - **Título:** Trastuzumab deruxtecan in HER2-positive advanced breast cancer with or without brain metastases: a phase 3b/4 trial
 - **Cita:** Harbeck N, et al. Trastuzumab deruxtecan in HER2-positive advanced breast cancer with or without brain metastases: DESTINY-Breast12. Nat Med. 2024;30(12):3717-3727.
 - **DOI:** `10.1038/s41591-024-03261-7` (PMID: 39271844)
-- **Resultados clave:** A 12 meses, la tasa de PFS en la cohorte con metástasis cerebrales fue del 61.6 % (IC 95 % 54.9–67.6), con una tasa de respuesta objetiva intracraneal del en metástasis activas y tasa de control intracraneal del . La PFS en pacientes sin metástasis cerebrales fue del .
+- **Resultados clave:** A 12 meses, la tasa de PFS en la cohorte con metástasis cerebrales fue del 61.6 % (IC 95 % 54.9–67.6) y la PFS en el sistema nervioso central fue del 58.9 % (IC 95 % 51.9–65.3). En la cohorte sin metástasis cerebrales, la tasa de respuesta objetiva fue del 62.7 % (IC 95 % 56.5–68.8). Los eventos adversos de grado ≥3 ocurrieron en el 51 % de pacientes con metástasis cerebrales y en el 49 % sin metástasis cerebrales.
 - **Cambio de práctica:** Validó a T-DXd como tratamiento sistémico de referencia con excelente actividad sobre metástasis cerebrales activas y estables en segunda línea.
 - **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#7`
 
@@ -78,7 +78,7 @@
 - **DOI:** `10.1056/nejmoa1209124` (PMID: 23020162)
 - **Resultados clave:** La mediana de PFS fue significativamente superior con T-DM1 (9.6 meses vs 6.4 meses con lapatinib-capecitabina; HR 0.65; IC 95 % 0.55–0.77; p < 0.001). La supervivencia global mediana aumentó de 25.1 a 30.9 meses (HR 0.68; p < 0.001). Menor tasa de diarrea y toxicidad cutánea con T-DM1.
 - **Cambio de práctica:** Demostró la superioridad del primer conjugado anticuerpo-fármaco anti-HER2 frente a lapatinib-capecitabina.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#6`
+- **Estado:** `published` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#6`
 
 #### GBG 26 (`f79c8224`)
 - **Título:** Trastuzumab Beyond Progression in Human Epidermal Growth Factor Receptor 2–Positive Advanced Breast Cancer: A German Breast Group 26/Breast International Group 03-05 Study
@@ -86,7 +86,7 @@
 - **DOI:** `10.1200/jco.2008.19.6618` (PMID: 19289619)
 - **Resultados clave:** Tiempo hasta la progresión (TTP): 8.2 meses con capecitabina más trastuzumab vs 5.6 meses con capecitabina sola (HR 0.69; IC 95 % 0.48–0.97; p = 0.0338). Tasa de respuesta objetiva (ORR): 48.1 % vs 27.0 % (OR 2.50; p = 0.0115). Supervivencia global (SG): 25.5 vs 20.4 meses (p = 0.257).
 - **Cambio de práctica:** Estableció el principio biológico y clínico de mantener el bloqueo con trastuzumab más allá de la progresión cambiando el agente de quimioterapia, fundamental en entornos de recursos limitados (Tier 3).
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#8`
+- **Estado:** `published` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#8`
 
 #### HER2CLIMB (`1a5900b8`)
 - **Título:** Tucatinib, Trastuzumab, and Capecitabine for HER2-Positive Metastatic Breast Cancer
@@ -94,7 +94,7 @@
 - **DOI:** `10.1056/nejmoa1914609` (PMID: 31825569)
 - **Resultados clave:** A 1 año, la tasa de PFS fue del 33.1 % en el grupo tucatinib vs 12.3 % en el grupo placebo (HR 0.54; IC 95 % 0.42–0.71; p < 0.001) y la supervivencia global fue del 44.9 % vs 26.6 % a 2 años (HR 0.66; p = 0.005). En pacientes con metástasis cerebrales, la PFS a 1 año fue del 24.9 % vs 0 % (HR 0.48; p < 0.001).
 - **Cambio de práctica:** Estableció al triplete de tucatinib + trastuzumab + capecitabina como estándar de elección, especialmente en pacientes con compromiso cerebral.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#5`
+- **Estado:** `published` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#5`
 
 #### HERNATA (`e4d4dbdd`)
 - **Título:** Phase III Randomized Study Comparing Docetaxel Plus Trastuzumab With Vinorelbine Plus Trastuzumab As First-Line Therapy of Metastatic or Locally Advanced HER2-Positive Breast Cancer: The HERNATA Study
@@ -102,7 +102,7 @@
 - **DOI:** `10.1200/jco.2010.30.8213` (PMID: 21149659)
 - **Resultados clave:** El tiempo hasta la progresión fue similar entre docetaxel-trastuzumab (12.4 meses) y vinorelbina-trastuzumab (15.3 meses; HR 0.94; IC 95 % 0.71–1.25; p = 0.67), con supervivencia global equivalente (38.8 vs 35.7 meses). La combinación con vinorelbina produjo significativamente menor toxicidad hematológica grado 3-4, menor alopecia y menos neuropatía.
 - **Cambio de práctica:** Demostró que vinorelbina más trastuzumab es una excelente alternativa de primera línea, especialmente en pacientes frágiles o en entornos con limitaciones asistenciales.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#9`
+- **Estado:** `published` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#9`
 
 #### Lapatinib + capecitabina (`d282803e`)
 - **Título:** Lapatinib plus Capecitabine for HER2-Positive Advanced Breast Cancer
@@ -110,7 +110,7 @@
 - **DOI:** `10.1056/nejmoa064320` (PMID: 17192538)
 - **Resultados clave:** El ensayo se detuvo tempranamente por superioridad: la adición de lapatinib duplicó el tiempo hasta la progresión (mediana 8.4 meses vs 4.4 meses con capecitabina sola; HR 0.49; IC 95 % 0.34–0.71; p < 0.001) y redujo la aparición de metástasis en el sistema nervioso central.
 - **Cambio de práctica:** Estableció una opción enteramente oral eficaz tras fracaso de trastuzumab, disponible en todos los niveles (Tier 2 y 3).
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#10`
+- **Estado:** `published` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#10`
 
 #### NALA (`64a633e9`)
 - **Título:** Neratinib Plus Capecitabine Versus Lapatinib Plus Capecitabine in HER2-Positive Metastatic Breast Cancer Previously Treated With ≥ 2 HER2-Directed Regimens: Phase III NALA Trial
@@ -118,7 +118,7 @@
 - **DOI:** `10.1200/jco.20.00147` (PMID: 32678716)
 - **Resultados clave:** Neratinib más capecitabina mejoró significativamente la PFS frente a lapatinib más capecitabina (HR 0.76; IC 95 % 0.63–0.93; p = 0.0059) y redujo en un 42 % la necesidad de intervención terapéutica para metástasis en el sistema nervioso central.
 - **Cambio de práctica:** Opción oral de tercera línea superior a lapatinib-capecitabina en pacientes multitratadas con alto riesgo o compromiso del SNC.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#11`
+- **Estado:** `published` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#11`
 
 #### Slamon 2001 (`7bbe019a`)
 - **Título:** Use of Chemotherapy plus a Monoclonal Antibody against HER2 for Metastatic Breast Cancer That Overexpresses HER2
@@ -126,7 +126,7 @@
 - **DOI:** `10.1056/nejm200103153441101` (PMID: 11248153)
 - **Resultados clave:** La adición de trastuzumab prolongó significativamente el tiempo hasta la progresión (7.4 vs 4.6 meses; p < 0.001), incrementó la tasa de respuesta objetiva (50 % vs 32 %; p < 0.001) y redujo la tasa de mortalidad al año (22 % vs 33 %; p = 0.008; supervivencia global mediana 25.1 vs 20.3 meses).
 - **Cambio de práctica:** Ensayo histórico seminal que demostró por primera vez que una terapia dirigida molecularmente prolonga la supervivencia en cáncer de mama.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#0`
+- **Estado:** `published` (versión 1) | **Source key:** `her2-metastasico/01-ensayos.json#0`
 
 ## 2. Casos Clínicos (20)
 

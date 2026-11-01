@@ -8,7 +8,7 @@
 
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
-| **Ensayos clínicos** | 8 | 0 | 8 | 0 | 0 |
+| **Ensayos clínicos** | 8 | 7 | 1 | 0 | 0 |
 | **Casos clínicos (preguntas)** | 21 | 0 | 20 | 0 | 1 |
 | **Flashcards** | 0 | 0 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 0 | 0 | 0 | 0 | 0 |
@@ -17,14 +17,14 @@
 
 | # | UUID | Acrónimo | Fase | N | DOI | HR (IC) | p-valor | Estado | Checks |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `9070f2cb-9034-427a-93c7-a70047872eb3` | **ASCENT** | III | 468 | `10.1056/nejmoa2028485` | 0.41 (0.32–0.52) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 2 | `59bc7f2b-bf18-4d9b-a0c7-5b5543b451c7` | **DESTINY-Breast04** | III | 557 | `10.1056/nejmoa2203690` | N/A  | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 1 | `9070f2cb-9034-427a-93c7-a70047872eb3` | **ASCENT** | III | 468 | `10.1056/nejmoa2028485` | 0.41 (0.32–0.52) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 2 | `59bc7f2b-bf18-4d9b-a0c7-5b5543b451c7` | **DESTINY-Breast04** | III | 557 | `10.1056/nejmoa2203690` | N/A  | p = 0.001 | `published` | ✓ 5 OK (0 block) |
 | 3 | `0ec9828f-a5d9-42e2-b82a-186d3fa5a64e` | **EMBRACA** | III | 431 | `10.1056/nejmoa1802905` | 0.54 (0.41–0.71) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 4 | `eeebc486-8303-4bcf-a8f3-9ce9dc4df2ec` | **IMpassion130** | III | 902 | `10.1056/nejmoa1809615` | 0.62 (0.49–0.78) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 5 | `c9cc0de9-1216-47d3-8849-65827652027f` | **KEYNOTE-355** | III | 847 | `10.1016/s0140-6736(20)32531-9` | 0.65 (0.49–0.86) | p = 0.0012 | `auto_verified` | ✓ 5 OK (0 block) |
-| 6 | `457f00c5-0b51-41f3-97ec-5cf0eb5de019` | **KEYNOTE-355 (OS)** | III | 847 | `10.1056/nejmoa2202809` | 0.73 (0.55–0.95) | p = 0.0185 | `auto_verified` | ✓ 5 OK (0 block) |
-| 7 | `79ebca46-9c0b-4acd-807e-bf2087d02f8d` | **OlympiAD** | III | 302 | `10.1056/nejmoa1706450` | 0.58 (0.43–0.8) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 8 | `6fbc3f23-0574-41ca-b63e-4d79ef28afc4` | **TNT** | III | 376 | `10.1038/s41591-018-0009-7` | N/A  | p = 0.01 | `auto_verified` | ✓ 5 OK (0 block) |
+| 4 | `eeebc486-8303-4bcf-a8f3-9ce9dc4df2ec` | **IMpassion130** | III | 902 | `10.1056/nejmoa1809615` | 0.62 (0.49–0.78) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 5 | `c9cc0de9-1216-47d3-8849-65827652027f` | **KEYNOTE-355** | III | 847 | `10.1016/s0140-6736(20)32531-9` | 0.65 (0.49–0.86) | p = 0.0012 | `published` | ✓ 5 OK (0 block) |
+| 6 | `457f00c5-0b51-41f3-97ec-5cf0eb5de019` | **KEYNOTE-355 (OS)** | III | 847 | `10.1056/nejmoa2202809` | 0.73 (0.55–0.95) | p = 0.0185 | `published` | ✓ 5 OK (0 block) |
+| 7 | `79ebca46-9c0b-4acd-807e-bf2087d02f8d` | **OlympiAD** | III | 302 | `10.1056/nejmoa1706450` | 0.58 (0.43–0.8) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 8 | `6fbc3f23-0574-41ca-b63e-4d79ef28afc4` | **TNT** | III | 376 | `10.1038/s41591-018-0009-7` | N/A  | p = 0.01 | `published` | ✓ 5 OK (0 block) |
 
 ### 1.1 Fichas de Ensayos Clínicos
 
@@ -34,7 +34,7 @@
 - **DOI:** `10.1056/nejmoa2028485` (PMID: 33882206)
 - **Resultados clave:** La mediana de PFS se triplicó con sacituzumab govitecan (5.6 meses vs 1.7 meses con quimioterapia; HR 0.41; IC 95 % 0.32–0.52; p < 0.001) y la supervivencia global casi se duplicó (12.1 vs 6.7 meses; HR 0.48; p < 0.001). Tasa de respuesta del 35 % vs 5 %. Neutropenia grado 3-4 en el 51 % (manejada con soporte de G-CSF) y diarrea grado 3 en el 10 %.
 - **Cambio de práctica:** Estableció a sacituzumab govitecan como el estándar de elección indiscutible en segunda línea o superior en cáncer de mama triple negativo metastásico.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `tn-metastasico/01-ensayos.json#3`
+- **Estado:** `published` (versión 1) | **Source key:** `tn-metastasico/01-ensayos.json#3`
 
 #### DESTINY-Breast04 (`59bc7f2b`)
 - **Título:** Trastuzumab Deruxtecan in Previously Treated HER2-Low Advanced Breast Cancer
@@ -42,13 +42,13 @@
 - **DOI:** `10.1056/nejmoa2203690` (PMID: 35665782)
 - **Resultados clave:** En pacientes RH+, la mediana de PFS fue de 10.1 meses con T-DXd vs 5.4 meses con quimioterapia (HR 0.51; p < 0.001) y la supervivencia global fue de 23.9 vs 17.5 meses (HR 0.64; p = 0.003). En todos los pacientes (incluyendo RH−), la PFS fue de 9.9 vs 5.1 meses (HR 0.50; p < 0.001) y la OS de 23.4 vs 16.8 meses (HR 0.64; p = 0.001). Neumonitis/enfermedad pulmonar intersticial en 12.1 % (grado 5 en 0.8 %).
 - **Cambio de práctica:** Cambio de paradigma histórico: redefinió el espectro terapéutico de HER2 creando la categoría clínica de HER2-low tratable con conjugado anticuerpo-fármaco.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#16`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#16`
 
 #### EMBRACA (`0ec9828f`)
 - **Título:** Talazoparib in Patients with Advanced Breast Cancer and a Germline BRCA Mutation
 - **Cita:** Litton JK, et al. Talazoparib in patients with advanced breast cancer and a germline BRCA mutation. N Engl J Med. 2018;379(8):753-763.
 - **DOI:** `10.1056/nejmoa1802905` (PMID: 30110579)
-- **Resultados clave:** La mediana de PFS fue significativamente superior con talazoparib (8.6 meses vs 5.6 meses con quimioterapia; HR 0.54; IC 95 % 0.41–0.71; p < 0.001). Tasa de respuesta objetiva del 62.6 % vs 27.2 %. Anemia grado 3 en el .
+- **Resultados clave:** La mediana de PFS fue significativamente superior con talazoparib (8.6 meses vs 5.6 meses con quimioterapia; HR 0.54; IC 95 % 0.41–0.71; p < 0.001). Tasa de respuesta objetiva del 62.6 % vs 27.2 % (odds ratio 5.0; IC 95 % 2.9–8.8; p < 0.001). Los eventos adversos hematológicos de grado 3-4 (principalmente anemia) se presentaron en el 55 % con talazoparib vs 38 % con quimioterapia.
 - **Cambio de práctica:** Estableció a talazoparib como una opción de monoterapia oral altamente eficaz y de baja toxicidad frente a quimioterapia en portadores de gBRCA.
 - **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#15`
 
@@ -58,7 +58,7 @@
 - **DOI:** `10.1056/nejmoa1809615` (PMID: 30345906)
 - **Resultados clave:** En pacientes con tumores PD-L1 positivos, la adición de atezolizumab mejoró significativamente la PFS (7.5 meses vs 5.0 meses; HR 0.62; IC 95 % 0.49–0.78; p < 0.001) y la mediana de supervivencia global fue 25.0 vs 15.5 meses (HR 0.62; IC 95 % 0.45–0.86).
 - **Cambio de práctica:** Primera demostración de eficacia de la inmunoterapia en cáncer de mama metastásico y referencia fundamental para la correlación entre ensayo de PD-L1 (SP142) y selección del taxano (nab-paclitaxel).
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `tn-metastasico/01-ensayos.json#2`
+- **Estado:** `published` (versión 1) | **Source key:** `tn-metastasico/01-ensayos.json#2`
 
 #### KEYNOTE-355 (`c9cc0de9`)
 - **Título:** Pembrolizumab plus chemotherapy versus placebo plus chemotherapy for previously untreated locally recurrent inoperable or metastatic triple-negative breast cancer (KEYNOTE-355): a randomised, placebo-controlled, double-blind, phase 3 trial
@@ -66,7 +66,7 @@
 - **DOI:** `10.1016/s0140-6736(20)32531-9` (PMID: 33278935)
 - **Resultados clave:** En pacientes con PD-L1 CPS ≥10, pembrolizumab más quimioterapia prolongó significativamente la mediana de PFS de 5.6 meses con placebo a 9.7 meses (HR 0.65; IC 95 % 0.49–0.86; p = 0.0012). No se observó beneficio estadísticamente significativo en pacientes con CPS <10.
 - **Cambio de práctica:** Estableció a la prueba de PD-L1 (22C3/CPS) y la adición de pembrolizumab a quimioterapia como estándar obligado de primera línea en tumores CPS ≥10.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `tn-metastasico/01-ensayos.json#0`
+- **Estado:** `published` (versión 1) | **Source key:** `tn-metastasico/01-ensayos.json#0`
 
 #### KEYNOTE-355 (OS) (`457f00c5`)
 - **Título:** Pembrolizumab plus Chemotherapy in Advanced Triple-Negative Breast Cancer
@@ -74,7 +74,7 @@
 - **DOI:** `10.1056/nejmoa2202809` (PMID: 35857659)
 - **Resultados clave:** En pacientes con CPS ≥ 10, la mediana de supervivencia global (SG) fue 23.0 meses con pembrolizumab-quimioterapia vs 16.1 meses con placebo-quimioterapia (HR 0.73; IC 95 % 0.55–0.95; p bilateral = 0.0185, umbral de significación 0.0113).
 - **Cambio de práctica:** Confirmó el impacto trascendental en supervivencia global de la inmunoterapia en primera línea triple negativa seleccionada por PD-L1.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `tn-metastasico/01-ensayos.json#1`
+- **Estado:** `published` (versión 1) | **Source key:** `tn-metastasico/01-ensayos.json#1`
 
 #### OlympiAD (`79ebca46`)
 - **Título:** Olaparib for Metastatic Breast Cancer in Patients with a Germline BRCA Mutation
@@ -82,7 +82,7 @@
 - **DOI:** `10.1056/nejmoa1706450` (PMID: 28578601)
 - **Resultados clave:** La mediana de PFS fue significativamente mayor con olaparib (7.0 meses) que con quimioterapia estándar (4.2 meses; HR 0.58; IC 95 % 0.43–0.80; p < 0.001). Tasa de respuesta del 59.9 % vs 28.8 %. Menor tasa de eventos adversos grado ≥3 (36.6 % vs 50.5 %).
 - **Cambio de práctica:** Primer ensayo de fase III que demostró la superioridad de un inhibidor de PARP frente a quimioterapia en cáncer de mama avanzado con mutación germinal en BRCA.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#14`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#14`
 
 #### TNT (`6fbc3f23`)
 - **Título:** Carboplatin in BRCA1/2-mutated and triple-negative breast cancer BRCAness subgroups: the TNT trial
@@ -90,7 +90,7 @@
 - **DOI:** `10.1038/s41591-018-0009-7` (PMID: 29713086)
 - **Resultados clave:** En la población no seleccionada, la tasa de respuesta objetiva (ORR) no mostró diferencias significativas entre carboplatino y docetaxel: 31.4 % vs 34.0 % (p = 0.66). En pacientes con mutación germinal en BRCA1/2, carboplatino duplicó la respuesta objetiva frente a docetaxel: 68 % vs 33 % (p = 0.01).
 - **Cambio de práctica:** Evidencia clave que posiciona a los platinos como quimioterapia de primera elección en pacientes con alteraciones en la reparación del ADN (gBRCA) en cualquier nivel de recursos (Tier 3).
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `tn-metastasico/01-ensayos.json#4`
+- **Estado:** `published` (versión 1) | **Source key:** `tn-metastasico/01-ensayos.json#4`
 
 ## 2. Casos Clínicos (21)
 

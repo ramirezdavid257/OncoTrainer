@@ -8,7 +8,7 @@
 
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
-| **Ensayos clínicos** | 13 | 0 | 13 | 0 | 0 |
+| **Ensayos clínicos** | 13 | 11 | 2 | 0 | 0 |
 | **Casos clínicos (preguntas)** | 20 | 0 | 20 | 0 | 0 |
 | **Flashcards** | 0 | 0 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 0 | 0 | 0 | 0 | 0 |
@@ -19,17 +19,17 @@
 |---|---|---|---|---|---|---|---|---|---|
 | 1 | `ffdc121d-dc1d-4ca5-aba6-3a47f7d839b6` | **ATLAS** | III | 12894 | `10.1016/s0140-6736(12)61963-1` | N/A  | p = 0.002 | `auto_verified` | ✓ 5 OK (0 block) |
 | 2 | `a8299933-4f18-4083-9bd4-9f31f2153681` | **BIG 1-98** | III | 8010 | `10.1056/nejmoa052258` | 0.81 (0.7–0.93) | p = 0.003 | `auto_verified` | ✓ 5 OK (0 block) |
-| 3 | `039ccf4d-e25a-4f16-9904-c29e9115de53` | **EBCTCG bifosfonatos** | III | 18766 | `10.1016/s0140-6736(15)60908-4` | 0.82 (0.73–0.93) | p = 0.002 | `auto_verified` | ✓ 5 OK (0 block) |
-| 4 | `d067dfb8-43f0-4019-b941-d79ddd4fd77c` | **KEYNOTE-522 (pCR)** | III | 1174 | `10.1056/nejmoa1910549` | N/A  | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 5 | `994015db-6e86-46ab-88fd-da70693f5be0` | **MINDACT** | III | 6693 | `10.1056/nejmoa1602253` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
-| 6 | `fbb611ce-eb5e-4add-945c-6c93a788d054` | **NATALEE** | III | 5101 | `10.1056/nejmoa2305488` | 0.75 (0.62–0.91) | p = 0.003 | `auto_verified` | ✓ 5 OK (0 block) |
-| 7 | `1ef24630-1e99-4add-9b56-c27543b34471` | **OlympiA** | III | 1836 | `10.1056/nejmoa2105215` | 0.58 (0.44–1.05) | p = 0.02 | `auto_verified` | ✓ 5 OK (0 block) |
-| 8 | `7d8150cd-f1bc-484f-a629-343128349486` | **RxPONDER** | III | 5083 | `10.1056/nejmoa2108873` | 1.02 (0.82–1.26) | p = 0.89 | `auto_verified` | ✓ 5 OK (0 block) |
-| 9 | `e1ec6ee8-f275-4cfc-bf4c-19ccdbfc3ffb` | **SOFT** | III | 3066 | `10.1056/nejmoa1803164` | N/A  | p = 0.009 | `auto_verified` | ✓ 5 OK (0 block) |
-| 10 | `69424c34-0737-4b0d-82ee-0ea3a8da99d9` | **SOFT/TEXT** | III | 4690 | `10.1056/nejmoa1404037` | 0.72 (0.6–0.85) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 11 | `acc88aca-afd6-451b-a796-df6e68f66154` | **TAILORx** | III | 9719 | `10.1056/nejmoa1804710` | 1.08 (0.94–1.24) | p = 0.26 | `auto_verified` | ✓ 5 OK (0 block) |
-| 12 | `5ad52b63-149e-4097-b8a2-6ea6bd36af72` | **USOR 9735** | III | 1016 | `10.1200/jco.2008.18.4028` | 0.69 (0.5–0.97) | N/A | `auto_verified` | ✓ 5 OK (0 block) |
-| 13 | `539f64e6-c43b-472b-a446-00d88dd8bb25` | **monarchE** | III | 5637 | `10.1200/jco.20.02514` | 0.75 (0.6–0.93) | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 3 | `039ccf4d-e25a-4f16-9904-c29e9115de53` | **EBCTCG bifosfonatos** | III | 18766 | `10.1016/s0140-6736(15)60908-4` | 0.82 (0.73–0.93) | p = 0.002 | `published` | ✓ 5 OK (0 block) |
+| 4 | `d067dfb8-43f0-4019-b941-d79ddd4fd77c` | **KEYNOTE-522 (pCR)** | III | 1174 | `10.1056/nejmoa1910549` | N/A  | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 5 | `994015db-6e86-46ab-88fd-da70693f5be0` | **MINDACT** | III | 6693 | `10.1056/nejmoa1602253` | N/A  | N/A | `published` | ✓ 5 OK (0 block) |
+| 6 | `fbb611ce-eb5e-4add-945c-6c93a788d054` | **NATALEE** | III | 5101 | `10.1056/nejmoa2305488` | 0.75 (0.62–0.91) | p = 0.003 | `published` | ✓ 5 OK (0 block) |
+| 7 | `1ef24630-1e99-4add-9b56-c27543b34471` | **OlympiA** | III | 1836 | `10.1056/nejmoa2105215` | 0.58 (0.44–1.05) | p = 0.02 | `published` | ✓ 5 OK (0 block) |
+| 8 | `7d8150cd-f1bc-484f-a629-343128349486` | **RxPONDER** | III | 5083 | `10.1056/nejmoa2108873` | 1.02 (0.82–1.26) | p = 0.89 | `published` | ✓ 5 OK (0 block) |
+| 9 | `e1ec6ee8-f275-4cfc-bf4c-19ccdbfc3ffb` | **SOFT** | III | 3066 | `10.1056/nejmoa1803164` | N/A  | p = 0.009 | `published` | ✓ 5 OK (0 block) |
+| 10 | `69424c34-0737-4b0d-82ee-0ea3a8da99d9` | **SOFT/TEXT** | III | 4690 | `10.1056/nejmoa1404037` | 0.72 (0.6–0.85) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 11 | `acc88aca-afd6-451b-a796-df6e68f66154` | **TAILORx** | III | 9719 | `10.1056/nejmoa1804710` | 1.08 (0.94–1.24) | p = 0.26 | `published` | ✓ 5 OK (0 block) |
+| 12 | `5ad52b63-149e-4097-b8a2-6ea6bd36af72` | **USOR 9735** | III | 1016 | `10.1200/jco.2008.18.4028` | 0.69 (0.5–0.97) | N/A | `published` | ✓ 5 OK (0 block) |
+| 13 | `539f64e6-c43b-472b-a446-00d88dd8bb25` | **monarchE** | III | 5637 | `10.1200/jco.20.02514` | 0.75 (0.6–0.93) | N/A | `published` | ✓ 5 OK (0 block) |
 
 ### 1.1 Fichas de Ensayos Clínicos
 
@@ -37,7 +37,7 @@
 - **Título:** Long-term effects of continuing adjuvant tamoxifen to 10 years versus stopping at 5 years after diagnosis of oestrogen receptor-positive breast cancer: ATLAS, a randomised trial
 - **Cita:** Davies C, et al. Long-term effects of continuing adjuvant tamoxifen to 10 years versus stopping at 5 years after diagnosis of oestrogen receptor-positive breast cancer: ATLAS. Lancet. 2013;381(9869):805-816.
 - **DOI:** `10.1016/s0140-6736(12)61963-1` (PMID: 23219286)
-- **Resultados clave:** En pacientes con receptores de estrógeno positivos, continuar tamoxifeno a 10 años redujo significativamente la recurrencia (HR 0.84; p = 0.002) y la mortalidad por cáncer de mama a partir del año 10 (reducción del en la tasa de mortalidad).
+- **Resultados clave:** En pacientes con receptores de estrógeno positivos, continuar tamoxifeno a 10 años redujo significativamente el riesgo de recurrencia (617 vs 711 recurrencias; p = 0.002) y la mortalidad por cáncer de mama (331 vs 397 muertes; p = 0.01), con una reducción de la mortalidad particularmente pronunciada a partir del año 10 (RR 0.71; IC 95 % 0.58–0.88).
 - **Cambio de práctica:** Fundamentó la hormonoterapia extendida a 10 años con tamoxifeno en pacientes premenopáusicas o intolerantes a inhibidores de aromatasa con riesgo residual.
 - **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#9`
 
@@ -45,7 +45,7 @@
 - **Título:** A Comparison of Letrozole and Tamoxifen in Postmenopausal Women with Early Breast Cancer
 - **Cita:** Breast International Group (BIG) 1-98 Collaborative Group. A comparison of letrozole and tamoxifen in postmenopausal women with early breast cancer. N Engl J Med. 2005;353(26):2747-2757.
 - **DOI:** `10.1056/nejmoa052258` (PMID: 16382061)
-- **Resultados clave:** Letrozol redujo significativamente el riesgo de eventos de DFS en un frente a tamoxifeno (HR 0.81; IC 95 % 0.70–0.93; p = 0.003), reduciendo en un el riesgo de recurrencia a distancia.
+- **Resultados clave:** Letrozol redujo significativamente el riesgo de eventos de DFS frente a tamoxifeno (DFS a 5 años 84.0 % vs 81.4 %; HR 0.81; IC 95 % 0.70–0.93; p = 0.003), con una reducción significativa en el riesgo de recurrencia a distancia (HR 0.73; IC 95 % 0.60–0.88; p = 0.001).
 - **Cambio de práctica:** Estableció a los inhibidores de la aromatasa como la hormonoterapia adyuvante de primera elección en mujeres posmenopáusicas.
 - **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#8`
 
@@ -55,7 +55,7 @@
 - **DOI:** `10.1016/s0140-6736(15)60908-4` (PMID: 26211824)
 - **Resultados clave:** En mujeres posmenopáusicas (o con supresión ovárica), el tratamiento adyuvante con bifosfonatos (ácido zoledrónico o clodronato) produjo una reducción altamente significativa de las recurrencias óseas (HR 0.72; IC 95 % 0.60–0.86; p = 0.0002) y de la mortalidad por cáncer de mama a 10 años (HR 0.82; IC 95 % 0.73–0.93; p = 0.002). En premenopáusicas sin supresión ovárica no se observó beneficio.
 - **Cambio de práctica:** Incorporación de ácido zoledrónico adyuvante semestral por 3 años para reducir metástasis óseas y mejorar la supervivencia en mujeres posmenopáusicas.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#11`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#11`
 
 #### KEYNOTE-522 (pCR) (`d067dfb8`)
 - **Título:** Pembrolizumab for Early Triple-Negative Breast Cancer
@@ -63,7 +63,7 @@
 - **DOI:** `10.1056/nejmoa1910549` (PMID: 32101663)
 - **Resultados clave:** La tasa de respuesta patológica completa fue significativamente mayor en el grupo de pembrolizumab más quimioterapia (64.8 %; IC 95 % 59.9–69.5) frente a placebo más quimioterapia (51.2 %; IC 95 % 44.1–58.3; p < 0.001). El beneficio se observó independientemente de la expresión tumoral de PD-L1.
 - **Cambio de práctica:** Estableció el régimen neoadyuvante con pembrolizumab, carboplatino, taxano y antraciclina como estándar en estadios II–III.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#12`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#12`
 
 #### MINDACT (`994015db`)
 - **Título:** 70-Gene Signature as an Aid to Treatment Decisions in Early-Stage Breast Cancer
@@ -71,7 +71,7 @@
 - **DOI:** `10.1056/nejmoa1602253` (PMID: 27557300)
 - **Resultados clave:** En pacientes con alto riesgo clínico y bajo riesgo genómico (MammaPrint de 70 genes) que no recibieron quimioterapia, la tasa de supervivencia sin metástasis a distancia a 5 años fue 94.7 % (IC 95 % 92.5–96.2). Un total de 1550 pacientes (23.2 %) presentaron discordancia clínico-genómica, permitiendo evitar quimioterapia en aproximadamente el 46 % de los casos con alto riesgo clínico.
 - **Cambio de práctica:** Validó la seguridad de omitir quimioterapia adyuvante en pacientes con riesgo clínico alto cuando la firma genómica de 70 genes demuestra bajo riesgo.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#2`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#2`
 
 #### NATALEE (`fbb611ce`)
 - **Título:** Ribociclib plus Endocrine Therapy in Early Breast Cancer
@@ -79,7 +79,7 @@
 - **DOI:** `10.1056/nejmoa2305488` (PMID: 38507751)
 - **Resultados clave:** A 3 años, la tasa de iDFS fue del 90.4 % con ribociclib más IA frente a 87.1 % con IA solo (HR 0.75; IC 95 % 0.62–0.91; p = 0.003). El beneficio fue consistente en pacientes con ganglios positivos y en estadio IIA sin ganglios (N0) de alto riesgo.
 - **Cambio de práctica:** Ampliación de los criterios de inhibidores de CDK4/6 adyuvantes hacia pacientes en estadio IIA N0 de alto riesgo biológico.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#4`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#4`
 
 #### OlympiA (`1ef24630`)
 - **Título:** Adjuvant Olaparib for Patients with BRCA1- or BRCA2-Mutated Breast Cancer
@@ -87,7 +87,7 @@
 - **DOI:** `10.1056/nejmoa2105215` (PMID: 34081848)
 - **Resultados clave:** A 3 años, la supervivencia libre de enfermedad invasiva (iDFS) fue 85.9 % con olaparib vs 77.1 % con placebo (HR 0.58; IC 99.5 % 0.41–0.82; p < 0.001). Supervivencia libre de enfermedad a distancia (DDFS): 87.5 % vs 80.4 % (HR 0.57; IC 99.5 % 0.39–0.83; p < 0.001). Supervivencia global (SG): HR 0.68 (IC 99 % 0.44–1.05; p = 0.02), no significativa en el análisis interino.
 - **Cambio de práctica:** Estableció a olaparib por 1 año como estándar adyuvante obligado en pacientes con variantes germinales en BRCA1/2 y alto riesgo.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#5`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#5`
 
 #### RxPONDER (`7d8150cd`)
 - **Título:** 21-Gene Assay to Inform Chemotherapy Benefit in Node-Positive Breast Cancer
@@ -95,7 +95,7 @@
 - **DOI:** `10.1056/nejmoa2108873` (PMID: 34914339)
 - **Resultados clave:** En mujeres posmenopáusicas con 1-3 ganglios y RS ≤25, la quimioterapia no aportó beneficio (iDFS a 5 años 91.9 % con hormonoterapia sola vs 91.3 % con quimio-hormonoterapia; HR 1.02; IC 95 % 0.82–1.26; p = 0.89). En mujeres premenopáusicas, la quimioterapia aportó un beneficio significativo en iDFS (89.0 % vs 93.9 %; HR 0.60; IC 95 % 0.43–0.83; p = 0.002).
 - **Cambio de práctica:** Permitió omitir la quimioterapia adyuvante en pacientes posmenopáusicas con 1 a 3 ganglios positivos y RS ≤25.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#1`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#1`
 
 #### SOFT (`e1ec6ee8`)
 - **Título:** Tailoring Adjuvant Endocrine Therapy for Premenopausal Breast Cancer
@@ -103,7 +103,7 @@
 - **DOI:** `10.1056/nejmoa1803164` (PMID: 29863451)
 - **Resultados clave:** A 8 años, la supervivencia libre de enfermedad fue 78.9 % con tamoxifeno solo, 83.2 % con tamoxifeno más supresión ovárica y 85.9 % con exemestano más supresión ovárica (p = 0.009 para tamoxifeno vs tamoxifeno+SO). Supervivencia global a 8 años: 91.5 % vs 93.3 % vs 92.1 % (p = 0.01).
 - **Cambio de práctica:** Definió con claridad que la supresión ovárica es esencial en premenopáusicas que recibieron quimioterapia o con riesgo intermedio/alto, pero prescindible en tumores de bajo riesgo.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#7`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#7`
 
 #### SOFT/TEXT (`69424c34`)
 - **Título:** Adjuvant Exemestane with Ovarian Suppression in Premenopausal Breast Cancer
@@ -111,7 +111,7 @@
 - **DOI:** `10.1056/nejmoa1404037` (PMID: 24881463)
 - **Resultados clave:** A 5 años, la DFS fue del 91.1 % con exemestano más supresión de la función ovárica frente a 87.3 % con tamoxifeno más supresión ovárica (HR 0.72; IC 95 % 0.60–0.85; p < 0.001). El beneficio fue superior en pacientes con alto riesgo de recaída que habían recibido quimioterapia previa.
 - **Cambio de práctica:** Consolidó el uso de inhibidores de aromatasa combinados con supresión de la función ovárica como estándar preferente en premenopáusicas de alto riesgo.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#6`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#6`
 
 #### TAILORx (`acc88aca`)
 - **Título:** Adjuvant Chemotherapy Guided by a 21-Gene Expression Assay in Breast Cancer
@@ -119,7 +119,7 @@
 - **DOI:** `10.1056/nejmoa1804710` (PMID: 29860917)
 - **Resultados clave:** En la población global con RS 11–25, la hormonoterapia sola no fue inferior a la quimioterapia más hormonoterapia (iDFS a 9 años 83.3 % vs 84.3 %; HR 1.08; IC 95 % 0.94–1.24; p = 0.26). En el análisis exploratorio de mujeres ≤50 años, se observó algún beneficio de quimioterapia cuando el RS fue de 16 a 25.
 - **Cambio de práctica:** Desescaló de forma segura la quimioterapia adyuvante en mujeres posmenopáusicas pN0 con RS ≤25 y guió la selección precisa en mujeres jóvenes.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#0`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#0`
 
 #### USOR 9735 (`5ad52b63`)
 - **Título:** Docetaxel With Cyclophosphamide Is Associated With an Overall Survival Benefit Compared With Doxorubicin and Cyclophosphamide: 7-Year Follow-Up of US Oncology Research Trial 9735
@@ -127,7 +127,7 @@
 - **DOI:** `10.1200/jco.2008.18.4028` (PMID: 19204201)
 - **Resultados clave:** A 7 años de seguimiento, el régimen TC demostró superioridad estadísticamente significativa en supervivencia global frente a AC (87 % vs 82 %; HR 0.69; IC 95 % 0.50–0.97; p = 0.032) y en DFS (HR 0.74; IC 95 % 0.56–0.98; p = 0.033), sin toxicidad acumulativa por antraciclinas.
 - **Cambio de práctica:** Estableció el esquema TC por 4 ciclos como régimen sin antraciclinas de referencia en riesgo intermedio y en pacientes con riesgo cardiovascular.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#10`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#10`
 
 #### monarchE (`539f64e6`)
 - **Título:** Abemaciclib Combined With Endocrine Therapy for the Adjuvant Treatment of HR+, HER2–, Node-Positive, High-Risk, Early Breast Cancer (monarchE)
@@ -135,7 +135,7 @@
 - **DOI:** `10.1200/jco.20.02514` (PMID: 32954927)
 - **Resultados clave:** A 2 años, la supervivencia libre de enfermedad invasiva (iDFS) fue 92.2 % con abemaciclib más terapia endocrina vs 88.7 % con terapia endocrina sola (HR 0.75; IC 95 % 0.60–0.93; p = 0.01).
 - **Cambio de práctica:** Aprobación de abemaciclib por 2 años como estándar adyuvante en combinación con hormonoterapia en pacientes RH+/HER2− de alto riesgo.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#3`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#3`
 
 ## 2. Casos Clínicos (20)
 
@@ -295,7 +295,7 @@ El ensayo de fase III RxPONDER (SWOG S1007) aleatorizó a 5083 mujeres con cánc
   - *Explicación:* Incorrecta. El ácido zoledrónico es un tratamiento complementario que no reemplaza el tratamiento sistémico.
 
 **Justificación (Rationale):**
-En el ensayo RxPONDER (Kalinsky et al.), las mujeres premenopáusicas con 1 a 3 ganglios positivos y Recurrence Score de 0 a 25 que recibieron quimioterapia adyuvante más terapia endocrina presentaron una reducción del 40 % en el riesgo de recurrencia invasiva (HR 0.60; IC 95 % 0.43–0.83; p = 0.002) y una reducción del en metástasis a distancia frente a terapia endocrina sola, demostrando una clara divergencia biológica respecto a las pacientes posmenopáusicas.
+En el ensayo RxPONDER (Kalinsky et al.), las mujeres premenopáusicas con 1 a 3 ganglios positivos y Recurrence Score de 0 a 25 que recibieron quimioterapia adyuvante más terapia endocrina presentaron una reducción significativa en el riesgo de recurrencia invasiva (iDFS a 5 años 93.9 % vs 89.0 %; HR 0.60; IC 95 % 0.43–0.83; p = 0.002) y una reducción significativa en metástasis a distancia (HR 0.58; IC 95 % 0.39–0.87; p = 0.009) frente a terapia endocrina sola, demostrando una clara divergencia biológica respecto a las pacientes posmenopáusicas.
 
 ---
 

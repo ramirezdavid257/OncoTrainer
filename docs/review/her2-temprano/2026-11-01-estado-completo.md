@@ -8,7 +8,7 @@
 
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
-| **Ensayos clínicos** | 11 | 6 | 5 | 0 | 0 |
+| **Ensayos clínicos** | 11 | 7 | 4 | 0 | 0 |
 | **Casos clínicos (preguntas)** | 45 | 30 | 10 | 0 | 5 |
 | **Flashcards** | 30 | 30 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 5 | 5 | 0 | 0 | 0 |
@@ -25,7 +25,7 @@
 | 6 | `af778a27-1c25-43c9-b3e8-4984f3a460b1` | **HannaH** | III | 596 | `10.1016/s1470-2045(12)70329-7` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
 | 7 | `926ca797-0dc6-49e6-9501-a435418c181a` | **KATHERINE** | III | 1486 | `10.1056/nejmoa1814017` | 0.5 (0.39–0.64) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
 | 8 | `061321b4-b4df-4ffc-a80c-976b413cb206` | **NSABP B-31 / NCCTG N9831** | III | 3351 | `10.1056/nejmoa052122` | 0.48  | p = 0.0001 | `published` | ✓ 5 OK (0 block) |
-| 9 | `f090b809-0231-49b2-851a-2ff75a967065` | **NeoSphere** | II | 417 | `10.1016/s1470-2045(11)70336-9` | N/A  | p = 0.0141 | `auto_verified` | ✓ 5 OK (0 block) |
+| 9 | `f090b809-0231-49b2-851a-2ff75a967065` | **NeoSphere** | II | 417 | `10.1016/s1470-2045(11)70336-9` | N/A  | p = 0.0141 | `published` | ✓ 5 OK (0 block) |
 | 10 | `f22b5d66-b597-4f84-b43a-7c73a90a05d5` | **PERSEPHONE** | III | 4089 | `10.1016/s0140-6736(19)30650-6` | 1.07 (0.93–1.24) | p = 0.011 | `published` | ✓ 5 OK (0 block) |
 | 11 | `d032f596-60bf-4c8f-ae67-3655bb56931d` | **TRYPHAENA** | II | 225 | `10.1093/annonc/mdt182` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
 
@@ -101,7 +101,7 @@
 - **DOI:** `10.1016/s1470-2045(11)70336-9` (PMID: 22153890)
 - **Resultados clave:** La tasa de respuesta patológica completa (ypT0/is) fue significativamente mayor con docetaxel + pertuzumab + trastuzumab (45.8 %, 49 de 107 pacientes) frente a docetaxel + trastuzumab (29.0 %, 31 de 107 pacientes; p = 0.0141). Pertuzumab y trastuzumab solos sin quimioterapia lograron pCR en el 16.8 % de los casos.
 - **Cambio de práctica:** Aprobación regulatoria del doble bloqueo anti-HER2 con pertuzumab y trastuzumab asociado a quimioterapia en el contexto neoadyuvante.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-temprano/01-ensayos.json#6`
+- **Estado:** `published` (versión 1) | **Source key:** `her2-temprano/01-ensayos.json#6`
 
 #### PERSEPHONE (`f22b5d66`)
 - **Título:** 6 versus 12 months of adjuvant trastuzumab for HER2-positive early breast cancer (PERSEPHONE): 4-year disease-free survival results of a randomised phase 3 non-inferiority trial
@@ -115,7 +115,7 @@
 - **Título:** Pertuzumab plus trastuzumab in combination with standard neoadjuvant anthracycline-containing and anthracycline-free chemotherapy regimens in patients with HER2-positive early breast cancer: a randomized phase II cardiac safety study (TRYPHAENA)
 - **Cita:** Schneeweiss A, et al. Pertuzumab plus trastuzumab in combination with standard neoadjuvant anthracycline-containing and anthracycline-free chemotherapy regimens in patients with HER2-positive early breast cancer (TRYPHAENA). Ann Oncol. 2013;24(9):2278-2284.
 - **DOI:** `10.1093/annonc/mdt182` (PMID: 23704196)
-- **Resultados clave:** Las tasas de respuesta patológica completa (ypT0/is ypN0) fueron elevadas en todos los grupos: 61.6 % en FEC-THP secuencial, 57.3 % en FEC concurrente y 66.2 % en TCHP sin antraciclinas. La incidencia de eventos cardíacos sintomáticos fue baja (<4 %) y la disfunción ventricular fue transitoria.
+- **Resultados clave:** Las tasas de respuesta patológica completa (ypT0/is) fueron del 61.6 % en el brazo A (FEC+HP concurrente seguido de THP), 57.3 % en el brazo B (FEC secuencial seguido de THP) y 66.2 % en el brazo C (TCHP sin antraciclinas). Se observó disfunción sistólica sintomática del ventrículo izquierdo en el 2.7 % de las pacientes (brazo B).
 - **Cambio de práctica:** Consolidó el régimen TCHP (docetaxel, carboplatino, trastuzumab, pertuzumab) como estándar neoadyuvante altamente eficaz sin toxicidad acumulativa por antraciclinas.
 - **Estado:** `auto_verified` (versión 1) | **Source key:** `her2-temprano/01-ensayos.json#7`
 

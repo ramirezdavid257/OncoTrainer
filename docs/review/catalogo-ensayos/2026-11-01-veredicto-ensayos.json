@@ -1,0 +1,362 @@
+{
+  "scenario": "catalogo-ensayos-mama",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-01",
+  "note": "Aprobación del catálogo de ensayos de mama tras la auditoría de cifras v2. Retenidos por texto roto o error: DESTINY-Breast12, EMBRACA, EMBER-3, BIG 1-98, ATLAS, TRYPHAENA.",
+  "items": [
+    {
+      "id": "9070f2cb-9034-427a-93c7-a70047872eb3",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (ASCENT): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "85421185-cc94-4b45-b92e-250456a72f56",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (BCIRG-006): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "54269986-63d2-4318-8375-527f21128950",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (BOLERO-2): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "e8d86a88-fc1f-4c22-b103-a7480e03c942",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (BrighTNess): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "b0f9203c-1c7a-44e9-9078-7c65d112c9f5",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (CALGB 40603): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "e5204951-8dd9-404e-b32f-79d339bca5fc",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (CAPItello-291): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "3338e2c9-22c9-4a05-b051-43ff5bcd8d8b",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (CLEOPATRA): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "66b0ecd7-d023-4ca4-8cd2-ed995e3c79a9",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (CLEOPATRA (OS)): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "27d428bf-5330-4d60-a72b-cf91075177c0",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (CREATE-X): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "832f4ac2-d221-45b4-b020-6e6ce0654139",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (DESTINY-Breast03): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "498a2246-ac2a-456b-b58f-4a2715162d41",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (DESTINY-Breast03 (OS)): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "59bc7f2b-bf18-4d9b-a0c7-5b5543b451c7",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (DESTINY-Breast04): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "1d2892b5-6da4-4e3c-8401-f61fb62cd9af",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (DESTINY-Breast06): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "416ab87a-7633-434a-9e10-2fbd93583dfa",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (EA1131): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "039ccf4d-e25a-4f16-9904-c29e9115de53",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (EBCTCG bifosfonatos): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "4df36c83-b3d2-4443-907e-e8fedb7d497c",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (EBCTCG dosis densas): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "f5aee1f6-9598-4d45-b0a1-48d4c305ed67",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (EMERALD): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "00b79a5c-1b10-4a4c-8ea6-fb5da850e366",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (EMILIA): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "fc8adbde-8392-4059-84cd-542c985e7d3f",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (ExteNET): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "e4e8c5fb-227c-4d03-9702-6b8434031cb0",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (FALCON): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "f79c8224-d990-4480-8275-3c32099ec8f8",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (GBG 26): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "af778a27-1c25-43c9-b3e8-4984f3a460b1",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (HannaH): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "1a5900b8-3cf6-4b35-b0be-989a84501fee",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (HER2CLIMB): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "e4d4dbdd-e2d8-46f5-ab7f-64142ecb2689",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (HERNATA): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "eeebc486-8303-4bcf-a8f3-9ce9dc4df2ec",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (IMpassion130): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "67c70d5c-f5f3-4dea-ba2a-9ae6a1e35c74",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (INAVO120): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "c9cc0de9-1216-47d3-8849-65827652027f",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (KEYNOTE-355): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "457f00c5-0b51-41f3-97ec-5cf0eb5de019",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (KEYNOTE-355 (OS)): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "0ea27d0b-a6e6-4702-a169-7e29c814eb3f",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (KEYNOTE-522 (EFS)): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "41c9bb92-6363-4c2d-ab47-c71fcceb5736",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (KEYNOTE-522 (OS)): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "d067dfb8-43f0-4019-b941-d79ddd4fd77c",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (KEYNOTE-522 (pCR)): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "d282803e-1d3b-47c7-9410-21c25c71134d",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (Lapatinib + capecitabina): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "994015db-6e86-46ab-88fd-da70693f5be0",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (MINDACT): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "0fcab3d4-b975-46b3-90d7-853e73e53f3f",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (MONALEESA-2): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "1df43e73-0ad1-4bc6-8a33-a3d9d6c62493",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (MONALEESA-2 (OS)): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "039086c4-2265-4d51-b004-5a2f108a7cf3",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (MONALEESA-3 (OS)): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "4ee2ec19-8334-4739-914c-fc420b0e7322",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (MONALEESA-7 (OS)): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "e51919fa-f785-4aa3-ba1d-0d6e4f562b9d",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (MONARCH 2): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "2fb0362a-9b34-46e9-b2d1-c1249ab64325",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (MONARCH 3): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "539f64e6-c43b-472b-a446-00d88dd8bb25",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (monarchE): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "64a633e9-2d7f-4a6e-89b1-d4fa948b90e8",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (NALA): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "fbb611ce-eb5e-4add-945c-6c93a788d054",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (NATALEE): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "f090b809-0231-49b2-851a-2ff75a967065",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (NeoSphere): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "1ef24630-1e99-4add-9b56-c27543b34471",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (OlympiA): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "79ebca46-9c0b-4acd-807e-bf2087d02f8d",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (OlympiAD): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "0fd495cc-5807-4244-b4ac-84f812471f94",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (PALOMA-2): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "aa81543b-f3e7-4410-b450-76199980709b",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (PALOMA-3): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "8666e5ef-8622-4532-9fa4-c1600ccac07c",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (RIGHT Choice): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "7d8150cd-f1bc-484f-a629-343128349486",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (RxPONDER): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "7bbe019a-44c4-42bb-9ca0-963bce382ccd",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (Slamon 2001): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "e1ec6ee8-f275-4cfc-bf4c-19ccdbfc3ffb",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (SOFT): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "69424c34-0737-4b0d-82ee-0ea3a8da99d9",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (SOFT/TEXT): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "c1ae8df3-4f55-4a43-94d1-568cec19138f",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (SOLAR-1): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "3de38ca7-eebe-4d46-b05f-582d2dcbe12c",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (SYSUCC-001): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "acc88aca-afd6-451b-a796-df6e68f66154",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (TAILORx): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "6fbc3f23-0574-41ca-b63e-4d79ef28afc4",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (TNT): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "3e7c5531-f5ac-4498-a689-7c0c2124478a",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (TROPiCS-02): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "a3941e85-cb51-466c-a099-e01cd300679e",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (TROPION-Breast01): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    },
+    {
+      "id": "5ad52b63-149e-4097-b8a2-6ea6bd36af72",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión del coordinador (USOR 9735): cifras de key_results contrastadas literalmente con el abstract del DOI citado (auditoría 2026-11-01); cambio de práctica coherente con ESMO/NCCN/ASCO vigentes."
+    }
+  ]
+}

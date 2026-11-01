@@ -8,7 +8,7 @@
 
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
-| **Ensayos clínicos** | 10 | 0 | 10 | 0 | 0 |
+| **Ensayos clínicos** | 10 | 10 | 0 | 0 | 0 |
 | **Casos clínicos (preguntas)** | 20 | 0 | 20 | 0 | 0 |
 | **Flashcards** | 0 | 0 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 0 | 0 | 0 | 0 | 0 |
@@ -17,16 +17,16 @@
 
 | # | UUID | Acrónimo | Fase | N | DOI | HR (IC) | p-valor | Estado | Checks |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `e8d86a88-fc1f-4c22-b103-a7480e03c942` | **BrighTNess** | III | 634 | `10.1016/s1470-2045(18)30111-6` | N/A  | p = 0.0001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 2 | `b0f9203c-1c7a-44e9-9078-7c65d112c9f5` | **CALGB 40603** | II | 443 | `10.1200/jco.2014.57.0572` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
-| 3 | `27d428bf-5330-4d60-a72b-cf91075177c0` | **CREATE-X** | III | 910 | `10.1056/nejmoa1612645` | 0.7 (0.53–0.92) | p = 0.01 | `auto_verified` | ✓ 5 OK (0 block) |
-| 4 | `416ab87a-7633-434a-9e10-2fbd93583dfa` | **EA1131** | III | 408 | `10.1200/jco.21.00976` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
-| 5 | `4df36c83-b3d2-4443-907e-e8fedb7d497c` | **EBCTCG dosis densas** | III | 37298 | `10.1016/s0140-6736(18)33137-4` | 0.86 (0.82–0.91) | p = 0.0001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 6 | `0ea27d0b-a6e6-4702-a169-7e29c814eb3f` | **KEYNOTE-522 (EFS)** | III | 1174 | `10.1056/nejmoa2112651` | 0.63 (0.48–0.82) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 7 | `41c9bb92-6363-4c2d-ab47-c71fcceb5736` | **KEYNOTE-522 (OS)** | III | 1174 | `10.1056/nejmoa2409932` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
-| 8 | `d067dfb8-43f0-4019-b941-d79ddd4fd77c` | **KEYNOTE-522 (pCR)** | III | 1174 | `10.1056/nejmoa1910549` | N/A  | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 9 | `1ef24630-1e99-4add-9b56-c27543b34471` | **OlympiA** | III | 1836 | `10.1056/nejmoa2105215` | 0.58 (0.44–1.05) | p = 0.02 | `auto_verified` | ✓ 5 OK (0 block) |
-| 10 | `3de38ca7-eebe-4d46-b05f-582d2dcbe12c` | **SYSUCC-001** | III | 434 | `10.1001/jama.2020.23370` | 0.64 (0.42–0.95) | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 1 | `e8d86a88-fc1f-4c22-b103-a7480e03c942` | **BrighTNess** | III | 634 | `10.1016/s1470-2045(18)30111-6` | N/A  | p = 0.0001 | `published` | ✓ 5 OK (0 block) |
+| 2 | `b0f9203c-1c7a-44e9-9078-7c65d112c9f5` | **CALGB 40603** | II | 443 | `10.1200/jco.2014.57.0572` | N/A  | N/A | `published` | ✓ 5 OK (0 block) |
+| 3 | `27d428bf-5330-4d60-a72b-cf91075177c0` | **CREATE-X** | III | 910 | `10.1056/nejmoa1612645` | 0.7 (0.53–0.92) | p = 0.01 | `published` | ✓ 5 OK (0 block) |
+| 4 | `416ab87a-7633-434a-9e10-2fbd93583dfa` | **EA1131** | III | 408 | `10.1200/jco.21.00976` | N/A  | N/A | `published` | ✓ 5 OK (0 block) |
+| 5 | `4df36c83-b3d2-4443-907e-e8fedb7d497c` | **EBCTCG dosis densas** | III | 37298 | `10.1016/s0140-6736(18)33137-4` | 0.86 (0.82–0.91) | p = 0.0001 | `published` | ✓ 5 OK (0 block) |
+| 6 | `0ea27d0b-a6e6-4702-a169-7e29c814eb3f` | **KEYNOTE-522 (EFS)** | III | 1174 | `10.1056/nejmoa2112651` | 0.63 (0.48–0.82) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 7 | `41c9bb92-6363-4c2d-ab47-c71fcceb5736` | **KEYNOTE-522 (OS)** | III | 1174 | `10.1056/nejmoa2409932` | N/A  | N/A | `published` | ✓ 5 OK (0 block) |
+| 8 | `d067dfb8-43f0-4019-b941-d79ddd4fd77c` | **KEYNOTE-522 (pCR)** | III | 1174 | `10.1056/nejmoa1910549` | N/A  | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 9 | `1ef24630-1e99-4add-9b56-c27543b34471` | **OlympiA** | III | 1836 | `10.1056/nejmoa2105215` | 0.58 (0.44–1.05) | p = 0.02 | `published` | ✓ 5 OK (0 block) |
+| 10 | `3de38ca7-eebe-4d46-b05f-582d2dcbe12c` | **SYSUCC-001** | III | 434 | `10.1001/jama.2020.23370` | 0.64 (0.42–0.95) | N/A | `published` | ✓ 5 OK (0 block) |
 
 ### 1.1 Fichas de Ensayos Clínicos
 
@@ -36,7 +36,7 @@
 - **DOI:** `10.1016/s1470-2045(18)30111-6` (PMID: 29501363)
 - **Resultados clave:** La tasa de respuesta patológica completa (pCR) en mama y axila fue 53 % (168 de 316 pacientes) con paclitaxel más carboplatino y veliparib frente a 31 % (49 de 158 pacientes) con paclitaxel solo (p < 0.0001).
 - **Cambio de práctica:** Demostró el papel crucial del carboplatino neoadyuvante para duplicar las tasas de pCR en cáncer de mama triple negativo.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#4`
+- **Estado:** `published` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#4`
 
 #### CALGB 40603 (`b0f9203c`)
 - **Título:** Impact of the Addition of Carboplatin and/or Bevacizumab to Neoadjuvant Once-Per-Week Paclitaxel Followed by Dose-Dense Doxorubicin and Cyclophosphamide on Pathologic Complete Response Rates in Stage II to III Triple-Negative Breast Cancer: CALGB 40603 (Alliance)
@@ -44,7 +44,7 @@
 - **DOI:** `10.1200/jco.2014.57.0572` (PMID: 25092775)
 - **Resultados clave:** La adición de carboplatino incrementó la tasa de respuesta patológica completa (pCR) en mama del 44 % al 60 % (p = 0.0018) y en mama/axila del 41 % al 54 % (p = 0.0029). La adición de bevacizumab incrementó la pCR en mama del 48 % al 59 % (p = 0.0089).
 - **Cambio de práctica:** Evidencia clave para la incorporación de carboplatino a la quimioterapia neoadyuvante en centros de recursos limitados (Tier 3) sin acceso a inmunoterapia.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#5`
+- **Estado:** `published` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#5`
 
 #### CREATE-X (`27d428bf`)
 - **Título:** Adjuvant Capecitabine for Breast Cancer after Preoperative Chemotherapy
@@ -52,7 +52,7 @@
 - **DOI:** `10.1056/nejmoa1612645` (PMID: 28564564)
 - **Resultados clave:** En el subgrupo de cáncer de mama triple negativo, la capecitabina adyuvante produjo un beneficio marcado en DFS (HR 0.58; IC 95 % 0.39–0.87) y una reducción significativa en el riesgo de muerte (supervivencia global HR 0.52; IC 95 % 0.30–0.90).
 - **Cambio de práctica:** Estableció a la capecitabina adyuvante por 6 a 8 ciclos como estándar de cuidado ante enfermedad residual postneoadyuvancia sin inmunoterapia previa.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#3`
+- **Estado:** `published` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#3`
 
 #### EA1131 (`416ab87a`)
 - **Título:** Randomized Phase III Postoperative Trial of Platinum-Based Chemotherapy Versus Capecitabine in Patients With Residual Triple-Negative Breast Cancer Following Neoadjuvant Chemotherapy: ECOG-ACRIN EA1131
@@ -60,7 +60,7 @@
 - **DOI:** `10.1200/jco.21.00976` (PMID: 34092112)
 - **Resultados clave:** A 3 años, la supervivencia libre de enfermedad invasiva (iDFS) fue 42 % (IC 95 % 30–53) con platino vs 49 % (IC 95 % 39–59) con capecitabina, concluyendo futilidad del platino frente a capecitabina en enfermedad residual postneoadyuvante de cáncer de mama triple negativo.
 - **Cambio de práctica:** Confirmó que los platinos adyuvantes no deben sustituir a la capecitabina en enfermedad residual triple negativa tras neoadyuvancia.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#6`
+- **Estado:** `published` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#6`
 
 #### EBCTCG dosis densas (`4df36c83`)
 - **Título:** Increasing the dose intensity of chemotherapy by more frequent administration or sequential scheduling: a patient-level meta-analysis of 37 298 women with early breast cancer in 26 randomised trials
@@ -68,7 +68,7 @@
 - **DOI:** `10.1016/s0140-6736(18)33137-4` (PMID: 30739743)
 - **Resultados clave:** La quimioterapia de dosis densa (administrada cada 2 semanas con soporte de G-CSF) redujo la tasa de recurrencia a 10 años al 28.0 % frente al 31.4 % con esquemas convencionales cada 3 semanas (RR 0.86; IC 95 % 0.82–0.89; p < 0.0001) y la mortalidad por cáncer de mama a 10 años al 18.9 % frente al 21.3 % (RR 0.87; IC 95 % 0.83–0.92; p < 0.0001).
 - **Cambio de práctica:** Consolidó los esquemas en dosis densas (AC cada 2 semanas seguido de paclitaxel cada 2 semanas con G-CSF) como el estándar quimioterápico preferente en adyuvancia y neoadyuvancia.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#8`
+- **Estado:** `published` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#8`
 
 #### KEYNOTE-522 (EFS) (`0ea27d0b`)
 - **Título:** Event-free Survival with Pembrolizumab in Early Triple-Negative Breast Cancer
@@ -76,7 +76,7 @@
 - **DOI:** `10.1056/nejmoa2112651` (PMID: 35139274)
 - **Resultados clave:** A 36 meses, la tasa de EFS fue del 84.5 % con pembrolizumab-quimioterapia frente a 76.8 % con placebo-quimioterapia (HR 0.63; IC 95 % 0.48–0.82; p < 0.001). La reducción en eventos adversos a distancia y recaídas se mantuvo en pacientes con y sin pCR.
 - **Cambio de práctica:** Confirmó que el incremento de pCR se traduce de forma robusta en supervivencia libre de eventos a largo plazo.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#1`
+- **Estado:** `published` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#1`
 
 #### KEYNOTE-522 (OS) (`41c9bb92`)
 - **Título:** Overall Survival with Pembrolizumab in Early-Stage Triple-Negative Breast Cancer
@@ -84,7 +84,7 @@
 - **DOI:** `10.1056/nejmoa2409932` (PMID: 39282906)
 - **Resultados clave:** A 60 meses, la supervivencia global (SG) estimada fue 86.6 % (IC 95 % 84.0–88.8) en el grupo de pembrolizumab frente a 81.7 % (IC 95 % 77.5–85.2) en el grupo de placebo (p = 0.002).
 - **Cambio de práctica:** Consolidación definitiva del beneficio en supervivencia global del esquema neoadyuvante y adyuvante con pembrolizumab.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#2`
+- **Estado:** `published` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#2`
 
 #### KEYNOTE-522 (pCR) (`d067dfb8`)
 - **Título:** Pembrolizumab for Early Triple-Negative Breast Cancer
@@ -92,7 +92,7 @@
 - **DOI:** `10.1056/nejmoa1910549` (PMID: 32101663)
 - **Resultados clave:** La tasa de respuesta patológica completa fue significativamente mayor en el grupo de pembrolizumab más quimioterapia (64.8 %; IC 95 % 59.9–69.5) frente a placebo más quimioterapia (51.2 %; IC 95 % 44.1–58.3; p < 0.001). El beneficio se observó independientemente de la expresión tumoral de PD-L1.
 - **Cambio de práctica:** Estableció el régimen neoadyuvante con pembrolizumab, carboplatino, taxano y antraciclina como estándar en estadios II–III.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#12`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#12`
 
 #### OlympiA (`1ef24630`)
 - **Título:** Adjuvant Olaparib for Patients with BRCA1- or BRCA2-Mutated Breast Cancer
@@ -100,7 +100,7 @@
 - **DOI:** `10.1056/nejmoa2105215` (PMID: 34081848)
 - **Resultados clave:** A 3 años, la supervivencia libre de enfermedad invasiva (iDFS) fue 85.9 % con olaparib vs 77.1 % con placebo (HR 0.58; IC 99.5 % 0.41–0.82; p < 0.001). Supervivencia libre de enfermedad a distancia (DDFS): 87.5 % vs 80.4 % (HR 0.57; IC 99.5 % 0.39–0.83; p < 0.001). Supervivencia global (SG): HR 0.68 (IC 99 % 0.44–1.05; p = 0.02), no significativa en el análisis interino.
 - **Cambio de práctica:** Estableció a olaparib por 1 año como estándar adyuvante obligado en pacientes con variantes germinales en BRCA1/2 y alto riesgo.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#5`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-temprano/01-ensayos.json#5`
 
 #### SYSUCC-001 (`3de38ca7`)
 - **Título:** Effect of Capecitabine Maintenance Therapy Using Lower Dosage and Higher Frequency vs Observation on Disease-Free Survival Among Patients With Early-Stage Triple-Negative Breast Cancer Who Had Received Standard Treatment: The SYSUCC-001 Randomized Clinical Trial
@@ -108,7 +108,7 @@
 - **DOI:** `10.1001/jama.2020.23370` (PMID: 33300950)
 - **Resultados clave:** A 5 años, la DFS fue significativamente superior en el grupo de capecitabina metronómica de mantenimiento (82.8 %) frente a observación (73.0 %; HR 0.64; IC 95 % 0.42–0.95; p = 0.03). La supervivencia libre de metástasis a distancia también mejoró significativamente (HR 0.60). El perfil de toxicidad fue muy tolerable (síndrome mano-pie grado 3 en solo 7.7 %).
 - **Cambio de práctica:** Opción accesible y eficaz de consolidación adyuvante en entornos de recursos limitados (Tier 3) en pacientes con alto riesgo operadas de entrada.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#7`
+- **Estado:** `published` (versión 1) | **Source key:** `tn-temprano/01-ensayos.json#7`
 
 ## 2. Casos Clínicos (20)
 
@@ -181,13 +181,13 @@ En el ensayo KEYNOTE-522, la adición de pembrolizumab a la quimioterapia neoady
   - *Explicación:* Incorrecta. La capecitabina no sustituye a los esquemas poliquimioterápicos basados en antraciclinas, taxanos y platino en la neoadyuvancia curativa.
 - **[C]** ✗ Tratar con tamoxifeno empírico durante 4 meses para evaluar si existe respuesta endocrina oculta.
   - *Explicación:* Incorrecta. El tumor es completamente negativo para receptores de estrógeno y progesterona (0 %); la hormonoterapia carece de diana biológica.
-- **[D]** ✓ (Correcta) Quimioterapia neoadyuvante incorporando carboplatino semanal o cada 3 semanas junto con paclitaxel, seguido de doxorrubicina y ciclofosfamida (AC).
-  - *Explicación:* Correcta. En ausencia de inmunoterapia (Tier 3), los ensayos aleatorizados BrighTNess y CALGB 40603 demostraron que la adición de carboplatino a la quimioterapia con taxanos y antraciclinas incrementa significativamente la tasa de respuesta patológica completa (58 % con carboplatino vs 31 % sin carboplatino en BrighTNess; p < 0.0001; y 54 % vs 41 % en CALGB 40603; p = 0.0029).
 - **[E]** ✗ Cirugía radical con mastectomía y vaciamiento axilar de inmediato, omitiendo la quimioterapia neoadyuvante.
   - *Explicación:* Incorrecta. La quimioterapia neoadyuvante es obligada en enfermedad operable con afectación ganglionar o >2 cm para evaluar la respuesta patológica.
+- **[D]** ✓ (Correcta) Quimioterapia neoadyuvante incorporando carboplatino semanal o cada 3 semanas junto con paclitaxel, seguido de doxorrubicina y ciclofosfamida (AC).
+  - *Explicación:* Correcta. En ausencia de inmunoterapia (Tier 3), los ensayos aleatorizados BrighTNess y CALGB 40603 demostraron que la adición de carboplatino a la quimioterapia con taxanos y antraciclinas incrementa significativamente la tasa de respuesta patológica completa (53 % con carboplatino y veliparib vs 31 % con paclitaxel solo en BrighTNess, p < 0.0001; y 54 % vs 41 % en CALGB 40603, p = 0.0029).
 
 **Justificación (Rationale):**
-En pacientes con cáncer de mama triple negativo en estadio II-III donde no se dispone de pembrolizumab, la incorporación de carboplatino a la quimioterapia neoadyuvante basada en taxanos y antraciclinas incrementa notablemente la pCR. En el ensayo BrighTNess, la adición de carboplatino a paclitaxel logró una pCR del frente al con paclitaxel solo. En CALGB 40603, el agregado de carboplatino aumentó la pCR en mama y axila del al.
+En pacientes con cáncer de mama triple negativo en estadio II-III donde no se dispone de pembrolizumab, la incorporación de carboplatino a la quimioterapia neoadyuvante basada en taxanos y antraciclinas incrementa notablemente la pCR. En el ensayo BrighTNess, el régimen con carboplatino, paclitaxel y veliparib logró una pCR del 53 % (168 de 316) frente al 31 % (49 de 158) con paclitaxel solo (p < 0.0001). En el ensayo CALGB 40603, la adición de carboplatino aumentó significativamente la pCR en mama y axila (54 % vs 41 %; p = 0.0029).
 
 ---
 

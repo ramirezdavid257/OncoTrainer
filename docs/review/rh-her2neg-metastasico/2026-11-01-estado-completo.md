@@ -8,7 +8,7 @@
 
 | Tipo de Contenido | Total | Published | Auto Verified | Changes Requested | Otros |
 |---|---|---|---|---|---|
-| **Ensayos clínicos** | 22 | 0 | 22 | 0 | 0 |
+| **Ensayos clínicos** | 22 | 20 | 2 | 0 | 0 |
 | **Casos clínicos (preguntas)** | 20 | 0 | 20 | 0 | 0 |
 | **Flashcards** | 0 | 0 | 0 | 0 | 0 |
 | **Capítulos de Ruta** | 0 | 0 | 0 | 0 | 0 |
@@ -17,28 +17,28 @@
 
 | # | UUID | Acrónimo | Fase | N | DOI | HR (IC) | p-valor | Estado | Checks |
 |---|---|---|---|---|---|---|---|---|---|
-| 1 | `54269986-63d2-4318-8375-527f21128950` | **BOLERO-2** | III | 724 | `10.1056/nejmoa1109653` | 0.43 (0.35–0.54) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 2 | `e5204951-8dd9-404e-b32f-79d339bca5fc` | **CAPItello-291** | III | 708 | `10.1056/nejmoa2214131` | 0.5 (0.38–0.65) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 3 | `59bc7f2b-bf18-4d9b-a0c7-5b5543b451c7` | **DESTINY-Breast04** | III | 557 | `10.1056/nejmoa2203690` | N/A  | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 4 | `1d2892b5-6da4-4e3c-8401-f61fb62cd9af` | **DESTINY-Breast06** | III | 866 | `10.1056/nejmoa2407086` | 0.62 (0.52–0.75) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
+| 1 | `54269986-63d2-4318-8375-527f21128950` | **BOLERO-2** | III | 724 | `10.1056/nejmoa1109653` | 0.43 (0.35–0.54) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 2 | `e5204951-8dd9-404e-b32f-79d339bca5fc` | **CAPItello-291** | III | 708 | `10.1056/nejmoa2214131` | 0.5 (0.38–0.65) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 3 | `59bc7f2b-bf18-4d9b-a0c7-5b5543b451c7` | **DESTINY-Breast04** | III | 557 | `10.1056/nejmoa2203690` | N/A  | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 4 | `1d2892b5-6da4-4e3c-8401-f61fb62cd9af` | **DESTINY-Breast06** | III | 866 | `10.1056/nejmoa2407086` | 0.62 (0.52–0.75) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
 | 5 | `4f71df94-7a30-4546-b441-e5b4da94ec45` | **EMBER-3** | III | 874 | `10.1056/nejmoa2410858` | N/A  | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
 | 6 | `0ec9828f-a5d9-42e2-b82a-186d3fa5a64e` | **EMBRACA** | III | 431 | `10.1056/nejmoa1802905` | 0.54 (0.41–0.71) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 7 | `f5aee1f6-9598-4d45-b0a1-48d4c305ed67` | **EMERALD** | III | 478 | `10.1200/jco.22.00338` | 0.55 (0.39–0.77) | N/A | `auto_verified` | ✓ 5 OK (0 block) |
-| 8 | `e4e8c5fb-227c-4d03-9702-6b8434031cb0` | **FALCON** | III | 462 | `10.1016/s0140-6736(16)32389-3` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
-| 9 | `67c70d5c-f5f3-4dea-ba2a-9ae6a1e35c74` | **INAVO120** | III | 325 | `10.1056/nejmoa2404625` | 0.43 (0.32–0.59) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 10 | `0fcab3d4-b975-46b3-90d7-853e73e53f3f` | **MONALEESA-2** | III | 668 | `10.1056/nejmoa1609709` | 0.56 (0.43–0.72) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 11 | `1df43e73-0ad1-4bc6-8a33-a3d9d6c62493` | **MONALEESA-2 (OS)** | III | 668 | `10.1056/nejmoa2114663` | 0.76 (0.63–0.93) | p = 0.008 | `auto_verified` | ✓ 5 OK (0 block) |
-| 12 | `039086c4-2265-4d51-b004-5a2f108a7cf3` | **MONALEESA-3 (OS)** | III | 726 | `10.1056/nejmoa1911149` | 0.72 (0.57–0.92) | p = 0.00455 | `auto_verified` | ✓ 5 OK (0 block) |
-| 13 | `4ee2ec19-8334-4739-914c-fc420b0e7322` | **MONALEESA-7 (OS)** | III | 672 | `10.1056/nejmoa1903765` | 0.71 (0.54–0.95) | p = 0.00973 | `auto_verified` | ✓ 5 OK (0 block) |
-| 14 | `e51919fa-f785-4aa3-ba1d-0d6e4f562b9d` | **MONARCH 2** | III | 669 | `10.1200/jco.2017.73.7585` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
-| 15 | `2fb0362a-9b34-46e9-b2d1-c1249ab64325` | **MONARCH 3** | III | 493 | `10.1200/jco.2017.75.6155` | 0.54 (0.41–0.72) | p = 0.000021 | `auto_verified` | ✓ 5 OK (0 block) |
-| 16 | `79ebca46-9c0b-4acd-807e-bf2087d02f8d` | **OlympiAD** | III | 302 | `10.1056/nejmoa1706450` | 0.58 (0.43–0.8) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 17 | `0fd495cc-5807-4244-b4ac-84f812471f94` | **PALOMA-2** | III | 666 | `10.1056/nejmoa1607303` | 0.58 (0.46–0.72) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 18 | `aa81543b-f3e7-4410-b450-76199980709b` | **PALOMA-3** | III | 521 | `10.1056/nejmoa1505270` | 0.42 (0.32–0.56) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 19 | `8666e5ef-8622-4532-9fa4-c1600ccac07c` | **RIGHT Choice** | II | 222 | `10.1200/jco.24.00144` | N/A  | N/A | `auto_verified` | ✓ 5 OK (0 block) |
-| 20 | `c1ae8df3-4f55-4a43-94d1-568cec19138f` | **SOLAR-1** | III | 572 | `10.1056/nejmoa1813904` | 0.65 (0.5–0.85) | p = 0.001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 21 | `a3941e85-cb51-466c-a099-e01cd300679e` | **TROPION-Breast01** | III | 732 | `10.1200/jco.24.00920` | 0.63 (0.52–0.76) | p = 0.0001 | `auto_verified` | ✓ 5 OK (0 block) |
-| 22 | `3e7c5531-f5ac-4498-a689-7c0c2124478a` | **TROPiCS-02** | III | 543 | `10.1200/jco.22.01002` | 0.66 (0.53–0.83) | N/A | `auto_verified` | ✓ 5 OK (0 block) |
+| 7 | `f5aee1f6-9598-4d45-b0a1-48d4c305ed67` | **EMERALD** | III | 478 | `10.1200/jco.22.00338` | 0.55 (0.39–0.77) | N/A | `published` | ✓ 5 OK (0 block) |
+| 8 | `e4e8c5fb-227c-4d03-9702-6b8434031cb0` | **FALCON** | III | 462 | `10.1016/s0140-6736(16)32389-3` | N/A  | N/A | `published` | ✓ 5 OK (0 block) |
+| 9 | `67c70d5c-f5f3-4dea-ba2a-9ae6a1e35c74` | **INAVO120** | III | 325 | `10.1056/nejmoa2404625` | 0.43 (0.32–0.59) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 10 | `0fcab3d4-b975-46b3-90d7-853e73e53f3f` | **MONALEESA-2** | III | 668 | `10.1056/nejmoa1609709` | 0.56 (0.43–0.72) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 11 | `1df43e73-0ad1-4bc6-8a33-a3d9d6c62493` | **MONALEESA-2 (OS)** | III | 668 | `10.1056/nejmoa2114663` | 0.76 (0.63–0.93) | p = 0.008 | `published` | ✓ 5 OK (0 block) |
+| 12 | `039086c4-2265-4d51-b004-5a2f108a7cf3` | **MONALEESA-3 (OS)** | III | 726 | `10.1056/nejmoa1911149` | 0.72 (0.57–0.92) | p = 0.00455 | `published` | ✓ 5 OK (0 block) |
+| 13 | `4ee2ec19-8334-4739-914c-fc420b0e7322` | **MONALEESA-7 (OS)** | III | 672 | `10.1056/nejmoa1903765` | 0.71 (0.54–0.95) | p = 0.00973 | `published` | ✓ 5 OK (0 block) |
+| 14 | `e51919fa-f785-4aa3-ba1d-0d6e4f562b9d` | **MONARCH 2** | III | 669 | `10.1200/jco.2017.73.7585` | N/A  | N/A | `published` | ✓ 5 OK (0 block) |
+| 15 | `2fb0362a-9b34-46e9-b2d1-c1249ab64325` | **MONARCH 3** | III | 493 | `10.1200/jco.2017.75.6155` | 0.54 (0.41–0.72) | p = 0.000021 | `published` | ✓ 5 OK (0 block) |
+| 16 | `79ebca46-9c0b-4acd-807e-bf2087d02f8d` | **OlympiAD** | III | 302 | `10.1056/nejmoa1706450` | 0.58 (0.43–0.8) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 17 | `0fd495cc-5807-4244-b4ac-84f812471f94` | **PALOMA-2** | III | 666 | `10.1056/nejmoa1607303` | 0.58 (0.46–0.72) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 18 | `aa81543b-f3e7-4410-b450-76199980709b` | **PALOMA-3** | III | 521 | `10.1056/nejmoa1505270` | 0.42 (0.32–0.56) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 19 | `8666e5ef-8622-4532-9fa4-c1600ccac07c` | **RIGHT Choice** | II | 222 | `10.1200/jco.24.00144` | N/A  | N/A | `published` | ✓ 5 OK (0 block) |
+| 20 | `c1ae8df3-4f55-4a43-94d1-568cec19138f` | **SOLAR-1** | III | 572 | `10.1056/nejmoa1813904` | 0.65 (0.5–0.85) | p = 0.001 | `published` | ✓ 5 OK (0 block) |
+| 21 | `a3941e85-cb51-466c-a099-e01cd300679e` | **TROPION-Breast01** | III | 732 | `10.1200/jco.24.00920` | 0.63 (0.52–0.76) | p = 0.0001 | `published` | ✓ 5 OK (0 block) |
+| 22 | `3e7c5531-f5ac-4498-a689-7c0c2124478a` | **TROPiCS-02** | III | 543 | `10.1200/jco.22.01002` | 0.66 (0.53–0.83) | N/A | `published` | ✓ 5 OK (0 block) |
 
 ### 1.1 Fichas de Ensayos Clínicos
 
@@ -48,7 +48,7 @@
 - **DOI:** `10.1056/nejmoa1109653` (PMID: 22149876)
 - **Resultados clave:** Mediana de supervivencia libre de progresión (PFS) por revisión central independiente: 10.6 meses con everolimus más exemestano vs 4.1 meses con placebo más exemestano (HR 0.36; IC 95 % 0.27–0.47; p < 0.001); por evaluación local del investigador: 6.9 vs 2.8 meses (HR 0.43; IC 95 % 0.35–0.54; p < 0.001).
 - **Cambio de práctica:** Estándar universal de segunda línea para superar la resistencia endocrina, disponible en todos los niveles asistenciales (Tiers 1, 2 y 3).
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#21`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#21`
 
 #### CAPItello-291 (`e5204951`)
 - **Título:** Capivasertib in Hormone Receptor–Positive Advanced Breast Cancer
@@ -56,7 +56,7 @@
 - **DOI:** `10.1056/nejmoa2214131` (PMID: 37256976)
 - **Resultados clave:** En pacientes con alteraciones genómicas en la vía AKT (PIK3CA, AKT1 o PTEN), la mediana de PFS fue de 7.3 meses con capivasertib-fulvestrant vs 3.1 meses con placebo-fulvestrant (HR 0.50; IC 95 % 0.38–0.65; p < 0.001). En la población global, la PFS fue de 7.2 vs 3.6 meses (HR 0.60; p < 0.001). Diarrea grado ≥3 en el 9.3 % y erupción cutánea en el 12.1 %.
 - **Cambio de práctica:** Estableció a capivasertib más fulvestrant como estándar de segunda línea tras progresión a CDK4/6 en presencia de mutaciones en PIK3CA, AKT1 o pérdida de PTEN.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#10`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#10`
 
 #### DESTINY-Breast04 (`59bc7f2b`)
 - **Título:** Trastuzumab Deruxtecan in Previously Treated HER2-Low Advanced Breast Cancer
@@ -64,7 +64,7 @@
 - **DOI:** `10.1056/nejmoa2203690` (PMID: 35665782)
 - **Resultados clave:** En pacientes RH+, la mediana de PFS fue de 10.1 meses con T-DXd vs 5.4 meses con quimioterapia (HR 0.51; p < 0.001) y la supervivencia global fue de 23.9 vs 17.5 meses (HR 0.64; p = 0.003). En todos los pacientes (incluyendo RH−), la PFS fue de 9.9 vs 5.1 meses (HR 0.50; p < 0.001) y la OS de 23.4 vs 16.8 meses (HR 0.64; p = 0.001). Neumonitis/enfermedad pulmonar intersticial en 12.1 % (grado 5 en 0.8 %).
 - **Cambio de práctica:** Cambio de paradigma histórico: redefinió el espectro terapéutico de HER2 creando la categoría clínica de HER2-low tratable con conjugado anticuerpo-fármaco.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#16`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#16`
 
 #### DESTINY-Breast06 (`1d2892b5`)
 - **Título:** Trastuzumab Deruxtecan after Endocrine Therapy in Metastatic Breast Cancer
@@ -72,13 +72,13 @@
 - **DOI:** `10.1056/nejmoa2407086` (PMID: 39282896)
 - **Resultados clave:** En pacientes con enfermedad HER2-low, la mediana de supervivencia libre de progresión (PFS) fue 13.2 meses (IC 95 % 11.4–15.2) con T-DXd frente a 8.1 meses (IC 95 % 7.0–9.0) con quimioterapia (HR 0.62; IC 95 % 0.52–0.75; p < 0.001), con resultados consistentes en la población exploratoria con expresión ultrabaja de HER2 (HER2-ultralow).
 - **Cambio de práctica:** Posicionó a T-DXd antes de la quimioterapia convencional en pacientes con resistencia endocrina con tumores HER2-low o ultralow.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#17`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#17`
 
 #### EMBER-3 (`4f71df94`)
 - **Título:** Imlunestrant with or without Abemaciclib in Advanced Breast Cancer
 - **Cita:** Jhaveri KL, et al. Imlunestrant with or without abemaciclib in advanced breast cancer. N Engl J Med. 2025;392(12):1189-1202.
 - **DOI:** `10.1056/nejmoa2410858` (PMID: 39660834)
-- **Resultados clave:** Imlunestrant demostró una prolongación estadísticamente significativa de la PFS frente a la terapia endocrina estándar en pacientes con mutaciones en ESR1 (; p < 0.001) y un perfil de tolerabilidad oral favorable sin bradicardia ni toxicidad visual limitante.
+- **Resultados clave:** Imlunestrant demostró una prolongación estadísticamente significativa de la PFS frente a la terapia endocrina estándar en pacientes con mutaciones en ESR1 (mediana 5.5 meses vs 3.8 meses; diferencia en tiempo medio restringido de 2.6 meses; IC 95 % 1.2–3.9; p < 0.001) y un perfil de tolerabilidad oral favorable sin bradicardia ni toxicidad visual limitante.
 - **Cambio de práctica:** Consolidación de los SERD orales de segunda generación como monoterapia o en combinación con CDK4/6 en resistencia endocrina con mutación en ESR1.
 - **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#13`
 
@@ -86,7 +86,7 @@
 - **Título:** Talazoparib in Patients with Advanced Breast Cancer and a Germline BRCA Mutation
 - **Cita:** Litton JK, et al. Talazoparib in patients with advanced breast cancer and a germline BRCA mutation. N Engl J Med. 2018;379(8):753-763.
 - **DOI:** `10.1056/nejmoa1802905` (PMID: 30110579)
-- **Resultados clave:** La mediana de PFS fue significativamente superior con talazoparib (8.6 meses vs 5.6 meses con quimioterapia; HR 0.54; IC 95 % 0.41–0.71; p < 0.001). Tasa de respuesta objetiva del 62.6 % vs 27.2 %. Anemia grado 3 en el .
+- **Resultados clave:** La mediana de PFS fue significativamente superior con talazoparib (8.6 meses vs 5.6 meses con quimioterapia; HR 0.54; IC 95 % 0.41–0.71; p < 0.001). Tasa de respuesta objetiva del 62.6 % vs 27.2 % (odds ratio 5.0; IC 95 % 2.9–8.8; p < 0.001). Los eventos adversos hematológicos de grado 3-4 (principalmente anemia) se presentaron en el 55 % con talazoparib vs 38 % con quimioterapia.
 - **Cambio de práctica:** Estableció a talazoparib como una opción de monoterapia oral altamente eficaz y de baja toxicidad frente a quimioterapia en portadores de gBRCA.
 - **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#15`
 
@@ -96,7 +96,7 @@
 - **DOI:** `10.1200/jco.22.00338` (PMID: 35584336)
 - **Resultados clave:** PFS prolongada con elacestrant frente al estándar endocrino en todos los pacientes (HR 0.70; IC 95 % 0.55–0.88; p = 0.002) y en pacientes con mutaciones detectables en ESR1 (HR 0.55; IC 95 % 0.39–0.77; p = 0.0005).
 - **Cambio de práctica:** Aprobación del primer SERD oral dirigido para pacientes con mutaciones adquiridas en ESR1 tras resistencia a inhibidores de aromatasa.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#12`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#12`
 
 #### FALCON (`e4e8c5fb`)
 - **Título:** Fulvestrant 500 mg versus anastrozole 1 mg for hormone receptor-positive advanced breast cancer (FALCON): an international, randomised, double-blind, phase 3 trial
@@ -104,7 +104,7 @@
 - **DOI:** `10.1016/s0140-6736(16)32389-3` (PMID: 27908454)
 - **Resultados clave:** Mediana de supervivencia libre de progresión (PFS): 16.6 meses (IC 95 % 13.83–20.99) con fulvestrant vs 13.8 meses (IC 95 % 11.99–16.59) con anastrozol (HR 0.797; IC 95 % 0.637–0.999; p = 0.0486).
 - **Cambio de práctica:** Estableció a fulvestrant 500 mg como opción de primera línea en monoterapia, especialmente valiosa en entornos de recursos limitados (Tier 3) sin acceso a CDK4/6.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#20`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#20`
 
 #### INAVO120 (`67c70d5c`)
 - **Título:** Inavolisib-Based Therapy in PIK3CA-Mutated Advanced Breast Cancer
@@ -112,7 +112,7 @@
 - **DOI:** `10.1056/nejmoa2404625` (PMID: 39476340)
 - **Resultados clave:** La mediana de PFS fue de 15.0 meses en el grupo de inavolisib frente a 7.3 meses en el grupo placebo (HR 0.43; IC 95 % 0.32–0.59; p < 0.001). Tasa de respuesta objetiva del 58.4 % vs 25.0 %. Hiperglucemia grado 3-4 en el 5.6 % y estomatitis en el 5.6 %.
 - **Cambio de práctica:** Nuevo estándar de primera línea preferente con triplete dirigido en pacientes con resistencia endocrina primaria/temprana y mutación en PIK3CA.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#8`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#8`
 
 #### MONALEESA-2 (`0fcab3d4`)
 - **Título:** Ribociclib as First-Line Therapy for HR-Positive, Advanced Breast Cancer
@@ -120,7 +120,7 @@
 - **DOI:** `10.1056/nejmoa1609709` (PMID: 27717303)
 - **Resultados clave:** A 18 meses, la tasa de PFS fue del 63.0 % en el grupo ribociclib vs 42.2 % en el grupo placebo (HR 0.56; IC 95 % 0.43–0.72; p < 0.001). Neutropenia grado 3-4 en el 59.3 % con ribociclib.
 - **Cambio de práctica:** Estableció a la combinación de ribociclib con inhibidores de aromatasa como estándar de primera línea en enfermedad metastásica RH+/HER2−.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#0`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#0`
 
 #### MONALEESA-2 (OS) (`1df43e73`)
 - **Título:** Overall Survival with Ribociclib plus Letrozole in Advanced Breast Cancer
@@ -128,7 +128,7 @@
 - **DOI:** `10.1056/nejmoa2114663` (PMID: 35263519)
 - **Resultados clave:** La mediana de supervivencia global fue de 63.9 meses con ribociclib más letrozol frente a 51.4 meses con letrozol solo, una ganancia absoluta de más de 12 meses en supervivencia (HR 0.76; IC 95 % 0.63–0.93; p = 0.008).
 - **Cambio de práctica:** Primera demostración de beneficio significativo y clínicamente relevante en supervivencia global de un inhibidor CDK4/6 en primera línea posmenopáusica.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#1`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#1`
 
 #### MONALEESA-3 (OS) (`039086c4`)
 - **Título:** Overall Survival with Ribociclib plus Fulvestrant in Advanced Breast Cancer
@@ -136,7 +136,7 @@
 - **DOI:** `10.1056/nejmoa1911149` (PMID: 31826360)
 - **Resultados clave:** A 42 meses, la supervivencia global estimada fue del 57.8 % en el grupo ribociclib vs 45.9 % en el grupo placebo (HR 0.72; IC 95 % 0.57–0.92; p = 0.00455), con beneficio consistente en pacientes de primera y segunda línea.
 - **Cambio de práctica:** Validó el beneficio en supervivencia de fulvestrant más ribociclib tanto en recaída temprana como tras resistencia endocrina.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#3`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#3`
 
 #### MONALEESA-7 (OS) (`4ee2ec19`)
 - **Título:** Overall Survival with Ribociclib plus Endocrine Therapy in Breast Cancer
@@ -144,7 +144,7 @@
 - **DOI:** `10.1056/nejmoa1903765` (PMID: 31166679)
 - **Resultados clave:** A 42 meses, la supervivencia global fue del 70.2 % con ribociclib frente al 46.0 % con placebo (HR 0.71; IC 95 % 0.54–0.95; p = 0.00973), demostrando una prolongación significativa de la supervivencia en mujeres jóvenes.
 - **Cambio de práctica:** Consolidó el triplete de ribociclib + inhibidor de aromatasa + goserelina como estándar de oro indiscutible en premenopáusicas metastásicas.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#2`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#2`
 
 #### MONARCH 2 (`e51919fa`)
 - **Título:** MONARCH 2: Abemaciclib in Combination With Fulvestrant in Women With HR+/HER2– Advanced Breast Cancer Who Had Progressed While Receiving Endocrine Therapy
@@ -152,7 +152,7 @@
 - **DOI:** `10.1200/jco.2017.73.7585` (PMID: 28580882)
 - **Resultados clave:** Mediana de supervivencia libre de progresión (PFS): 16.4 meses con abemaciclib más fulvestrant vs 9.3 meses con placebo más fulvestrant (HR 0.553; IC 95 % 0.449–0.681; p < 0.001). Tasa de respuesta objetiva (ORR) en enfermedad medible: 48.1 % vs 21.3 %.
 - **Cambio de práctica:** Estableció la eficacia de abemaciclib en segunda línea tras resistencia a inhibidores de aromatasa.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#5`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#5`
 
 #### MONARCH 3 (`2fb0362a`)
 - **Título:** MONARCH 3: Abemaciclib As Initial Therapy for Advanced Breast Cancer
@@ -160,7 +160,7 @@
 - **DOI:** `10.1200/jco.2017.75.6155` (PMID: 28968163)
 - **Resultados clave:** La mediana de PFS fue significativamente superior en el grupo abemaciclib (no alcanzada vs 14.7 meses; HR 0.54; IC 95 % 0.41–0.72; p = 0.000021). Tasa de respuesta objetiva del 59 % vs 44 % (p = 0.004) en pacientes con enfermedad medible.
 - **Cambio de práctica:** Consolidó a abemaciclib en esquema continuo como opción de primera línea con marcada eficacia en respuesta tumoral.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#4`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#4`
 
 #### OlympiAD (`79ebca46`)
 - **Título:** Olaparib for Metastatic Breast Cancer in Patients with a Germline BRCA Mutation
@@ -168,7 +168,7 @@
 - **DOI:** `10.1056/nejmoa1706450` (PMID: 28578601)
 - **Resultados clave:** La mediana de PFS fue significativamente mayor con olaparib (7.0 meses) que con quimioterapia estándar (4.2 meses; HR 0.58; IC 95 % 0.43–0.80; p < 0.001). Tasa de respuesta del 59.9 % vs 28.8 %. Menor tasa de eventos adversos grado ≥3 (36.6 % vs 50.5 %).
 - **Cambio de práctica:** Primer ensayo de fase III que demostró la superioridad de un inhibidor de PARP frente a quimioterapia en cáncer de mama avanzado con mutación germinal en BRCA.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#14`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#14`
 
 #### PALOMA-2 (`0fd495cc`)
 - **Título:** Palbociclib and Letrozole in Advanced Breast Cancer
@@ -176,7 +176,7 @@
 - **DOI:** `10.1056/nejmoa1607303` (PMID: 27959613)
 - **Resultados clave:** La mediana de PFS fue de 24.8 meses con palbociclib-letrozol frente a 14.5 meses con placebo-letrozol (HR 0.58; IC 95 % 0.46–0.72; p < 0.001). La toxicidad más frecuente fue neutropenia asintomática sin mayor tasa de neutropenia febril (1.8 %).
 - **Cambio de práctica:** Primer ensayo de fase III confirmatorio del beneficio de los inhibidores de CDK4/6 en primera línea.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#6`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#6`
 
 #### PALOMA-3 (`aa81543b`)
 - **Título:** Palbociclib in Hormone-Receptor–Positive Advanced Breast Cancer
@@ -184,7 +184,7 @@
 - **DOI:** `10.1056/nejmoa1505270` (PMID: 26030518)
 - **Resultados clave:** Mediana de supervivencia libre de progresión (PFS): 9.2 meses (IC 95 % 7.5–no estimable) con palbociclib más fulvestrant vs 3.8 meses (IC 95 % 3.5–5.5) con placebo más fulvestrant (HR 0.42; IC 95 % 0.32–0.56; p < 0.001).
 - **Cambio de práctica:** Demostró el beneficio del rescate con CDK4/6 tras resistencia endocrina adquirida.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#7`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#7`
 
 #### RIGHT Choice (`8666e5ef`)
 - **Título:** Final Results of RIGHT Choice: Ribociclib Plus Endocrine Therapy Versus Combination Chemotherapy in Premenopausal Women With Clinically Aggressive Hormone Receptor–Positive/Human Epidermal Growth Factor Receptor 2–Negative Advanced Breast Cancer
@@ -192,7 +192,7 @@
 - **DOI:** `10.1200/jco.24.00144` (PMID: 38771995)
 - **Resultados clave:** Mediana de supervivencia libre de progresión (PFS): 21.8 meses (IC 95 % 17.4–26.7) con ribociclib más terapia endocrina vs 12.8 meses (IC 95 % 10.1–18.4) con quimioterapia combinada (HR 0.61; IC 95 % 0.43–0.87; p = 0.003).
 - **Cambio de práctica:** Demostró que ribociclib + terapia endocrina supera a la poliquimioterapia incluso en enfermedad biológicamente agresiva en mujeres jóvenes.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#9`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#9`
 
 #### SOLAR-1 (`c1ae8df3`)
 - **Título:** Alpelisib for PIK3CA-Mutated, Hormone Receptor–Positive Advanced Breast Cancer
@@ -200,7 +200,7 @@
 - **DOI:** `10.1056/nejmoa1813904` (PMID: 31091374)
 - **Resultados clave:** En pacientes con mutación en PIK3CA, la mediana de PFS casi se duplicó: 11.0 meses con alpelisib-fulvestrant vs 5.7 meses con placebo-fulvestrant (HR 0.65; IC 95 % 0.50–0.85; p < 0.001). Hiperglucemia grado 3-4 en el 36.6 % y rash cutáneo en el 9.9 %.
 - **Cambio de práctica:** Primera terapia dirigida aprobada guiada por biomarcador en cáncer de mama avanzado con mutación en PIK3CA.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#11`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#11`
 
 #### TROPION-Breast01 (`a3941e85`)
 - **Título:** Datopotamab Deruxtecan Versus Chemotherapy in Previously Treated Inoperable or Metastatic Hormone Receptor–Positive, Human Epidermal Growth Factor Receptor 2–Negative Breast Cancer: Results From the Phase III TROPION-Breast01 Study
@@ -208,7 +208,7 @@
 - **DOI:** `10.1200/jco.24.00920` (PMID: 39265124)
 - **Resultados clave:** Dato-DXd redujo significativamente el riesgo de progresión o muerte frente a quimioterapia (HR 0.63; IC 95 % 0.52–0.76; p < 0.0001; tendencia en SG con HR 0.84; IC 95 % 0.62–1.14). La tasa de eventos adversos relacionados con el tratamiento de grado ≥3 fue inferior con Dato-DXd (20.8 % vs 44.7 %).
 - **Cambio de práctica:** Validó a los anticuerpos conjugados anti-TROP2 como alternativa preferente de baja toxicidad sistémica frente a quimioterapia convencional tras falla endocrina.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#19`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#19`
 
 #### TROPiCS-02 (`3e7c5531`)
 - **Título:** Sacituzumab Govitecan in Hormone Receptor–Positive/Human Epidermal Growth Factor Receptor 2–Negative Metastatic Breast Cancer
@@ -216,7 +216,7 @@
 - **DOI:** `10.1200/jco.22.01002` (PMID: 36027558)
 - **Resultados clave:** Supervivencia libre de progresión (PFS): 5.5 meses con sacituzumab govitecán vs 4.0 meses con quimioterapia (HR 0.66; IC 95 % 0.53–0.83; p = 0.0003). Supervivencia global (SG) en análisis interino inmadura (HR 0.84; p = 0.14). Tasa de respuesta objetiva (ORR): 21 % vs 14 %.
 - **Cambio de práctica:** Aprobación de sacituzumab govitecan en cáncer de mama avanzado RH+/HER2− pretratado intensamente con quimioterapia.
-- **Estado:** `auto_verified` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#18`
+- **Estado:** `published` (versión 1) | **Source key:** `rh-her2neg-metastasico/01-ensayos.json#18`
 
 ## 2. Casos Clínicos (20)
 
