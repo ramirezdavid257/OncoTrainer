@@ -1,0 +1,128 @@
+{
+  "scenario": "her2-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-02",
+  "note": "Ola 2 · Lote 1: revisión clínica del coordinador. Piezas pendientes de decisión de Tier no se incluyen.",
+  "items": [
+    {
+      "id": "963c95e8",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "d5349d5b",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "f215b680",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "4d0fdbd9",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "a2757495",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "6670e582",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "ca54b0fc",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "d715c77b",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "14d7738c",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "7e719516",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "9cb2f5d2",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "c6e8ccd2",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "86134230",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "d994dc42",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "5856a7b5",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "a5a2e86a",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "2150aaa2",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "90972abb",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: duplica a ca54b0fc (Tier 2, AC-TH neoadyuvante) y la viñeta describe un conglomerado ganglionar (cN2a) como cN1."
+    },
+    {
+      "id": "577aca9e",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: duplica a a2757495 (Tier 2, residual: completar trastuzumab)."
+    },
+    {
+      "id": "53599cfc",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: duplica a 7e719516 (Tier 3, residual: completar trastuzumab)."
+    }
+  ]
+}

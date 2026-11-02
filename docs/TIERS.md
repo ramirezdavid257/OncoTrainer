@@ -22,6 +22,13 @@ En la interfaz siempre se muestra el nombre del nivel, no solo el número.
 | Pembrolizumab | No | Sí | Sí |
 | Inhibidores de CDK4/6 | No | Sí | Sí |
 | Terapias agnósticas | No | Sí | Sí |
+| Agonistas de GnRH (goserelina, leuprolida) | Sí | Sí | Sí |
+| Ácido zoledrónico | Sí | Sí | Sí |
+| G-CSF (filgrastim) | Sí | Sí | Sí |
+| Prueba germinal BRCA1/2 | No | Sí | Sí |
+| Olaparib | No | Sí | Sí |
+| Trastuzumab subcutáneo | No | Sí | Sí |
+| Neratinib | No | No | Sí |
 | Pertuzumab | No | No | Sí |
 | Anticuerpos conjugados (T-DM1, T-DXd, sacituzumab) | No | No | Sí |
 

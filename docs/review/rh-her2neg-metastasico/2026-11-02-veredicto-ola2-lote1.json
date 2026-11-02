@@ -1,0 +1,124 @@
+{
+  "scenario": "rh-her2neg-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-02",
+  "note": "Ola 2 · Lote 1: revisión clínica del coordinador. Piezas pendientes de decisión de Tier no se incluyen.",
+  "items": [
+    {
+      "id": "2e17da74",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "8bf84a8c",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "48137d09",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "d5f7a6a5",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "a0892522",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "62ba38e7",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "16e91111",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "655fa8a1",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "f9cb1dce",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "87a692c8",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "b8799861",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "2bd162c0",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "6e237a2e",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "d7971cea",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "5bf039e0",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "6681b57f",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "3c5e9fc2",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: Error de ficha técnica: con neutropenia grado 3 en el día 15 de los ciclos 1-2 de palbociclib se continúa la dosis actual y se repite el hemograma el día 22; la interrupción corresponde al día 1. Ubicar el hallazgo en el día 1 de un ciclo o cambiar la correcta.",
+      "regen_instructions": "Error de ficha técnica: con neutropenia grado 3 en el día 15 de los ciclos 1-2 de palbociclib se continúa la dosis actual y se repite el hemograma el día 22; la interrupción corresponde al día 1. Ubicar el hallazgo en el día 1 de un ciclo o cambiar la correcta. Mantén el Tier del caso según docs/TIERS.md; toda cifra de un ensayo debe figurar literalmente en su abstract_snapshot; la viñeta, la justificación general y las justificaciones de cada opción deben describir la misma paciente (edad, estado menopáusico, TNM, Ki-67)."
+    },
+    {
+      "id": "0d4f3a66",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: 'Fulvestrant más exemestano' no es un esquema; corregir la línea previa (p. ej., fulvestrant en monoterapia).",
+      "regen_instructions": "'Fulvestrant más exemestano' no es un esquema; corregir la línea previa (p. ej., fulvestrant en monoterapia). Mantén el Tier del caso según docs/TIERS.md; toda cifra de un ensayo debe figurar literalmente en su abstract_snapshot; la viñeta, la justificación general y las justificaciones de cada opción deben describir la misma paciente (edad, estado menopáusico, TNM, Ki-67)."
+    },
+    {
+      "id": "e8eb7db0",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: duplica a 2bd162c0 (Tier 2, segunda línea tras CDK4/6) y la correcta mezcla dos conductas ('monoterapia o asociado a CDK4/6')."
+    }
+  ]
+}

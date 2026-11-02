@@ -1,0 +1,105 @@
+{
+  "scenario": "tn-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-02",
+  "note": "Ola 2 · Lote 1: revisión clínica del coordinador. Piezas pendientes de decisión de Tier no se incluyen.",
+  "items": [
+    {
+      "id": "c141ddf2",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "e3a2599f",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "7f68d109",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "3a80bebd",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "d2bf70b1",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "edbbbfd5",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "ca4d4442",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "00fc75a7",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "ade632f3",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: ASCENT exigía ≥2 líneas previas (una podía ser (neo)adyuvancia con recaída ≤12 meses). La viñeta tiene una sola línea metastásica: agregar el antecedente que la hace elegible.",
+      "regen_instructions": "ASCENT exigía ≥2 líneas previas (una podía ser (neo)adyuvancia con recaída ≤12 meses). La viñeta tiene una sola línea metastásica: agregar el antecedente que la hace elegible. Mantén el Tier del caso según docs/TIERS.md; toda cifra de un ensayo debe figurar literalmente en su abstract_snapshot; la viñeta, la justificación general y las justificaciones de cada opción deben describir la misma paciente (edad, estado menopáusico, TNM, Ki-67)."
+    },
+    {
+      "id": "acd5964b",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: el campo tier dice 1 y el enunciado dice Tier 2; además duplica a d2bf70b1."
+    },
+    {
+      "id": "b0f99be2",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: el campo tier dice 1 y el enunciado dice Tier 3; además duplica a ca4d4442."
+    },
+    {
+      "id": "807041e5",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: duplica a d2bf70b1 (Tier 2, KEYNOTE-355)."
+    },
+    {
+      "id": "eb7bfcff",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: duplica a c141ddf2 (Tier 1, KEYNOTE-355)."
+    },
+    {
+      "id": "c0653243",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: duplica a e3a2599f (Tier 1, PARPi en gBRCA)."
+    },
+    {
+      "id": "987582da",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: duplica a 7f68d109 (Tier 2, PARPi en gBRCA)."
+    },
+    {
+      "id": "3dcbec1f",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: duplica a edbbbfd5 (Tier 3, carboplatino en gBRCA) y un distractor habla de 'olaparib adyuvante' en enfermedad metastásica."
+    }
+  ]
+}
