@@ -514,6 +514,7 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
       guideline_ref: 'NCCN',
       trial_dois: ['10.1056/NEJMoa1814017'],
       drug_names: ['Trastuzumab'],
+      molecular_subtypes: ['luminal_b_her2pos'],
       notes_for_reviewer: 'Nota de revisión'
     };
 

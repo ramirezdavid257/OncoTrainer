@@ -62,7 +62,7 @@ export const TEXT_INTEGRITY_PATTERNS: TextIntegrityRule[] = [
   { name: 'double_equal_p', pattern: /\bp\s*=\s*=\s*/i, description: '"p = ="' },
   { name: 'vs_close_paren', pattern: /\bvs\s*\)/i, description: '"vs )"' },
   { name: 'semicolon_close_paren', pattern: /;\s*\)/, description: '"; )"' },
-  { name: 'p_close_paren', pattern: /\bp\s*\)/i, description: '"p )"' },
+  { name: 'p_close_paren', pattern: /(?<![+\w])p\s*\)/i, description: '"p )"' },
   { name: 'del_en_el', pattern: /\bdel\s+en\s+el\b/i, description: '"del en el"' },
   { name: 'de_un_en', pattern: /\bde\s+un\s+en\b/i, description: '"de un en"' },
   { name: 'en_un_de', pattern: /\ben\s+un\s+de\b/i, description: '"en un de"' },

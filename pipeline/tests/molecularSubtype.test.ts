@@ -171,4 +171,58 @@ describe('Clasificación determinista por Subtipo Molecular de Mama (Dr. Ramíre
       expect(classified.subtypes).toEqual(['her2_enriquecido', 'triple_negativo']);
     });
   });
+
+  describe('6. Casos de regresión de HER2 solicitados por el coordinador', () => {
+    it('"HER2 3+ (cociente HER2/CEP17 4.0)" -> positive', () => {
+      const extracted = extractBiomarkers({
+        vignette: 'Carcinoma ductal: HER2 3+ (cociente HER2/CEP17 4.0), RE 80 %, RP 20 %.'
+      });
+      expect(extracted.her2_status).toBe('positive');
+    });
+
+    it('"IHC 2+, FISH amplificado (ratio 2.0)" -> positive', () => {
+      const extracted = extractBiomarkers({
+        vignette: 'Biopsia con IHC 2+, FISH amplificado (ratio 2.0). RE 0 %, RP 0 %.'
+      });
+      expect(extracted.her2_status).toBe('positive');
+    });
+
+    it('"HER2 0" -> negative', () => {
+      const extracted = extractBiomarkers({
+        vignette: 'Tumor primario con HER2 0, RE 0 %, RP 0 %.'
+      });
+      expect(extracted.her2_status).toBe('negative');
+    });
+
+    it('"IHC 2+ ISH no amplificado" -> negative (low)', () => {
+      const extracted = extractBiomarkers({
+        vignette: 'Biopsia que reporta IHC 2+ ISH no amplificado, RE 90 %, RP 60 %.'
+      });
+      expect(extracted.her2_status).toBe('negative');
+    });
+
+    it('"HER2 negativo estricto (HER2 0)" -> negative', () => {
+      const extracted = extractBiomarkers({
+        vignette: 'Carcinoma con HER2 negativo estricto (HER2 0), RE 0 %, RP 0 %.'
+      });
+      expect(extracted.her2_status).toBe('negative');
+    });
+
+    it('"Ki-67 30 %, HER2 3+" -> positive', () => {
+      const extracted = extractBiomarkers({
+        vignette: 'Paciente con Ki-67 30 %, HER2 3+, RE 70 %, RP 40 %.'
+      });
+      expect(extracted.her2_status).toBe('positive');
+    });
+
+    it('vignette_data con campos dedicados y números decimales en ratio no confunde 0 con negativo', () => {
+      const extracted = extractBiomarkers({
+        vignette_data: [
+          { label: 'HER2', value: '3+ (cociente HER2/CEP17 4.0)' },
+          { label: 'RE', value: '0 %' }
+        ]
+      });
+      expect(extracted.her2_status).toBe('positive');
+    });
+  });
 });

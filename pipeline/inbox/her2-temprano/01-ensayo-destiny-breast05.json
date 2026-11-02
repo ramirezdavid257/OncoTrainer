@@ -1,0 +1,34 @@
+[
+  {
+    "acronym": "DESTINY-Breast05",
+    "title": "Trastuzumab Deruxtecan in Residual HER2-Positive Early Breast Cancer",
+    "year": 2025,
+    "phase": "III",
+    "n": 1635,
+    "population": "Pacientes con cáncer de mama temprano HER2-positivo con enfermedad invasiva residual tras terapia neoadyuvante y ganglios positivos en la cirugía o enfermedad inoperable al diagnóstico (alto riesgo residual).",
+    "design": "Fase III, abierto, internacional, aleatorizado 1:1; T-DXd frente a T-DM1 como terapia post-neoadyuvante.",
+    "primary_endpoint": "Supervivencia libre de enfermedad invasiva (iDFS)",
+    "hr": 0.47,
+    "ci_low": 0.34,
+    "ci_high": 0.66,
+    "ci_level": 95,
+    "p_value": "< 0.001",
+    "key_results": "Con una mediana de seguimiento de aproximadamente 30 meses en cada grupo, se reportaron eventos de enfermedad invasiva o muerte en 51 pacientes (6.2%) en el grupo T-DXd y 102 pacientes (12.5%) en el grupo T-DM1 (hazard ratio, 0.47; IC 95%, 0.34 a 0.66; P < 0.001); la supervivencia libre de enfermedad invasiva a 3 años fue de 92.4% y 83.7%, respectivamente. La incidencia de enfermedad pulmonar intersticial adjudicada relacionada con el fármaco fue mayor con T-DXd que con T-DM1 (9.6% vs. 1.6%), con dos fallecimientos por EPI en el grupo T-DXd.",
+    "practice_change": "En pacientes con cáncer de mama temprano HER2-positivo con enfermedad residual invasiva de alto riesgo tras terapia neoadyuvante, T-DXd demostró superioridad estadísticamente significativa en iDFS sobre T-DM1.",
+    "citation": "Loibl S, Park YH, Shao Z, et al. Trastuzumab Deruxtecan in Residual HER2-Positive Early Breast Cancer. N Engl J Med. 2025 Dec 10. doi:10.1056/NEJMoa2514661.",
+    "doi": "10.1056/NEJMoa2514661",
+    "pmid": "41370739",
+    "arms": [
+      {
+        "label": "T-DXd",
+        "description": "Trastuzumab deruxtecan 5.4 mg/kg IV cada 3 semanas post-neoadyuvancia.",
+        "is_control": false
+      },
+      {
+        "label": "T-DM1",
+        "description": "Trastuzumab emtansina 3.6 mg/kg IV cada 3 semanas post-neoadyuvancia.",
+        "is_control": true
+      }
+    ]
+  }
+]
