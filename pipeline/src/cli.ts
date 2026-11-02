@@ -263,8 +263,14 @@ async function main(): Promise<void> {
 
       const all = args.includes('--all');
 
+      let maxRegenAttempts: number | undefined;
+      const mrIdx = args.indexOf('--max-regen');
+      if (mrIdx !== -1 && args[mrIdx + 1]) {
+        maxRegenAttempts = parseInt(args[mrIdx + 1], 10);
+      }
+
       console.log(`=== PIPELINE VERIFY: Verificando piezas (id: ${entityId || 'todas'}, escenario: ${scenarioSlug || 'todos'}, job: ${jobId || 'todos'}, limit: ${limit || 'sin límite'}, all: ${all}) ===`);
-      const report = await verifyDraftAi({ jobId, limit, scenarioSlug, entityId, all });
+      const report = await verifyDraftAi({ jobId, limit, scenarioSlug, entityId, all, maxRegenAttempts });
 
       console.log(`\nTotal procesadas:   ${report.totalProcessed}`);
       console.log(`Pasan auto_verified: ${report.autoVerified}`);
@@ -427,10 +433,24 @@ async function main(): Promise<void> {
         statusFilter = args[stIdx + 1];
       }
 
+      let outputFileName: string | undefined;
+      const outIdx = args.indexOf('--output-file');
+      if (outIdx !== -1 && args[outIdx + 1]) {
+        outputFileName = args[outIdx + 1];
+      }
+
+      let maxPerBatch: number | undefined;
+      const maxIdx = args.indexOf('--max-per-batch');
+      if (maxIdx !== -1 && args[maxIdx + 1]) {
+        maxPerBatch = parseInt(args[maxIdx + 1], 10);
+      }
+
       console.log(`=== PIPELINE EXPORT-REVIEW: Exportando lote para escenario '${scenarioSlug}' (status: ${statusFilter || 'todos no publicados'}) ===`);
       const result = await exportReviewBatch({
         scenarioSlug,
-        status: statusFilter
+        status: statusFilter,
+        outputFileName,
+        maxPerBatch
       });
 
       console.log(`\nTotal piezas exportadas: ${result.totalPieces}`);

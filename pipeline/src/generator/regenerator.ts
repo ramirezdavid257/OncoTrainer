@@ -100,6 +100,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
         guideline_ref,
         status,
         version,
+        molecular_subtypes,
         generation_job_id,
         question_options (letter, body, hint, is_correct, explanation)
       `)
@@ -351,6 +352,9 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
         stem: String(itemData.stem),
         rationale: finalRationale,
         guideline_ref: (itemData.guideline_ref as string) || oldQuestion.guideline_ref,
+        molecular_subtypes: Array.isArray(itemData.molecular_subtypes) && itemData.molecular_subtypes.length > 0
+          ? itemData.molecular_subtypes
+          : (oldQuestion.molecular_subtypes || null),
         status: 'draft_ai',
         version: oldQuestion.version + 1,
         origin: 'ai',

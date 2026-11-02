@@ -9,6 +9,7 @@ export interface ExportReviewOptions {
   scenarioSlug: string;
   status?: string;
   outputDir?: string;
+  outputFileName?: string;
   maxPerBatch?: number;
   date?: string;
   supabase?: SupabaseClient;
@@ -559,7 +560,7 @@ export async function exportReviewBatch(options: ExportReviewOptions): Promise<E
   for (let batchIdx = 0; batchIdx < totalBatches; batchIdx++) {
     const batchNumber = batchIdx + 1;
     const batchPieces = allPieces.slice(batchIdx * maxPerBatch, (batchIdx + 1) * maxPerBatch);
-    const fileName = `${dateStr}-lote-${batchNumber}.md`;
+    const fileName = options.outputFileName || `${dateStr}-lote-${batchNumber}.md`;
     const filePath = path.join(outDir, fileName);
 
     const mdContent = renderBatchMarkdown({

@@ -1,5 +1,6 @@
 import crypto from 'crypto';
 import type { SupabaseClient } from '@supabase/supabase-js';
+import { resolveDbScenarioSlug } from './scenarioSlug';
 
 export interface OptionItem {
   id?: string;
@@ -228,10 +229,11 @@ export async function reshuffleScenarioQuestions(
   supabase: SupabaseClient,
   scenarioSlug: string
 ): Promise<ReshuffleReport> {
+  const dbSlug = resolveDbScenarioSlug(scenarioSlug);
   const { data: scData, error: scErr } = await supabase
     .from('scenarios')
     .select('id, slug')
-    .eq('slug', scenarioSlug)
+    .eq('slug', dbSlug)
     .single();
 
   if (scErr || !scData) {

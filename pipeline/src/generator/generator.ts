@@ -8,6 +8,7 @@ import { createPipelineSupabaseClient } from '../db/supabaseClient';
 import { loadPipelineConfig } from '../config/env';
 import { normalizeDoi } from '../importer/importer';
 import { shuffleOptionsDeterministically, type OptionItem } from '../utils/shuffleOptions';
+import { resolveDbScenarioSlug } from '../utils/scenarioSlug';
 
 export interface GenerateOptions {
   type: string;
@@ -20,6 +21,7 @@ export interface GenerateOptions {
   isFixture?: boolean;
   client?: SupabaseClient;
   llmClient?: LlmClient;
+  focusNotes?: string;
 }
 
 export interface GenerateResultItem {
@@ -123,6 +125,20 @@ export async function saveEntityToDatabase(
       }
     }
 
+    const competencyMap: Record<string, string> = {
+      treatment_selection: 'treatment_selection',
+      staging: 'diagnosis_staging',
+      diagnosis_staging: 'diagnosis_staging',
+      adverse_event_management: 'toxicity_management',
+      toxicity_management: 'toxicity_management',
+      biomarker_interpretation: 'diagnosis_staging',
+      prognostication: 'progression_strategy',
+      progression_strategy: 'progression_strategy',
+      dose_adjustment: 'dose_adjustment',
+      pharmacology: 'pharmacology'
+    };
+    const dbCompetency = competencyMap[(itemData.competency as string) || 'treatment_selection'] || 'treatment_selection';
+
     const { data: insertedQ, error: qErr } = await supabase
       .from('questions')
       .insert({
@@ -130,7 +146,7 @@ export async function saveEntityToDatabase(
         scenario_id: scenario.id,
         chapter_id: chapterId,
         tier,
-        competency: (itemData.competency as string) || 'treatment_selection',
+        competency: dbCompetency,
         difficulty: Number(itemData.difficulty || 2),
         title: (itemData.title as string) || String(itemData.stem).slice(0, 80),
         vignette: (itemData.vignette as string) || (isCase ? 'Viñeta clínica' : null),
@@ -138,6 +154,9 @@ export async function saveEntityToDatabase(
         stem: String(itemData.stem),
         rationale: finalRationale,
         guideline_ref: (itemData.guideline_ref as string) || null,
+        molecular_subtypes: Array.isArray(itemData.molecular_subtypes) && itemData.molecular_subtypes.length > 0
+          ? itemData.molecular_subtypes
+          : null,
         status: 'draft_ai',
         origin: 'ai',
         generation_job_id: jobId
@@ -293,10 +312,11 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
     });
 
   // 1. Obtener escenario de la base de datos
+  const dbScenarioSlug = resolveDbScenarioSlug(options.scenarioSlug);
   const { data: scenario, error: scErr } = await supabase
     .from('scenarios')
     .select('id, slug, name, subtype, stage')
-    .eq('slug', options.scenarioSlug)
+    .eq('slug', dbScenarioSlug)
     .maybeSingle();
 
   if (scErr || !scenario) {
@@ -485,6 +505,7 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
         `${compiledPrompt}\n\n` +
         `Genera un lote de ${currentBatchCount} elementos para el escenario: '${scenario.name}', asignado a: Recursos Nivel ${tier} (Tier ${tier}).\n` +
         `Asegúrate de declarar explícitamente en cada enunciado o viñeta: 'Contexto: Recursos Nivel ${tier} (Tier ${tier})'.\n` +
+        (options.focusNotes ? `\nENFOQUE CLÍNICO PRIORITARIO Y FAMILIAS ASIGNADAS:\n${options.focusNotes}\n\n` : '') +
         `Cada uno de los ${currentBatchCount} elementos debe ser clínicamente distinto.\n\n` +
         `Estructura tu respuesta como un objeto JSON con una única propiedad 'items' que contenga el array de los ${currentBatchCount} elementos:\n` +
         `{\n  "items": [\n    /* ${currentBatchCount} elementos aquí */\n  ]\n}\n\n` +
@@ -633,6 +654,7 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
         `${compiledPrompt}\n\n` +
         `Genera el elemento #${i + 1} para el escenario: '${scenario.name}', asignado a: Recursos Nivel ${tier} (Tier ${tier}). ` +
         `Asegúrate de declarar explícitamente en el enunciado o viñeta: 'Contexto: Recursos Nivel ${tier} (Tier ${tier})'.\n\n` +
+        (options.focusNotes ? `ENFOQUE CLÍNICO PRIORITARIO Y FAMILIAS ASIGNADAS:\n${options.focusNotes}\n\n` : '') +
         `Estructura el JSON obligatoriamente respetando este JSON Schema:\n\`\`\`json\n${schemaContent}\n\`\`\`\n` +
         `IMPORTANTE: En las opciones, usa estrictamente el campo 'body' (NO 'text') para el texto de la opción. Incluye todos los campos requeridos por el esquema.`;
 

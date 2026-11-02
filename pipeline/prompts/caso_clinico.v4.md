@@ -30,7 +30,9 @@ Eres un oncólogo médico formador y diseñador de casos de alta fidelidad para 
 - **Justificaciones obligatorias:** TODAS las 5 opciones deben contener una `explanation` clínica detallada explicando por qué es la conducta correcta en ese escenario y Tier, o por qué falla.
 - La viñeta debe contener entre 80 y 160 palabras con datos clínicos verosímiles y cifras cuantitativas relevantes en `vignette_data`.
 - Cada caso debe fundamentarse en al menos un ensayo clínico clave referenciado con su DOI verificado.
-- En la justificación (`rationale`), cita únicamente cifras estadísticas (HR, IC, p, tasas) que figuren exactamente en el abstract oficial del DOI citado.
+- En la justificación (`rationale`) y en las explicaciones de las opciones:
+  - **PROHIBIDO escribir DOIs en el texto libre:** NUNCA incluyas la palabra "DOI" ni identificadores tipo "10.xxxx/..." en `rationale`, `question`, `vignette` ni en las `explanation` de las opciones. Los DOIs van EXCLUSIVAMENTE en el arreglo `trial_dois: ["10.xxxx/..."]`. Incluir un DOI en el texto clínico falla el control `rationale_contains_doi`.
+  - **Cifras estadísticas estrictas:** Toda cifra de eficacia (HR, IC 95%, p-valor, meses, %, tasas) que cites en `rationale` o en las `explanation` DEBE coincidir de forma literal con el abstract oficial del ensayo en PubMed. **Si no tienes certeza de la cifra exacta del abstract o si el subgrupo/dato no está en el abstract, ESTÁ PROHIBIDO inventar o citar cifras del artículo completo: formula la frase de forma estrictamente cualitativa** (ej. "mostró una reducción estadísticamente significativa en el riesgo de recurrencia frente a placebo", "redujo significativamente los eventos de cardiotoxicidad severa").
 
 # Sección 3.0: Plan de 100 Casos por Escenario
 Cada escenario clínico de mama se desarrolla sobre una arquitectura completa de 100 casos distribuidos en familias de decisión clínica según su matriz `MATRIZ_GUIAS_EVIDENCIA.md`:
