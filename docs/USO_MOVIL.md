@@ -7,7 +7,7 @@ OncoTrainer está diseñada bajo la arquitectura **Mobile First** como una Aplic
 ## 1. Instalación en Android (Google Chrome)
 
 1. Abre **Google Chrome** en tu dispositivo Android.
-2. Ingresa a la URL oficial de OncoTrainer: `https://oncotrainer.pages.dev` (o tu URL de despliegue).
+2. Ingresa a la URL oficial de OncoTrainer: `https://oncotrainer.vercel.app`.
 3. Chrome detectará automáticamente el manifiesto de la aplicación y mostrará una barra inferior con el mensaje:
    **«Agregar OncoTrainer a la pantalla principal»**.
 4. Si la barra no aparece de inmediato:
@@ -23,7 +23,7 @@ OncoTrainer está diseñada bajo la arquitectura **Mobile First** como una Aplic
 Apple requiere el uso de Safari para instalar Progressive Web Apps en el sistema operativo iOS:
 
 1. Abre **Safari** en tu iPhone o iPad.
-2. Navega a la URL oficial de OncoTrainer.
+2. Navega a la URL oficial de OncoTrainer: `https://oncotrainer.vercel.app`.
 3. Toca el botón **Compartir** (el ícono del cuadrado con la flecha hacia arriba en la barra inferior de navegación).
 4. Desplázate hacia abajo en el menú de opciones y selecciona **«Agregar a pantalla de inicio»** (*Add to Home Screen*).
 5. Confirma el nombre **«OncoTrainer»** y presiona **«Agregar»** en la esquina superior derecha.

@@ -61,11 +61,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }): React
         fetchProfile(currentUser.id).then((p) => {
           setProfile(p);
           setIsLoading(false);
-        });
+        }).catch(() => setIsLoading(false));
       } else {
         setIsLoading(false);
       }
-    });
+    }).catch(() => setIsLoading(false));
 
     // 2. Auth state subscription
     const {

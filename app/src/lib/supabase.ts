@@ -16,4 +16,8 @@ export const supabase = createClient<Database>(supabaseUrl, supabaseAnonKey, {
   }
 });
 
+if (typeof window !== 'undefined') {
+  (window as unknown as { supabase: typeof supabase }).supabase = supabase;
+}
+
 export default supabase;
