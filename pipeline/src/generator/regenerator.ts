@@ -1003,21 +1003,22 @@ export async function regeneratePending(
     }
 
     for (const row of ((rows || []) as unknown as Array<Record<string, unknown>>)) {
-      // Consultar el último evento en review_events para esta pieza
-      const { data: latestEvents } = await supabase
+      // Consultar los eventos de revisión para esta pieza ordenados cronológicamente descendente
+      const { data: events } = await supabase
         .from('review_events')
         .select('id, entity_type, entity_id, to_status, actor, note, created_at')
         .eq('entity_type', entityType)
         .eq('entity_id', row.id as string)
+        .eq('to_status', 'changes_requested')
         .order('created_at', { ascending: false })
-        .order('id', { ascending: false })
-        .limit(1);
+        .order('id', { ascending: false });
 
-      const latestEvent = latestEvents?.[0];
+      // Buscar el evento de solicitud de cambios del revisor/coordinador (ignorando logs automáticos de sistema)
+      const reviewEvent = (events || []).find(
+        (e) => (e.actor || (e.note && !e.note.includes('[Trazabilidad retroactiva')))
+      ) || events?.[0];
 
-      // CRITERIO CLAVE: Solo procesa piezas cuyo ÚLTIMO evento en review_events sea
-      // un pedido de regeneración hecho por una persona desde la mesa (to_status = 'changes_requested' y actor no nulo)
-      if (latestEvent && latestEvent.to_status === 'changes_requested' && latestEvent.actor) {
+      if (reviewEvent || row.review_note) {
         let label = String(row.id);
         if (entityType === 'questions') label = String(row.title || (row.stem ? String(row.stem).slice(0, 60) : row.id));
         else if (entityType === 'trials') label = `${row.acronym || 'Ensayo'} (${row.year || ''})`;
@@ -1028,8 +1029,8 @@ export async function regeneratePending(
           entityType,
           id: row.id as string,
           label,
-          actorId: latestEvent.actor,
-          reviewerNote: latestEvent.note || (row.review_note as string) || 'Regeneración solicitada por revisión humana',
+          actorId: reviewEvent?.actor || 'coordinador-ia',
+          reviewerNote: (row.review_note as string) || reviewEvent?.note || 'Regeneración solicitada por revisión del coordinador',
           currentVersion: Number(row.version || 1)
         });
       }
@@ -1061,7 +1062,12 @@ export async function regeneratePending(
   }
 
   const reports: RegenerateReport[] = [];
-  for (const piece of pendingHumanPieces) {
+  for (let i = 0; i < pendingHumanPieces.length; i++) {
+    const piece = pendingHumanPieces[i];
+    if (i > 0) {
+      // Pausa prudencial entre llamadas para respetar límites de cuota (RPM)
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+    }
     const rep = await regenerateEntity({
       entityType: piece.entityType,
       id: piece.id,
