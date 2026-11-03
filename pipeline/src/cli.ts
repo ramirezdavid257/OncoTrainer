@@ -6,6 +6,7 @@ import { verifyDraftAi } from './verify/verifier';
 import { reshuffleScenarioQuestions } from './utils/shuffleOptions';
 import { exportReviewBatch } from './review/exporter';
 import { applyVerdict } from './review/verdictApplier';
+import { runGenerateOla2 } from './generator/ola2Generator';
 import { createPipelineSupabaseClient } from './db/supabaseClient';
 
 function printHelp(): void {
@@ -43,6 +44,10 @@ Uso del CLI de OncoTrainer Pipeline:
 
   pipeline apply-verdict <archivo-veredicto.json> [--dry-run]
     Aplica decisiones de revisión del Coordinador IA (approve, edit_and_approve, regen, reject) autenticado con su rol.
+
+  pipeline gen-ola2 [--scenario <slug>] [--dry-run]
+    Genera casos clínicos de la Ola 2 para los 6 escenarios (o uno específico),
+    los verifica automáticamente, balancea las opciones y exporta el lote de revisión.
 
 Ejemplos:
   pipeline import fixtures/caso_clinico.valid.json --dry-run
@@ -480,6 +485,13 @@ async function main(): Promise<void> {
         failures.forEach((f) => console.error(`  - [${f.shortId}] (${f.entityType}) ${f.action}: ${f.error}`));
         process.exit(1);
       }
+    } else if (command === 'gen-ola2' || command === 'generate-ola2') {
+      const scIdx = args.indexOf('--scenario');
+      const scenario = scIdx !== -1 && args[scIdx + 1] ? args[scIdx + 1] : undefined;
+      const dryRun = args.includes('--dry-run');
+
+      console.log(`=== PIPELINE GEN-OLA2: Generando casos de Ola 2 ${scenario ? `para '${scenario}'` : 'para todos los escenarios'} ${dryRun ? '(--dry-run)' : ''} ===`);
+      await runGenerateOla2({ scenario, dryRun });
     } else {
       console.error(`Comando desconocido: '${command}'`);
       printHelp();

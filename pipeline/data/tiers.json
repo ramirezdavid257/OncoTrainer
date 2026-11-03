@@ -26,6 +26,7 @@
       "tier3": true,
       "keywords": [
         "quimioterapia",
+        "quimioterapia convencional",
         "antraciclinas",
         "doxorrubicina",
         "epirrubicina",
@@ -38,7 +39,11 @@
         "cisplatino",
         "capecitabina",
         "ifosfamida",
-        "mesna"
+        "mesna",
+        "metotrexato",
+        "5-fluorouracilo",
+        "fluorouracilo",
+        "5-fu"
       ]
     },
     {
@@ -51,9 +56,11 @@
         "hormonoterapia",
         "tamoxifeno",
         "inhibidores de aromatasa",
+        "inhibidor de aromatasa",
         "anastrozol",
         "letrozol",
-        "exemestano"
+        "exemestano",
+        "fulvestrant"
       ]
     },
     {
@@ -63,7 +70,9 @@
       "tier2": true,
       "tier3": true,
       "keywords": [
-        "trastuzumab"
+        "trastuzumab",
+        "trastuzumab iv",
+        "trastuzumab intravenoso"
       ]
     },
     {
@@ -122,6 +131,99 @@
         "larotrectinib",
         "entrectinib",
         "dostarlimab"
+      ]
+    },
+    {
+      "name": "Agonistas de GnRH (goserelina, leuprolida)",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": true,
+      "keywords": [
+        "agonistas de gnrh",
+        "agonista de gnrh",
+        "goserelina",
+        "leuprolida",
+        "leuprorelina",
+        "triptorelina",
+        "supresion ovarica",
+        "bloqueo ovarico"
+      ]
+    },
+    {
+      "name": "Ácido zoledrónico",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": true,
+      "keywords": [
+        "acido zoledronico",
+        "zoledronico",
+        "zoledronate",
+        "bifosfonatos",
+        "bifosfonato"
+      ]
+    },
+    {
+      "name": "G-CSF (filgrastim)",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": true,
+      "keywords": [
+        "g-csf",
+        "gcsf",
+        "filgrastim",
+        "pegfilgrastim",
+        "factor estimulante de colonias"
+      ]
+    },
+    {
+      "name": "Prueba germinal BRCA1/2",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": false,
+      "keywords": [
+        "brca",
+        "brca1",
+        "brca2",
+        "brca1/2",
+        "prueba germinal brca",
+        "mutacion germinal brca"
+      ]
+    },
+    {
+      "name": "Olaparib",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": false,
+      "keywords": [
+        "olaparib",
+        "parpi",
+        "inhibidor de parp"
+      ]
+    },
+    {
+      "name": "Trastuzumab subcutáneo",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": false,
+      "keywords": [
+        "trastuzumab subcutaneo",
+        "trastuzumab sc"
+      ]
+    },
+    {
+      "name": "Neratinib",
+      "block": "mama",
+      "tier1": true,
+      "tier2": false,
+      "tier3": false,
+      "keywords": [
+        "neratinib"
       ]
     },
     {

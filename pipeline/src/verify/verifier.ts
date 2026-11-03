@@ -18,6 +18,7 @@ import {
   CatalogTrialEntry
 } from './utils/numbersExtractor';
 import { checkTierCoherenceFromDrugsUsed } from './utils/tierCoherence';
+import { checkVignetteRationaleCoherence } from './utils/vignetteCoherence';
 import { regenerateEntity } from '../generator/regenerator';
 import { normalizeDoi } from '../importer/importer';
 import { checkAnswerPositionBalance, reshuffleScenarioQuestions } from '../utils/shuffleOptions';
@@ -648,16 +649,23 @@ export async function verifySingleQuestion(
 
   // 3. Check: scenario_and_tier_in_stem (block)
   const fullEnunciado = `${vignette} ${stem}`.toLowerCase();
-  const mentionsTier =
-    fullEnunciado.includes('tier 1') ||
-    fullEnunciado.includes('tier 2') ||
-    fullEnunciado.includes('tier 3') ||
-    fullEnunciado.includes('recursos optimos') ||
-    fullEnunciado.includes('recursos óptimos') ||
-    fullEnunciado.includes('recursos intermedios') ||
-    fullEnunciado.includes('recursos limitados') ||
-    fullEnunciado.includes('recursos restringidos') ||
-    fullEnunciado.includes('contexto');
+  const mentionsTier1 = fullEnunciado.includes('tier 1') || fullEnunciado.includes('nivel 1') || fullEnunciado.includes('recursos optimos') || fullEnunciado.includes('recursos óptimos');
+  const mentionsTier2 = fullEnunciado.includes('tier 2') || fullEnunciado.includes('nivel 2') || fullEnunciado.includes('recursos intermedios');
+  const mentionsTier3 = fullEnunciado.includes('tier 3') || fullEnunciado.includes('nivel 3') || fullEnunciado.includes('recursos limitados') || fullEnunciado.includes('recursos restringidos');
+  const mentionsAnyTier = mentionsTier1 || mentionsTier2 || mentionsTier3 || fullEnunciado.includes('contexto');
+
+  let tierMismatch = false;
+  let detectedTierText = '';
+  if (mentionsTier1 && tier !== 1) {
+    tierMismatch = true;
+    detectedTierText = 'Tier 1';
+  } else if (mentionsTier2 && tier !== 2) {
+    tierMismatch = true;
+    detectedTierText = 'Tier 2';
+  } else if (mentionsTier3 && tier !== 3) {
+    tierMismatch = true;
+    detectedTierText = 'Tier 3';
+  }
 
   // Verificar si menciona patología o escenario
   const mentionsScenario =
@@ -668,15 +676,45 @@ export async function verifySingleQuestion(
     fullEnunciado.includes('cancer') ||
     fullEnunciado.includes('cáncer');
 
-  const scenarioAndTierOk = mentionsTier && mentionsScenario;
+  const scenarioAndTierOk = mentionsAnyTier && mentionsScenario && !tierMismatch;
   checks.push({
     check_name: 'scenario_and_tier_in_stem',
     passed: scenarioAndTierOk,
     severity: 'block',
-    detail: { mentionsTier, mentionsScenario }
+    detail: { mentionsAnyTier, mentionsScenario, tier, mentionsTier1, mentionsTier2, mentionsTier3, tierMismatch }
   });
   if (!scenarioAndTierOk) {
-    blockFailures.push('El enunciado o viñeta debe declarar explícitamente el escenario patológico y el contexto de recursos (Tier).');
+    if (tierMismatch) {
+      blockFailures.push(`Discrepancia en contexto de recursos: el enunciado/viñeta declara contexto ${detectedTierText} pero el campo tier de la pieza es Tier ${tier}.`);
+    } else {
+      blockFailures.push('El enunciado o viñeta debe declarar explícitamente el escenario patológico y el contexto de recursos (Tier).');
+    }
+  }
+
+  // 3b. Check: vignette_rationale_coherence (block)
+  const vignetteCoh = checkVignetteRationaleCoherence({
+    vignette,
+    vignette_data: (question.vignette_data as Record<string, unknown>) || null,
+    rationale,
+    options: questionOpts.map(o => ({
+      letter: String(o.letter || ''),
+      body: String(o.body || ''),
+      is_correct: Boolean(o.is_correct),
+      explanation: String(o.explanation || '')
+    }))
+  });
+
+  checks.push({
+    check_name: 'vignette_rationale_coherence',
+    passed: vignetteCoh.passed,
+    severity: 'block',
+    detail: vignetteCoh.details
+  });
+
+  if (!vignetteCoh.passed) {
+    for (const f of vignetteCoh.failures) {
+      blockFailures.push(f);
+    }
   }
 
   // 4. Check: tier_drugs_available (evalúa drugs_used si está presente; warn si falta)
@@ -1013,32 +1051,75 @@ export async function verifySingleQuestion(
   // Excluye la cadena de regeneración completa (en ambos sentidos) y las piezas en rejected o reemplazadas.
   const chainIds = await getRegenerationChainIds(supabase, questionId);
 
-  let siblingQuestions: Array<{ id: string; stem?: string; vignette?: string | null; status?: string; review_note?: string }> = [];
+  interface SiblingOption {
+    letter?: string;
+    body?: string;
+    is_correct?: boolean;
+    drugs_used?: string[];
+  }
+  interface SiblingQuestion {
+    id: string;
+    tier?: number;
+    stem?: string;
+    vignette?: string | null;
+    status?: string;
+    review_note?: string;
+    question_options?: SiblingOption[];
+  }
+
+  let siblingQuestions: SiblingQuestion[] = [];
   try {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     let qQuery: any = supabase
       .from('questions')
-      .select('id, stem, vignette, status, review_note')
+      .select('id, tier, stem, vignette, status, review_note, question_options(letter, is_correct, drugs_used, body)')
       .eq('scenario_id', scenarioId);
     if (qQuery && typeof qQuery.neq === 'function') {
       qQuery = qQuery.neq('id', questionId);
     }
     const { data } = (await qQuery) || { data: null };
-    siblingQuestions = (data as typeof siblingQuestions) || [];
+    siblingQuestions = (data as SiblingQuestion[]) || [];
   } catch {
     siblingQuestions = [];
   }
 
   let maxSim = 0;
   let duplicateOfId: string | null = null;
+  let duplicateReason = '';
   const currentFullText = (vignette ? vignette + ' ' : '') + stem;
   const currentNormText = normalizeText(currentFullText);
 
+  // Fármacos de la opción correcta actual
+  const currentCorrectDrugs = ((correctOption?.drugs_used as string[]) || [])
+    .map(d => d.trim().toLowerCase())
+    .sort();
+
   for (const sibling of siblingQuestions || []) {
-    // Excluir si pertenece a la cadena de regeneración (ancestros o descendientes identificados vía jobs)
+    // Excluir si pertenece a la cadena de regeneración
     if (chainIds.has(sibling.id)) continue;
     // Excluir piezas en rejected o superseded
     if (sibling.status === 'rejected' || sibling.status === 'superseded') continue;
+
+    // Control adicional: dos casos del mismo escenario y Tier con la misma conducta correcta
+    const siblingTier = Number(sibling.tier ?? tier);
+    if (siblingTier === tier && currentCorrectDrugs.length > 0) {
+      const siblingOpts = sibling.question_options || [];
+      const siblingCorrect = siblingOpts.find(o => o.is_correct === true);
+      const siblingCorrectDrugs = ((siblingCorrect?.drugs_used as string[]) || [])
+        .map(d => d.trim().toLowerCase())
+        .sort();
+
+      if (
+        siblingCorrectDrugs.length > 0 &&
+        siblingCorrectDrugs.length === currentCorrectDrugs.length &&
+        siblingCorrectDrugs.every((d, i) => d === currentCorrectDrugs[i])
+      ) {
+        maxSim = 1.0;
+        duplicateOfId = sibling.id;
+        duplicateReason = `Misma conducta farmacológica correcta (${currentCorrectDrugs.join(', ')}) en el mismo escenario y Tier ${tier}`;
+        break;
+      }
+    }
 
     const siblingFullText = (sibling.vignette ? sibling.vignette + ' ' : '') + (sibling.stem || '');
     const siblingNormText = normalizeText(siblingFullText);
@@ -1046,6 +1127,7 @@ export async function verifySingleQuestion(
     if (sim > maxSim) {
       maxSim = sim;
       duplicateOfId = sibling.id;
+      duplicateReason = `similitud de caso clínico de ${(sim * 100).toFixed(1)}% (umbral: ${duplicateThreshold * 100}%)`;
     }
   }
 
@@ -1054,12 +1136,12 @@ export async function verifySingleQuestion(
     check_name: 'near_duplicate',
     passed: !isDuplicate,
     severity: 'block',
-    detail: { maxSimilarity: maxSim, threshold: duplicateThreshold, duplicateOfId }
+    detail: { maxSimilarity: maxSim, threshold: duplicateThreshold, duplicateOfId, duplicateReason }
   });
 
   if (isDuplicate) {
     blockFailures.push(
-      `Posible duplicado detectado: similitud de caso clínico de ${(maxSim * 100).toFixed(1)}% (umbral: ${duplicateThreshold * 100}%) con pregunta '${duplicateOfId}'.`
+      `Posible duplicado detectado: ${duplicateReason || `similitud de ${(maxSim * 100).toFixed(1)}%`} con pregunta '${duplicateOfId}'.`
     );
   }
 

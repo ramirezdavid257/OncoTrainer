@@ -1575,6 +1575,253 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
     });
   });
 
+
+  describe('Auditoría Ola 2 Lote 1 - Nuevos controles y endurecimiento', () => {
+    const mockCrossref = {
+      getWork: vi.fn().mockResolvedValue({
+        exists: true,
+        doi: KATHERINE_DOI,
+        title: KATHERINE_TITLE
+      })
+    } as unknown as CrossrefClient;
+
+    const mockPubMed = {
+      getArticleByDoi: vi.fn().mockResolvedValue({
+        found: true,
+        doi: KATHERINE_DOI,
+        pmid: '30516102',
+        title: KATHERINE_TITLE,
+        abstract: KATHERINE_ABSTRACT
+      })
+    } as unknown as PubMedClient;
+
+    const mockSupabase = createMockSupabase();
+
+    const baseCase = {
+      id: 'q-audit-test',
+      scenario_id: 'sc-1',
+      tier: 1,
+      vignette: 'Contexto: Recursos Nivel 1 (Tier 1). Paciente de 52 años, premenopáusica, con carcinoma de mama ductal invasivo cT2 cN0 (RE 90 %, RP 80 %, HER2 0, Ki-67 15 %).',
+      stem: '¿Cuál es la conducta adyuvante indicada en recursos óptimos [Tier 1]?',
+      rationale: 'En el ensayo KATHERINE, T-DM1 demostró HR 0.50 (IC 95%: 0.39-0.64; p < 0.001) a 3 años con tasa de 88.3 %.',
+      guideline_ref: 'NCCN 2024 / ESMO 2024',
+      question_options: [
+        { letter: 'A', body: 'T-DM1 adyuvante por 14 ciclos', is_correct: true, explanation: 'Correcta. Conducta estándar según KATHERINE.', drugs_used: ['trastuzumab emtansina'] },
+        { letter: 'B', body: 'Trastuzumab monoterapia', is_correct: false, explanation: 'Incorrecta. Inferior a T-DM1.', drugs_used: ['trastuzumab'] },
+        { letter: 'C', body: 'Observación', is_correct: false, explanation: 'Incorrecta. Inadecuado.', drugs_used: [] },
+        { letter: 'D', body: 'Quimioterapia con antraciclinas', is_correct: false, explanation: 'Incorrecta. Ya recibida.', drugs_used: ['doxorrubicina'] },
+        { letter: 'E', body: 'Radioterapia exclusiva', is_correct: false, explanation: 'Incorrecta. Requiere sistémica.', drugs_used: [] }
+      ]
+    };
+
+    describe('scenario_and_tier_in_stem: comparación de Tier del enunciado con campo tier', () => {
+      it('pasa si el Tier del enunciado coincide exactamente con el campo tier', async () => {
+        const res = await verifySingleQuestion(baseCase, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed
+        });
+        const c = res.checks.find((chk) => chk.check_name === 'scenario_and_tier_in_stem');
+        expect(c?.passed).toBe(true);
+      });
+
+      it('falla si el enunciado declara Tier 2 pero el campo de la pieza es Tier 1 (como acd5964b)', async () => {
+        const q = {
+          ...baseCase,
+          tier: 1,
+          vignette: 'Contexto: Recursos Nivel 2 (Tier 2). Paciente de 52 años con carcinoma de mama...',
+          stem: '¿Cuál es la conducta en recursos intermedios [Tier 2]?'
+        };
+        const res = await verifySingleQuestion(q, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed
+        });
+        const c = res.checks.find((chk) => chk.check_name === 'scenario_and_tier_in_stem');
+        expect(c?.passed).toBe(false);
+        expect(res.blockFailures.some((b) => b.includes('declara contexto Tier 2 pero el campo tier de la pieza es Tier 1'))).toBe(true);
+      });
+
+      it('falla si el enunciado declara Tier 3 pero el campo de la pieza es Tier 1 (como b0f99be2)', async () => {
+        const q = {
+          ...baseCase,
+          tier: 1,
+          vignette: 'Contexto: Recursos Nivel 3 (Tier 3). Paciente de 52 años con cáncer de mama...',
+          stem: '¿Cuál es la conducta en recursos esenciales [Tier 3]?'
+        };
+        const res = await verifySingleQuestion(q, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed
+        });
+        const c = res.checks.find((chk) => chk.check_name === 'scenario_and_tier_in_stem');
+        expect(c?.passed).toBe(false);
+        expect(res.blockFailures.some((b) => b.includes('declara contexto Tier 3 pero el campo tier de la pieza es Tier 1'))).toBe(true);
+      });
+    });
+
+    describe('tier_drugs_available: aplicación de Regla 4 de TIERS.md', () => {
+      it('falla en Tier 2 si prescribe un fármaco no listado en TIERS.md (ej. tucatinib, regla 4 = solo Tier 1)', async () => {
+        const q = {
+          ...baseCase,
+          tier: 2,
+          vignette: 'Contexto: Recursos Nivel 2 (Tier 2). Paciente de 52 años con cáncer de mama...',
+          stem: '¿Cuál es la conducta en recursos intermedios [Tier 2]?',
+          question_options: [
+            { letter: 'A', body: 'Tucatinib más capecitabina', is_correct: true, explanation: 'Correcta. Esquema dirigido.', drugs_used: ['tucatinib', 'capecitabina'] },
+            { letter: 'B', body: 'Trastuzumab monoterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: ['trastuzumab'] },
+            { letter: 'C', body: 'Observación', is_correct: false, explanation: 'Incorrecta.', drugs_used: [] },
+            { letter: 'D', body: 'Quimioterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: ['paclitaxel'] },
+            { letter: 'E', body: 'Radioterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: [] }
+          ]
+        };
+        const res = await verifySingleQuestion(q, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed
+        });
+        const c = res.checks.find((chk) => chk.check_name === 'tier_drugs_available');
+        expect(c?.passed).toBe(false);
+        expect(res.blockFailures.some((b) => b.includes('no figura en la tabla de docs/TIERS.md y, según la regla 4'))).toBe(true);
+      });
+
+      it('permite fármacos no clasificados si la pieza es Tier 1 (recursos óptimos)', async () => {
+        const q = {
+          ...baseCase,
+          tier: 1,
+          question_options: [
+            { letter: 'A', body: 'Tucatinib más capecitabina', is_correct: true, explanation: 'Correcta. Esquema óptimo.', drugs_used: ['tucatinib', 'capecitabina'] },
+            { letter: 'B', body: 'Trastuzumab monoterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: ['trastuzumab'] },
+            { letter: 'C', body: 'Observación', is_correct: false, explanation: 'Incorrecta.', drugs_used: [] },
+            { letter: 'D', body: 'Quimioterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: ['paclitaxel'] },
+            { letter: 'E', body: 'Radioterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: [] }
+          ]
+        };
+        const res = await verifySingleQuestion(q, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed
+        });
+        const c = res.checks.find((chk) => chk.check_name === 'tier_drugs_available');
+        expect(c?.passed).toBe(true);
+      });
+
+      it('falla en Tier 2 si prescribe un fármaco con Tier 2 = No (ej. pertuzumab o T-DM1)', async () => {
+        const q = {
+          ...baseCase,
+          tier: 2,
+          vignette: 'Contexto: Recursos Nivel 2 (Tier 2). Paciente de 52 años con cáncer de mama...',
+          stem: '¿Cuál es la conducta en recursos intermedios [Tier 2]?',
+          question_options: [
+            { letter: 'A', body: 'Pertuzumab más trastuzumab', is_correct: true, explanation: 'Correcta. Doble bloqueo.', drugs_used: ['pertuzumab', 'trastuzumab'] },
+            { letter: 'B', body: 'Trastuzumab monoterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: ['trastuzumab'] },
+            { letter: 'C', body: 'Observación', is_correct: false, explanation: 'Incorrecta.', drugs_used: [] },
+            { letter: 'D', body: 'Quimioterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: ['paclitaxel'] },
+            { letter: 'E', body: 'Radioterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: [] }
+          ]
+        };
+        const res = await verifySingleQuestion(q, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed
+        });
+        const c = res.checks.find((chk) => chk.check_name === 'tier_drugs_available');
+        expect(c?.passed).toBe(false);
+        expect(res.blockFailures.some((b) => b.includes('NO está disponible en Tier 2'))).toBe(true);
+      });
+    });
+
+    describe('vignette_rationale_coherence: control de coherencia viñeta ↔ justificaciones', () => {
+      it('falla si la justificación menciona una edad distinta a la viñeta para la paciente', async () => {
+        const q = {
+          ...baseCase,
+          rationale: 'En esta paciente de 68 años con cáncer de mama, el ensayo KATHERINE demostró HR 0.50 (IC 95%: 0.39-0.64; p < 0.001) a 3 años con tasa de 88.3 %.'
+        };
+        const res = await verifySingleQuestion(q, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed
+        });
+        const c = res.checks.find((chk) => chk.check_name === 'vignette_rationale_coherence');
+        expect(c?.passed).toBe(false);
+        expect(res.blockFailures.some((b) => b.includes('Incoherencia en edad'))).toBe(true);
+      });
+
+      it('falla si la viñeta es premenopáusica pero la justificación asume paciente posmenopáusica', async () => {
+        const q = {
+          ...baseCase,
+          rationale: 'Al ser una paciente posmenopáusica, la terapia en el ensayo KATHERINE demostró HR 0.50 (IC 95%: 0.39-0.64; p < 0.001) a 3 años con tasa de 88.3 %.'
+        };
+        const res = await verifySingleQuestion(q, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed
+        });
+        const c = res.checks.find((chk) => chk.check_name === 'vignette_rationale_coherence');
+        expect(c?.passed).toBe(false);
+        expect(res.blockFailures.some((b) => b.includes('Incoherencia en estado menopáusico'))).toBe(true);
+      });
+
+      it('falla si la viñeta tiene Ki-67 del 15% pero la justificación cita un Ki-67 del 35% para la paciente', async () => {
+        const q = {
+          ...baseCase,
+          rationale: 'Esta paciente presenta un Ki-67 del 35% que incrementa su riesgo. En el ensayo KATHERINE, T-DM1 demostró HR 0.50 (IC 95%: 0.39-0.64; p < 0.001) a 3 años con tasa de 88.3 %.'
+        };
+        const res = await verifySingleQuestion(q, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed
+        });
+        const c = res.checks.find((chk) => chk.check_name === 'vignette_rationale_coherence');
+        expect(c?.passed).toBe(false);
+        expect(res.blockFailures.some((b) => b.includes('Incoherencia en Ki-67'))).toBe(true);
+      });
+    });
+
+    describe('near_duplicate: misma conducta correcta en el mismo escenario y Tier', () => {
+      it('falla como duplicado si un caso hermano del mismo escenario y Tier tiene exactamente los mismos fármacos en la opción correcta', async () => {
+        const mockSbWithSibling = {
+          ...mockSupabase,
+          from: (table: string) => {
+            if (table === 'questions') {
+              return {
+                select: () => ({
+                  eq: () => ({
+                    neq: () => Promise.resolve({
+                      data: [
+                        {
+                          id: 'sibling-123',
+                          tier: 1,
+                          stem: 'Pregunta hermana con viñeta distinta pero misma respuesta farmacológica',
+                          vignette: 'Contexto: Recursos Nivel 1 (Tier 1). Paciente de 40 años con cáncer de mama...',
+                          status: 'auto_verified',
+                          question_options: [
+                            { letter: 'B', body: 'T-DM1 por 14 ciclos', is_correct: true, drugs_used: ['trastuzumab emtansina'] }
+                          ]
+                        }
+                      ]
+                    })
+                  })
+                })
+              };
+            }
+            // eslint-disable-next-line @typescript-eslint/no-explicit-any
+            return (mockSupabase as any).from(table);
+          }
+        } as unknown as SupabaseClient;
+
+        const res = await verifySingleQuestion(baseCase, {
+          client: mockSbWithSibling,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed
+        });
+        const c = res.checks.find((chk) => chk.check_name === 'near_duplicate');
+        expect(c?.passed).toBe(false);
+        expect(res.blockFailures.some((b) => b.includes('Misma conducta farmacológica correcta'))).toBe(true);
+      });
+    });
+  });
+
 });
 
 });

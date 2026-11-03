@@ -29,6 +29,7 @@ const DEFAULT_KEYWORD_MAP: Record<string, string[]> = {
   ],
   'Quimioterapia convencional (antraciclinas, ciclofosfamida, taxanos, platinos, capecitabina, ifosfamida/mesna)': [
     'quimioterapia',
+    'quimioterapia convencional',
     'antraciclinas',
     'doxorrubicina',
     'epirrubicina',
@@ -41,17 +42,23 @@ const DEFAULT_KEYWORD_MAP: Record<string, string[]> = {
     'cisplatino',
     'capecitabina',
     'ifosfamida',
-    'mesna'
+    'mesna',
+    'metotrexato',
+    '5-fluorouracilo',
+    'fluorouracilo',
+    '5-fu'
   ],
   'Hormonoterapia (tamoxifeno, inhibidores de aromatasa)': [
     'hormonoterapia',
     'tamoxifeno',
     'inhibidores de aromatasa',
+    'inhibidor de aromatasa',
     'anastrozol',
     'letrozol',
-    'exemestano'
+    'exemestano',
+    'fulvestrant'
   ],
-  'Trastuzumab': ['trastuzumab'],
+  'Trastuzumab': ['trastuzumab', 'trastuzumab iv', 'trastuzumab intravenoso'],
   'FISH/ISH HER2, Oncotype DX y otras pruebas genómicas': [
     'fish',
     'ish',
@@ -79,6 +86,50 @@ const DEFAULT_KEYWORD_MAP: Record<string, string[]> = {
     'larotrectinib',
     'entrectinib',
     'dostarlimab'
+  ],
+  'Agonistas de GnRH (goserelina, leuprolida)': [
+    'agonistas de gnrh',
+    'agonista de gnrh',
+    'goserelina',
+    'leuprolida',
+    'leuprorelina',
+    'triptorelina',
+    'supresion ovarica',
+    'bloqueo ovarico'
+  ],
+  'Ácido zoledrónico': [
+    'acido zoledronico',
+    'zoledronico',
+    'zoledronate',
+    'bifosfonatos',
+    'bifosfonato'
+  ],
+  'G-CSF (filgrastim)': [
+    'g-csf',
+    'gcsf',
+    'filgrastim',
+    'pegfilgrastim',
+    'factor estimulante de colonias'
+  ],
+  'Prueba germinal BRCA1/2': [
+    'brca',
+    'brca1',
+    'brca2',
+    'brca1/2',
+    'prueba germinal brca',
+    'mutacion germinal brca'
+  ],
+  'Olaparib': [
+    'olaparib',
+    'parpi',
+    'inhibidor de parp'
+  ],
+  'Trastuzumab subcutáneo': [
+    'trastuzumab subcutaneo',
+    'trastuzumab sc'
+  ],
+  'Neratinib': [
+    'neratinib'
   ],
   'Pertuzumab': ['pertuzumab'],
   'Anticuerpos conjugados (T-DM1, T-DXd, sacituzumab)': [

@@ -314,13 +314,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
 
     // Insertar la nueva pieza reemplazante en draft_ai
     const isCase = oldQuestion.kind === 'clinical_case';
-    let finalRationale = String(itemData.rationale || oldQuestion.rationale);
-    const trialDois = Array.isArray(itemData.trial_dois) ? (itemData.trial_dois as string[]) : [];
-    for (const d of trialDois) {
-      if (!finalRationale.includes(d)) {
-        finalRationale += ` (DOI: ${d})`;
-      }
-    }
+    const finalRationale = String(itemData.rationale || oldQuestion.rationale);
 
     const competencyMap: Record<string, string> = {
       adverse_event_management: 'toxicity_management',
@@ -367,6 +361,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
       throw new Error(`Error insertando pregunta regenerada: ${insertErr?.message}`);
     }
 
+    const trialDois = (itemData.trial_dois as string[]) || [];
     for (const d of trialDois) {
       const { data: matchedTrial } = await supabase
         .from('trials')
