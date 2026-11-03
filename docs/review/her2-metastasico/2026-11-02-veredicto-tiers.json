@@ -1,0 +1,42 @@
+{
+  "scenario": "her2-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-02",
+  "note": "Casos pendientes de Tier, tras la clasificación del Dr. Ramírez.",
+  "items": [
+    {
+      "id": "ef128250",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado tras clasificación de Tiers del 2026-11-02."
+    },
+    {
+      "id": "900e7a41",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: Tucatinib es solo de Tier 1. En Tier 2 la correcta debe ser la mejor alternativa disponible (tratamiento local de las metástasis cerebrales y terapia anti-HER2 disponible, p. ej. lapatinib + capecitabina), mencionando que en Tier 1 sería tucatinib + trastuzumab + capecitabina.",
+      "regen_instructions": "Tucatinib es solo de Tier 1. En Tier 2 la correcta debe ser la mejor alternativa disponible (tratamiento local de las metástasis cerebrales y terapia anti-HER2 disponible, p. ej. lapatinib + capecitabina), mencionando que en Tier 1 sería tucatinib + trastuzumab + capecitabina. Usa solo recursos disponibles en el Tier del caso según docs/TIERS.md; la viñeta, la justificación general y las de cada opción deben describir la misma paciente."
+    },
+    {
+      "id": "fc91bca6",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: Tucatinib es solo de Tier 1 y la viñeta describe una primera línea con pertuzumab, que no existe en Tier 2. Corregir la primera línea a docetaxel + trastuzumab y la correcta a la mejor alternativa de Tier 2.",
+      "regen_instructions": "Tucatinib es solo de Tier 1 y la viñeta describe una primera línea con pertuzumab, que no existe en Tier 2. Corregir la primera línea a docetaxel + trastuzumab y la correcta a la mejor alternativa de Tier 2. Usa solo recursos disponibles en el Tier del caso según docs/TIERS.md; la viñeta, la justificación general y las de cada opción deben describir la misma paciente."
+    },
+    {
+      "id": "4aedff40",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: La viñeta describe una primera línea con pertuzumab, que no existe en Tier 2. Cambiarla a docetaxel + trastuzumab; la conducta correcta (lapatinib + capecitabina) puede mantenerse.",
+      "regen_instructions": "La viñeta describe una primera línea con pertuzumab, que no existe en Tier 2. Cambiarla a docetaxel + trastuzumab; la conducta correcta (lapatinib + capecitabina) puede mantenerse. Usa solo recursos disponibles en el Tier del caso según docs/TIERS.md; la viñeta, la justificación general y las de cada opción deben describir la misma paciente."
+    },
+    {
+      "id": "9030a20a",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: Lapatinib no está disponible en Tier 3: la correcta debe ser solo mantener trastuzumab con cambio de quimioterapia (capecitabina o vinorelbina).",
+      "regen_instructions": "Lapatinib no está disponible en Tier 3: la correcta debe ser solo mantener trastuzumab con cambio de quimioterapia (capecitabina o vinorelbina). Usa solo recursos disponibles en el Tier del caso según docs/TIERS.md; la viñeta, la justificación general y las de cada opción deben describir la misma paciente."
+    }
+  ]
+}

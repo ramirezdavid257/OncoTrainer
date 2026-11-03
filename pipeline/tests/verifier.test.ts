@@ -1661,14 +1661,14 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
     });
 
     describe('tier_drugs_available: aplicación de Regla 4 de TIERS.md', () => {
-      it('falla en Tier 2 si prescribe un fármaco no listado en TIERS.md (ej. tucatinib, regla 4 = solo Tier 1)', async () => {
+      it('falla en Tier 2 si prescribe un fármaco no listado en TIERS.md (ej. inavolisib, regla 4 = solo Tier 1)', async () => {
         const q = {
           ...baseCase,
           tier: 2,
           vignette: 'Contexto: Recursos Nivel 2 (Tier 2). Paciente de 52 años con cáncer de mama...',
           stem: '¿Cuál es la conducta en recursos intermedios [Tier 2]?',
           question_options: [
-            { letter: 'A', body: 'Tucatinib más capecitabina', is_correct: true, explanation: 'Correcta. Esquema dirigido.', drugs_used: ['tucatinib', 'capecitabina'] },
+            { letter: 'A', body: 'Inavolisib más fulvestrant', is_correct: true, explanation: 'Correcta. Esquema dirigido.', drugs_used: ['inavolisib', 'fulvestrant'] },
             { letter: 'B', body: 'Trastuzumab monoterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: ['trastuzumab'] },
             { letter: 'C', body: 'Observación', is_correct: false, explanation: 'Incorrecta.', drugs_used: [] },
             { letter: 'D', body: 'Quimioterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: ['paclitaxel'] },
@@ -1690,7 +1690,7 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
           ...baseCase,
           tier: 1,
           question_options: [
-            { letter: 'A', body: 'Tucatinib más capecitabina', is_correct: true, explanation: 'Correcta. Esquema óptimo.', drugs_used: ['tucatinib', 'capecitabina'] },
+            { letter: 'A', body: 'Inavolisib más fulvestrant', is_correct: true, explanation: 'Correcta. Esquema óptimo.', drugs_used: ['inavolisib', 'fulvestrant'] },
             { letter: 'B', body: 'Trastuzumab monoterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: ['trastuzumab'] },
             { letter: 'C', body: 'Observación', is_correct: false, explanation: 'Incorrecta.', drugs_used: [] },
             { letter: 'D', body: 'Quimioterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: ['paclitaxel'] },

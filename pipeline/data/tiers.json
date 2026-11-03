@@ -217,6 +217,66 @@
       ]
     },
     {
+      "name": "Vinorelbina",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": true,
+      "keywords": [
+        "vinorelbina"
+      ]
+    },
+    {
+      "name": "Everolimus",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": true,
+      "keywords": [
+        "everolimus"
+      ]
+    },
+    {
+      "name": "Lapatinib",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": false,
+      "keywords": [
+        "lapatinib"
+      ]
+    },
+    {
+      "name": "Eribulina",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": false,
+      "keywords": [
+        "eribulina"
+      ]
+    },
+    {
+      "name": "Tucatinib",
+      "block": "mama",
+      "tier1": true,
+      "tier2": false,
+      "tier3": false,
+      "keywords": [
+        "tucatinib"
+      ]
+    },
+    {
+      "name": "Atezolizumab",
+      "block": "mama",
+      "tier1": true,
+      "tier2": false,
+      "tier3": false,
+      "keywords": [
+        "atezolizumab"
+      ]
+    },
+    {
       "name": "Neratinib",
       "block": "mama",
       "tier1": true,

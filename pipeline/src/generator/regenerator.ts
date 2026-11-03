@@ -42,6 +42,14 @@ const STYLE_GUIDE = `
 - El enunciado debe declarar el escenario y el contexto de recursos (Tier).
 `.trim();
 
+function resolveEffectiveRegenModel(modelEnv?: string): string {
+  const cfg = loadPipelineConfig();
+  if (modelEnv && process.env[modelEnv]) {
+    return process.env[modelEnv]!;
+  }
+  return cfg.llmModelRegen || cfg.llmModel || 'gemini-3.5-flash';
+}
+
 export async function regenerateEntity(options: RegenerateOptions): Promise<RegenerateReport> {
   const supabase = options.client || createPipelineSupabaseClient();
   const config = loadPipelineConfig();
@@ -147,7 +155,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
         entity_type: 'questions',
         prompt_key: promptKey,
         prompt_version: `v${loadedPrompt.frontmatter.version || 1}`,
-        model: loadedPrompt.frontmatter.model_env,
+        model: resolveEffectiveRegenModel(loadedPrompt.frontmatter.model_env),
         source_ids: (sources || []).map((s) => s.id),
         status: 'running',
         regenerate_of: oldQuestion.id,
@@ -297,7 +305,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
     if (!itemValid) {
       await supabase.from('generation_jobs').update({
         status: 'failed',
-        model: reportedModel,
+        model: reportedModel || resolveEffectiveRegenModel(loadedPrompt.frontmatter.model_env),
         error: `Validación fallida tras ${attempts} intentos: ${itemErrors.join('; ')}`,
         finished_at: new Date().toISOString()
       }).eq('id', newJob.id);
@@ -459,7 +467,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
         entity_type: 'trials',
         prompt_key: 'ensayo',
         prompt_version: `v${loadedPrompt.frontmatter.version || 1}`,
-        model: loadedPrompt.frontmatter.model_env,
+        model: resolveEffectiveRegenModel(loadedPrompt.frontmatter.model_env),
         source_ids: (sources || []).map((s) => s.id),
         status: 'running',
         regenerate_of: oldTrial.id,
@@ -664,7 +672,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
         entity_type: 'flashcards',
         prompt_key: 'flashcard',
         prompt_version: `v${loadedPrompt.frontmatter.version || 1}`,
-        model: loadedPrompt.frontmatter.model_env,
+        model: resolveEffectiveRegenModel(loadedPrompt.frontmatter.model_env),
         source_ids: (sources || []).map((s) => s.id),
         status: 'running',
         regenerate_of: oldCard.id,
@@ -813,7 +821,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
         entity_type: 'route_chapters',
         prompt_key: 'capitulo_ruta',
         prompt_version: `v${loadedPrompt.frontmatter.version || 1}`,
-        model: loadedPrompt.frontmatter.model_env,
+        model: resolveEffectiveRegenModel(loadedPrompt.frontmatter.model_env),
         source_ids: (sources || []).map((s) => s.id),
         status: 'running',
         regenerate_of: oldChapter.id,

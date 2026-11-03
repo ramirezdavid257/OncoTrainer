@@ -54,6 +54,14 @@ const STYLE_GUIDE = `
 - Todas las 5 opciones A–E deben llevar explicación exhaustiva ('explanation') justificando el porqué es la conducta correcta o por qué falla en este escenario y Tier.
 `.trim();
 
+export function resolveEffectiveModel(modelEnv?: string): string {
+  const cfg = loadPipelineConfig();
+  if (modelEnv && process.env[modelEnv]) {
+    return process.env[modelEnv]!;
+  }
+  return cfg.llmModelGen || cfg.llmModel || 'gemini-3.5-flash';
+}
+
 export function normalizeEntityItem(type: string, itemData: Record<string, unknown>, tier: number): void {
   if ((type === 'caso_clinico' || type === 'pregunta_control') && itemData.tier === undefined) {
     itemData.tier = tier;
@@ -463,7 +471,7 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
         entity_type: type === 'caso_clinico' || type === 'pregunta_control' ? 'questions' : type,
         prompt_key: type,
         prompt_version: `v${loadedPrompt.frontmatter.version || 1}`,
-        model: loadedPrompt.frontmatter.model_env,
+        model: resolveEffectiveModel(loadedPrompt.frontmatter.model_env),
         source_ids: sources.map((s) => s.id),
         status: 'running',
         scope: {
@@ -744,7 +752,7 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
     await supabase
       .from('generation_jobs')
       .update({
-        model: report.model,
+        model: report.model || resolveEffectiveModel(loadedPrompt.frontmatter.model_env),
         status: finalStatus,
         items_created: report.createdCount,
         items_rejected_auto: report.rejectedCount,

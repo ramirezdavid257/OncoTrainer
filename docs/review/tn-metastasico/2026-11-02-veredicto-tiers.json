@@ -1,0 +1,34 @@
+{
+  "scenario": "tn-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-02",
+  "note": "Casos pendientes de Tier, tras la clasificación del Dr. Ramírez.",
+  "items": [
+    {
+      "id": "a5476cd3",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado tras clasificación de Tiers del 2026-11-02."
+    },
+    {
+      "id": "34cee02a",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: Eribulina no está disponible en Tier 3: la correcta debe ser capecitabina o vinorelbina.",
+      "regen_instructions": "Eribulina no está disponible en Tier 3: la correcta debe ser capecitabina o vinorelbina. Usa solo recursos disponibles en el Tier del caso según docs/TIERS.md; la viñeta, la justificación general y las de cada opción deben describir la misma paciente."
+    },
+    {
+      "id": "4ad2ad42",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: Eribulina no está disponible en Tier 3: la correcta debe usar vinorelbina (u otro agente de Tier 3 no usado antes).",
+      "regen_instructions": "Eribulina no está disponible en Tier 3: la correcta debe usar vinorelbina (u otro agente de Tier 3 no usado antes). Usa solo recursos disponibles en el Tier del caso según docs/TIERS.md; la viñeta, la justificación general y las de cada opción deben describir la misma paciente."
+    },
+    {
+      "id": "8db7163d",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: atezolizumab es solo de Tier 1 (y su indicación en TN metastásico fue retirada en EE. UU.); el caso duplica la primera línea con inmunoterapia ya cubierta por KEYNOTE-355."
+    }
+  ]
+}
