@@ -99,7 +99,7 @@ export default function WelcomePage(): React.ReactElement {
           </div>
           <div className={styles.featureItem}>
             <span className={styles.featureBullet} />
-            <span>Conductas adaptadas a Tiers de recursos hospitalarios</span>
+            <span>Conductas adaptadas al contexto de recursos del paciente</span>
           </div>
           <div className={styles.featureItem}>
             <span className={styles.featureBullet} />

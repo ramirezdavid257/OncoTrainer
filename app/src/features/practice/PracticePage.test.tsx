@@ -191,7 +191,7 @@ const mockPublicQuestions = [
       molecular_subtypes: ['luminal_b_her2pos'],
       vignette: 'Mujer de 52 años postmenopáusica, tumor 2.5 cm, ganglios negativos, HER2+ por FISH.',
       vignette_data: {},
-      stem: '¿Cuál es el esquema adyuvante más apropiado considerando recursos intermedios [Tier 2]?',
+      stem: '¿Cuál es el esquema adyuvante más apropiado considerando recursos intermedios [Recursos limitados con pago parcial]?',
       guideline_ref: 'NCCN Guidelines v1.2026',
       is_real_case: false,
       disputed: false,
@@ -217,7 +217,7 @@ const mockPublicQuestions = [
       title: 'Caso Clínico #2',
       vignette: 'Paciente de 45 años con compromiso ganglionar N1, HER2+.',
       vignette_data: {},
-      stem: '¿Qué evidencia respalda la intensificación adyuvante en este escenario [Tier 1]?',
+      stem: '¿Qué evidencia respalda la intensificación adyuvante en este escenario [Acceso completo]?',
       guideline_ref: 'ESMO Guidelines 2026',
       is_real_case: false,
       disputed: false,
@@ -346,11 +346,11 @@ describe('F6.1 Practicar - Casos Clínicos y Sesión de Entrenamiento', () => {
     fireEvent.click(startButton);
 
     // Caso clínico renderizado
-    expect(await screen.findByText('¿Cuál es el esquema adyuvante más apropiado considerando recursos intermedios [Tier 2]?')).toBeInTheDocument();
+    expect(await screen.findByText('¿Cuál es el esquema adyuvante más apropiado considerando recursos intermedios [Recursos limitados con pago parcial]?')).toBeInTheDocument();
     expect(screen.getByText(/Mujer de 52 años postmenopáusica/)).toBeInTheDocument();
 
     // Contexto de Tier visible
-    expect(screen.getByText(/Tier 2: Intermedio/)).toBeInTheDocument();
+    expect(screen.getAllByText(/Recursos limitados con pago parcial/i).length).toBeGreaterThanOrEqual(1);
 
     // Seleccionar opción A
     const optionA = screen.getByText('Paclitaxel semanal + Trastuzumab por 1 año');
@@ -391,7 +391,7 @@ describe('F6.1 Practicar - Casos Clínicos y Sesión de Entrenamiento', () => {
     fireEvent.click(startButton);
 
     // Pregunta 1
-    expect(await screen.findByText('¿Cuál es el esquema adyuvante más apropiado considerando recursos intermedios [Tier 2]?')).toBeInTheDocument();
+    expect(await screen.findByText('¿Cuál es el esquema adyuvante más apropiado considerando recursos intermedios [Recursos limitados con pago parcial]?')).toBeInTheDocument();
     expect(screen.getByText(/Modo Examen/)).toBeInTheDocument();
 
     // Responder pregunta 1
@@ -399,7 +399,7 @@ describe('F6.1 Practicar - Casos Clínicos y Sesión de Entrenamiento', () => {
     fireEvent.click(screen.getByRole('button', { name: /Confirmar y siguiente/ }));
 
     // Pregunta 2 (debe avanzar automáticamente sin mostrar feedback intermedio)
-    expect(await screen.findByText('¿Qué evidencia respalda la intensificación adyuvante en este escenario [Tier 1]?')).toBeInTheDocument();
+    expect(await screen.findByText('¿Qué evidencia respalda la intensificación adyuvante en este escenario [Acceso completo]?')).toBeInTheDocument();
 
     // Responder pregunta 2
     fireEvent.click(screen.getByText('Doble bloqueo con Pertuzumab según ensayo APHINITY'));
@@ -429,7 +429,7 @@ describe('F6.1 Practicar - Casos Clínicos y Sesión de Entrenamiento', () => {
       const startButton = screen.getByRole('button', { name: /Comenzar práctica/ });
       fireEvent.click(startButton);
 
-      expect(await screen.findByText('¿Cuál es el esquema adyuvante más apropiado considerando recursos intermedios [Tier 2]?')).toBeInTheDocument();
+      expect(await screen.findByText('¿Cuál es el esquema adyuvante más apropiado considerando recursos intermedios [Recursos limitados con pago parcial]?')).toBeInTheDocument();
 
       // Avanzar el tiempo 91 segundos para que se agote el tiempo de la pregunta 1 sin seleccionar opción
       await act(async () => {
@@ -437,7 +437,7 @@ describe('F6.1 Practicar - Casos Clínicos y Sesión de Entrenamiento', () => {
       });
 
       // Debe avanzar a la pregunta 2 sin haber llamado submitAnswer
-      expect(await screen.findByText('¿Qué evidencia respalda la intensificación adyuvante en este escenario [Tier 1]?')).toBeInTheDocument();
+      expect(await screen.findByText('¿Qué evidencia respalda la intensificación adyuvante en este escenario [Acceso completo]?')).toBeInTheDocument();
       expect(practiceService.submitAnswer).not.toHaveBeenCalled();
 
       // Avanzar 91 segundos en la pregunta 2 también sin seleccionar opción
@@ -526,7 +526,7 @@ describe('F6.1 Practicar - Casos Clínicos y Sesión de Entrenamiento', () => {
     // Verificar que el badge de subtipo molecular discreto 'Luminal B HER2+' aparece en el caso
     expect(screen.getByTestId('case-subtype-luminal_b_her2pos')).toBeInTheDocument();
     expect(screen.getByText('Luminal B HER2+')).toBeInTheDocument();
-    expect(screen.getByText(/Tier 2: Intermedio/i)).toBeInTheDocument();
+    expect(screen.getAllByText(/Recursos limitados con pago parcial/i).length).toBeGreaterThanOrEqual(1);
   });
 
   it('permite alternar a la modalidad de Flashcards y muestra el contador de tarjetas pendientes', async () => {

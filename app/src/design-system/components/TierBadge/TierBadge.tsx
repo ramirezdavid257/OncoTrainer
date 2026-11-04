@@ -8,9 +8,9 @@ export interface TierBadgeProps {
 }
 
 const TIER_LABELS: Record<1 | 2 | 3, string> = {
-  1: 'Tier 1: Óptimo',
-  2: 'Tier 2: Intermedio',
-  3: 'Tier 3: Restringido'
+  1: 'Acceso completo',
+  2: 'Recursos limitados con pago parcial',
+  3: 'Recursos limitados'
 };
 
 export function TierBadge({

@@ -17,7 +17,7 @@ describe('FilterChip', () => {
   });
 
   it('renders selected chip with aria-pressed true', () => {
-    render(<FilterChip selected={true}>Tier 1</FilterChip>);
-    expect(screen.getByRole('button', { name: 'Tier 1' })).toHaveAttribute('aria-pressed', 'true');
+    render(<FilterChip selected={true}>Acceso completo</FilterChip>);
+    expect(screen.getByRole('button', { name: 'Acceso completo' })).toHaveAttribute('aria-pressed', 'true');
   });
 });

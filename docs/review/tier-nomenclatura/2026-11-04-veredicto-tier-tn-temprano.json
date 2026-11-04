@@ -1,0 +1,554 @@
+{
+  "scenario": "tn-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-04",
+  "note": "Cambio de nomenclatura de Tiers (decisión del Dr. Ramírez): Acceso completo (1), Recursos limitados con pago parcial (2), Recursos limitados (3).",
+  "items": [
+    {
+      "id": "047b6344-57e0-4a26-8c3b-3d4eed20815c",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 52 años, posmenopáusica, sin comorbilidades. Consultó tras el hallazgo mamográfico de una lesión nodular en la mama derecha. Se le realizó tumorectomía mamaria con biopsia de ganglio centinela. La anatomía patológica reportó un carcinoma ductal infiltrante de 1.4 cm de diámetro mayor (pT1c), con márgenes quirúrgicos ampliamente libres. El ganglio centinela fue negativo para metástasis (0/2, pN0). El estudio de inmunohistoquímica confirmó receptores de estrógeno 0%, receptores de progesterona 0%, HER2 0 y Ki-67 del 45%. La paciente presenta un excelente estado funcional (ECOG 0). Contexto: Recursos limitados con pago parcial.",
+        "rationale": "El cáncer de mama triple negativo presenta un comportamiento biológico agresivo. Para pacientes posmenopáusicas de 52 años operadas de entrada con estadios pT1c pN0 (> 1.0 cm, RE 0%, RP 0%, HER2 0, Ki-67 45%), las guías NCCN y ESMO recomiendan de manera formal la quimioterapia adyuvante sistémica para reducir el riesgo de recaída a distancia. El esquema de docetaxel más ciclofosfamida (TC) por 4 ciclos ha demostrado reducir significativamente el riesgo de recurrencia y mortalidad frente a esquemas basados en antraciclinas de primera generación en estadios tempranos, constituyendo la mejor opción terapéutica disponible en recursos limitados con pago parcial.",
+        "options": [
+          {
+            "match_body": "Quimioterapia adyuvante sistémica con esquema de docetaxel y ciclofosfamida (TC) por 4 ciclos.",
+            "explanation": "Para pacientes de 52 años posmenopáusicas con cáncer de mama triple negativo en estadio pT1c pN0 (1.4 cm) operadas de entrada, las guías internacionales (NCCN y ESMO) recomiendan quimioterapia adyuvante sistémica. El esquema de docetaxel más ciclofosfamida (TC) durante 4 ciclos representa una alternativa estándar eficaz y bien tolerada en recursos limitados con pago parcial para tumores de riesgo intermedio."
+          }
+        ]
+      }
+    },
+    {
+      "id": "12af9165-c7b6-4393-b8bd-1c01d228973c",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 54 años fue intervenida de urgencia quirúrgica por nódulo mamario palpable mediante tumorectomía y biopsia de ganglio centinela. El informe final revela carcinoma ductal infiltrante triple negativo (RE 0 %, RP 0 %, HER2 0, Ki-67 55 %) de 1.7 cm de diámetro mayor con márgenes quirúrgicos libres y 3 ganglios centinelas negativos para células neoplásicas (pT1c pN0 M0). La paciente no tiene acceso a plataformas multigénicas ni a inmunoterapia. Contexto: Recursos limitados."
+      }
+    },
+    {
+      "id": "226d00a4-f8ba-447b-b388-4d628678a369",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 50 años, perimenopáusica, sin comorbilidades y ECOG 0. Contexto: Recursos limitados. Se somete a mastectomía total derecha y biopsia de ganglio centinela por carcinoma ductal infiltrante de 2.8 cm, con dos ganglios axilares positivos de tres extirpados (pN1a), grado histológico 3, RE 0%, RP 0%, HER2 negativo (Score 0), Ki-67 75%. Se planea el inicio de la quimioterapia adyuvante con disponibilidad de factor estimulante de colonias de granulocitos (G-CSF).",
+        "rationale": "El metaanálisis del EBCTCG sobre dosis densas demostró que acortar los intervalos de administración a cada 2 semanas con el apoyo de G-CSF mejora significativamente la supervivencia libre de enfermedad y la supervivencia global en comparación con los esquemas cada 3 semanas. en el entorno de recursos limitados, donde no se dispone de inmunoterapia ni de inhibidores de PARP, optimizar la quimioterapia convencional mediante esquemas en dosis densas es la estrategia clave. (DOI: 10.1016/S0140-6736(18)33137-4)",
+        "title": "Selección de régimen de quimioterapia adyuvante en dosis densas vs convencionales en recursos limitados"
+      }
+    },
+    {
+      "id": "1bc6f654-8710-4c44-9e24-a9d4c1c7be3e",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 44 años, premenopáusica, sin comorbilidades conocidas. Fue sometida a mastectomía total izquierda con vaciamiento axilar de entrada tras el hallazgo de un nódulo mamario sintomático. El reporte de patología quirúrgica revela un carcinoma ductal infiltrante de 2.8 cm, grado histológico 3, con bordes libres y 2 de 14 ganglios axilares comprometidos por metástasis (pT2 pN1a M0). Los estudios inmunohistoquímicos confirman fenotipo triple negativo (RE 0%, RP 0%, HER2 0, Ki-67 65%). La paciente presenta ECOG 0, fracción de eyección del ventrículo izquierdo del 62% y función renal y hepática normales. Contexto: Recursos limitados con pago parcial.",
+        "rationale": "Para pacientes premenopáusicas con cáncer de mama triple negativo operado de entrada con ganglios positivos (pT2 pN1a M0), la quimioterapia adyuvante basada en antraciclinas y taxanos es obligatoria. El metaanálisis del Oxford Breast Cancer Trials Group (EBCTCG) sobre intensificación de dosis en más de 30,000 mujeres confirmó de manera contundente que la administración de quimioterapia en dosis densas (cada 2 semanas con soporte de G-CSF) reduce el riesgo de recurrencia a 10 años y la mortalidad por cáncer de mama significativamente más que los regímenes administrados cada 3 semanas. En el contexto recursos limitados con pago parcial, este régimen con doxorrubicina, ciclofosfamida, paclitaxel y filgrastim está completamente disponible y constituye la conducta de elección de acuerdo con las guías ESMO y NCCN. (DOI: 10.1016/s0140-6736(18)33137-4)",
+        "options": [
+          {
+            "match_body": "Doxorrubicina 60 mg/m² + ciclofosfamida 600 mg/m² IV cada 2 semanas por 4 ciclos, seguido de paclitaxel 175 mg/m² IV cada 2 semanas por 4 ciclos con soporte de filgrastim (dosis densas).",
+            "explanation": "En cáncer de mama temprano operado de entrada con afectación ganglionar o características de alto riesgo, los esquemas de quimioterapia secuencial con antraciclinas y taxanos administrados en dosis densas (cada 2 semanas con soporte de G-CSF) han demostrado una reducción superior de las recurrencias y una mejor supervivencia global en comparación con los esquemas trisemanales convencionales, según el metaanálisis del EBCTCG. Todos los fármacos y el factor estimulante de colonias están disponibles en recursos limitados con pago parcial."
+          }
+        ]
+      }
+    },
+    {
+      "id": "1f329e08-31a4-4711-82bd-54aa545f6b9c",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 43 años, premenopáusica, sin comorbilidades y con ECOG 0. Contexto: Recursos limitados. Fue diagnosticada de carcinoma ductal infiltrante de mama izquierda, cT2 cN1 M0, triple negativo (RE 0%, RP 0%, HER2 0, Ki-67 75%). Recibió quimioterapia neoadyuvante con paclitaxel semanal más carboplatino seguido de doxorrubicina más ciclofosfamida en dosis densas. Posteriormente fue sometida a cirugía conservadora de mama con linfadenectomía axilar. El informe anatomopatológico definitivo reporta respuesta patológica completa (ypT0 ypN0, 0/14 ganglios), sin evidencia de enfermedad invasiva ni in situ. La paciente se encuentra recuperada de la cirugía y libre de toxicidad activa.",
+        "rationale": "En el cáncer de mama triple negativo temprano tratado con quimioterapia neoadyuvante, la obtención de respuesta patológica completa (ypT0 ypN0) es el principal factor pronóstico favorable de supervivencia libre de eventos y supervivencia global. El estudio CREATE-X estableció la capecitabina adyuvante como estándar exclusivamente para pacientes con enfermedad residual invasiva (non-pCR) tras la neoadyuvancia. En pacientes con pCR confirmada no existe indicación de quimioterapia adyuvante adicional ni de tratamientos dirigidos. En el contexto de recursos limitados, la conducta idónea es la vigilancia clínica activa y seguimiento estricto, evitando toxicidades innecesarias. (DOI: 10.1056/nejmoa1612645) (DOI: 10.1200/jco.21.00976)",
+        "options": [
+          {
+            "match_body": "Pembrolizumab adyuvante IV cada 3 semanas hasta completar 9 ciclos.",
+            "explanation": "El esquema con pembrolizumab adyuvante (KEYNOTE-522) forma parte del estándar en entornos de recursos óptimos e intermedios (acceso completo y recursos limitados con pago parcial) cuando se administró pembrolizumab neoadyuvante. Sin embargo, en el contexto de recursos limitados, la inmunoterapia no está disponible en la lista de recursos esenciales. Además, la paciente no recibió pembrolizumab en la fase neoadyuvante."
+          },
+          {
+            "match_body": "Olaparib oral por 1 año en monoterapia adyuvante.",
+            "explanation": "El inhibidor de PARP olaparib demostró beneficio adyuvante en el ensayo OlympiA para pacientes con mutación germinal en BRCA1/2 de alto riesgo y enfermedad residual invasiva significativa tras neoadyuvancia. No está indicado en pCR, y además los inhibidores de PARP no están disponibles en recursos limitados."
+          },
+          {
+            "match_body": "Vigilancia clínica activa y seguimiento periódico sin quimioterapia adyuvante adicional.",
+            "explanation": "En pacientes con cáncer de mama triple negativo que alcanzan una respuesta patológica completa (ypT0 ypN0) tras quimioterapia neoadyuvante, no existe indicación de quimioterapia adyuvante adicional. El ensayo CREATE-X demostró beneficio significativo en supervivencia libre de enfermedad y supervivencia global con capecitabina adyuvante exclusivamente en pacientes con enfermedad residual invasiva (non-pCR) tras la neoadyuvancia. Por lo tanto, en este escenario y contexto de recursos limitados, la recomendación estándar es la vigilancia clínica activa."
+          }
+        ]
+      }
+    },
+    {
+      "id": "220ef90a-3e49-40a5-a2f7-9d9042a0b015",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 50 años en su 3.er ciclo de quimioterapia neoadyuvante con paclitaxel + carboplatino + pembrolizumab por un adenocarcinoma mamario triple negativo cT3 cN1 M0. Acude a control refiriendo astenia leve y palpitaciones ocasionales (ECOG 1). En el perfil tiroideo de rutina destaca: TSH < 0.01 mIU/L (VR: 0.4–4.0) y T4 libre 2.8 ng/dL (VR: 0.8–1.8). En el electrocardiograma se confirma ritmo sinusal de 92 lpm sin arritmias. No presenta fiebre, dolor cervical ni compromiso hemodinámico. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "54aa9c09-7446-4654-a233-b17d48c8990c",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 42 años, premenopáusica, con antecedentes de tabaquismo activo y ECOG 0. Contexto: Recursos limitados. Fue diagnosticada hace 14 meses de un carcinoma ductal infiltrante triple negativo estadio II, completando cirugía y quimioterapia adyuvante con antraciclinas y taxanos. Acude por aparición de nódulos satélites cutáneos en la pared torácica ipsilateral y adenopatías supraclaviculares fijas. Tomografía computarizada sin evidencia de metástasis viscerales a distancia. Se confirma recaída locorregional inoperable.",
+        "stem": "¿Cuál es la estrategia de tratamiento sistémico paliativo de primera línea más adecuada en este escenario de recursos limitados?",
+        "rationale": "En la recaída locorregional inoperable de un cáncer de mama triple negativo con un intervalo libre de tratamiento mayor a un año, la reintroducción de quimioterapia activa (como carboplatino o taxanos) ofrece la mejor tasa de respuesta y control sintomático. en el entorno de recursos limitados, al carecer de anticuerpos conjugados (sacituzumab govitecan) y de inmunoterapia, los esquemas de quimioterapia convencional constituyen la única alternativa validada. (DOI: 10.1056/NEJMoa2028485)",
+        "options": [
+          {
+            "match_body": "Administrar sacituzumab govitecan en monoterapia.",
+            "explanation": "Sacituzumab govitecan es un anticuerpo conjugado dirigido contra Trop-2 que ha demostrado beneficio en supervivencia global en enfermedad metastásica pretratada; sin embargo, no está disponible en el entorno de recursos limitados de recursos limitados."
+          },
+          {
+            "match_body": "Iniciar pembrolizumab en monoterapia.",
+            "explanation": "La inmunoterapia con pembrolizumab combinada con quimioterapia está indicada en enfermedad metastásica PD-L1 positiva; no obstante, en el entorno de recursos limitados la inmunoterapia no forma parte de los recursos disponibles."
+          },
+          {
+            "match_body": "Iniciar quimioterapia paliativa de primera línea basada en platino (carboplatino o cisplatino) o taxanos semanales.",
+            "explanation": "Ante una recaída locorregional inoperable en cáncer de mama triple negativo con un intervalo libre de tratamiento superior a 12 meses desde la adyuvancia, los agentes basados en platino o taxanos reintroducidos representan opciones altamente activas. en el entorno de recursos limitados, donde no se dispone de inhibidores de PARP por falta de pruebas germinales ni de anticuerpos conjugados como sacituzumab govitecan, la quimioterapia secuencial con sales de platino o taxanos constituye el estándar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "308d3a58-3adb-480b-a73f-3ae88859a981",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 48 años, posmenopáusica, sin comorbilidades relevantes y ECOG 0. Contexto: Recursos limitados. Consulta por masa palpable en mama derecha de 4.2 cm y adenopatía axilar ipsilateral firme de 2 cm. Biopsia core: carcinoma ductal infiltrante, grado histológico 3, RE 0%, RP 0%, HER2 negativo (Score 0), Ki-67 85%. Estadificación sistémica sin metástasis a distancia. Se discute la estrategia de tratamiento sistémico primario en un entorno con recursos limitados.",
+        "stem": "¿Cuál es el esquema de quimioterapia neoadyuvante estándar recomendado en este escenario de recursos limitados?",
+        "rationale": "En el contexto de recursos limitados, la ausencia de inmunoterapia impide el uso del esquema KEYNOTE-522. No obstante, los ensayos BrighTNess y CALGB 40603 sustentan firmemente que la adición de carboplatino al régimen secuencial de antraciclinas y taxanos incrementa de manera significativa la tasa de respuesta patológica completa en el cáncer de mama triple negativo localmente avanzado. (DOI: 10.1016/S1470-2045(18)30111-6) (DOI: 10.1200/JCO.2014.57.0572)",
+        "options": [
+          {
+            "match_body": "Administrar quimioterapia neoadyuvante basada en antraciclinas, taxanos y carboplatino.",
+            "explanation": "En el contexto de recursos limitados donde la inmunoterapia con pembrolizumab no se encuentra disponible, el estándar de tratamiento neoadyuvante para el carcinoma mamario triple negativo incluye la adición de carboplatino a la combinación secuencial de antraciclinas y taxanos. Los ensayos clínicos BrighTNess y CALGB 40603 demostraron que la incorporación de carboplatino incrementa de manera significativa las tasas de respuesta patológica completa."
+          },
+          {
+            "match_body": "Administrar quimioterapia neoadyuvante con antraciclinas y taxanos asociados a pembrolizumab.",
+            "explanation": "Aunque pembrolizumab asociado a quimioterapia con carboplatino y paclitaxel seguido de antraciclinas representa el estándar global en recursos óptimos (KEYNOTE-522), este fármaco no está disponible en el entorno de recursos limitados por restricciones económicas y de suministro."
+          }
+        ]
+      }
+    },
+    {
+      "id": "399229b5-22b1-4e97-8578-e8047cb5fd62",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 46 años premenopáusica fue sometida a mastectomía radical modificada en un hospital general tras diagnóstico de masa mamaria de 3.2 cm. El examen histopatológico confirma carcinoma ductal infiltrante grado 3 triple negativo (RE 0 %, RP 0 %, HER2 0, Ki-67 80 %) con 2 de 12 ganglios axilares positivos con metástasis extracapsular (pT2 pN1a M0). La paciente no presenta comorbilidades y el hospital cuenta con quimioterápicos citotóxicos convencionales y filgrastim (G-CSF). Contexto: Recursos limitados."
+      }
+    },
+    {
+      "id": "3eca99be-231a-4e55-9e6e-3fad47560414",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 45 años consulta en un hospital público regional con masa palpable de 3.5 cm en mama derecha y adenopatía axilar ipsilateral palpable (cT2 cN1 M0). La biopsia confirma carcinoma ductal infiltrante grado 3, RE 0 %, RP 0 %, HER2 0, Ki-67 75 %. El centro no cuenta con pembrolizumab ni pruebas genéticas germinales por limitaciones de cobertura, pero dispone de quimioterapia citotóxica completa (antraciclinas, taxanos y sales de platino) y soporte hematopoyético con G-CSF. Contexto: Recursos limitados.",
+        "options": [
+          {
+            "match_body": "Quimioterapia neoadyuvante incorporando carboplatino semanal o cada 3 semanas junto con paclitaxel, seguido de doxorrubicina y ciclofosfamida (AC).",
+            "explanation": "Correcta. Sin inmunoterapia (recursos limitados), BrighTNess y CALGB 40603 mostraron que añadir carboplatino a la quimioterapia con taxanos y antraciclinas aumenta la respuesta patológica completa: 58 % con paclitaxel más carboplatino frente a 31 % con paclitaxel solo en BrighTNess, y 54 % vs 41 % en mama y axila en CALGB 40603 (p = 0.0029)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "3f16af81-26a7-45cb-9483-5a25acb040e5",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 52 años completó quimioterapia neoadyuvante con 4 ciclos de doxorrubicina-ciclofosfamida seguidos de 4 ciclos de paclitaxel con carboplatino por un carcinoma ductal infiltrante triple negativo cT2 cN1 M0. Se realizó mastectomía y vaciamiento axilar, con informe anatomopatológico que evidencia persistencia de carcinoma infiltrante de 2.2 cm y 2 ganglios axilares comprometidos por metástasis macrometastásicas (ypT2 ypN1a, RCB-II). No recibió inmunoterapia por disponibilidad en el centro. Contexto: Recursos limitados.",
+        "title": "Residual patológico tras neoadyuvancia sin inmunoterapia en recursos limitados: adyuvancia con capecitabina"
+      }
+    },
+    {
+      "id": "5423c943-5c1e-497f-a790-6a129016a717",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 42 años con cáncer de mama triple negativo estadio IIB (cT2 cN1 M0) completó quimioterapia neoadyuvante con paclitaxel/carboplatino y pembrolizumab seguido de doxorrubicina/ciclofosfamida y pembrolizumab. Se realizó cirugía conservadora y biopsia de ganglio centinela. El informe anatomopatológico definitivo confirma respuesta patológica completa en mama y axila (ypT0 ypN0, RCB 0). La paciente pregunta si, al haberse erradicado todo el tumor, es estrictamente necesario continuar recibiendo pembrolizumab adyuvante. Contexto: Recursos limitados con pago parcial."
+      }
+    },
+    {
+      "id": "574442f3-75b1-40aa-907d-994595f9539e",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 62 años, posmenopáusica, con antecedentes de diabetes mellitus tipo 2 controlada y ECOG 1. Contexto: Recursos limitados. Se somete a cirugía conservadora por hallazgo mamográfico de lesión nodular espiculada en mama izquierda. Anatomía patológica definitiva: carcinoma ductal infiltrante de 1.2 cm (pT1c), márgenes libres, ganglios axilares negativos (0/3, pN0), grado histológico 3, RE 0%, RP 0%, HER2 negativo (Score 0), Ki-67 60%.",
+        "stem": "¿Cuál es la recomendación de tratamiento sistémico adyuvante más adecuada para esta paciente en el contexto de recursos limitados?",
+        "rationale": "En pacientes con cáncer de mama triple negativo operadas de entrada con tumores pT1c y ganglios negativos, el riesgo biológico inherente al subtipo y la alta tasa de proliferación (Ki-67 60%) justifican la administración de quimioterapia adyuvante con esquemas de antraciclinas y taxanos. en el entorno de recursos limitados, los recursos se restringen a la quimioterapia convencional sin plataformas genómicas ni inmunoterapia. (DOI: 10.1016/S0140-6736(18)33137-4)",
+        "options": [
+          {
+            "match_body": "Administrar quimioterapia adyuvante combinada con pembrolizumab por un año.",
+            "explanation": "La inmunoterapia adyuvante con pembrolizumab en estadios tempranos está validada dentro del contexto del régimen neoadyuvante KEYNOTE-522, y no se encuentra disponible en el entorno de recursos limitados."
+          },
+          {
+            "match_body": "Realizar prueba genómica de 21 genes (Oncotype DX) para decidir la necesidad de quimioterapia.",
+            "explanation": "Las plataformas genómicas como Oncotype DX no están disponibles en el entorno de recursos limitados y, metodológicamente, su uso principal está validado en tumores con expresión positiva de receptores hormonales y HER2 negativo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "5837a04f-2c60-4278-807b-636057942865",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 77 años con antecedentes de infarto de miocardio hace 4 años con fracción de eyección del ventrículo izquierdo (FEVI) en reposo del 46 % (limítrofe) y aclaramiento de creatinina de 52 mL/min consulta tras diagnosticarse carcinoma ductal infiltrante triple negativo cT2 cN0 M0 de 2.7 cm. La paciente mantiene un buen estado funcional basal (ECOG 1). Se planifica quimioterapia neoadyuvante/adyuvante curativa. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "bef25c8f-99ec-4179-bc06-8abdae8afb7c",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 44 años en su 4.º ciclo de pembrolizumab adyuvante tras cirugía por cáncer de mama triple negativo acude a revisión refiriendo astenia moderada persistente, somnolencia diurna, aumento de 3 kg de peso y piel seca (grado 2). Las pruebas de función tiroidea basales eran normales. La analítica actual reporta: TSH 45.2 mUI/L (rango normal 0.4 - 4.5) y Tiroxina libre (T4L) 0.42 ng/dL (rango normal 0.8 - 1.8). La química sanguínea, electrolitos, hemograma y función hepática son normales. Contexto: Recursos limitados con pago parcial."
+      }
+    },
+    {
+      "id": "62db5a11-d5c3-4265-a82d-8d9d39a5d05f",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 41 años consulta por nódulo mamario palpable de 1.2 cm sin afectación ganglionar clínica ni ecográfica (cT1c cN0 M0). La biopsia revela carcinoma ductal infiltrante grado 3, RE 0 %, RP 0 %, HER2 0, Ki-67 65 %. La paciente solicita recibir quimioterapia neoadyuvante combinada con pembrolizumab tras haber leído sobre los avances del esquema KEYNOTE-522. Contexto: Recursos limitados con pago parcial con acceso a inmunoterapia en recursos limitados con pago parcial."
+      }
+    },
+    {
+      "id": "67c6ca43-0400-407d-ad9c-688d55390664",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 54 años, posmenopáusica, con antecedente de hipertensión arterial controlada y ECOG 0. Contexto: Recursos limitados. Recibió quimioterapia neoadyuvante estándar con antraciclinas, taxanos y carboplatino por un carcinoma ductal infiltrante triple negativo cT2 N1 M0. Se realizó cirugía conservadora con hallazgo histológico de enfermedad residual invasiva de 1.8 cm en mama y ganglios negativos (ypT1c ypN0). No se dispone de pruebas genéticas germinales ni de inmunoterapia adyuvante.",
+        "stem": "¿Cuál es la conducta adyuvante recomendada en este escenario de recursos limitados ante la presencia de enfermedad residual invasiva?",
+        "rationale": "El ensayo clínico CREATE-X estableció que la capecitabina adyuvante mejora de manera significativa la supervivencia libre de enfermedad y la supervivencia global en pacientes con cáncer de mama triple negativo con enfermedad residual post-neoadyuvancia. en el entorno de recursos limitados, donde no hay acceso a inmunoterapia ni a inhibidores de PARP por ausencia de pruebas genéticas, la capecitabina constituye el estándar absoluto. (DOI: 10.1056/NEJMoa1612645) (DOI: 10.1200/JCO.21.00976)",
+        "title": "Manejo adyuvante post-neoadyuvancia sin respuesta patológica completa en recursos limitados",
+        "options": [
+          {
+            "match_body": "Iniciar tratamiento adyuvante con olaparib por un año.",
+            "explanation": "El uso de olaparib adyuvante está indicado en pacientes con mutaciones germinales en BRCA1/2 de alto riesgo (OlympiA). en el entorno de recursos limitados no se dispone de pruebas genéticas y el fármaco no forma parte del arsenal disponible de recursos limitados."
+          },
+          {
+            "match_body": "Administrar radioterapia exclusiva y completar pembrolizumab adyuvante por 9 ciclos.",
+            "explanation": "Aunque completar pembrolizumab es el estándar en esquemas KEYNOTE-522, en el entorno de recursos limitados no se cuenta con inmunoterapia. La radioterapia es mandatoria tras cirugía conservadora, pero debe combinarse con capecitabina y no con pembrolizumab."
+          },
+          {
+            "match_body": "Administrar capecitabina adyuvante por 6 a 8 ciclos.",
+            "explanation": "En pacientes con cáncer de mama triple negativo que no alcanzan respuesta patológica completa tras la quimioterapia neoadyuvante y se encuentran en un entorno de recursos limitados, el ensayo CREATE-X demostró que la administración de capecitabina adyuvante por 6 a 8 ciclos mejora significativamente la supervivencia libre de enfermedad y la supervivencia global."
+          }
+        ]
+      }
+    },
+    {
+      "id": "69a8317a-19f2-48de-a765-ca4371d01503",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 58 años asintomática acude tras mamografía de cribado que detectó una microcalcificación de 4 mm en mama derecha. Se realizó biopsia estereotáxica seguida de cuadrantectomía y biopsia de ganglio centinela. La patología final reporta carcinoma ductal infiltrante grado 2 de 0.4 cm (4 mm) con márgenes quirúrgicos negativos (>5 mm) y 2 ganglios centinelas negativos (pT1a pN0 M0). Receptores de estrógeno 0 %, receptores de progesterona 0 %, HER2 0, Ki-67 25 %. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "79285bce-3770-4081-ba2d-ac73252a362c",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 41 años, premenopáusica, que se encuentra recibiendo tratamiento neoadyuvante con paclitaxel/carboplatino + pembrolizumab por un adenocarcinoma mamario triple negativo cT3 cN1 M0. En la semana 9 del tratamiento acude a consulta refiriendo astenia moderada, somnolencia, estreñimiento y piel seca. En los exámenes de laboratorio se evidencia TSH 16.2 mIU/L (valor de referencia: 0.4–4.0) y T4 libre 0.4 ng/dL (valor de referencia: 0.8–1.8), con electrolitos, glucemia y cortisol matutino dentro de límites normales. No presenta hipotensión ni compromiso hemodinámico. Contexto: Recursos limitados con pago parcial."
+      }
+    },
+    {
+      "id": "79cf91cd-5ea6-4848-adb7-38078d79ab9d",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 34 años con antecedentes de madre y tía materna fallecidas por cáncer de mama a edades tempranas consulta tras cirugía por carcinoma triple negativo cT2 cN0 M0 tratado con quimioterapia neoadyuvante (AC-T). La anatomía patológica de la mastectomía revela carcinoma residual invasivo de 2.5 cm y ganglios negativos (ypT2 ypN0, RCB-II). En el hospital de provincia no se dispone de panel genético germinal por el sistema público ni de olaparib comercialmente accesible. Contexto: Recursos limitados.",
+        "rationale": "En centros de recursos limitados donde no se dispone de secuenciación genética de BRCA ni acceso a inhibidores de PARP, la capecitabina adyuvante (CREATE-X) es la intervención disponible con beneficio comprobado en supervivencia libre de enfermedad (HR 0.70) y supervivencia global (HR 0.58 en subgrupo RE negativo).",
+        "title": "Residual posneoadyuvante con sospecha de agregación familiar sin disponibilidad de estudio genético en recursos limitados",
+        "options": [
+          {
+            "match_body": "Iniciar capecitabina adyuvante (6 a 8 ciclos) según el ensayo CREATE-X, gestionando paralelamente la derivación a consejo genético cuando exista oportunidad.",
+            "explanation": "Correcta. en recursos limitados, ante la imposibilidad técnica o económica de realizar secuenciación de BRCA1/2 y acceder a olaparib, el estándar clínico respaldado por CREATE-X es administrar capecitabina adyuvante para reducir el riesgo de recidiva y muerte, tramitando la derivación a consejo genético."
+          }
+        ]
+      }
+    },
+    {
+      "id": "7ee8ace0-1af4-41f8-9e85-eb83fd6585fb",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 56 años, posmenopáusica, con diagnóstico inicial de carcinoma mamario triple negativo cT2 cN1 M0. Completó esquema neoadyuvante según KEYNOTE-522 (paclitaxel + carboplatino + pembrolizumab seguido de doxorrubicina + ciclofosfamida + pembrolizumab). Fue sometida a tumorectomía mamaria y linfadenectomía axilar. El informe anatomopatológico posquirúrgico revela un tumor residual invasivo de 1.8 cm en mama y 2 ganglios axilares con metástasis macrometastásicas (ypT1c ypN1a). El estudio genético germinal de BRCA1/2 resultó negativo (silvestre). Mantiene ECOG 1 y función orgánica preservada. Contexto: Acceso completo.",
+        "rationale": "En pacientes con cáncer de mama triple negativo que presentan enfermedad residual invasiva (no pCR) tras completar la fase neoadyuvante del esquema KEYNOTE-522, la recomendación estándar en acceso completo consiste en completar la fase adyuvante de pembrolizumab hasta cumplir los 9 ciclos postquirúrgicos planned (1 año total). En pacientes con genotipo germinal BRCA1/2 silvestre (sin mutación patogénica), la adición de capecitabina adyuvante se contempla como una opción válida para reducir el riesgo de recurrencia, basándose en los datos del ensayo CREATE-X. El ensayo EA1131 demostró que los platinos adyuvantes son inferiores a la capecitabina en este escenario y conllevan superior toxicidad. Por su parte, olaparib queda reservado de forma exclusiva para portadoras de mutaciones germinales en BRCA1/2 (ensayo OlympiA). (DOI: 10.1056/nejmoa2112651) (DOI: 10.1056/nejmoa1612645) (DOI: 10.1200/jco.21.00976) (DOI: 10.1056/nejmoa2105215)",
+        "options": [
+          {
+            "match_body": "Completar pembrolizumab adyuvante 200 mg cada 3 semanas hasta completar 9 ciclos postquirúrgicos, y considerar la adición de capecitabina adyuvante.",
+            "explanation": "Según las guías NCCN y ESMO en acceso completo, las pacientes que iniciaron el esquema KEYNOTE-522 deben completar los 9 ciclos de pembrolizumab adyuvante (hasta alcanzar 1 año total de tratamiento) independientemente del estado de respuesta patológica. Adicionalmente, ante la presencia de enfermedad residual invasiva (no pCR) en una paciente con germinal BRCA1/2 negativo, las guías respaldan considerar la adición de capecitabina adyuvante (basado en el beneficio de supervivencia demostrado en el ensayo CREATE-X)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c75f5a11-49e0-43c5-a88f-4e45a91c2e56",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 39 años con cáncer de mama triple negativo en la semana 8 de quimioterapia neoadyuvante con paclitaxel/carboplatino y pembrolizumab presenta cuadro de 4 días de evolución con 8 a 9 deposiciones diarreicas acuosas diarias (más de 6 sobre el hábito basal), dolor abdominal cólico difuso y febrícula (37.8 °C). La colonoscopia muestra eritema mucoso difuso con pérdida de patrón vascular y ulceraciones superficiales. Se descarta infección por Clostridioides difficile, parásitos y patógenos entéricos habituales. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "8be3e676-cb60-48cd-a8ca-5cdfea20c46a",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 49 años con cáncer de mama triple negativo de fenotipo basal cT2 cN0 completó neoadyuvancia con esquema AC-paclitaxel. La cirugía revela carcinoma infiltrante residual de 2.0 cm en la mama y axila negativa (ypT1c ypN0, RCB-II). El oncólogo de guardia propone administrar quimioterapia adyuvante complementaria con carboplatino intravenoso en lugar de capecitabina oral, argumentando que las células basales son hipersensibles a los platinos. Contexto: Recursos limitados."
+      }
+    },
+    {
+      "id": "9bf9545c-06c9-4362-9901-b7a9c5a6b732",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 55 años, posmenopáusica, con antecedente de artritis reumatoide activa en tratamiento inmunosupresor. Fue diagnosticada de carcinoma ductal infiltrante triple negativo en mama derecha cT2 cN0 M0. Debido a su enfermedad autoinmune activa, no recibió inmunoterapia neoadyuvante y completó 4 ciclos de paclitaxel + carboplatino seguidos de 4 ciclos de doxorrubicina + ciclofosfamida. Posterior a la cirugía conservadora de mama y biopsia de ganglio centinela, el informe anatomopatológico muestra una respuesta patológica incompleta con un foco residual invasivo de 1.2 cm (ypT1c) y 0/3 ganglios (ypN0). El estudio genético germinal para mutaciones en BRCA1/2 resultó negativo. Contexto: Recursos limitados con pago parcial.",
+        "rationale": "Para pacientes con carcinoma mamario triple negativo temprano que no logran una respuesta patológica completa (ypT1c/ypN0) tras quimioterapia neoadyuvante estándar y no tienen mutación germinal en BRCA1/2 ni recibieron inmunoterapia previa, la adición de capecitabina adyuvante representa el estándar de atención con respaldo de nivel I. En el ensayo CREATE-X, el uso de capecitabina adyuvante por 6-8 ciclos redujo significativamente el riesgo de recurrencia y muerte en el grupo con enfermedad residual. El régimen EA1131 demostró que los platinos adyuvantes son inferiores y más tóxicos que capecitabina en este contexto. En un entorno de recursos recursos limitados con pago parcial, donde la capecitabina está disponible y los ADCs no, esta constituye la conducta óptima recomendada por las guías NCCN y ESMO. (DOI: 10.1056/nejmoa1612645) (DOI: 10.1200/jco.21.00976)",
+        "options": [
+          {
+            "match_body": "Capecitabina oral 1250 mg/m² dos veces al día los días 1 a 14 cada 21 días por 6 a 8 ciclos.",
+            "explanation": "En pacientes con cáncer de mama triple negativo que presentan enfermedad residual invasiva (no pCR) tras quimioterapia neoadyuvante con antraciclínas y taxanos, la administración de capecitabina adyuvante ha demostrado una mejora estadísticamente significativa en la supervivencia libre de enfermedad y en la supervivencia global (estudio CREATE-X). Dado que la paciente no recibió pembrolizumab neoadyuvante por contraindicación autoinmune y su prueba germinal BRCA es negativa, capecitabina es el estándar indicado disponible en recursos limitados con pago parcial."
+          },
+          {
+            "match_body": "Sacituzumab govitecan 10 mg/kg IV los días 1 y 8 cada 21 días por 8 ciclos.",
+            "explanation": "Sacituzumab govitecan es un conjugado anticuerpo-fármaco indicado en enfermedad metastásica previamente tratada y no está disponible en recursos limitados con pago parcial (recursos limitados con pago parcial), además de no constituir un estándar aprobado en adyuvancia temprana post-neoadyuvancia."
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1b84f7e-5ec0-47d9-b6c6-dbd9917a672f",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 48 años, perimenopáusica, sin comorbilidades. Consultó por un nódulo mamario palpable de 1.4 cm. Fue sometida a tumorectomía mamaria con biopsia de ganglio centinela. El informe histopatológico reportó carcinoma ductal infiltrante de 1.4 cm, grado de Bloom-Richardson 3, márgenes libres de tumor y 0 de 3 ganglios centinelas comprometidos (pT1c pN0 M0). La inmunohistoquímica mostró: RE 0%, RP 0%, HER2 0, Ki-67 55%. La paciente no fue candidata a neoadyuvancia por la cirugía inicial directa. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "a4d79395-e874-4b52-a684-1b46b88bd1d2",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 47 años completó cirugía de entrada y quimioterapia adyuvante completa con antraciclinas y taxanos (4 ciclos de AC seguidos de paclitaxel semanal por 12 semanas) por carcinoma ductal infiltrante triple negativo pT2 pN1 M0. Finalizó la radioterapia locorregional. La paciente no presenta mutaciones germinales conocidas y en su hospital no existe disponibilidad de inmunoterapia ni olaparib. Consulta si existe alguna intervención adicional de mantenimiento disponible para consolidar el control oncológico. Contexto: Recursos limitados."
+      }
+    },
+    {
+      "id": "a5b7a7c8-bbee-4e75-bbbc-3581587039d3",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 38 años portadora conocida de una variante patogénica germinal en BRCA1 (c.68_69delAG) completó quimioterapia neoadyuvante con taxano y antraciclina por un adenocarcinoma ductal infiltrante triple negativo cT2 cN0 M0. La cirugía definitiva reporta un foco infiltrante residual de 1.8 cm en la mama con márgenes quirúrgicos negativos y ganglios axilares libres (ypT1c ypN0, RCB-II). La paciente completó la radioterapia adyuvante y consulta para definir la terapia sistémica complementaria. Contexto: Recursos limitados con pago parcial con acceso a PARP inhibidores y pruebas germinales en recursos limitados con pago parcial."
+      }
+    },
+    {
+      "id": "ab1e8202-2e3b-462a-9a1d-0c596ababa01",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente femenina de 34 años, premenopáusica, sin comorbilidades. Consulta por hallazgo de un nódulo mamario izquierdo de 3.5 cm asociado a adenopatía axilar ipsilateral palpable y móvil de 1.8 cm. La biopsia con aguja de corte del tumor mamario revela un adenocarcinoma ductal infiltrante de alto grado. El perfil inmunohistoquímico muestra receptores de estrógeno 0%, receptores de progesterona 0%, HER2 0 y Ki-67 75%. La ecografía y la biopsia por aspiración de la adenopatía axilar confirman compromiso metastásico ganglionar. Las pruebas de extensión staging son negativas para enfermedad a distancia (cT2 cN1 M0). Contexto: Recursos limitados con pago parcial.",
+        "rationale": "En el cáncer de mama triple negativo (CMTN) temprano de alto riesgo (estadio II o III, clasificado por cT2-4 o cN1-2), la adición de pembrolizumab a la quimioterapia neoadyuvante basada en paclitaxel, carboplatino y antraciclinas/ciclofosfamida incrementó de forma estadísticamente significativa la tasa de respuesta patológica completa (pCR) y demostró un beneficio clínicamente relevante en la supervivencia libre de eventos (EFS) y supervivencia global (OS) en el ensayo KEYNOTE-522. En un contexto de recursos recursos limitados con pago parcial, donde el pembrolizumab y la quimioterapia estándar se encuentran disponibles, este esquema constituye el estándar prioritario de tratamiento independientemente del estado de PD-L1. (DOI: 10.1056/nejmoa1910549) (DOI: 10.1056/nejmoa2112651) (DOI: 10.1056/nejmoa2409932)",
+        "options": [
+          {
+            "match_body": "Carboplatino semanal + paclitaxel semanal concurrentes con pembrolizumab, seguido de doxorrubicina + ciclofosfamida cada 3 semanas concurrentes con pembrolizumab.",
+            "explanation": "El esquema del ensayo KEYNOTE-522 (carboplatino + paclitaxel seguido de antraciclina + ciclofosfamida con pembrolizumab concurrente) es el estándar de atención de neoadyuvancia para el cáncer de mama triple negativo estadio II o III, independientemente de la expresión de PD-L1. Este esquema se encuentra disponible en recursos limitados con pago parcial ya que incluye pembrolizumab y quimioterapia estándar."
+          },
+          {
+            "match_body": "Doxorrubicina + ciclofosfamida cada 3 semanas seguido de paclitaxel semanal en monoterapia, sin inmunoterapia ni platinos.",
+            "explanation": "Omitir el carboplatino y el pembrolizumab en una paciente con estadio II (cT2 cN1) con recursos disponibles de recursos limitados con pago parcial subtrata a la paciente, privándola del beneficio demostrado en supervivencia libre de eventos y supervivencia global del esquema KEYNOTE-522."
+          },
+          {
+            "match_body": "Sacituzumab govitecan en combinación con pembrolizumab por 4 ciclos neoadyuvantes.",
+            "explanation": "Sacituzumab govitecan es un conjugado anticuerpo-fármaco (ADC) que no está aprobado ni indicado en el tratamiento neoadyuvante temprano, y además no está disponible en el nivel de recursos recursos limitados con pago parcial."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ab69fac2-0f3e-401a-a12d-90c0dd8c8b89",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 43 años con tumor mamario de 5.5 cm y ganglios axilares fijos clínicamente positivos (cT3 cN2a M0). La biopsia con aguja gruesa confirma carcinoma infiltrante pobremente diferenciado, RE 0 %, RP 0 %, HER2 negativo (IHC 1+). Se remitió muestra a patología molecular para evaluación de PD-L1 con anticuerpo 22C3, pero el resultado tardará 3 semanas. El comité oncológico discute si se debe esperar el resultado de PD-L1 antes de iniciar pembrolizumab neoadyuvante con quimioterapia. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "ae2ae5a5-2cfa-452b-8e07-ab750e4dbaee",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 61 años, posmenopáusica, con diagnóstico inicial de carcinoma ductal infiltrante triple negativo en mama derecha cT2 cN0 M0. Recibió neoadyuvancia según el esquema KEYNOTE-522 (paclitaxel + carboplatino + pembrolizumab seguido de doxorrubicina + ciclofosfamida + pembrolizumab). Posteriormente fue sometida a tumorectomía mamaria con biopsia de ganglio centinela. La anatomía patológica definitiva reveló respuesta patológica completa en la mama y axila (ypT0 ypN0). La paciente se recuperó satisfactoriamente de la intervención quirúrgica y mantiene excelente estado funcional. Contexto: Recursos limitados con pago parcial.",
+        "options": [
+          {
+            "match_body": "Completar pembrolizumab adyuvante en monoterapia por 9 ciclos adicionales (hasta completar 1 año total de tratamiento).",
+            "explanation": "En las pacientes que logran respuesta patológica completa (ypT0 ypN0) tras neoadyuvancia con quimioinmunoterapia, la recomendación de la guía de práctica clínica es continuar pembrolizumab en monoterapia adyuvante hasta completar los 9 ciclos planificados (1 año en total). en recursos limitados con pago parcial, el pembrolizumab adyuvante está plenamente disponible."
+          },
+          {
+            "match_body": "Iniciar sacituzumab govitecan adyuvante por 6 ciclos.",
+            "explanation": "Sacituzumab govitecan no tiene indicación aprobada en adyuvancia y no está disponible en recursos recursos limitados con pago parcial."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b618d72c-0a13-47bc-b648-88b6d948008c",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 42 años, premenopáusica, sin comorbilidades y con ECOG 0. Consulta por un nódulo mamario palpable en la mama izquierda de 3.2 cm. La ecografía axilar y la biopsia con aguja gruesa de un ganglio sospechoso confirman metástasis axilar. La biopsia del tumor primario demuestra un carcinoma ductal infiltrante con receptores de estrógeno 0%, receptores de progesterona 0%, HER2 0 por inmunohistoquímica y Ki-67 del 70%. Los estudios de extensión sistémica resultan negativos para metástasis a distancia (estadio cT2 cN1 M0). La paciente se encuentra programada para iniciar tratamiento neoadyuvante. Contexto: Acceso completo.",
+        "rationale": "El estándar de atención en acceso completo para pacientes con cáncer de mama triple negativo estadio II o III (cT1c cN1-2 o cT2-4 cN0-2) se fundamenta en el régimen neoadyuvante del ensayo KEYNOTE-522. La combinación de pembrolizumab con carboplatino y paclitaxel, seguida de pembrolizumab con doxorrubicina (o epirrubicina) y ciclofosfamida, demostró un incremento estadísticamente significativo tanto en la tasa de respuesta patológica completa (pCR) como en la supervivencia libre de eventos (EFS) y la supervivencia global (OS) en comparación con la quimioterapia aislada. Esta indicación aplica de manera independiente a la expresión del marcador biomolecular PD-L1 en enfermedad temprana. (DOI: 10.1056/nejmoa1910549) (DOI: 10.1056/nejmoa2112651) (DOI: 10.1056/nejmoa2409932)",
+        "options": [
+          {
+            "match_body": "Paclitaxel semanal + carboplatino AUC 1.5-2 semanal por 12 semanas seguido de doxorrubicina + ciclofosfamida cada 3 semanas, en combinación concurrente con pembrolizumab 200 mg cada 3 semanas.",
+            "explanation": "En pacientes con cáncer de mama triple negativo estadio II o III (cT1c N1-2 o cT2-4 N0-2), el estándar internacional de cuidado en acceso completo es el esquema KEYNOTE-522. Este consiste en quimioterapia neoadyuvante con paclitaxel + carboplatino seguido de antraciclina + ciclofosfamida en combinación con pembrolizumab. Este beneficio es independiente del estado de expresión de PD-L1."
+          },
+          {
+            "match_body": "Doxorrubicina + ciclofosfamida cada 3 semanas por 4 ciclos seguido de paclitaxel semanal por 12 semanas en monoterapia quimioterápica sin pembrolizumab.",
+            "explanation": "Aunque este esquema de quimioterapia convencional fue el estándar en eras previas y puede utilizarse en entornos con recursos limitados, omite la adición de platino y pembrolizumab, los cuales demostraron una mejora estadísticamente significativa en la tasa de respuesta patológica completa y la supervivencia libre de eventos en el ensayo KEYNOTE-522 en contextos de acceso completo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b88a0078-fe04-44a7-99c1-608da84b57da",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 68 años con antecedente de nefropatía diabética (tasa de filtrado glomerular estimada [eTFG] basal de 52 mL/min/1.73m2, CKD Stage 3a) diagnosticada de cáncer de mama triple negativo estadio cT2 cN1 M0. Se planifica inicio de tratamiento neoadyuvante sistémico según el esquema KEYNOTE-522. Al revisar la dosificación del esquema neoadyuvante con paclitaxel, carboplatino y pembrolizumab, el equipo de oncología evalúa la conducta farmacológica adecuada con respecto a los ajustes renales. Contexto: Acceso completo.",
+        "rationale": "El régimen neoadyuvante KEYNOTE-522 (carboplatino + paclitaxel + pembrolizumab seguido de doxorrubicina/epirrubicina + ciclofosfamida + pembrolizumab) es el estándar de atención en acceso completo para cáncer de mama triple negativo cT2 cN1 M0. En pacientes con insuficiencia renal leve a moderada (eTFG 30-59 mL/min/1.73m2), el carboplatino se dosifica de forma segura y precisa mediante la fórmula de Calvert [Dosis (mg) = Target AUC × (eTFG + 25)], adaptándose exactamente a la función renal de la paciente. Los anticuerpos monoclonales como pembrolizumab no sufren depuración renal directa, por lo que no precisan modulación de dosis por eTFG. (DOI: 10.1056/nejmoa1910549) (DOI: 10.1056/nejmoa2112651)"
+      }
+    },
+    {
+      "id": "c565e4c1-f4a3-4120-b850-5f3c6f893a69",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 48 años con carcinoma mamario triple negativo cT2 cN1 M0 completó quimioterapia neoadyuvante con paclitaxel/carboplatino + pembrolizumab seguido de AC + pembrolizumab según ensayo KEYNOTE-522. La cirugía definitiva reporta un lecho tumoral con carcinoma infiltrante residual de 1.4 cm y 1 de 8 ganglios axilares positivos con micrometástasis (ypT1c ypN1mi, RCB-II). El estudio genético germinal no identifica variantes patogénicas en BRCA1 ni BRCA2 (salvaje). La paciente toleró la neoadyuvancia sin toxicidades inmunomediadas significativas. Contexto: Recursos limitados con pago parcial."
+      }
+    },
+    {
+      "id": "c7678bd7-81ee-4580-b395-ccae348f48cd",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 46 años, perimenopáusica, portadora de una mutación patogénica en BRCA1 en línea germinal. Fue diagnosticada de carcinoma ductal infiltrante triple negativo de mama izquierda cT2 cN1 M0. Recibió neoadyuvancia completa con paclitaxel/carboplatino + pembrolizumab seguido de epirrubicina/ciclofosfamida + pembrolizumab. La mastectomía posterior mostró un foco invasivo residual de 1.4 cm y 1 ganglio axilar con micrometástasis (ypT1c ypN1 mi). Continúa en seguimiento por oncología. Contexto: Recursos limitados con pago parcial.",
+        "rationale": "El ensayo de fase III OlympiA demostró que la adición de olaparib oral durante 1 año en pacientes con cáncer de mama temprano HER2 negativo de alto riesgo y mutaciones germinales en BRCA1 o BRCA2 redujo significativamente el riesgo de recurrencia y muerte. En pacientes con CMTN y enfermedad residual invasiva post-neoadyuvancia que recibieron esquema KEYNOTE-522 previo, las guías NCCN y ESMO recomiendan administrar olaparib por 1 año (pudiéndose coadministrar o secuenciar con pembrolizumab adyuvante). en recursos limitados con pago parcial, las pruebas BRCA y olaparib están expresamente disponibles. (DOI: 10.1056/nejmoa2105215) (DOI: 10.1056/nejmoa2112651) (DOI: 10.1200/jco.21.00976)",
+        "options": [
+          {
+            "match_body": "Iniciar olaparib oral por 1 año en combinación o secuencia con la finalización del pembrolizumab adyuvante.",
+            "explanation": "El ensayo OlympiA demostró que 1 año de olaparib adyuvante reduce de forma estadísticamente significativa la recurrencia y mejora la supervivencia en pacientes con mutación germinal patogénica en BRCA1/2 y enfermedad residual invasiva post-neoadyuvancia en CMTN. La NCCN y ESMO respaldan su integración o administración secuencial con pembrolizumab adyuvante en este grupo. Ambos fármacos (olaparib y pembrolizumab) están disponibles en recursos limitados con pago parcial."
+          },
+          {
+            "match_body": "Iniciar sacituzumab govitecan adyuvante por 8 ciclos en monoterapia.",
+            "explanation": "Sacituzumab govitecan es un ADC que no está disponible en recursos recursos limitados con pago parcial y carece de aprobación de guía como tratamiento adyuvante estándar."
+          },
+          {
+            "match_body": "Trastuzumab emtansina (T-DM1) adyuvante por 14 ciclos.",
+            "explanation": "T-DM1 es una terapia dirigida contra HER2 demostrada en el ensayo KATHERINE para carcinomas HER2 positivos, sin indicación en tumores triple negativo, además de no estar disponible en recursos limitados con pago parcial."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c8c2284f-2310-414c-9a68-b4324afd27b7",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 35 años, premenopáusica, portadora conocida de una mutación patogénica en BRCA1, consulta tras completar cirugía mamaria y axilar post-neoadyuvancia. Se le diagnosticó inicialmente un carcinoma ductal infiltrante triple negativo cT2 cN1 M0. Recibió esquema neoadyuvante según KEYNOTE-522 (paclitaxel + carboplatino concurrente con pembrolizumab, seguido de doxorrubicina + ciclofosfamida concurrente con pembrolizumab). La anatomía patológica tras mastectomía con linfadenectomía axilar revela enfermedad residual invasiva mamaria de 1.2 cm y 1 de 12 ganglios axilares positivos (ypT1c ypN1a). Presenta un ECOG 0 y adecuada función de médula ósea y hepática. Contexto: Acceso completo.",
+        "rationale": "Para pacientes con cáncer de mama triple negativo en estadio II-III tratadas con neoadyuvancia basada en KEYNOTE-522 que persisten con enfermedad invasiva residual y son portadoras de mutaciones germinales patogénicas en BRCA1 o BRCA2, el estándar en acceso completo consiste en completar la inmunoterapia adyuvante con pembrolizumab incorporando olaparib adyuvante durante 12 meses. El ensayo OlympiA evidenció una mejora sustancial y estadísticamente significativa en la supervivencia libre de enfermedad invasiva y supervivencia global con olaparib en esta población de alto riesgo, mientras que el ensayo EA1131 descartó el beneficio del platino adyuvante postquirúrgico. (DOI: 10.1056/nejmoa2112651) (DOI: 10.1056/nejmoa2105215) (DOI: 10.1200/jco.21.00976)",
+        "options": [
+          {
+            "match_body": "Completar pembrolizumab adyuvante postquirúrgico y adicionar olaparib oral durante 12 meses.",
+            "explanation": "En pacientes con cáncer de mama triple negativo e invasivo residual post-neoadyuvancia que presentan mutación germinal en BRCA1/2, el ensayo OlympiA demostró que olaparib adyuvante por 1 año logra un beneficio clínicamente significativo en supervivencia libre de enfermedad invasiva y supervivencia global. A su vez, el estándar KEYNOTE-522 indica completar pembrolizumab adyuvante. Las guías NCCN y ESMO recomiendan combinar o secuenciar olaparib con pembrolizumab adyuvante en acceso completo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "de7437dc-7837-46d2-911d-47a1f48c9727",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 45 años premenopáusica, sin antecedentes personales de interés (ECOG 0), consulta tras palpar un nódulo mamario izquierdo. La mamografía y ecografía muestran lesión espiculada de 3.2 cm y una adenopatía axilar sospechosa de 1.8 cm. La biopsia con aguja gruesa de mama y la punción axilar confirman carcinoma ductal infiltrante grado 3 con metástasis axilar (cT2 cN1 M0). Inmunohistoquímica: receptores de estrógeno 0 %, receptores de progesterona 0 %, HER2 negativo (IHC 0) y Ki-67 70 %. FEVI basal del 65 %. Contexto: Recursos limitados con pago parcial con acceso a inmunoterapia y pruebas germinales en recursos limitados con pago parcial.",
+        "options": [
+          {
+            "match_body": "Esquema neoadyuvante con doxorrubicina y ciclofosfamida seguido de paclitaxel (AC-T) estándar cada 3 semanas sin carboplatino ni pembrolizumab.",
+            "explanation": "Incorrecta. Disponiendo de pembrolizumab y carboplatino (recursos limitados con pago parcial), el régimen KEYNOTE-522 es superior a la quimioterapia convencional AC-T en pCR, EFS y supervivencia global."
+          }
+        ]
+      }
+    },
+    {
+      "id": "dfbc1966-c6b8-46d3-96a2-aa8a156db95b",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 46 años con cáncer de mama triple negativo en su 6.º ciclo de pembrolizumab adyuvante acude a urgencias por astenia severa e incapacitante (grado 3), mareo ortostático pronunciado, náuseas y cefalea holocraneal de 10 días de evolución. A la exploración presenta tensión arterial de 85/50 mmHg y frecuencia cardíaca de 98 lpm. La bioquímica revela hiponatremia (Na 127 mEq/L) con potasio en 4.2 mEq/L y glucemia de 68 mg/dL. Se sospecha una endocrinopatía autoinmune secundaria a la inmunoterapia. Contexto: Recursos limitados con pago parcial."
+      }
+    },
+    {
+      "id": "e92e5177-f0c3-4d7b-86cf-4335e49d7f33",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 51 años con cáncer de mama triple negativo en su tercer ciclo de capecitabina adyuvante posquirúrgica (1250 mg/m2 cada 12 horas, días 1-14 cada 21 días) acude a consulta urgente el día 10 del ciclo por intenso dolor en manos y pies. A la exploración física se observan eritema severo, edema, ampollas dolorosas y descamación en palmas y plantas, lo que le impide caminar, vestirse y cocinar por sí misma (grado 3 según CTCAE). Contexto: Recursos limitados."
+      }
+    },
+    {
+      "id": "fe74560a-e4c9-49e6-9646-0959b1de89ef",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 53 años con cáncer de mama triple negativo cT2 cN0 en tratamiento neoadyuvante con paclitaxel y carboplatino AUC 5 cada 3 semanas acude para su ciclo 3. El hemograma de control muestra: plaquetas 42.000/mm3 (grado 3 CTCAE), neutrófilos totales 1.650/mm3 y hemoglobina 10.4 g/dL. No presenta sangrado espontáneo ni petequias. Contexto: Recursos limitados."
+      }
+    },
+    {
+      "id": "fef57fc4-c93b-4aab-9aa3-ac77c08a0d53",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 62 años, posmenopáusica, con diagnóstico inicial de carcinoma ductal infiltrante triple negativo cT2 cN0 M0. Recibió neoadyuvancia completa con 4 ciclos de paclitaxel + carboplatino + pembrolizumab seguidos de 4 ciclos de epirrubicina + ciclofosfamida + pembrolizumab, presentando excelente tolerancia. Fue llevada a cirugía conservadora de mama con biopsia de ganglio centinela. La anatomía patológica confirma respuesta patológica completa (ypT0 ypN0). La paciente se encuentra asintomática y con laboratorios normales. Contexto: Acceso completo."
+      }
+    }
+  ]
+}

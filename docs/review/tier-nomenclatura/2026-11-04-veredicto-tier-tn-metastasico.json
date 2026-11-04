@@ -1,0 +1,68 @@
+{
+  "scenario": "tn-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-04",
+  "note": "Cambio de nomenclatura de Tiers (decisión del Dr. Ramírez) - Piezas pendientes tn-metastasico con ajuste de Tier clínico.",
+  "items": [
+    {
+      "id": "acd5964b-fa80-4208-948b-f1ad94d83a2d",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "tier": 2,
+        "vignette": "Contexto: Recursos limitados con pago parcial. Mujer de 50 años con diagnóstico reciente de carcinoma ductal infiltrante triple negativo metastásico hepático y ganglionar (RE 0%, RP 0%, HER2 0). Se realiza determinación de PD-L1 obteniendo un CPS de 15. La paciente presenta buen estado general (ECOG 0) y función orgánica normal. En este hospital de recursos limitados con pago parcial, se cuenta con quimioterapia convencional, pruebas de biomarcadores e inmunoterapia, pero sin disponibilidad de anticuerpos conjugados modernos.",
+        "stem": "¿Cuál es la conducta terapéutica sistémica adecuada para esta paciente en el contexto de recursos limitados con pago parcial?",
+        "rationale": "En el contexto de recursos limitados con pago parcial, la inmunoterapia con pembrolizumab combinada con quimioterapia está disponible y plenamente justificada para pacientes con cáncer de mama triple negativo metastásico con PD-L1 CPS >= 10, reflejando el mismo estándar de primera línea que en acceso completo. (DOI: 10.1016/S0140-6736(20)32531-9) (DOI: 10.1056/NEJMoa2202809)",
+        "options": [
+          {
+            "match_body": "Olaparib en monoterapia",
+            "explanation": "Aunque los inhibidores de PARP están disponibles en recursos limitados con pago parcial, su indicación requiere la documentación de una mutación germinal en BRCA1/2, la cual no ha sido identificada en este caso."
+          },
+          {
+            "match_body": "Quimioterapia en monoterapia con capecitabina",
+            "explanation": "Prescindir de la inmunoterapia cuando esta se encuentra disponible en recursos limitados con pago parcial y la paciente presenta un PD-L1 CPS >= 10 constituye una omisión de un tratamiento que mejora la supervivencia global."
+          },
+          {
+            "match_body": "Pembrolizumab combinado con quimioterapia (paclitaxel o carboplatino/gemcitabina)",
+            "explanation": "en recursos limitados con pago parcial se dispone de pembrolizumab y pruebas de PD-L1. Dado que el CPS es >= 10, la combinación de pembrolizumab y quimioterapia está plenamente disponible y recomendada, ya que aporta el beneficio de supervivencia demostrado en KEYNOTE-355."
+          },
+          {
+            "match_body": "Sacituzumab govitecan en primera línea",
+            "explanation": "Los anticuerpos conjugados (como sacituzumab govitecan) no están disponibles en el nivel de recursos limitados con pago parcial, reservándose exclusivamente para acceso completo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b0f99be2-9f77-4591-b835-21b2160e830d",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "tier": 3,
+        "vignette": "Contexto: Recursos limitados. Mujer de 62 años diagnosticada de cáncer de mama triple negativo metastásico óseo y ganglionar (RE 0%, RP 0%, HER2 0). En el hospital de recursos limitados no se dispone de determinaciones de PD-L1, paneles genómicos amplios, inmunoterapia ni anticuerpos conjugados. La paciente se encuentra sintomática por dolor óseo, ECOG 1, con función renal y hepática conservadas.",
+        "stem": "¿Cuál es la conducta terapéutica sistémica estándar aplicable en este escenario de recursos limitados?",
+        "rationale": "En escenarios de recursos limitados, donde las terapias dirigidas e inmunoterapia no están disponibles, la quimioterapia citotóxica convencional secuencial constituye el estándar asistencial para el manejo del cáncer de mama triple negativo metastásico. (DOI: 10.1016/S0140-6736(20)32531-9)",
+        "options": [
+          {
+            "match_body": "Quimioterapia secuencial basada en taxanos o antraciclinas convencionales",
+            "explanation": "en el entorno de recursos limitados, al carecer de inmunoterapia, inhibidores de PARP y anticuerpos conjugados, el pilar fundamental del tratamiento sistémico de primera línea es la quimioterapia citotóxica convencional en monoterapia secuencial (como paclitaxel o doxorrubicina), logrando paliación y control de síntomas con los recursos disponibles."
+          },
+          {
+            "match_body": "Pembrolizumab más quimioterapia",
+            "explanation": "El fármaco pembrolizumab no forma parte de la canasta de recursos disponibles en recursos limitados, por lo que esta opción es inaplicable."
+          },
+          {
+            "match_body": "Sacituzumab govitecan",
+            "explanation": "Sacituzumab govitecan es un fármaco de alta complejidad y costo exclusivo de acceso completo, totalmente inaccesible en recursos limitados."
+          },
+          {
+            "match_body": "Olaparib oral",
+            "explanation": "Los inhibidores de PARP no están disponibles en el sistema de recursos limitados, además de requerir la confirmación de mutación germinal en BRCA."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -9,13 +9,13 @@ describe('Select', () => {
       <Select
         id="tier-select"
         label="Nivel de recursos"
-        options={['Tier 1', 'Tier 2', 'Tier 3']}
+        options={['Acceso completo', 'Recursos limitados con pago parcial', 'Recursos limitados']}
         onChange={handleChange}
       />
     );
     expect(screen.getByLabelText('Nivel de recursos')).toBeInTheDocument();
     const select = screen.getByRole('combobox');
-    fireEvent.change(select, { target: { value: 'Tier 2' } });
+    fireEvent.change(select, { target: { value: 'Recursos limitados con pago parcial' } });
     expect(handleChange).toHaveBeenCalled();
   });
 });

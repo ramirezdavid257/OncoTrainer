@@ -1,0 +1,36 @@
+{
+  "scenario": "rh-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-04",
+  "note": "Cambio de nomenclatura de Tiers (decisión del Dr. Ramírez) - Pieza pendiente 6681b57f.",
+  "items": [
+    {
+      "id": "6681b57f-5766-4030-a45b-37828744d87d",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente femenina de 64 años, posmenopáusica, sin antecedentes de cáncer ni terapia endocrina previa, acude por lumbalgia persistente de 3 meses. La tomografía computarizada y el gammagrama óseo revelan múltiples lesiones osteolíticas en columna lumbar y pelvis, sin metástasis viscerales. La biopsia de una lesión ósea confirma carcinoma ductal infiltrante: receptor de estrógeno 90 %, receptor de progesterona 70 %, HER2 0 (inmunohistoquímica) y Ki-67 12 %. Mantiene un estado funcional ECOG 0. Contexto: Recursos limitados, donde no se dispone de inhibidores de CDK4/6 ni pruebas genómicas avanzadas.",
+        "rationale": "En el contexto de cáncer de mama metastásico RH+/HER2- en una paciente posmenopáusica endocrino-naive sin crisis visceral, la hormonoterapia es la piedra angular del tratamiento de primera línea. En el nivel de recursos limitados, los inhibidores de CDK4/6 no forman parte de la cobertura disponible. Bajo esta restricción, la monoterapia endocrina óptima se fundamenta en el ensayo FALCON, el cual demostró la superioridad de fulvestrant 500 mg frente a anastrozol en supervivencia libre de progresión en pacientes sin exposición previa a hormonoterapia. El uso concomitante de ácido zoledrónico está indicado por la presencia de metástasis óseas para reducir el riesgo de eventos relacionados con el esqueleto. (DOI: 10.1016/s0140-6736(16)32389-3)",
+        "options": [
+          {
+            "match_body": "Fulvestrant 500 mg intramuscular (días 1, 15, 29 y luego cada 28 días) en monoterapia, asociado a ácido zoledrónico 4 mg IV cada 4 semanas.",
+            "explanation": "En pacientes posmenopáusicas con cáncer de mama metastásico RH+/HER2- endocrino-naive y sin crisis visceral, en un entorno de recursos limitados donde los inhibidores de CDK4/6 no están disponibles, la hormonoterapia en monoterapia es el estándar de primera línea. El ensayo clínico FALCON demostró una mejora estadísticamente significativa en la supervivencia libre de progresión con fulvestrant 500 mg frente a anastrozol 1 mg en este subgrupo de pacientes. El ácido zoledrónico está indicado para la prevención de eventos esqueléticos relacionados."
+          },
+          {
+            "match_body": "Ribociclib 600 mg/día vía oral (3 semanas de tratamiento / 1 semana de descanso) combinado con letrozol 2.5 mg/día vía oral.",
+            "explanation": "La combinación de un inhibidor de CDK4/6 (como ribociclib, abemaciclib o palbociclib) con hormonoterapia es el estándar de primera línea en Acceso completo (óptimo) y recursos limitados con pago parcial (intermedio). Sin embargo, los inhibidores de CDK4/6 no están disponibles en recursos limitados, por lo que esta conducta no es factible en este entorno."
+          },
+          {
+            "match_body": "Tamoxifeno 20 mg/día vía oral en monoterapia con ácido zoledrónico 4 mg IV cada 4 semanas.",
+            "explanation": "Aunque el tamoxifeno está disponible en Recursos limitados, los inhibidores de la aromatasa o fulvestrant 500 mg han demostrado superioridad clínica frente a tamoxifeno en mujeres posmenopáusicas con enfermedad RH+ avanzada, por lo que tamoxifeno no representa la primera opción endocrina de elección cuando fulvestrant o inhibidores de aromatasa están disponibles."
+          },
+          {
+            "match_body": "Quimioterapia paliativa con paclitaxel 175 mg/m² IV cada 3 semanas combinado con carboplatino AUC 5.",
+            "explanation": "La quimioterapia de combinación no está indicada en primera línea para tumores RH+/HER2− metastásicos en ausencia de crisis visceral o refractariedad endocrina demostrada. La quimioterapia genera mayor toxicidad sin aportar beneficio en supervivencia global frente a la hormonoterapia de primera línea, incluso en recursos limitados."
+          }
+        ]
+      }
+    }
+  ]
+}

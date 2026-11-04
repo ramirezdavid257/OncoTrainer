@@ -1,0 +1,594 @@
+{
+  "scenario": "her2-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-04",
+  "note": "Cambio de nomenclatura de Tiers (decisión del Dr. Ramírez): Acceso completo (1), Recursos limitados con pago parcial (2), Recursos limitados (3).",
+  "items": [
+    {
+      "id": "03c8d34e-ce8a-4dda-a820-aa99cf8c20d8",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 55 años con cáncer de mama metastásico HER2 positivo que ha recibido secuencialmente primera línea con docetaxel/trastuzumab/pertuzumab, segunda línea con trastuzumab deruxtecan y tercera línea con trastuzumab emtansina (T-DM1). Presenta nueva progresión hepática y ósea. Conserva ECOG 1 y desea recibir una opción activa. En el centro se cuenta con neratinib oral y capecitabina. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "a952f86b-4c69-4601-8cdc-ee40d5a754a3",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Contexto: Recursos limitados con pago parcial. Mujer de 58 años, posmenopáusica, con diagnóstico de carcinoma mamario metastásico HER2+ con receptores hormonales positivos (subtipo luminal_b_her2pos). Tras 11 meses de tratamiento de primera línea con docetaxel y trastuzumab, la tomografía de control muestra progresión sistémica a nivel hepático con aparición de tres nuevas lesiones nodulares metastásicas. La paciente mantiene un buen estado funcional con ECOG 1, y la ecocardiografía confirma una fracción de eyección del ventrículo izquierdo (FEVI) conservada del 58%. Evaluando las alternativas de segunda línea en un centro con recursos limitados con pago parcial, ¿cuál es la conducta terapéutica sistémica más adecuada?",
+        "stem": "¿Cuál es la conducta terapéutica de segunda línea indicada para esta paciente según los recursos disponibles en recursos limitados con pago parcial?",
+        "rationale": "En pacientes posmenopáusicas con cáncer de mama metastásico HER2+ (luminal_b_her2pos) que presentan progresión visceral tras una primera línea basada en taxano y trastuzumab, la elección del tratamiento de segunda línea depende del acceso a recursos hospitalarios. En un entorno de recursos limitados con pago parcial, los anticuerpos conjugados como T-DM1 o trastuzumab deruxtecan no están disponibles. En este contexto, la combinación oral de lapatinib con capecitabina constituye la opción terapéutica estándar disponible, habiendo demostrado una prolongación estadísticamente significativa de la supervivencia libre de progresión frente a capecitabina en monoterapia.",
+        "options": [
+          {
+            "match_body": "Iniciar tratamiento con la combinación de lapatinib y capecitabina.",
+            "explanation": "Ante la progresión visceral hepática tras primera línea con taxano y trastuzumab, y dada la indisponibilidad de anticuerpos conjugados en recursos limitados con pago parcial, la combinación de lapatinib más capecitabina representa la alternativa aprobada y disponible de segunda línea con eficacia demostrada en prolongar la supervivencia libre de progresión."
+          },
+          {
+            "match_body": "Administrar trastuzumab deruxtecan en monoterapia.",
+            "explanation": "Trastuzumab deruxtecan es la conducta preferida de segunda línea en un entorno de acceso completo por su superioridad clínica demostrada. Sin embargo, en el contexto de recursos limitados con pago parcial, los anticuerpos conjugados no están disponibles en el catálogo institucional."
+          },
+          {
+            "match_body": "Administrar ado-trastuzumab emtansina (T-DM1).",
+            "explanation": "Ado-trastuzumab emtansina (T-DM1) fue el estándar de segunda línea en guías internacionales previas, pero al ser un anticuerpo conjugado, pertenece a la categoría de acceso completo y tampoco se encuentra disponible en entornos de recursos limitados con pago parcial."
+          }
+        ]
+      }
+    },
+    {
+      "id": "204c7a3d-3049-401e-956b-08b5e74f7b85",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 48 años con antecedentes de carcinoma mamario HER2 positivo metastásico previamente tratada con taxanos, pertuzumab y trastuzumab, presenta cefalea intensa y episodios convulsivos focales. La resonancia magnética cerebral evidencia tres lesiones metastásicas supratentoriales con edema perilesional significativo, sin afectación leptomeningea. La tomografía de control sistémico muestra estabilidad de la enfermedad extracraneal. Contexto: Acceso completo con disponibilidad plena de terapias dirigidas penetrantes al sistema nervioso central e intervenciones neuroquirúrgicas o radiocirugía."
+      }
+    },
+    {
+      "id": "13822153-1c9e-4b0e-9381-daa841a1750a",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 64 años intervenida hace 6 años por adenocarcinoma mamario clasificado entonces como luminal A (RE 90 %, RP 75 %, HER2 negativo con IHC 1+, Ki-67 10 %). Completó 5 años de anastrozol adyuvante. Acude ahora por astenia y dolor costal. La tomografía computarizada revela múltiples lesiones hepáticas y nódulos pulmonares. Se realiza biopsia con aguja gruesa guiada por ecografía de una lesión hepática. El nuevo informe anatomopatológico confirma adenocarcinoma metastásico con RE 10 %, RP 0 % y sobreexpresión de HER2 con IHC 3+ (confirmado por FISH amplificado con ratio HER2/CEP17 de 4.2). Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "494c8209-32bb-40ca-838f-634a2dd608fa",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Contexto: Recursos limitados. Mujer de 62 años, posmenopáusica, con diagnóstico de adenocarcinoma mamario avanzado de tipo ductal infiltrante, con metástasis viscerales hepáticas y pulmonares asintomáticas. Se realizan estudios basales que confirman sobreexpresión de HER2 (3+ por inmunohistoquímica) y receptores hormonales negativos. Presenta ECOG 1 y función cardiaca normal (FEVI 65%). No se dispone de pertuzumab ni de anticuerpos conjugados en la institución. Se planea iniciar el tratamiento sistémico paliativo de primera línea.",
+        "rationale": "En pacientes con carcinoma mamario avanzado HER2 positivo tratadas en entornos de recursos limitados, la ausencia de pertuzumab y anticuerpos conjugados de alta complejidad obliga a utilizar esquemas clásicos de primera línea basados en la combinación de un taxano con trastuzumab intravenoso, demostrando eficacia significativa en supervivencia global y control de enfermedad. (DOI: 10.1056/NEJM200103153441101) (DOI: 10.1200/JCO.2010.30.8213)",
+        "options": [
+          {
+            "match_body": "Administrar docetaxel en combinación con trastuzumab intravenoso y pertuzumab intravenoso cada 3 semanas.",
+            "explanation": "Aunque representa el estándar global de primera línea con demostrada superioridad en supervivencia global, pertuzumab no forma parte de los recursos disponibles en recursos limitados."
+          },
+          {
+            "match_body": "Administrar un taxano (como paclitaxel o docetaxel) en combinación con trastuzumab intravenoso cada 3 semanas.",
+            "explanation": "En el contexto de recursos limitados donde el doble bloqueo con pertuzumab y los anticuerpos conjugados modernos no están disponibles, la combinación de quimioterapia con taxanos y trastuzumab intravenoso constituye el tratamiento estándar de primera línea respaldado por la evidencia histórica."
+          },
+          {
+            "match_body": "Iniciar tratamiento con trastuzumab emtansina (T-DM1) en monoterapia cada 3 semanas.",
+            "explanation": "T-DM1 está indicado principalmente en segunda línea en escenarios óptimos o tras fracaso a esquemas previos, y no está disponible en el entorno de recursos limitados."
+          }
+        ]
+      }
+    },
+    {
+      "id": "29481142-742c-4c17-9748-ec4a0008f1c6",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 52 años, posmenopáusica, sin comorbilidades significativas (ECOG 0), consulta por masa mamaria derecha de 6 cm con adenopatías axilares palpables. La biopsia confirma carcinoma ductal infiltrante, subtipo luminal b HER2+, RE positivo, RP positivo, HER2 positivo (ISH 3+) y Ki-67 de 35%. La tomografía computarizada muestra múltiples lesiones osteolíticas en columna vertebral y metástasis hepáticas únicas. Contexto: Recursos limitados con pago parcial. ¿Cuál es la conducta terapéutica inicial más adecuada?",
+        "stem": "¿Cuál es el esquema sistémico de primera línea indicado en este escenario clínico según los recursos disponibles en recursos limitados con pago parcial?",
+        "rationale": "En pacientes con carcinoma de mama HER2+ avanzado en un contexto de recursos limitados con pago parcial, donde el pertuzumab no está disponible, el tratamiento de primera línea se basa en la combinación de un taxano (docetaxel) con trastuzumab intravenoso, demostrando eficacia en la supervivencia libre de progresión y respuesta objetiva. (DOI: 10.1056/NEJM200103153441101) (DOI: 10.1200/JCO.2010.30.8213)",
+        "options": [
+          {
+            "match_body": "Administrar docetaxel combinado con trastuzumab intravenoso y pertuzumab intravenoso cada 3 semanas.",
+            "explanation": "Aunque el triple esquema con pertuzumab es el estándar global en acceso completo, en el contexto de recursos limitados con pago parcial el pertuzumab no se encuentra disponible según la tabla de asignación de recursos."
+          },
+          {
+            "match_body": "Iniciar tratamiento con trastuzumab deruxtecan en monoterapia.",
+            "explanation": "Trastuzumab deruxtecan no está disponible en recursos limitados con pago parcial y, además, su indicación actual aprobada con sólida evidencia en primera línea aún no sustituye al estándar de inducción con taxano y trastuzumab."
+          },
+          {
+            "match_body": "Administrar docetaxel combinado con trastuzumab intravenoso cada 3 semanas, omitiendo pertuzumab.",
+            "explanation": "En recursos limitados con pago parcial, al no disponer de pertuzumab, el estándar de primera línea consiste en la combinación de quimioterapia con taxano (docetaxel) y el bloqueo anti-HER2 con trastuzumab intravenoso, logrando controlar eficazmente la enfermedad visceral."
+          }
+        ]
+      }
+    },
+    {
+      "id": "39b8eaed-72fc-424b-b164-1af2432df095",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 50 años en tratamiento con tucatinib (300 mg cada 12 horas), trastuzumab y capecitabina (ciclo 2, día 14) por cáncer de mama HER2+ metastásico presenta diarrea con 5 deposiciones líquidas al día asociadas a dolor cólico leve, sin fiebre ni alteración hemodinámica. Las transaminasas séricas muestran elevación leve (ALT 2.5 veces el límite superior normal). Contexto: Recursos limitados con pago parcial. ¿Cuál es la conducta inicial más adecuada?",
+        "options": [
+          {
+            "match_body": "Sustituir inmediatamente tucatinib por trastuzumab deruxtecan intravenoso.",
+            "explanation": "Trastuzumab deruxtecan no está disponible en recursos limitados con pago parcial y cambiar de tratamiento ante una toxicidad grado 2 manejable con ajustes de dosis y soporte farmacológico es incorrecto."
+          }
+        ]
+      }
+    },
+    {
+      "id": "4675077f-7426-438a-8302-101944f4aed6",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Contexto: Acceso completo. Mujer de 52 años con antecedentes de carcinoma mamario metastásico HER2 positivo, con enfermedad sistémica extracraneal estable tras recibir regímenes previos. Consulta por cefalea persistente y episodios de mareo leve. La resonancia magnética cerebral de alta resolución evidencia tres lesiones metastásicas asintomáticas de pequeño tamaño en parénquima supratentorial, sin efecto de masa severo. Se reúne el comité multidisciplinario para definir el manejo sistémico preferente.",
+        "rationale": "Para pacientes con cáncer de mama HER2 positivo metastásico y presencia de metástasis cerebrales activas o progresivas tras tratamiento anti-HER2 previo, el régimen preferente en Acceso completo es tucatinib en combinación con trastuzumab y capecitabina. El ensayo HER2CLIMB demostró una penetración comprobada en el sistema nervioso central con un beneficio significativo en supervivencia libre de progresión intracraneal y supervivencia global."
+      }
+    },
+    {
+      "id": "900e7a41-35db-4107-adb6-7f630568309f",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 45 años, premenopáusica, con antecedentes de carcinoma mamario HER2+ metastásico previamente tratada con docetaxel y trastuzumab en primera línea, presenta cefalea persistente y mareos. La resonancia magnética cerebral evidencia tres metástasis cerebrales asintomáticas menores de 2 cm, con buen control sistémico extracraneal. Contexto: Recursos limitados con pago parcial. ¿Cuál es la estrategia terapéutica sistémica y dirigida al sistema nervioso central más adecuada?",
+        "stem": "¿Cuál es la combinación de fármacos recomendada en recursos limitados con pago parcial para el manejo sistémico tras el tratamiento local de las metástasis cerebrales?",
+        "rationale": "El ensayo HER2CLIMB estableció que la adición de tucatinib a trastuzumab y capecitabina reduce significativamente el riesgo de progresión intracraneal y muerte en pacientes con metástasis cerebrales activas o tratadas previamente, constituyendo el estándar disponible en recursos limitados con pago parcial. (DOI: 10.1056/NEJMoa1914609)",
+        "options": [
+          {
+            "match_body": "Utilizar la combinación de pertuzumab, trastuzumab y docetaxel.",
+            "explanation": "Este esquema corresponde a la primera línea de enfermedad metastásica general y pertuzumab no está disponible en recursos limitados con pago parcial, además de tener menor penetración tisular efectiva en el sistema nervioso central."
+          },
+          {
+            "match_body": "Asociar tucatinib con trastuzumab y capecitabina.",
+            "explanation": "En pacientes con metástasis cerebrales HER2+ en recursos limitados con pago parcial, la combinación de tucatinib, trastuzumab y capecitabina es el estándar de elección por su demostrada eficacia intracraneal y prolongación de la supervivencia global."
+          },
+          {
+            "match_body": "Cambiar a tratamiento con trastuzumab deruxtecan en monoterapia.",
+            "explanation": "A pesar de la excelente actividad intracraneal de trastuzumab deruxtecan, este fármaco no se encuentra disponible en el entorno de recursos limitados con pago parcial de recursos, por lo que no puede ser seleccionado."
+          }
+        ]
+      }
+    },
+    {
+      "id": "9030a20a-e170-4132-8e5e-fb8880d319df",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Contexto: Recursos limitados. Mujer de 52 años, premenopáusica, con antecedente de carcinoma mamario HER2 positivo metastásico (subtipo luminal_b_her2pos), con progresión hepática documentada tras 10 meses de primera línea con trastuzumab y docetaxel. Presenta ECOG 1 y FEVI actual de 58%. En este centro de recursos limitados no se dispone de T-DM1 ni T-DXd. Se debe definir la estrategia sistémica de segunda línea más adecuada.",
+        "rationale": "Ante la progresión en primera línea con trastuzumab en un entorno sin acceso a T-DM1 ni T-DXd (recursos limitados), la estrategia recomendada consiste en cambiar el agente quimioterápico manteniendo la coadministración de trastuzumab o utilizar la combinación de lapatinib con capecitabina, asegurando la continuidad del bloqueo de la vía HER2. (DOI: 10.1200/JCO.2008.19.6618) (DOI: 10.1056/NEJMoa064320)",
+        "title": "Manejo de segunda línea tras progresión a trastuzumab (recursos limitados)",
+        "options": [
+          {
+            "match_body": "Cambiar a trastuzumab emtansine (T-DM1) en monoterapia.",
+            "explanation": "Incorrecto. T-DM1 no se encuentra disponible en instituciones clasificadas como recursos limitados."
+          },
+          {
+            "match_body": "Administrar trastuzumab deruxtecan.",
+            "explanation": "Incorrecto. Trastuzumab deruxtecan pertenece al grupo de anticuerpos conjugados exclusivos de acceso completo."
+          },
+          {
+            "match_body": "Iniciar inhibidores de CDK4/6 con letrozol.",
+            "explanation": "Incorrecto. Aunque el tumor expresa receptores hormonales, la progresión en contexto HER2+ requiere mantener el bloqueo anti-HER2, y los inhibidores de CDK4/6 no están disponibles en recursos limitados."
+          }
+        ]
+      }
+    },
+    {
+      "id": "4788a628-a268-4115-a006-ee6deb7b5d82",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 68 años con antecedentes de neuropatía periférica sensitiva leve preexistente consulta por disnea y nódulo mamario con metástasis pulmonares bilaterales por carcinoma infiltrante HER2 positivo (IHC 3+, RE 0 %). El hospital público dispone de biosimilar de trastuzumab intravenoso (lista de medicamentos esenciales de la OMS), vinorelbina, paclitaxel y capecitabina, pero no cuenta con pertuzumab ni formulaciones subcutáneas. Se busca un régimen de primera línea eficaz que minimice el riesgo de neurotoxicidad. Contexto: Recursos limitados.",
+        "title": "HER2+ metastásico en hospital con recursos limitados: opción de vinorelbina más trastuzumab IV (HERNATA)",
+        "options": [
+          {
+            "match_body": "Vinorelbina intravenosa (o vía oral) combinada con trastuzumab intravenoso cada 3 semanas.",
+            "explanation": "Correcta. El ensayo aleatorizado fase III HERNATA demostró que la combinación de vinorelbina más trastuzumab ofrece una eficacia antitumoral similar en tiempo hasta la progresión (15.3 meses vs 12.4 meses) y supervivencia global a docetaxel más trastuzumab, pero con un perfil de toxicidad marcadamente más favorable, con significativamente menor neurotoxicidad, alopecia y neutropenia febril, siendo una excelente opción en recursos limitados."
+          }
+        ]
+      }
+    },
+    {
+      "id": "4aa99e5e-e608-46e1-a966-cda531d3e539",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Contexto: Recursos limitados. Mujer de 60 años, posmenopáusica, con diagnóstico reciente de carcinoma mamario avanzado HER2 positivo de novo (subtipo her2_enriquecido), con metástasis hepáticas múltiples y asintomáticas a nivel visceral leve. Presenta ECOG 0, FEVI basal de 62%, función renal y hepática normales. En el hospital no se dispone de pertuzumab ni anticuerpos conjugados. Se requiere seleccionar el esquema de primera línea sistémica más apropiado basado en los recursos esenciales disponibles.",
+        "rationale": "En pacientes con cáncer de mama HER2+ metastásico atendidos en centros con recursos limitados donde el pertuzumab no está disponible, el estándar de primera línea consiste en la administración de trastuzumab combinado con quimioterapia basada en taxanos (docetaxel o paclitaxel), logrando control tumoral eficaz y perfil de seguridad manejable. (DOI: 10.1056/NEJM200103153441101) (DOI: 10.1200/JCO.2010.30.8213)",
+        "title": "Primera línea en adenocarcinoma mamario HER2+ avanzado (recursos limitados)",
+        "options": [
+          {
+            "match_body": "Administrar doble bloqueo con pertuzumab, trastuzumab y docetaxel cada 3 semanas.",
+            "explanation": "Incorrecto. Pertuzumab no está disponible en hospitales con recursos limitados, por lo que no puede constituir la primera línea."
+          },
+          {
+            "match_body": "Iniciar tratamiento con trastuzumab combinado con un taxano convencional (como docetaxel o paclitaxel).",
+            "explanation": "Correcto. En ausencia de pertuzumab (recursos limitados), la combinación de trastuzumab con un taxano (docetaxel o paclitaxel) representa el estándar de primera línea respaldado por ensayos pivotales previos."
+          },
+          {
+            "match_body": "Administrar trastuzumab deruxtecan en monoterapia como primera línea.",
+            "explanation": "Incorrecto. Trastuzumab deruxtecan es un anticuerpo conjugado de alta complejidad no disponible en el entorno de recursos limitados; su indicación validada corresponde a líneas posteriores."
+          }
+        ]
+      }
+    },
+    {
+      "id": "5a637cab-71a8-4f91-9ce8-6335a4c297d6",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 81 años con hipertensión arterial, artrosis severa y fragilidad clínica moderada (ECOG 2) consulta por nódulo mamario ulcerado de 4 cm y metástasis hepáticas y ganglionares retroperitoneales. La biopsia confirma carcinoma ductal grado 3, RE 0 %, RP 0 %, HER2 positivo (IHC 3+). La paciente y su familia desean tratamiento que controle la enfermedad pero rechazan de plano esquemas de quimioterapia intensiva con alto riesgo de hospitalización por neutropenia febril. FEVI: 60 %. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "c1781a5e-fc60-4773-84ce-27d4bd3d28e6",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 54 años, sin comorbilidades significativas (ECOG 0), consulta por masa mamaria izquierda de 5 cm asociada a adenopatías axilares palpables. La biopsia central confirma adenocarcinoma ductal infiltrante, subtipo luminal b HER2 positivo (RE 60 %, RP 40 %, HER2 3+ por IHQ, Ki-67 35 %). La tomografía computarizada de extensión revela múltiples lesiones osteolíticas en columna vertebral y dos nódulos pulmonares bilaterales menores de 1 cm. Contexto: Acceso completo con disponibilidad completa de terapias dirigidas y anticuerpos monoclonales.",
+        "rationale": "En pacientes con cáncer de mama HER2 positivo metastásico de novo, el ensayo clínico pivotal CLEOPATRA estableció que la combinación de pertuzumab, trastuzumab y docetaxel duplica el beneficio clínico y prolonga de forma estadísticamente significativa la supervivencia global. Este esquema constituye la intervención de primera línea de elección en entornos con acceso completo."
+      }
+    },
+    {
+      "id": "6618ab2d-ff9f-4bac-a50a-17c76ac0e5cf",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 51 años con cáncer de mama metastásico HER2 positivo (IHC 3+, RE 0 %) en progresión radiológica pulmonar y ósea tras haber completado primera línea con paclitaxel y trastuzumab. En el hospital de recursos limitados con pago parcial no se dispone de anticuerpos conjugados (T-DXd ni T-DM1), pero la farmacia oncológica tiene cobertura del inhibidor selectivo de tirosina quinasa de HER2 tucatinib, junto con trastuzumab IV/SC y capecitabina. Contexto: Recursos limitados con pago parcial.",
+        "title": "Segunda línea HER2+ metastásica en recursos limitados con pago parcial: triplete con tucatinib, trastuzumab y capecitabina (HER2CLIMB)",
+        "options": [
+          {
+            "match_body": "Triplete consistente en tucatinib oral (300 mg dos veces al día) combinado con trastuzumab (intravenoso o subcutáneo) y capecitabina oral (1000 mg/m2 dos veces al día, días 1-14 cada 21 días).",
+            "explanation": "Correcta. En el ensayo de fase III HER2CLIMB, la adición de tucatinib a trastuzumab y capecitabina en pacientes con cáncer de mama HER2+ avanzado previamente tratados prolongó significativamente la supervivencia libre de progresión (7.8 meses vs 5.6 meses; HR 0.54; p < 0.001) y la supervivencia global (21.9 meses vs 17.4 meses; HR 0.66; p = 0.005). en recursos limitados con pago parcial, en ausencia de T-DXd, este triplete es la mejor opción activa."
+          }
+        ]
+      }
+    },
+    {
+      "id": "70f6b543-bb5c-44fd-9e54-491bde764873",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 54 años con cáncer de mama HER2 positivo metastásico (IHC 3+, RE 0 %) en progresión objetiva hepática tras 14 meses de tratamiento de primera línea con docetaxel, trastuzumab y pertuzumab. La paciente no presenta metástasis cerebrales en resonancia magnética de cribado (ECOG 0, FEVI 63 %). El comité evalúa las opciones de segunda línea disponibles en el centro. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "7b5a0e19-7b1b-43db-9c5a-09c882dae91d",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 53 años con cáncer de mama HER2 positivo metastásico bien controlado sistémicamente con paclitaxel y trastuzumab presenta una crisis comicial aislada. La resonancia magnética cerebral con contraste evidencia una lesión metastásica única de 2.1 cm en corteza parietal derecha con edema circundante moderado, sin otras lesiones encefálicas. La tomografía toracoabdominal confirma respuesta completa extracraneal. Se dispone de radiocirugía estereotáctica (SRS) y de radioterapia holocraneal. Contexto: Recursos limitados con pago parcial."
+      }
+    },
+    {
+      "id": "84c76374-3930-43a6-8d9e-84ad469e4631",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Contexto: Recursos limitados. Mujer de 55 años con antecedente de carcinoma mamario HER2 positivo metastásico (subtipo her2_enriquecido), quien recibe tratamiento de mantenimiento con trastuzumab. En control ecocardiográfico rutinario al ciclo 12, se detecta una caída asintomática de la FEVI desde el 62% basal hasta el 44%. ECOG 0. El centro cuenta con pautas de soporte cardiológico estándar y medicamentos esenciales, pero sin acceso a terapias avanzadas especializadas.",
+        "stem": "¿Cuál es la conducta inmediata más apropiada ante este hallazgo ecocardiográfico en recursos limitados?",
+        "title": "Manejo de toxicidad cardíaca por trastuzumab en recursos limitados",
+        "options": [
+          {
+            "match_body": "Suspender permanentemente trastuzumab e iniciar de inmediato tratamiento con tucatinib y capecitabina.",
+            "explanation": "Incorrecto. Tucatinib no está disponible en recursos limitados, y cualquier reintroducción futura de terapia anti-HER2 dependerá de la recuperación de la función ventricular tras la suspensión temporal."
+          },
+          {
+            "match_body": "Sustituir inmediatamente trastuzumab por trastuzumab deruxtecan.",
+            "explanation": "Incorrecto. Trastuzumab deruxtecan no está disponible en recursos limitados y también posee riesgo potencial de toxicidad cardíaca y pulmonar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "8c6ccc9a-a6a4-4efd-9376-02759c7fff7d",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Contexto: Acceso completo. Mujer de 48 años, premenopáusica, sin comorbilidades significativas (ECOG 0), consulta por masa mamaria palpable izquierda de 5 cm asociada a adenopatías axilares fijas. La biopsia confirma carcinoma ductal infiltrante, grado histológico 3, receptor hormonal negativo, HER2 positivo (3+ por inmunohistoquímica). La tomografía computarizada y la gammagrafía ósea evidencian múltiples metástasis hepáticas y óseas asintomáticas. Se discute la estrategia terapéutica sistémica inicial óptima en este escenario de alta carga tumoral visceral.",
+        "rationale": "En pacientes con cáncer de mama metastásico HER2 positivo sin tratamiento sistémico previo para enfermedad avanzada, el régimen de primera línea de elección en acceso completo es la combinación de doble bloqueo anti-HER2 con pertuzumab y trastuzumab asociado a un taxano (docetaxel). En el ensayo clínico CLEOPATRA, este esquema demostró una prolongación estadísticamente significativa y clínicamente relevante de la supervivencia global frente a trastuzumab y docetaxel con placebo.",
+        "options": [
+          {
+            "match_body": "Capecitabina y lapatinib por vía oral de forma continua",
+            "explanation": "El ensayo pivotal CLEOPATRA demostró una mediana de supervivencia global de 56.5 meses con el triple esquema frente a 40.8 meses con el grupo control (HR 0.68; IC 95% 0.56 a 0.84; P<0.001), consolidando a pertuzumab, trastuzumab y docetaxel como el estándar de primera línea en acceso completo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "8db98c95-ce0c-4b7d-8d26-f610267f5e00",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 46 años con cáncer de mama HER2 positivo metastásico tratada previamente con docetaxel, trastuzumab y pertuzumab consulta por cefalea matutina progresiva. La resonancia magnética de encéfalo demuestra cuatro lesiones metastásicas cerebrales activas con edema vasogénico leve y progresión simultánea de nódulos pulmonares. Se inicia dexametasona a dosis bajas con control sintomático completo. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "98c2d14c-95ab-4a4d-8b77-6bba1e9250fa",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 52 años sin comorbilidades (ECOG 0, FEVI basal 65 %) consulta por disnea progresiva de esfuerzo y dolor en hipocondrio derecho. La tomografía computarizada revela una masa mamaria izquierda de 4.2 cm con adenopatías axilares y múltiples metástasis hepáticas y pulmonares bilaterales (cT2 cN1 M1). La biopsia hepática confirma carcinoma ductal infiltrante grado 3, receptores de estrógeno 0 %, receptores de progesterona 0 %, Ki-67 60 % y sobreexpresión de HER2 (IHC 3+). Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "9df3f57a-94f0-434d-b5bd-27a6a1d6713e",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 50 años en tratamiento con tucatinib (300 mg cada 12 horas), trastuzumab y capecitabina (ciclo 2, día 14) presenta diarrea con 5 deposiciones blandas al día (grado 2 CTCAE). En la analítica de control se aprecia: AST 145 UI/L (3.5x límite superior de la normalidad [LSN], grado 2) y ALT 160 UI/L (4x LSN, grado 2), con bilirrubina total 0.8 mg/dL y fosfatasa alcalina normal. No presenta fiebre, ictericia ni dolor abdominal. Contexto: Recursos limitados con pago parcial."
+      }
+    },
+    {
+      "id": "afa4094e-9677-4f9a-af04-7be8707160f8",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Contexto: Acceso completo. Mujer de 60 años, con diagnóstico de carcinoma mamario HER2 positivo metastásico, que ha progresado de manera sucesiva a docetaxel + pertuzumab + trastuzumab en primera línea y a trastuzumab deruxtecan en segunda línea. Presenta buen estado general (ECOG 1) y función cardíaca conservada. Se evalúa la estrategia terapéutica de tercera línea disponible en el entorno de recursos óptimos."
+      }
+    },
+    {
+      "id": "b11bddea-19d4-432d-8803-982442cbdd5d",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 58 años posmenopáusica con cáncer de mama luminal B HER2 positivo metastásico (RE 80 %, RP 60 %, HER2 3+, Ki-67 30 %) con metástasis óseas y hepáticas completó 6 ciclos de primera línea con docetaxel, trastuzumab y pertuzumab alcanzando respuesta parcial profunda. Desarrolló neuropatía periférica sensitiva grado 2 y astenia por lo que se decide descontinuar el docetaxel. FEVI de control: 60 %. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "b5281337-ec1d-4b9e-b0a4-8468bf454a3f",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 55 años con cáncer de mama HER2 positivo (IHC 3+, RE 0 %, RP 0 %) metastásico óseo y pulmonar de novo. El centro de salud dispone de formulación subcutánea e intravenosa de trastuzumab, taxanos (paclitaxel, docetaxel), capecitabina y tucatinib, pero no tiene cobertura para pertuzumab ni para anticuerpos conjugados en primera línea. FEVI basal 62 %. Contexto: Recursos limitados con pago parcial.",
+        "title": "HER2+ metastásico en centro con recursos limitados con pago parcial: quimioterapia con taxano más trastuzumab",
+        "options": [
+          {
+            "match_body": "Taxano (paclitaxel semanal o docetaxel cada 3 semanas) combinado con trastuzumab (intravenoso o subcutáneo) hasta progresión o toxicidad limitante.",
+            "explanation": "Correcta. en recursos limitados con pago parcial, donde no se dispone de pertuzumab, la combinación de un taxano (paclitaxel semanal o docetaxel) con trastuzumab constituye el estándar de tratamiento, respaldado por el ensayo pivotal Slamon 2001 (NEJM 2001), que demostró una prolongación significativa de la supervivencia global (25.1 meses vs 20.3 meses; p = 0.01) y duplicación de la tasa de respuesta objetiva."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c15128a6-1a1f-4941-a7be-17495531d979",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 61 años, con diagnóstico de adenocarcinoma mamario HER2+ metastásico, ha completado exitosamente 6 ciclos de docetaxel combinados con trastuzumab intravenoso en primera línea, logrando una respuesta parcial excelente a nivel visceral y hepático (ECOG 0). Contexto: Recursos limitados con pago parcial. ¿Cuál es la conducta de mantenimiento sistémico recomendada al finalizar la quimioterapia?",
+        "stem": "¿Cuál es el tratamiento de mantenimiento anti-HER2 adecuado tras la inducción con quimioterapia en recursos limitados con pago parcial?",
+        "options": [
+          {
+            "match_body": "Administrar mantenimiento con pertuzumab y trastuzumab intravenoso.",
+            "explanation": "El doble bloqueo con pertuzumab y trastuzumab es el estándar en acceso completo; sin embargo, en el contexto de recursos limitados con pago parcial, el pertuzumab no se encuentra disponible."
+          },
+          {
+            "match_body": "Continuar con trastuzumab intravenoso en monoterapia cada 3 semanas hasta la progresión de la enfermedad.",
+            "explanation": "Tras finalizar la quimioterapia de inducción con taxanos, el mantenimiento con trastuzumab en monoterapia hasta la progresión de la enfermedad es el estándar establecido en recursos limitados con pago parcial, donde el pertuzumab adyuvante/mantenimiento no está disponible."
+          },
+          {
+            "match_body": "Sustituir trastuzumab por trastuzumab deruxtecan como terapia de mantenimiento.",
+            "explanation": "Trastuzumab deruxtecan no está disponible en recursos limitados con pago parcial y su indicación de mantenimiento no reemplaza al trastuzumab estándar tras una respuesta en primera línea."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c3238530-2982-42fc-afbd-33f5f67bd23a",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Contexto: Recursos limitados. Mujer de 48 años con antecedentes de carcinoma mamario HER2 positivo metastásico (subtipo her2_enriquecido), quien desarrolla cefalea intensa y dos lesiones metastásicas cerebrales únicas sintomáticas. Su enfermedad sistémica extracraneal permanece estable bajo tratamiento con trastuzumab y quimioterapia. ECOG 1. En el hospital recursos limitados no se cuenta con tucatinib ni con anticuerpos conjugados avanzados, pero sí se dispone de radioterapia estereotáxica (SRS) y opciones de soporte.",
+        "stem": "¿Cuál es la conducta terapéutica local y sistémica más adecuada para esta paciente en recursos limitados?",
+        "rationale": "En pacientes con metástasis cerebrales limitadas por cáncer de mama HER2+ en hospitales de recursos limitados que carecen de inhibidores de tirosina cinasa con alta penetrancia en SNC como tucatinib, el abordaje estándar combina el tratamiento local de las lesiones cerebrales (radioterapia estereotáxica) con la continuación del anticuerpo anti-HER2 sistémico disponible. (DOI: 10.1056/NEJMoa1914609)",
+        "title": "Manejo de metástasis cerebrales en HER2+ avanzado (recursos limitados)",
+        "options": [
+          {
+            "match_body": "Iniciar tratamiento combinado con tucatinib, trastuzumab y capecitabina.",
+            "explanation": "Incorrecto. Tucatinib no se encuentra disponible en instituciones de nivel recursos limitados."
+          },
+          {
+            "match_body": "Realizar terapia local dirigida (como radioterapia estereotáxica) sobre las lesiones cerebrales y mantener el tratamiento sistémico con trastuzumab.",
+            "explanation": "Correcto. Ante la presencia de metástasis cerebrales limitadas y sintomáticas en un entorno sin tucatinib (recursos limitados), la conducta estándar consiste en aplicar tratamiento local con radioterapia estereotáxica (SRS) manteniendo el control sistémico con trastuzumab."
+          },
+          {
+            "match_body": "Administrar trastuzumab deruxtecan en monoterapia para el manejo integral del SNC.",
+            "explanation": "Incorrecto. Trastuzumab deruxtecan es un fármaco reservado para entornos de acceso completo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c3bee31a-9a7b-43b8-977c-a4ea233c856b",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Contexto: Acceso completo. Mujer de 53 años, en tratamiento con trastuzumab deruxtecan (5.4 mg/kg) en segunda línea por cáncer de mama HER2 positivo metastásico, acude al servicio de urgencias en su cuarto ciclo referida por disnea de esfuerzos progresiva de dos semanas de evolución y tos seca irritativa. La tomografía de tórax de alta resolución muestra infiltrados parcheados bilaterales en vidrio despuluzado compatibles con enfermedad pulmonar intersticial (EPI) grado 2. Se descarta infección activa mediante panel microbiológico."
+      }
+    },
+    {
+      "id": "c4c55091-be2e-4ae7-992e-b106ef1339a1",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 53 años en su 4.º ciclo de trastuzumab deruxtecan (5.4 mg/kg) por cáncer de mama HER2+ metastásico acude a consulta urgente por tos seca persistente de 2 semanas de evolución y disnea de esfuerzo moderado al subir escaleras (grado 2 según CTCAE). La saturación de oxígeno en reposo es de 94 % en aire ambiente. La tomografía torácica de alta resolución muestra nuevas opacidades alveolo-intersticiales en vidrio deslustrado y engrosamiento septal bilateral. Se descarta infección respiratoria viral y bacteriana. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "c53b0c10-b82d-44d6-89d0-10f34f756b76",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 60 años con cáncer de mama metastásico HER2 positivo en progresión tumoral tras haber recibido docetaxel + trastuzumab IV en primera línea y lapatinib + capecitabina en segunda línea. En el hospital comarcal de recursos limitados no se dispone de tucatinib, T-DXd ni neratinib, pero se cuenta con trastuzumab IV, vinorelbina y gemcitabina. La paciente conserva un ECOG 1. Contexto: Recursos limitados.",
+        "title": "Tercera línea en recursos limitados tras lapatinib: trastuzumab más allá de la progresión con cambio de quimioterapia (GBG 26)",
+        "options": [
+          {
+            "match_body": "Continuar trastuzumab intravenoso más allá de la progresión combinándolo con un nuevo agente citotóxico no utilizado previamente (como vinorelbina).",
+            "explanation": "Correcta. El ensayo fase III GBG 26/BIG 03-05 demostró que, tras progresar con trastuzumab, mantenerlo y cambiar la quimioterapia (capecitabina en el ensayo) prolonga el tiempo hasta la progresión frente a la quimioterapia sola (8.2 vs 5.6 meses; HR 0.69; IC 95 % 0.48–0.97; p = 0.0338). en recursos limitados, el mismo principio se aplica con un citotóxico no utilizado previamente, como vinorelbina, ya que esta paciente progresó a capecitabina."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c6867c3e-cd9c-4d94-8100-5067dc48e91a",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Contexto: Recursos limitados. Mujer de 56 años, posmenopáusica, con diagnóstico de carcinoma mamario HER2 positivo metastásico (subtipo luminal_b_her2pos), quien ha completado exitosamente 6 ciclos de inducción con docetaxel y trastuzumab logrando una excelente respuesta parcial confirmada y desaparición de síntomas. Mantiene ECOG 0 y buena tolerancia. Se plantea la estrategia de mantenimiento a largo plazo disponible en este centro.",
+        "stem": "¿Cuál es la conducta de mantenimiento sistémico recomendada tras la inducción en este escenario de recursos limitados?",
+        "title": "Elección de mantenimiento tras respuesta en HER2+ avanzado (recursos limitados)",
+        "options": [
+          {
+            "match_body": "Cambiar el mantenimiento a pertuzumab en monoterapia.",
+            "explanation": "Incorrecto. Pertuzumab no está disponible en recursos limitados y su uso requiere siempre combinación con trastuzumab y quimioterapia en fase inicial."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c80eab38-9c1f-427d-98c7-1792075f3a57",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 52 años con cáncer de mama HER2 positivo metastásico tratada sucesivamente con docetaxel + trastuzumab + pertuzumab en primera línea (PFS 16 meses) y trastuzumab deruxtecan (T-DXd) en segunda línea (PFS 14 meses). Presenta progresión radiológica hepática y ósea sin metástasis en SNC. Mantiene buen estado funcional (ECOG 1) y función hematológica y renal normales. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "d517bf7b-b9b0-4e55-9755-ddd7f9223183",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 57 años con cáncer de mama HER2 positivo metastásico tratada en recursos limitados con paclitaxel y trastuzumab intravenoso de primera línea. Tras 18 meses de tratamiento, la tomografía toracoabdominal confirma persistencia de respuesta completa en hígado y pulmón. Sin embargo, por cefalea se realiza resonancia cerebral que detecta una metástasis solitaria de 1.5 cm en hemisferio cerebeloso izquierdo. Se realiza radiocirugía estereotáctica (SRS) sobre la lesión con éxito. Contexto: Recursos limitados."
+      }
+    },
+    {
+      "id": "d893726f-8a44-49bd-9282-d92a03d90421",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 47 años tratada con quimioterapia neoadyuvante (TCHP) por carcinoma ductal HER2 positivo (IHC 3+, RE 0 %) pT2 cN1. Tras cirugía con respuesta patológica completa inició trastuzumab de mantenimiento adyuvante. A los 5 meses de completar la quimioterapia y mientras recibe trastuzumab adyuvante, presenta dolor óseo e ictericia leve. La tomografía y biopsia confirman múltiples metástasis hepáticas y óseas HER2 positivas (recaída precoz durante la terapia anti-HER2 adyuvante). Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "e3d364ba-ec3c-4910-a259-ea0083556072",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Contexto: Acceso completo. Mujer de 55 años, con antecedentes de carcinoma mamario metastásico HER2 positivo (luminal b HER2+), tratada inicialmente con docetaxel, trastuzumab y pertuzumab, logrando una respuesta parcial mantenida durante 14 meses. En la tomografía de control semestral se evidencia progresión sistémica a nivel hepático y óseo, manteniendo buen estado general (ECOG 1) y función ventricular normal (FEVI 62%). Se evalúa la conducta sistémica óptima de segunda línea."
+      }
+    },
+    {
+      "id": "eb0b525c-c6f3-4460-999f-e85905f4f30e",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 49 años tratada en primera línea con docetaxel, trastuzumab y pertuzumab por cáncer de mama HER2+ metastásico presenta progresión hepática. La resonancia magnética cerebral de reestadificación revela tres lesiones metastásicas cerebrales asintomáticas milimétricas (la mayor de 8 mm) en lóbulo frontal derecho y cerebelo, sin edema perilesional ni déficit neurológico. La paciente no ha recibido radioterapia cerebral previa. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "ed95bd28-b3fb-47b1-ab92-826a332036a8",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 56 años con cáncer de mama HER2 positivo metastásico en tratamiento de mantenimiento con trastuzumab intravenoso (ciclo 8). Se realiza ecocardiograma transtorácico de control periódico según protocolo. La FEVI basal previa al inicio del tratamiento era del 62 %. El ecocardiograma actual informa una FEVI del 44 % (descenso de 18 puntos porcentuales respecto a la basal y valor absoluto <50 %). La paciente se encuentra totalmente asintomática desde el punto de vista cardiovascular (sin disnea, ortopnea, dolor precordial ni edemas en miembros inferiores). Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "ef128250-9720-4cc6-b3ee-d4356072a75e",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 58 años, posmenopáusica, con antecedente de cáncer de mama HER2+ metastásico que tras 12 meses de tratamiento de primera línea con docetaxel y trastuzumab presenta progresión pulmonar asintomática. Presenta función cardíaca normal (FEVI 65%) y buen estado general (ECOG 0). Contexto: Recursos limitados con pago parcial. ¿Cuál es la opción terapéutica óptima para esta paciente?",
+        "stem": "¿Qué régimen terapéutico de segunda línea debe indicarse en este caso bajo el contexto de recursos limitados con pago parcial?",
+        "rationale": "Ante la progresión en primera línea y la restricción de anticuerpos conjugados en recursos limitados con pago parcial, la combinación de lapatinib y capecitabina representa la alternativa validada por el ensayo pivotal de lapatinib más capecitabina. (DOI: 10.1056/NEJMoa064320)",
+        "options": [
+          {
+            "match_body": "Administrar trastuzumab deruxtecan en monoterapia.",
+            "explanation": "Trastuzumab deruxtecan es el estándar internacional de segunda línea en acceso completo, pero al pertenecer a los anticuerpos conjugados de alta complejidad no se encuentra disponible en recursos limitados con pago parcial."
+          },
+          {
+            "match_body": "Asociar lapatinib con capecitabina oral.",
+            "explanation": "En el contexto de recursos limitados con pago parcial sin acceso a ADCs como T-DXd o T-DM1, la combinación de lapatinib y capecitabina constituye el estándar histórico respaldado por ensayos clínicos para la segunda línea tras progresión a trastuzumab y taxano."
+          },
+          {
+            "match_body": "Continuar con docetaxel y cambiar trastuzumab por pertuzumab.",
+            "explanation": "Pertuzumab no está disponible en recursos limitados con pago parcial y el uso repetido de docetaxel tras progresión documentada no es farmacológicamente adecuado."
+          }
+        ]
+      }
+    },
+    {
+      "id": "f90913f5-3ed3-4646-bf6b-be6cd0816061",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 59 años con cáncer de mama HER2 positivo metastásico (IHC 3+, RE 0 %) en progresión pulmonar tras primera línea con docetaxel y trastuzumab intravenoso. El hospital público de recursos limitados no cuenta con tucatinib ni con anticuerpos conjugados (T-DXd/T-DM1), pero dispone de lapatinib oral, capecitabina, vinorelbina y biosimilar de trastuzumab IV. Contexto: Recursos limitados.",
+        "title": "Segunda línea HER2+ en recursos limitados: terapia oral con lapatinib más capecitabina (Geyer 2006)",
+        "options": [
+          {
+            "match_body": "Lapatinib oral (1250 mg/día de forma continua) combinado con capecitabina oral (2000 mg/m2/día, días 1-14 cada 21 días); o continuar trastuzumab IV cambiando la quimioterapia a capecitabina.",
+            "explanation": "Correcta. En centros de recursos limitados donde no se dispone de T-DXd ni tucatinib, la combinación oral en el ensayo Lapatinib + capecitabina (Geyer et al., NEJM 2006) demostró duplicar el tiempo hasta la progresión frente a capecitabina sola (8.4 meses vs 4.4 meses; HR 0.49; p < 0.001). Otra opción equivalente respaldada por el ensayo GBG 26 es continuar trastuzumab más allá de la progresión cambiando la quimioterapia a capecitabina."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fc91bca6-7abe-4f77-bfc5-94142a716f97",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Contexto: Recursos limitados con pago parcial. Mujer de 52 años, con antecedentes de carcinoma mamario HER2+ metastásico (subtipo her2_enriquecido), previamente tratada con docetaxel, pertuzumab y trastuzumab en primera línea con respuesta sistémica excelente, pero que desarrolla en controles de imagen metástasis cerebrales asintomáticas de pequeño tamaño. Se descarta progresión sistémica extracraneal. La función ventricular es normal y el ECOG es 0. En este contexto de recursos intermedios, ¿cuál es la conducta sistémica y dirigida al SNC recomendada según las guías clínicas?",
+        "stem": "¿Cuál es la conducta terapéutica sistémica y dirigida al sistema nervioso central óptima en este escenario bajo recursos de recursos limitados con pago parcial?",
+        "rationale": "En pacientes con cáncer de mama HER2+ metastásico que desarrollan metástasis cerebrales tras una primera línea de tratamiento, la combinación de tucatinib, trastuzumab y capecitabina representa el estándar de referencia por su demostrada penetrancia y eficacia en el sistema nervioso central. En el contexto de recursos limitados con pago parcial, tucatinib y capecitabina se encuentran disponibles, a diferencia de los anticuerpos conjugados modernos como trastuzumab deruxtecan, que están restringidos a acceso completo. (DOI: 10.1056/NEJMoa1914609)",
+        "title": "Manejo de metástasis cerebrales estables en carcinoma mamario HER2+ avanzado (recursos limitados con pago parcial)",
+        "options": [
+          {
+            "match_body": "Administrar trastuzumab deruxtecan en monoterapia.",
+            "explanation": "Aunque trastuzumab deruxtecan posee excelente actividad intracraneal, este anticuerpo conjugado constituye un recurso de nivel óptimo (acceso completo) y no se encuentra disponible en hospitales con recursos limitados con pago parcial. Por lo tanto, no puede seleccionarse como conducta estándar en este contexto económico."
+          },
+          {
+            "match_body": "Iniciar tratamiento con tucatinib en combinación con trastuzumab y capecitabina.",
+            "explanation": "En pacientes con cáncer de mama HER2+ metastásico y afectación del sistema nervioso central, la combinación de tucatinib, trastuzumab y capecitabina demostró una mejora estadísticamente significativa en la supervivencia libre de progresión y supervivencia global, siendo un estándar altamente consolidado accesible en entornos de recursos limitados con pago parcial."
+          }
+        ]
+      }
+    }
+  ]
+}

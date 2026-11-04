@@ -29,7 +29,7 @@ describe('DevKitPage', () => {
     render(<DevKitPage />);
 
     const frame = screen.getByTestId('devkit-main-frame');
-    const fullBtn = screen.getByRole('button', { name: /completo/i });
+    const fullBtn = screen.getByRole('button', { name: /^completo$/i });
     const mobileBtn = screen.getByRole('button', { name: /390 px/i });
 
     expect(frame.className).toContain('frameNarrow');

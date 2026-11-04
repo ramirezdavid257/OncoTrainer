@@ -1,0 +1,44 @@
+{
+  "scenario": "multiescenario",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-04",
+  "note": "Cambio de nomenclatura de Tiers (decisión del Dr. Ramírez): Acceso completo (1), Recursos limitados con pago parcial (2), Recursos limitados (3).",
+  "items": [
+    {
+      "id": "b850a7e9-2f48-4a6b-91d4-c72b7772bc87",
+      "entity_type": "flashcards",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "back": "Proporciona una opción respaldada de no inferioridad de 6 meses para pacientes con toxicidad cardíaca o centros con recursos limitados y desabastecimiento farmacéutico."
+      }
+    },
+    {
+      "id": "1a9a3f31-08a8-4a40-9635-8a65f1312873",
+      "entity_type": "route_chapters",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "narrative": "Consolidada la eficacia del bloqueo de HER2, la oncología médica enfrentó la pregunta inversa: ¿todos los pacientes necesitan la máxima toxicidad citotóxica? En tumores con bajo riesgo anatómico (estadio I, ≤ 3 cm y ganglios negativos), el riesgo basal de recurrencia es menor, por lo que someter a estas pacientes a esquemas con antraciclinas representaba una toxicidad innecesaria.\n\nPara responder a esta necesidad, Sara Tolaney lideró el ensayo APT en pacientes con tumores mamarios HER2 positivos de hasta 3 cm y ganglios negativos. El régimen prescindió por completo de las antraciclinas, combinando paclitaxel semanal con trastuzumab durante 12 semanas, seguido de trastuzumab en monoterapia hasta completar un año. Los resultados demostraron una supervivencia libre de enfermedad invasiva (iDFS) a 3 años del 98.7 % (IC 95 % 97.6–99.8). El esquema TH se convirtió en el estándar global de desescalamiento en bajo riesgo anatómico.\n\nSimultáneamente, en el Reino Unido se evaluó si la duración de 12 meses de trastuzumab era estrictamente necesaria en todos los escenarios. El ensayo de no inferioridad PERSEPHONE comparó 6 meses frente a 12 meses de trastuzumab en 4089 pacientes. Con un margen de no inferioridad de 3 % para la supervivencia libre de enfermedad a 4 años, demostró tasas de 89.4 % con 6 meses frente a 89.8 % con 12 meses (hazard ratio 1.07, IC 90 % 0.93–1.24, p = 0.011 de no inferioridad). La pauta de 6 meses redujo las suspensiones tempranas por cardiotoxicidad (3 % vs 8 %, p < 0.0001) y los eventos adversos graves (19 % vs 24 %, p = 0.0002). Aunque 12 meses sigue siendo el objetivo en sistemas de salud óptimos, PERSEPHONE legitimó una ventana de seguridad en pacientes con toxicidad cardíaca o en centros con recursos limitados ante desabastecimiento."
+      }
+    },
+    {
+      "id": "488f8e50-8378-4612-af68-21c9af9f882a",
+      "entity_type": "route_chapters",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "narrative": "A pesar de los logros de trastuzumab, una proporción de tumores HER2+ presenta recurrencia mediada por la heterodimerización con otros receptores de la familia ErbB, particularmente HER3. Pertuzumab es un anticuerpo monoclonal diseñado específicamente para unirse al dominio II extracelular de HER2, impidiendo la formación de heterodímeros HER2/HER3 y bloqueando la vía de señalización intracelular.\n\nEl ensayo de fase III APHINITY evaluó la adición de pertuzumab al régimen adyuvante estándar de quimioterapia y trastuzumab durante 1 año en cáncer de mama operable. El análisis primario reportó tasas de supervivencia libre de enfermedad invasiva a 3 años del 94.1 % en el grupo pertuzumab frente al 93.2 % en el grupo placebo (hazard ratio 0.81, IC 95 % 0.66–1.00, P = 0.045).\n\nLa clave clínica de APHINITY radicó en la estratificación por riesgo anatómico. En el subgrupo de pacientes con ganglios axilares positivos, el doble bloqueo redujo el riesgo de evento invasivo con un hazard ratio de 0.77 (IC 95 % 0.62–0.96, P = 0.02). Por el contrario, en pacientes con ganglios negativos no hubo beneficio demostrable (hazard ratio 1.13, IC 95 % 0.68–1.86, P = 0.64). Por ello, las guías internacionales reservan el doble bloqueo adyuvante para enfermedad ganglionar positiva en sistemas de salud de acceso completo, reconociendo además la mayor incidencia de diarrea de grado 3 o superior (9.8 % vs 3.7 %)."
+      }
+    },
+    {
+      "id": "f3597c1f-c667-4f2f-b529-1a8516b0dc7f",
+      "entity_type": "route_chapters",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "narrative": "El paradigma moderno del tratamiento de HER2 temprano se articula en torno a la neoadyuvancia como prueba de sensibilidad in vivo. Administrar quimioterapia con bloqueo anti-HER2 antes de la cirugía permite evaluar la respuesta histopatológica en la pieza quirúrgica, modulando el tratamiento adyuvante según la presencia o ausencia de respuesta patológica completa (pCR: ypT0/is ypN0).\n\nAquellas pacientes que logran pCR presentan un pronóstico favorable y completan un año de trastuzumab (asociado a pertuzumab si tenían ganglios positivos al diagnóstico). Por el contrario, quienes presentan enfermedad residual invasiva en la mama o en los ganglios tienen un riesgo sustancial de recaída. El ensayo KATHERINE aleatorizó a 1486 pacientes con residuo invasivo a continuar con trastuzumab o cambiar a 14 ciclos de trastuzumab emtansina (T-DM1), demostrando una reducción del 50 % en el riesgo de recurrencia invasiva o muerte (hazard ratio 0.50, IC 95 % 0.39–0.64, P < 0.001) y tasas de iDFS a 3 años del 88.3 % frente al 77.0 %.\n\nLa toma de decisiones adyuvante ante residuo invasivo se estratifica según el riesgo biológico y la disponibilidad de recursos:\n- acceso completo (Óptimo): En residual invasivo de alto riesgo (tumores cT4 o cN2-3 al diagnóstico, o persistencia ypN1-3 posneoadyuvancia), el ensayo DESTINY-Breast05 demostró la superioridad de trastuzumab deruxtecan sobre T-DM1. Para el resto del residual invasivo, T-DM1 por 14 ciclos sigue siendo el estándar respaldado por KATHERINE. En pacientes con pCR, se completa 1 año de trastuzumab ± pertuzumab.\n- recursos limitados con pago parcial (Intermedio): Si no se dispone de conjugados anticuerpo-fármaco (ADC), se completa el año de tratamiento con trastuzumab en monoterapia.\n- recursos limitados (Restringido): Se completa el año de trastuzumab con monitorización clínica accesible; ante desabastecimiento o toxicidad tras 6 meses, consolidar la duración según los datos de PERSEPHONE."
+      }
+    }
+  ]
+}

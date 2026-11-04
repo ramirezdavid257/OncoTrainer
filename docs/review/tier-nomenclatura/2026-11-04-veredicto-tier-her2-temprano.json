@@ -1,0 +1,1001 @@
+{
+  "scenario": "her2-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-04",
+  "note": "Cambio de nomenclatura de Tiers (decisión del Dr. Ramírez): Acceso completo (1), Recursos limitados con pago parcial (2), Recursos limitados (3).",
+  "items": [
+    {
+      "id": "051c3daa-85a3-4f93-a864-7bfdc36b0bf1",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 72 años con antecedentes de hipertensión arterial controlada acude a oncología médica tras mastectomía parcial y ganglio centinela por carcinoma ductal infiltrante HER2 positivo (IHC 3+), receptor de estrógeno 85 %, receptor de progesterona 75 %, grado 2. La patología final confirma tumor de 1.4 cm con márgenes libres y 0 de 2 ganglios centinela afectados (pT1c pN0 M0). Su FEVI basal es del 65 % y su estado funcional es ECOG 0. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "0adac34c-9eb8-4861-ac73-3ae92a3ccc6d",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 64 años posmenopáusica sometida a tumorectomía guiada por arpón y biopsia de ganglio centinela por hallazgo mamográfico. El estudio anatomopatológico confirma carcinoma ductal infiltrante de 0.8 cm, grado 2, con márgenes libres y 0 de 3 ganglios centinelas comprometidos (pT1b pN0 M0). Receptores de estrógeno 0 %, receptores de progesterona 0 %, HER2 positivo (IHC 3+), Ki-67 30 %. FEVI preoperatoria del 66 %. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "12211705-c0bf-4a83-8101-b13933a893c4",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 53 años posmenopáusica recibió 6 ciclos de AC-TH neoadyuvante por tumor de 3.0 cm en mama izquierda (cT2 cN0 M0, RE 80 %, RP 70 %, HER2 3+). La mastectomía con biopsia de ganglio centinela demuestra respuesta patológica completa (ypT0 ypN0). La paciente se encuentra asintomática con FEVI del 60 %. El hospital dispone de trastuzumab IV y letrozol. Contexto: Recursos limitados.",
+        "options": [
+          {
+            "match_body": "Administrar 14 ciclos de trastuzumab emtansina (T-DM1).",
+            "explanation": "Incorrecta. T-DM1 solo está indicado ante enfermedad residual invasiva (KATHERINE) y no está disponible en recursos limitados."
+          }
+        ]
+      }
+    },
+    {
+      "id": "14d7738c-e8ee-4bda-9728-bd953b5dd4d3",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente femenina de 61 años, posmenopáusica, con antecedente de hipertensión arterial primaria. Acude por tumoración de 5.5 cm en cuadrante superior externo de mama izquierda y adenopatías axilares palpables. La biopsia revela carcinoma ductal infiltrante, RE 80%, RP 50%, HER2 3+ e índice Ki-67 del 35%. La estadificación resulta en cT3 cN1 M0. La evaluación cardiológica inicial reporta una fracción de eyección del ventrículo izquierdo (FEVI) en límite inferior (52%). Contexto: Recursos limitados. Se evalúa la conducta neoadyuvante para minimizar el riesgo de toxicidad cardíaca.",
+        "rationale": "El ensayo BCIRG-006 demostró que el régimen TCH (docetaxel/carboplatino/trastuzumab) ofrece una eficacia oncológica similar al régimen secuencial basado en antraciclinas (AC-TH), pero con una tasa significativamente menor de cardiotoxicidad y declive de FEVI. En una paciente con FEVI basal del 52% en un entorno recursos limitados, TCH es la opción más segura y eficaz disponible. (DOI: 10.1056/nejmoa0910383) (DOI: 10.1093/annonc/mdt182)",
+        "title": "Elección de neoadyuvancia en paciente HER2+ con disfunción ventricular izquierda limítrofe en recursos limitados",
+        "options": [
+          {
+            "match_body": "Monoterapia neoadyuvante con trastuzumab emtansina (T-DM1)",
+            "explanation": "T-DM1 no está disponible en recursos limitados y no es un esquema neoadyuvante de primera línea estándar fuera de ensayos clínicos."
+          },
+          {
+            "match_body": "Esquema libre de antraciclinas con docetaxel, carboplatino y trastuzumab IV (TCH)",
+            "explanation": "En pacientes con FEVI limítrofe (50–54%) o factores de riesgo cardiovascular, el esquema TCH (docetaxel + carboplatino + trastuzumab) demostró en el ensayo BCIRG-006 una eficacia equivalente en supervivencia frente a regímenes con antraciclinas, pero con una reducción estadísticamente significativa en cardiotoxicidad (disminución mantenida de FEVI e insuficiencia cardíaca congestiva). Está disponible en recursos limitados."
+          },
+          {
+            "match_body": "Adición de pertuzumab al esquema libre de antraciclinas (TCHP)",
+            "explanation": "Aunque TCHP es el esquema preferido en acceso completo según TRYPHAENA, pertuzumab no está disponible en el entorno de recursos limitados."
+          }
+        ]
+      }
+    },
+    {
+      "id": "1ddd00e6-2d6a-4590-81dd-f23d51caebcf",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 51 años premenopáusica acude a control posoperatorio tras cuadrantectomía y biopsia de ganglio centinela por adenocarcinoma de mama ductal invasivo de 1.8 cm, grado 3, pT1c pN0. La inmunohistoquímica informa receptores de estrógeno 90 %, receptores de progesterona 60 %, Ki-67 25 % y HER2 con tinción de membrana moderada y completa en el 40 % de células neoplásicas (puntuación 2+, equívoco). El hospital cuenta con laboratorio institucional de patología molecular de alta complejidad. Contexto: Acceso completo.",
+        "rationale": "El diagnóstico de amplificación de HER2 en casos equívocos (IHC 2+) requiere confirmación mediante hibridación in situ (FISH) según las recomendaciones ASCO/CAP. en acceso completo se dispone de la prueba en el propio centro. La terapia anti-HER2 (como trastuzumab adyuvante validado en HERA con HR 0.54, IC 95 % 0.43–0.67, p < 0.0001) solo está indicada tras la confirmación inequívoca de amplificación.",
+        "options": [
+          {
+            "match_body": "Solicitar hibridación in situ fluorescente (FISH) de doble sonda en el bloque tisular para determinar la amplificación génica de HER2 antes de definir quimioterapia y terapia anti-HER2.",
+            "explanation": "Correcta. En un centro con acceso completo, el resultado de HER2 2+ por inmunohistoquímica desencadena de inmediato la prueba refleja de FISH (o CISH) de doble sonda (HER2/CEP17) en el laboratorio local. Se requiere una relación HER2/CEP17 ≥ 2.0 o un número medio de copias de HER2 ≥ 6.0 señales por célula para clasificarlo como HER2 positivo y prescribir terapia anti-HER2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2150aaa2-c40f-49ac-9ff8-90cd92b32834",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente femenina de 62 años, posmenopáusica, con hipertensión arterial de 10 años de evolución en tratamiento. Presenta tumoración en mama izquierda de 3.2 cm con una adenopatía axilar móvil ipsilateral (cT2 cN1 M0). La biopsia tumoral reporta carcinoma ductal infiltrante, RE 80%, RP 45%, HER2 3+ (Luminal B HER2+). La evaluación ecocardiográfica basal revela una fracción de eyección del ventrículo izquierdo (FEVI) del 52% (limítrofe). Contexto: Recursos limitados con pago parcial.",
+        "rationale": "El ensayo BCIRG-006 demostró que las tasas estimadas de supervivencia global fueron del 92% con AC-T más trastuzumab y del 91% con TCH, sin diferencias significativas en eficacia entre ambos regímenes con trastuzumab, mientras que las tasas de insuficiencia cardíaca congestiva y disfunción cardíaca fueron significativamente mayores en el grupo con antraciclinas frente al grupo TCH (P<0.001). En una paciente con FEVI limítrofe (52%) en recursos limitados con pago parcial (donde pertuzumab no está disponible), TCH es la opción de elección por su perfil de eficacia y menor cardiotoxicidad.",
+        "title": "Cáncer de Mama HER2+ Temprano con FEVI Limítrofe en Neoadyuvancia (recursos limitados con pago parcial)",
+        "options": [
+          {
+            "match_body": "Trastuzumab emtansina (T-DM1) neoadyuvante en monoterapia por 6 ciclos.",
+            "explanation": "T-DM1 no está indicado como terapia neoadyuvante de primera línea estándar en este escenario. Su uso principal es en la adyuvancia para enfermedad residual tras neoadyuvancia o en enfermedad metastásica. Además, los anticuerpos conjugados (ADCs) como T-DM1 no están disponibles en recursos limitados con pago parcial, lo que lo convierte en una opción inaccesible y no estándar para neoadyuvancia."
+          },
+          {
+            "match_body": "Esquema no antracíclico TCH: docetaxel + carboplatino + trastuzumab IV cada 3 semanas por 6 ciclos.",
+            "explanation": "En una paciente con FEVI limítrofe (52%) e hipertensión, el esquema no antracíclico TCH (docetaxel + carboplatino + trastuzumab) demostró eficacia equivalente en supervivencia global respecto a esquemas con antraciclinas (BCIRG-006) con una tasa significativamente menor de cardiotoxicidad. Al no requerir pertuzumab, está totalmente disponible en recursos limitados con pago parcial y es la opción más segura y efectiva para este perfil de riesgo cardíaco."
+          },
+          {
+            "match_body": "Esquema TCHP: docetaxel + carboplatino + trastuzumab + pertuzumab por 6 ciclos.",
+            "explanation": "Aunque TCHP es un estándar en acceso completo para el cáncer de mama HER2+ localmente avanzado, pertuzumab NO está disponible en recursos limitados con pago parcial. Por lo tanto, esta opción no es viable en el contexto dado, a pesar de su alta eficacia."
+          }
+        ]
+      }
+    },
+    {
+      "id": "37d04e66-f81c-4cc2-9c94-052c635a558e",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 48 años con carcinoma ductal infiltrante HER2+ pT1c pN0 M0 acude a control en un hospital distrital tras recibir 6 meses de trastuzumab adyuvante con buena tolerancia y ecocardiograma normal. El centro enfrenta una ruptura de stock farmacéutico nacional y no recibirá más viales de trastuzumab durante los próximos meses. La paciente expresa angustia por no poder alcanzar los 12 meses recomendados tradicionalmente. Contexto: Recursos limitados.",
+        "rationale": "El ensayo PERSEPHONE (4089 pacientes) valida que la duración de 6 meses de trastuzumab logra un control oncológico no inferior a 12 meses (DFS a 4 años de 89.4 % frente a 89.8 %, HR 1.07, IC 90 % 0.93–1.24, no inferioridad p = 0.011), con reducción significativa de toxicidad cardíaca severa (3 % vs 8 %, p < 0.0001). Esto brinda un fundamento ético y clínico de primer nivel en sistemas de salud con recursos limitados.",
+        "title": "Optimización de la duración de trastuzumab en hospital distrital ante desabastecimiento (recursos limitados)",
+        "options": [
+          {
+            "match_body": "Explicar que haber completado 6 meses de trastuzumab confiere una protección oncológica excelente respaldada por el ensayo PERSEPHONE, que demostró no inferioridad frente a 12 meses con 89.4 % de DFS a 4 años.",
+            "explanation": "Correcta. El ensayo PERSEPHONE demostró en 4089 pacientes que 6 meses de trastuzumab no fue inferior a 12 meses (DFS a 4 años 89.4 % vs 89.8 %, HR 1.07, IC 90 % 0.93–1.24, p = 0.011), con más de la mitad de reducción en eventos cardíacos severos (3 % vs 8 %, p < 0.0001). En un tumor pT1c pN0 en recursos limitados, haber completado 6 meses proporciona un beneficio oncológico sustancial y permite cerrar la etapa de terapia biológica con tranquilidad cuando no hay suministro disponible."
+          },
+          {
+            "match_body": "Indicar compra privada urgente de trastuzumab emtansina para no interrumpir el bloqueo.",
+            "explanation": "Incorrecta. T-DM1 es un fármaco de altísimo costo no disponible en recursos limitados y sin indicación en adyuvancia estándar pT1c pN0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "4e289f62-db67-4501-9c00-71c2584893e1",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 54 años premenopáusica recibe trastuzumab adyuvante tras haber completado quimioterapia con AC-TH por carcinoma de mama pT2 pN1a M0 (RE 0 %, RP 0 %, HER2 3+). Su FEVI basal antes de iniciar quimioterapia era del 62 %. En el ecocardiograma de control a los 6 meses de trastuzumab, la FEVI ha descendido al 44 % (caída absoluta de 18 puntos porcentuales respecto al valor basal, por debajo del 50 %). La paciente se encuentra totalmente asintomática (ECOG 0, sin disnea ni edemas). Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "53599cfc-152d-436a-a7dc-7752224f34ae",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente femenina de 38 años, premenopáusica, sin comorbilidades previas. Fue diagnosticada de carcinoma ductal infiltrante de mama derecha cT3 cN1 M0, RE 0%, RP 0%, HER2 3+ por inmunohistoquímica, Ki-67 65%. Contexto: Recursos limitados. Recibió tratamiento neoadyuvante con 4 ciclos de doxorrubicina más ciclofosfamida (AC) seguidos de 4 ciclos de paclitaxel semanal en combinación con trastuzumab IV. La evaluación ecocardiográfica previa y posterior a la neoadyuvancia mostró una fracción de eyección del ventrículo izquierdo (FEVI) del 62%. Fue sometida a mastectomía radical modificada, reportando enfermedad residual invasiva ductal de 2.2 cm en la pieza quirúrgica y 2 de 14 ganglios axilares con macrometástasis (ypT2 ypN1a M0).",
+        "rationale": "En pacientes con cáncer de mama HER2+ temprano que presentan enfermedad residual invasiva (ypT2 ypN1a) tras quimioterapia neoadyuvante con trastuzumab, el estándar de atención global óptimo (acceso completo) es la sustitución por trastuzumab emtansine (T-DM1), fundamentado en el ensayo KATHERINE (HR 0.50, IC 95%: 0.39–0.64, p < 0.001). No obstante, en entornos de recursos limitados donde los conjugados anticuerpo-fármaco no están disponibles, la conducta clínica correcta y alcanzable consiste en completar 12 meses totales de trastuzumab adyuvante IV en monoterapia, basándose en el beneficio demostrado en el ensayo HERA. (DOI: 10.1056/nejmoa1814017) (DOI: 10.1056/nejmoa052306)",
+        "options": [
+          {
+            "match_body": "Completar trastuzumab IV en monoterapia cada 3 semanas hasta cumplir 1 año total de tratamiento (10 ciclos adyuvantes adicionales).",
+            "explanation": "En el contexto de recursos limitados, los anticuerpos conjugados (ADC) como T-DM1 o T-DXd no están disponibles. Ante la presencia de enfermedad residual invasiva (ypT2 ypN1a), el estándar internacional alcanzable en este nivel de recursos consiste en completar 12 meses totales de tratamiento adyuvante con trastuzumab IV (ensayo HERA), completando los ciclos faltantes tras la neoadyuvancia."
+          },
+          {
+            "match_body": "Iniciar trastuzumab emtansine (T-DM1) 3.6 mg/kg IV cada 3 semanas por 14 ciclos adyuvantes.",
+            "explanation": "Aunque T-DM1 representa el estándar de adyuvancia preferido en guías internacionales para pacientes con residual invasivo tras neoadyuvancia (ensayo KATHERINE: HR 0.50; IC 95%: 0.39–0.64; p < 0.001), los conjugados anticuerpo-fármaco no están disponibles en recursos limitados."
+          },
+          {
+            "match_body": "Iniciar trastuzumab deruxtecan (T-DXd) 5.4 mg/kg IV cada 3 semanas por 14 ciclos adyuvantes.",
+            "explanation": "Trastuzumab deruxtecan (T-DXd) es un ADC de alta complejidad evaluado en adyuvancia para pacientes de alto riesgo (DESTINY-Breast05), pero no forma parte del arsenal terapéutico disponible en el nivel de recursos limitados."
+          }
+        ]
+      }
+    },
+    {
+      "id": "577aca9e-c226-4088-a453-2199c81617a6",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente femenina de 43 años, premenopáusica, sin comorbilidades previas. Fue diagnosticada de carcinoma ductal infiltrante de mama izquierda cT2 cN1 M0, subtipo HER2-enriquecido (RE 0%, RP 0%, HER2 3+ por IHC, Ki-67 45%). Recibió tratamiento neoadyuvante con 4 ciclos de AC (doxorrubicina + ciclofosfamida) seguidos de paclitaxel semanal con trastuzumab IV por 12 semanas. Posteriormente se le realizó mastectomía parcial y vaciamiento ganglionar axilar. El informe anatomopatológico definitivo revela un foco residual de carcinoma ductal infiltrante de 7 mm con 1 de 12 ganglios aislados con micrometástasis (ypT1b ypN1mi). La ecocardiografía posquirúrgica muestra una FEVI del 62%. Contexto: Recursos limitados con pago parcial.",
+        "rationale": "En el escenario de recursos limitados con pago parcial, los anticuerpos conjugados como T-DM1 o T-DXd no están disponibles. Por lo tanto, para una paciente con enfermedad residual invasiva (ypT1b ypN1mi) tras quimioterapia neoadyuvante con trastuzumab, la mejor conducta médica alcanzable es completar 12 meses totales de trastuzumab IV en adyuvancia. El ensayo HERA (DOI: 10.1056/nejmoa052306) demostró que 1 año de trastuzumab adyuvante reduce significativamente la recurrencia. en el entorno de acceso completo (recursos óptimos), la conducta indicada según el ensayo KATHERINE (HR 0.50; IC 95%: 0.39–0.64; p < 0.001; DOI: 10.1056/nejmoa1814017) sería la administración de T-DM1.",
+        "options": [
+          {
+            "match_body": "Continuar trastuzumab IV en monoterapia para completar 1 año total de tratamiento (11 ciclos de 3 semanas restantes).",
+            "explanation": "En el contexto de recursos limitados con pago parcial, los anticuerpos conjugados como T-DM1 o T-DXd no están disponibles. Ante la presencia de enfermedad residual invasiva (ypT1b ypN1mi), la conducta estándar disponible es completar 1 año (52 semanas) de trastuzumab adyuvante. El estudio pivotal HERA demostró que 12 meses de trastuzumab reducen de forma estadísticamente significativa el riesgo de recaída frente a la observación. en acceso completo, el estándar para enfermedad residual invasiva sería T-DM1 respaldado por el ensayo KATHERINE."
+          },
+          {
+            "match_body": "Cambiar a trastuzumab emtansina (T-DM1) 3.6 mg/kg IV cada 3 semanas por 14 ciclos.",
+            "explanation": "Trastuzumab emtansina (T-DM1) redujo en un 50% el riesgo de recaída o muerte en comparación con trastuzumab en el ensayo KATHERINE (HR 0.50; IC 95%: 0.39–0.64; p < 0.001) para pacientes con enfermedad residual invasiva. Sin embargo, los anticuerpos conjugados (ADCs) no están disponibles en el escenario de recursos limitados con pago parcial."
+          },
+          {
+            "match_body": "Iniciar trastuzumab deruxtecan (T-DXd) 5.4 mg/kg IV cada 3 semanas por 14 ciclos.",
+            "explanation": "Trastuzumab deruxtecan (T-DXd) ha demostrado beneficio en el ensayo DESTINY-Breast05 para enfermedad residual de alto riesgo tras neoadyuvancia, pero no está disponible en el entorno de recursos limitados con pago parcial de recursos intermedios y además la paciente presenta una carga residual baja (ypT1b ypN1mi) sin criterios de alto riesgo inoperable inicial."
+          },
+          {
+            "match_body": "Administrar neratinib 240 mg/día VO por 1 año al finalizar el esquema con trastuzumab.",
+            "explanation": "Neratinib es un iTKI pan-HER que mostró beneficio de consolidación extendida en el estudio ExteNET (especialmente en receptores hormonales positivos), pero no está disponible en recursos limitados con pago parcial y no reemplaza la indicación de completar la terapia adyuvante con trastuzumab."
+          }
+        ]
+      }
+    },
+    {
+      "id": "27fbc284-4650-4bbe-9084-101c40a8a339",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 56 años con carcinoma de mama HER2+ pT2 pN1a M0 recibe trastuzumab adyuvante tras completar 4 ciclos de doxorrubicina más ciclofosfamida (AC) seguidos de paclitaxel. La fracción de eyección del ventrículo izquierdo (FEVI) basal era del 64 %. En el ecocardiograma de control a los 6 meses de trastuzumab, la paciente se encuentra completamente asintomática (clase funcional NYHA I), pero la FEVI desciende al 46 % (caída absoluta de 18 puntos porcentuales respecto al valor basal y por debajo del límite institucional del 50 %). Se suspende temporalmente el trastuzumab y se inicia enalapril y carvedilol por cardio-oncología. Cuatro semanas después, un ecocardiograma de control muestra recuperación de la FEVI al 54 %. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "44f4eb45-e860-414f-ae71-3e2861808306",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 51 años operada de entrada (mastectomía y disección axilar) por carcinoma ductal infiltrante de 3,0 cm con 5 ganglios positivos de 14 (pT2 pN2a M0). HER2 3+ por inmunohistoquímica, RE 0 %, RP 0 %, Ki-67 35 %. FEVI 63 %, sin comorbilidades. Contexto: Acceso completo; todas las terapias recomendadas por guías están disponibles."
+      }
+    },
+    {
+      "id": "90972abb-5eb9-4ac1-862d-a61802d97e51",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 36 años, premenopáusica, ECOG 0, sin antecedentes patológicos. Consulta por una masa voluminosa en mama izquierda de 5.5 cm y conglomerado de adenopatías axilares móviles ipsilaterales. La biopsia tumoral de mama y axila confirma carcinoma ductal infiltrante grado 3, RE 0%, RP 0%, HER2 3+ (cT3 cN1 M0). La ecocardiografía muestra FEVI de 65%. Contexto: Recursos limitados con pago parcial.",
+        "rationale": "En tumores HER2+ localmente avanzados (cT3 cN1), la quimioterapia neoadyuvante combinada con bloqueo HER2 es indispensable. En el contexto de recursos limitados con pago parcial, donde el doble bloqueo con pertuzumab no está disponible, el esquema estándar de quimioterapia secuencial basada en antraciclinas (AC dosis-densa) seguido de taxano con trastuzumab IV (AC-TH, respaldado por ensayos pivotales como NSABP B-31 / NCCTG N9831 / NeoSphere brazo comparador) brinda excelentes tasas de respuesta objetiva y pCR alcanzables en este entorno. (DOI: 10.1016/s1470-2045(11)70336-9) (DOI: 10.1056/nejmoa052122)",
+        "title": "Selección de neoadyuvancia en cáncer de mama HER2+ localmente avanzado en recursos limitados con pago parcial",
+        "options": [
+          {
+            "match_body": "Quimioterapia neoadyuvante secuencial con AC dosis-densa (doxorrubicina + ciclofosfamida) cada 2 semanas por 4 ciclos, seguida de paclitaxel semanal + trastuzumab IV cada 3 semanas por 4 ciclos.",
+            "explanation": "En estadios localmente avanzados (cT3 cN1) en recursos limitados con pago parcial de recursos, donde pertuzumab no está disponible, el régimen neoadyuvante basado en secuencial con antraciclinas (AC dosis-densa) seguido de taxano con trastuzumab IV (AC-TH) es el estándar de alta eficacia probado para lograr citorreducción tumoral y permitir cirugía oncológica."
+          },
+          {
+            "match_body": "Trastuzumab emtansina (T-DM1) neoadyuvante combinado con paclitaxel por 6 ciclos.",
+            "explanation": "T-DM1 no está aprobado como esquema neoadyuvante estándar de primera línea y los ADCs no están disponibles en recursos limitados con pago parcial."
+          },
+          {
+            "match_body": "Esquema neoadyuvante TCHP (docetaxel + carboplatino + trastuzumab + pertuzumab) por 6 ciclos.",
+            "explanation": "El doble bloqueo anti-HER2 con pertuzumab (NeoSphere / TRYPHAENA) es el estándar de acceso completo, pero pertuzumab no está disponible en recursos limitados con pago parcial."
+          }
+        ]
+      }
+    },
+    {
+      "id": "4d0fdbd9-82e1-4e44-9fe3-6ee926fd6051",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente femenina de 55 años, posmenopáusica, con diagnóstico inicial de carcinoma ductal infiltrante en mama derecha cT2 cN1 M0 (tumores de 3.2 cm, 1 adenopatía axilar). Biopsia inicial: RE 85%, RP 45%, HER2 3+, Ki-67 35%. Recibió tratamiento neoadyuvante completo con 6 ciclos de TCHP (docetaxel, carboplatino, trastuzumab, pertuzumab) logrando respuesta parcial clínica. Posteriormente fue sometida a mastectomía radical modificada derecha. El estudio anatomopatológico mostró enfermedad residual invasiva de 1.4 cm en mama con 2 ganglios axilares con macrometástasis de un total de 14 aislados (ypT1c ypN1a). La FEVI postoperatoria es del 61%. Contexto: Acceso completo.",
+        "rationale": "En el manejo de la enfermedad residual invasiva HER2+ tras neoadyuvancia, el ensayo KATHERINE (DOI: 10.1056/nejmoa1814017) demostró que T-DM1 reduce significativamente el riesgo de recurrencia invasiva o muerte frente a trastuzumab (HR 0.50; IC 95%: 0.39–0.64; p < 0.001; iDFS a 3 años del 88.3% vs 77.0%). En la población de alto riesgo con persistencia ganglionar axilar (ypN1-3), el ensayo DESTINY-Breast05 (DOI: 10.1056/nejmoa2514661) demostró la superioridad de T-DXd frente a T-DM1 en este escenario especificador de acceso completo.",
+        "options": [
+          {
+            "match_body": "Trastuzumab emtansine (T-DM1) 3.6 mg/kg IV cada 3 semanas por 14 ciclos más un inhibidor de aromatasa.",
+            "explanation": "Si bien T-DM1 demostró una reducción del 50% en el riesgo de recurrencia invasiva o muerte frente a trastuzumab en KATHERINE (HR 0.50; IC 95%: 0.39–0.64; p < 0.001), en el subgrupo de alto riesgo (ypN+) de acceso completo, el estudio DESTINY-Breast05 ha establecido la preferencia por T-DXd sobre T-DM1."
+          },
+          {
+            "match_body": "Trastuzumab deruxtecan (T-DXd) 5.4 mg/kg IV cada 3 semanas por 14 ciclos en combinación con un inhibidor de aromatasa.",
+            "explanation": "En acceso completo, para pacientes con cáncer de mama HER2+ que presentan enfermedad residual invasiva de alto riesgo tras neoadyuvancia (definido por afectación ganglionar persitente ypN1-3 o cT4/N2-3 inicial), el ensayo DESTINY-Breast05 posiciona a T-DXd como el estándar preferido frente a T-DM1, acompañado de hormonoterapia adyuvante con un inhibidor de aromatasa en tumores RE+."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b2453e6c-de7d-4410-b69f-1ffc0325606f",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 54 años posmenopáusica consulta en un hospital distrital tras resección de carcinoma ductal infiltrante de mama de 2.2 cm, grado 2, con 0 de 3 ganglios comprometidos (pT2 pN0). El informe de patología local reporta receptores de estrógeno 80 %, receptores de progesterona 70 %, Ki-67 18 % e inmunohistoquímica para HER2 con tinción de membrana débil a moderada, circunferencial, en el 35 % de las células invasivas (puntuación 2+, equívoco). El centro no cuenta con equipo de hibridación in situ (FISH ni CISH) ni patólogo molecular in situ. Contexto: Recursos limitados.",
+        "rationale": "En tumores con HER2 equívoco (2+) por inmunohistoquímica, las guías internacionales exigen confirmación por hibridación in situ (FISH/CISH) para definir la amplificación de ERBB2. En entornos de recursos limitados sin ISH local, el estándar consiste en enviar el bloque de parafina al laboratorio de referencia nacional o regional. El bloqueo con trastuzumab demostró en HERA (HR 0.54, IC 95 % 0.43–0.67, p < 0.0001) reducir las recurrencias solo en tumores HER2 confirmados.",
+        "options": [
+          {
+            "match_body": "Solicitar una plataforma multigénica de 21 genes (Oncotype DX) para definir el beneficio de trastuzumab.",
+            "explanation": "Incorrecta. Oncotype DX no define la indicación de terapias dirigidas anti-HER2 y no está disponible ni validado en recursos limitados para resolver ambigüedades en HER2."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b77f98df-ae5c-4dab-870e-e3800273a2dd",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 44 años premenopáusica diagnosticada inicialmente de carcinoma ductal infiltrante de mama izquierda localmente avanzado cT3 cN2 M0 (RE 0 %, RP 0 %, HER2 3+, Ki-67 60 %). Completó 6 ciclos de TCHP neoadyuvante con respuesta clínica parcial. Se realizó mastectomía radical modificada que informa persistencia de enfermedad residual invasiva con tumor de 2.2 cm y 5 ganglios axilares con metástasis macrometastásicas (ypT2 ypN2a). FEVI posquirúrgica del 60 %. Se evalúa la conducta adyuvante sistémica. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "5856a7b5-94a8-4640-ac3b-f9936b38f56e",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 41 años, premenopáusica. Fue diagnosticada hace 14 meses de carcinoma ductal infiltrante de mama izquierda cT3 cN2 M0, RE 70%, RP 30%, HER2 3+. Recibió quimioterapia adyuvante con Doxorrubicina/Ciclofosfamida seguidos de Paclitaxel + Trastuzumab, y posteriormente completó 1 año de Trastuzumab adyuvante (18 ciclos en total). Se encuentra libre de enfermedad, en amenorrea iatrogénica recibiendo Goserelina más Letrozol. Dada la alta carga tumoral inicial (estadio III, ganglios N2+), se plantea la extensión de la terapia anti-HER2 en Acceso completo. Su FEVI actual es 62%. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "5a7571bd-fd1c-49f3-8f95-dbf0117ce637",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer posmenopáusica de 61 años con carcinoma ductal infiltrante cT2 cN0 M0, HER2 3+ por inmunohistoquímica, RE 90 %, RP 50 %. Recibió neoadyuvancia con taxano y trastuzumab y luego mastectomía: carcinoma residual de 1,8 cm (ypT1c) con ganglio centinela negativo (ypN0). FEVI 61 %. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "5bc3af83-a064-4ca3-b1a4-a8a49bdebf6f",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 42 años premenopáusica diagnosticada de cáncer de mama cT3 cN1 M0 (RE 0 %, RP 0 %, HER2 3+) tratada con AC-TH neoadyuvante. La cirugía posneoadyuvante informa persistencia de enfermedad residual ypT2 ypN1a (2 de 4 ganglios positivos). En el hospital de nivel intermedio no se dispone de conjugados de anticuerpo y fármaco (ni T-DXd ni T-DM1), pero se cuenta con trastuzumab IV y subcutáneo. Contexto: Recursos limitados con pago parcial.",
+        "rationale": "Cuando no hay conjugados anticuerpo-fármaco (recursos limitados con pago parcial), la conducta estándar ante enfermedad residual es completar 1 año de trastuzumab, por vía intravenosa o subcutánea. En HannaH, la vía subcutánea fue no inferior a la intravenosa (pCR 45.4 % vs 40.7 %). El año de trastuzumab adyuvante procede de HERA, y fue el brazo control de KATHERINE.",
+        "title": "Residual invasivo de alto riesgo en recursos limitados con pago parcial sin disponibilidad de conjugados de anticuerpo",
+        "options": [
+          {
+            "match_body": "Completar 1 año total de tratamiento adyuvante con trastuzumab (intravenoso o subcutáneo de dosis fija 600 mg cada 3 semanas).",
+            "explanation": "Correcta. en recursos limitados con pago parcial, donde no están disponibles los anticuerpos conjugados como T-DM1 o T-DXd, la conducta de elección consiste en completar 12 meses de bloqueo con trastuzumab (IV o formulación subcutánea demostrada no inferior en HannaH), asociando radioterapia locorregional."
+          },
+          {
+            "match_body": "Administrar neratinib en monoterapia de entrada.",
+            "explanation": "Incorrecta. Neratinib no está disponible en recursos limitados con pago parcial y se administra solo tras completar 1 año de trastuzumab en tumores RH+."
+          }
+        ]
+      }
+    },
+    {
+      "id": "5c04e125-3403-4d81-a165-ffa9ce63b53e",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer premenopáusica de 39 años con carcinoma ductal infiltrante cT2 cN1 M0, HER2 3+ por inmunohistoquímica, RE 0 %, RP 0 %. Recibió 6 ciclos de docetaxel, carboplatino, trastuzumab y pertuzumab, seguidos de cuadrantectomía con disección axilar. La pieza no muestra carcinoma invasivo residual en mama ni en ganglios (ypT0 ypN0). FEVI 64 %. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "628d7cc6-52c8-48ab-a700-6ba39a67ee79",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 46 años premenopáusica, sin comorbilidades (ECOG 0, FEVI 64 %), consulta tras biopsia con aguja gruesa de nódulo en mama derecha de 2.6 cm y axila clínicamente negativa, confirmada ecográficamente (cT2 cN0 M0). El informe anatomopatológico e inmunohistoquímico demuestra carcinoma ductal infiltrante grado 3, receptores de estrógeno 0 %, receptores de progesterona 0 %, Ki-67 60 % y sobreexpresión de HER2 (IHC 3+). La paciente desea cirugía conservadora y consulta sobre la secuencia terapéutica recomendada. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "656c512d-fe85-4265-af02-e98696234bb4",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 58 años posmenopáusica con hipertensión arterial controlada y antecedente familiar de miocardiopatía presenta carcinoma ductal infiltrante de mama derecha de 3.2 cm con ganglio axilar palpable móvil confirmado por PAAF (cT2 cN1 M0). Los biomarcadores informan RE 0 %, RP 0 %, HER2 3+ e Ki-67 55 %. El ecocardiograma basal informa una FEVI limítrofe del 52 % sin alteraciones de la motilidad segmentaria. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "6670e582-05d0-43fc-b9a9-6777dddbcbfa",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 48 años, premenopáusica. Diagnosticada hace 14 meses de carcinoma ductal infiltrante cT3 cN2 M0, RE 75%, RP 60%, HER2 3+. Recibió neoadyuvancia con AC-TH, cirugía (ypT1c ypN1a) y acaba de completar 12 meses de trastuzumab adyuvante IV en combinación con supresión ovárica (goserelina 3.6 mg SC cada 28 días) e inhibidor de aromatasa (letrozol 2.5 mg/día). Mantiene FEVI en 62%. Se discute el esquema terapéutico tras finalizar el año de trastuzumab. Contexto: Recursos limitados con pago parcial.",
+        "rationale": "El ensayo ExteNET demostró un beneficio significativo en supervivencia libre de enfermedad invasiva al añadir neratinib durante 1 año tras completar trastuzumab en subgrupos con receptores hormonales positivos de alto riesgo. Sin embargo, neratinib no está disponible en recursos limitados con pago parcial. La conducta óptima en recursos limitados con pago parcial es la intensificación del tratamiento endocrino adyuvante con supresión de la función ovárica e inhibidor de aromatasa (SOFT/TEXT) durante 5 a 10 años, sin prolongar la terapia anti-HER2 ni añadir fármacos no disponibles. (DOI: 10.1016/s1470-2045(15)00551-3) (DOI: 10.1056/nejmoa1404037)",
+        "title": "Manejo pos-trastuzumab en cáncer de mama HR+/HER2+ de alto riesgo en recursos limitados con pago parcial",
+        "options": [
+          {
+            "match_body": "Continuar terapia endocrina adyuvante con supresión ovárica (goserelina) más inhibidor de aromatasa (letrozol) hasta completar 5 a 10 años, sin añadir terapia dirigida adicional.",
+            "explanation": "En recursos limitados con pago parcial, neratinib no está disponible. Para una paciente premenopáusica con tumor HR+/HER2+ de alto riesgo que ya completó 1 año de trastuzumab, la conducta correcta es continuar con la terapia endocrina intensificada (goserelina + letrozol por los ensayos SOFT/TEXT) de 5 a 10 años."
+          },
+          {
+            "match_body": "Iniciar neratinib oral a dosis de 240 mg/día durante 1 año adicional junto con loperamida profiláctica.",
+            "explanation": "El inhibidor irreversible pan-HER neratinib está indicado en acceso completo para tumores RH+/HER2+ de alto riesgo post-trastuzumab (estudio ExteNET), pero NO está disponible en recursos limitados con pago parcial."
+          }
+        ]
+      }
+    },
+    {
+      "id": "667bdf1b-db20-48ed-b1ff-8d328e6169a7",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 43 años premenopáusica tratada inicialmente con AC-TH adyuvante por carcinoma de mama pT3 pN2a M0 (5 ganglios positivos), con receptores de estrógeno 95 %, receptores de progesterona 85 %, Ki-67 40 % y HER2 3+. Finalizó recientemente 1 año completo de trastuzumab intravenoso y continúa en tratamiento con goserelina y letrozol. Debido a su alto riesgo biológico y ganglionar de recaída tardía, consulta si existe alguna intervención sistémica adicional para reducir aún más el riesgo de metástasis a distancia. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "6d030d9e-7ce7-4a1c-b58b-81ee3468403a",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 51 años posmenopáusica sometida a cuadrantectomía y biopsia de ganglio centinela que requirió vaciamiento axilar por hallazgo de macrometástasis. El informe anatomopatológico definitivo informa carcinoma ductal invasivo de 2.4 cm, grado 3, con 3 de 12 ganglios comprometidos (pT2 pN1a M0). Biopsia: RE 75 %, RP 65 %, Ki-67 35 %, HER2 positivo (IHC 3+). La paciente no recibió neoadyuvancia. FEVI basal del 65 %. Contexto: Acceso completo.",
+        "title": "Cáncer HER2+ operado de entrada con ganglios positivos: adyuvancia con doble bloqueo en acceso completo"
+      }
+    },
+    {
+      "id": "7346c7d7-e097-4aa6-b514-6883d97adff2",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 49 años premenopáusica completó 6 ciclos de TCHP neoadyuvante por carcinoma de mama ductal infiltrante de 3.5 cm con ganglios positivos axilares (cT2 cN1 M0, RE 0 %, RP 0 %, HER2 3+). Se realiza cirugía conservadora y biopsia de ganglio centinela que confirman respuesta patológica completa en mama y axila: ypT0 ypN0 (0/3 ganglios). FEVI posquirúrgica es del 62 %. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "7c14c588-616b-4c49-80f1-300c4989a65c",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 48 años premenopáusica completó cirugía conservadora y 4 ciclos de quimioterapia adyuvante con docetaxel y ciclofosfamida con ganglio centinela negativo (pT1c pN0 M0, RE 80 %, RP 70 %, HER2 3+). Debe iniciar la fase de mantenimiento con trastuzumab hasta completar 1 año de tratamiento. La paciente trabaja a tiempo completo, tiene un acceso venoso periférico difícil tras la quimioterapia y solicita opciones que reduzcan el tiempo de estancia hospitalaria. FEVI del 65 %. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "7e719516-b5c6-4cf9-b320-09a4328100b2",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente femenina de 51 años, posmenopáusica, con diagnóstico inicial de carcinoma ductal infiltrante de mama izquierda cT2 cN1 M0, RE 0%, RP 0%, HER2 3+. Recibió esquema neoadyuvante con doxorrubicina y ciclofosfamida seguido de paclitaxel con trastuzumab IV (AC-TH) por 18 semanas. Posteriormente fue sometida a mastectomía radical modificada con vaciamiento axilar. El informe histopatológico final demuestra enfermedad residual invasiva en mama de 1.4 cm y 2 de 12 ganglios axilares comprometidos (ypT1c ypN1a). La FEVI postquirúrgica es del 60%. Contexto: Recursos limitados. Se requiere planificar la terapia adyuvante sistémica.",
+        "rationale": "En ausencia de anticuerpos conjugados como T-DM1 o T-DXd (no disponibles en recursos limitados), la recomendación internacional para pacientes con enfermedad residual invasiva tras neoadyuvancia es completar el esquema de 1 año (18 ciclos) de trastuzumab IV fundamentado en el ensayo HERA. en acceso completo, la conducta preferida habría sido T-DM1 (KATHERINE). (DOI: 10.1056/nejmoa052306) (DOI: 10.1056/nejmoa1814017)",
+        "title": "Manejo adyuvante de enfermedad residual invasiva post-neoadyuvancia en cáncer de mama HER2+ en recursos limitados",
+        "options": [
+          {
+            "match_body": "Completar trastuzumab IV biosimilar hasta cumplir 1 año total de tratamiento (18 ciclos en total)",
+            "explanation": "En recursos limitados, la indisponibilidad de anticuerpos conjugados (T-DM1 / T-DXd) implica que las pacientes con enfermedad residual invasiva deben completar el estándar histórico de 1 año (52 semanas / 18 ciclos) de trastuzumab IV, según lo establecido en el ensayo HERA."
+          },
+          {
+            "match_body": "Cambiar a trastuzumab deruxtecán (T-DXd) IV 5.4 mg/kg cada 3 semanas por 14 ciclos",
+            "explanation": "T-DXd es una terapia de alto costo no disponible en recursos limitados. Además, su rol en enfermedad residual de alto riesgo requiere contexto de acceso completo."
+          },
+          {
+            "match_body": "Cambiar a trastuzumab emtansina (T-DM1) IV 3.6 mg/kg cada 3 semanas por 14 ciclos",
+            "explanation": "Aunque T-DM1 es el estándar de acceso completo basado en el ensayo KATHERINE (HR 0.50 para iDFS), T-DM1 no está disponible en la lista de medicamentos de recursos limitados."
+          }
+        ]
+      }
+    },
+    {
+      "id": "83377bef-6e99-4f58-8aeb-7a89a862adf5",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 50 años premenopáusica consulta en un hospital provincial con carcinoma ductal invasivo de mama izquierda de 2.8 cm y axila clínicamente negativa (cT2 cN0 M0). La biopsia confirma grado 2, receptores de estrógeno 70 %, receptores de progesterona 60 %, Ki-67 25 % y HER2 positivo (IHC 3+). El centro no dispone de pertuzumab ni formulación subcutánea de trastuzumab, pero cuenta con quimioterapia estándar y biosimilar de trastuzumab intravenoso de la lista de medicamentos esenciales de la OMS. Contexto: Recursos limitados.",
+        "rationale": "En entornos con recursos limitados, la neoadyuvancia en tumores HER2+ ≥2 cm debe administrarse con quimioterapia basada en taxanos y trastuzumab intravenoso (biosimilar de la lista OMS). En el ensayo BCIRG-006, la adición de trastuzumab a la quimioterapia redujo significativamente el riesgo de recurrencia (DFS a 5 años del 84 % con AC-TH vs 75 % con AC-T; p < 0.001).",
+        "options": [
+          {
+            "match_body": "Trastuzumab subcutáneo de dosis fija en monoterapia sin quimioterapia.",
+            "explanation": "Incorrecta. El trastuzumab subcutáneo no está disponible en recursos limitados y los anticuerpos monoclonales anti-HER2 nunca deben administrarse sin quimioterapia concomitante en la neoadyuvancia."
+          },
+          {
+            "match_body": "Quimioterapia neoadyuvante con AC por 4 ciclos seguido de docetaxel más trastuzumab intravenoso por 4 ciclos (AC-TH), completando 1 año de trastuzumab.",
+            "explanation": "Correcta. en recursos limitados, donde no se dispone de pertuzumab, el estándar respaldado por ensayos pivotales como BCIRG-006 es la quimioterapia con antraciclinas y taxanos asociada a trastuzumab intravenoso (AC-TH) o TCH. Esto permite reducir el tamaño tumoral y evaluar la respuesta antes de la cirugía."
+          }
+        ]
+      }
+    },
+    {
+      "id": "86134230-5afe-42ec-becc-3866530625f0",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 34 años, premenopáusica, sin comorbilidades, consulta por un nódulo palpable en mama derecha de 3 semanas de evolución. La mamografía y la ecografía muestran una masa de 3.2 cm sin microcalcificaciones ni adenopatías axilares sospechosas (cT2 cN0 M0). La biopsia con aguja gruesa confirma un carcinoma ductal infiltrante de alto grado, RE 0%, RP 0%, HER2 3+ por inmunohistoquímica y Ki-67 del 55%. La ecocardiografía pretratamiento reporta una fracción de eyección del ventrículo izquierdo (FEVI) del 65%. Contexto: Acceso completo.",
+        "rationale": "En el cáncer de mama HER2+ temprano estadio IIB (cT2 cN0), el estándar de atención sistémica en acceso completo es la terapia neoadyuvante combinada con quimioterapia y doble bloqueo anti-HER2 (Trastuzumab + Pertuzumab). El ensayo de fase II NeoSphere (DOI: 10.1016/s1470-2045(11)70336-9) demostró que la adición de pertuzumab a docetaxel y trastuzumab incrementó de forma estadísticamente significativa la tasa de respuesta patológica completa (pCR) del 29.0% al 45.8% (p = 0.0141). Además, evaluar la pCR al momento de la cirugía guía la intensificación o de-escalación de la terapia adyuvante posterior.",
+        "options": [
+          {
+            "match_body": "Terapia neoadyuvante sistémica con Docetaxel, Carboplatino, Trastuzumab y Pertuzumab (esquema TCHP) por 6 ciclos",
+            "explanation": "Correcto. Para tumores cT2 cN0 HER2+ (biología HER2-enriquecida RE-/RP-), la terapia neoadyuvante combinada con quimioterapia y doble bloqueo anti-HER2 (trastuzumab + pertuzumab) es el estándar de atención recomendado por las guías NCCN y ESMO en el contexto de acceso completo. En el ensayo de fase II NeoSphere, la adición de pertuzumab a trastuzumab y docetaxel incrementó de forma estadísticamente significativa la tasa de pCR (45.8% vs 29.0%; p = 0.0141)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "86d96d77-b418-4b28-93fa-f9f504a7ff6e",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 62 años posmenopáusica con diabetes mellitus tipo 2 y obesidad consulta por adenocarcinoma ductal infiltrante de mama izquierda de 3.5 cm con adenopatía axilar móvil (cT2 cN1 M0). Biopsia: RE 80 %, RP 70 %, HER2 3+, Ki-67 30 %. Ecocardiograma informa FEVI 53 %. El centro dispone de quimioterapia estándar, carboplatino y trastuzumab IV y subcutáneo, pero no cuenta con pertuzumab en su vademécum. Contexto: Recursos limitados con pago parcial.",
+        "options": [
+          {
+            "match_body": "Docetaxel + carboplatino + trastuzumab (esquema TCH) por 6 ciclos cada 3 semanas.",
+            "explanation": "Correcta. en recursos limitados con pago parcial, en ausencia de pertuzumab y con una FEVI limítrofe del 53 %, el esquema TCH (docetaxel + carboplatino + trastuzumab) validado en BCIRG-006 ofrece un control oncológico equiparable a los esquemas con antraciclinas con menor riesgo de insuficiencia cardíaca."
+          },
+          {
+            "match_body": "Trastuzumab emtansina (T-DM1) adyuvante de entrada antes de operar.",
+            "explanation": "Incorrecta. T-DM1 no está aprobado en neoadyuvancia ni disponible en recursos limitados con pago parcial."
+          },
+          {
+            "match_body": "Prescribir pertuzumab por vía subcutánea de forma compasiva.",
+            "explanation": "Incorrecta. Pertuzumab no está disponible en recursos limitados con pago parcial según las especificaciones asistenciales aprobadas."
+          }
+        ]
+      }
+    },
+    {
+      "id": "88895082-56ef-4517-8a61-e1db5bdf146c",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 52 años posmenopáusica recibió 6 ciclos de AC-TH neoadyuvante por carcinoma de mama cT2 cN0 M0 (RE 75 %, RP 60 %, HER2 3+). Tras mastectomía, el reporte anatomopatológico informa persistencia de carcinoma invasivo residual de 1.2 cm en el lecho tumoral y 0 de 2 ganglios axilares comprometidos (ypT1c ypN0). El hospital no dispone de conjugados de anticuerpo y fármaco (T-DM1 ni T-DXd), pero cuenta con trastuzumab intravenoso y letrozol. Contexto: Recursos limitados.",
+        "rationale": "En entornos de recursos limitados donde los conjugados anticuerpo-fármaco no forman parte de la cobertura básica, la conducta estándar respaldada por las guías internacionales consiste en completar los 12 meses de bloqueo con trastuzumab intravenoso (según los datos de HERA y el brazo control de KATHERINE) y asociar terapia endocrina estándar en tumores RH positivos.",
+        "options": [
+          {
+            "match_body": "Administrar olaparib por 1 año de forma empírica.",
+            "explanation": "Incorrecta. Olaparib no está disponible en recursos limitados y no está indicado en tumores HER2+ sin mutación germinal en BRCA."
+          },
+          {
+            "match_body": "Completar 1 año total de trastuzumab intravenoso en monoterapia y administrar letrozol por al menos 5 años.",
+            "explanation": "Correcta. En centros recursos limitados sin disponibilidad de T-DM1, la mejor alternativa curativa disponible es completar 1 año de trastuzumab intravenoso más hormonoterapia adyuvante con inhibidor de aromatasa (letrozol), de acuerdo con las recomendaciones de recursos estratificados de ESMO y NCCN."
+          }
+        ]
+      }
+    },
+    {
+      "id": "89d94d8a-9f3e-4d17-92f8-869c0d2a1db7",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 47 años operada de entrada (mastectomía con disección axilar) por carcinoma ductal infiltrante de 3,5 cm con 3 ganglios positivos (pT2 pN1a M0). HER2 3+ por inmunohistoquímica, RE 0 %, RP 0 %. FEVI 60 %. Contexto: Recursos limitados; hay antraciclinas, taxanos, ciclofosfamida, hormonoterapia y trastuzumab."
+      }
+    },
+    {
+      "id": "8b533c24-f0da-49fa-b4ca-2720504a3528",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 74 años acude a consulta en un hospital general provincial tras lumpectomía con márgenes amplios por carcinoma ductal infiltrante de 1.2 cm, grado 2, con biopsia de ganglio centinela negativa (pT1c pN0 M0). La inmunohistoquímica confirma HER2 3+, RE 90 %, RP 80 %, Ki-67 15 %. La paciente tiene antecedentes de artrosis y aclaramiento de creatinina de 55 mL/min; FEVI normal (60 %). El hospital dispone de paclitaxel genérico, trastuzumab y tamoxifeno en el petitorio oficial. Contexto: Recursos limitados.",
+        "stem": "¿Cuál es la mejor recomendación terapéutica en este contexto de recursos limitados?",
+        "rationale": "El régimen del ensayo APT (paclitaxel semanal 80 mg/m² con trastuzumab por 12 semanas, luego trastuzumab hasta 1 año) es una de las mayores intervenciones costo-efectivas en oncología mamaria. En 406 pacientes con tumores ≤ 3 cm y ganglios negativos logró un 98.7 % de iDFS a 3 años (IC 95 % 97.6–99.8), permitiendo su implementación segura y óptima en hospitales con recursos limitados.",
+        "options": [
+          {
+            "match_body": "Remitir para pertuzumab intravenoso cada 3 semanas durante 1 año.",
+            "explanation": "Incorrecta. Pertuzumab no está disponible en recursos limitados según la estratificación de recursos y no tiene indicación en tumores pT1c pN0."
+          },
+          {
+            "match_body": "Administrar paclitaxel semanal con trastuzumab por 12 semanas y completar trastuzumab hasta 1 año (esquema APT), asociado a terapia endocrina.",
+            "explanation": "Correcta. El esquema APT (paclitaxel semanal con trastuzumab por 12 semanas seguido de trastuzumab) es plenamente aplicable en recursos limitados, ya que utiliza fármacos genéricos de costo accesible y evita la toxicidad hematológica, cardíaca y necesidad de factores estimulantes de colonias asociados a regímenes con antraciclinas. Con una iDFS a 3 años del 98.7 % (IC 95 % 97.6–99.8) demostrada en 406 pacientes, ofrece la máxima eficacia oncológica con mínima morbilidad."
+          }
+        ]
+      }
+    },
+    {
+      "id": "9036c728-18bc-4992-9abe-42dc408bca65",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 47 años premenopáusica con carcinoma ductal infiltrante de mama izquierda cT2 cN0 M0 (biopsia inicial: RE 0 %, RP 0 %, HER2 3+, Ki-67 50 %) completó 6 ciclos de TCHP neoadyuvante. Se realiza cuadrantectomía y biopsia de ganglio centinela. La anatomía patológica revela persistencia de carcinoma ductal infiltrante residual de 8 mm en la mama con márgenes libres y 0 de 3 ganglios centinelas con metástasis (ypT1b ypN0). La paciente presenta FEVI del 58 %. Contexto: Acceso completo.",
+        "title": "Enfermedad residual invasiva posneoadyuvancia (ypT1b ypN0): estándar con T-DM1 en acceso completo"
+      }
+    },
+    {
+      "id": "920f72e1-829a-44e2-8a4c-c904c4428fe7",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 55 años operada por carcinoma ductal infiltrante pT2 pN1a M0. Recibió 4 ciclos de doxorrubicina y ciclofosfamida y 4 de paclitaxel adyuvante, que terminó hace 3 semanas. El resultado de HER2 (3+ por inmunohistoquímica) llegó tarde por demoras del laboratorio, y no recibió terapia anti-HER2. RE 0 %, RP 0 %. FEVI 59 %. Contexto: Recursos limitados; hay trastuzumab disponible."
+      }
+    },
+    {
+      "id": "92456bfe-e198-4751-bd4f-6a46ac8b3be1",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 49 años con carcinoma de mama HER2+ pT2 pN1a, RE 0 %, operada de entrada. Va a iniciar adyuvancia con quimioterapia, trastuzumab y pertuzumab por 1 año. Pregunta qué efecto adverso debe vigilar con más atención por añadir pertuzumab. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "963c95e8-2bc7-4156-b7f3-02e601b41e58",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 45 años, premenopáusica. Diagnóstico inicial: carcinoma ductal infiltrante de mama izquierda cT3 cN1 M0, RE 0%, RP 0%, HER2 3+. Completó 6 ciclos de TCHP neoadyuvante. Fue sometida a mastectomía radical modificada con vaciamiento axilar. El informe de anatomía patológica revela un foco tumoral residual en mama de 0.8 cm y 2 ganglios linfáticos positivos de 14 aislados (ypT1b ypN1a), confirmando persistencia de enfermedad residual invasiva axilar (ypN+). FEVI postoperatoria 61%. Contexto: Acceso completo.",
+        "stem": "¿Cuál es la conducta sistémica adyuvante más adecuada en acceso completo?",
+        "rationale": "En el ensayo DESTINY-Breast05 (DOI: 10.1056/nejmoa2514661), la intensificación del tratamiento adyuvante con Trastuzumab Deruxtecan (T-DXd) demostró ser la estrategia óptima para pacientes con cáncer de mama temprano HER2+ y enfermedad residual de alto riesgo post-neoadyuvancia (definida por tumores inoperables al diagnóstico o persistencia ganglionar axilar ypN1-3). Al presentar la paciente persistentemente 2 ganglios axilares positivos (ypN1a), T-DXd es la conducta preferida en el Nivel de Recursos 1 (acceso completo)."
+      }
+    },
+    {
+      "id": "9cb2f5d2-cf97-484a-b913-f282dcecfb6c",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente femenina de 55 años, posmenopáusica, asintomática, que acude tras hallazgo mamográfico de un nódulo espiculado de 0.8 cm en mama derecha. La biopsia con aguja gruesa reporta carcinoma ductal infiltrante grado 2, RE 90%, RP 70%, HER2 3+ y Ki-67 del 20%. La ecografía axilar es negativa y la exploración física confirma estadio cT1b cN0 M0. La paciente presenta función cardíaca normal (FEVI 65%) y ausencia de comorbilidades. Contexto: Recursos limitados. Se debate la secuencia de manejo terapéutico inicial para este tumor pequeño operable.",
+        "options": [
+          {
+            "match_body": "Esquema neoadyuvante de doble bloqueo TCHP (docetaxel, carboplatino, trastuzumab y pertuzumab)",
+            "explanation": "Además de que pertuzumab no está disponible en recursos limitados, la terapia neoadyuvante de doble bloqueo no se indica en tumores T1b N0."
+          }
+        ]
+      }
+    },
+    {
+      "id": "a08501d2-39dd-49cb-8067-a29d8096f757",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 63 años con carcinoma ductal infiltrante HER2+ de 2.5 cm con 2 ganglios axilares macrometastásicos (pT2 pN1a M0). Tiene antecedentes de hipertensión arterial de larga data y dislipidemia; el ecocardiograma basal informa FEVI del 52 % (en el límite inferior normal). La paciente desea minimizar el riesgo de insuficiencia cardíaca. Se discuten las opciones de poliquimioterapia adyuvante combinada con bloqueo anti-HER2. Contexto: Acceso completo.",
+        "rationale": "En pacientes con cáncer de mama HER2 positivo con ganglios axilares positivos (pN1a) en acceso completo, la adición de pertuzumab al tratamiento adyuvante demostró beneficio significativo en el ensayo APHINITY (HR 0.77; IC 95 % 0.62–0.96; P=0.02). Ante una FEVI basal limítrofe (52 %) y riesgo cardiovascular, debe evitarse el esquema con antraciclinas (AC-TH) por el riesgo de insuficiencia cardíaca demostrado en NSABP B-31 / NCCTG N9831 (4.1 % en B-31 y 2.9 % en N9831). El régimen no antracilínico con docetaxel, carboplatino, trastuzumab y pertuzumab (TCHP) por 6 ciclos completando 1 año de doble bloqueo combina máxima eficacia oncológica con seguridad cardíaca.",
+        "options": [
+          {
+            "match_body": "Indicar docetaxel, carboplatino, trastuzumab y pertuzumab (TCHP) por 6 ciclos, completando 1 año de trastuzumab y pertuzumab.",
+            "explanation": "Correcta. En pacientes con ganglios positivos en acceso completo, el ensayo de fase III APHINITY demostró beneficio significativo con doble bloqueo adyuvante (HR 0.77; IC 95 % 0.62–0.96; P=0.02). APHINITY permitió esquemas sin antraciclinas como TCHP, que en pacientes con FEVI limítrofe (52 %) previenen la cardiotoxicidad miocárdica de las antraciclinas sin sacrificar el control de recurrencias."
+          },
+          {
+            "match_body": "Indicar docetaxel, carboplatino y trastuzumab (TCH) por 6 ciclos completando 1 año de trastuzumab sin pertuzumab.",
+            "explanation": "Incorrecta. TCH sin pertuzumab es la opción de elección en entornos de recursos limitados con pago parcial, pero en un sistema de acceso completo la presencia de ganglios positivos (pN1a) exige intensificar con pertuzumab según los datos de APHINITY."
+          }
+        ]
+      }
+    },
+    {
+      "id": "a1b11916-4e02-49d4-90e7-5fbcfbea1ba3",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 44 años con carcinoma ductal infiltrante cT2 cN1 M0, HER2 3+ por inmunohistoquímica, RE 0 %, RP 0 %. Recibió neoadyuvancia con doxorrubicina y ciclofosfamida seguidas de paclitaxel con trastuzumab, y luego mastectomía con disección axilar sin carcinoma invasivo residual (ypT0 ypN0). Lleva 12 semanas de trastuzumab. FEVI 60 %. Contexto: Recursos limitados; hay trastuzumab disponible, sin pertuzumab ni anticuerpos conjugados."
+      }
+    },
+    {
+      "id": "a2757495-7404-4d2c-8179-7fc02404eeeb",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 54 años, posmenopáusica. Diagnosticada de carcinoma ductal infiltrante de mama derecha cT3 cN1 M0, RE 0%, RP 0%, HER2 3+. Recibió quimioterapia neoadyuvante con 4 ciclos de AC seguidos de 4 ciclos de paclitaxel + trastuzumab IV. Tras la mastectomía radical modificada, la anatomía patológica revela tumor residual invasivo de 2.2 cm con 2 ganglios axilares positivos (ypT2 ypN1a). La FEVI post-quimioterapia es del 60%. Contexto: Recursos limitados con pago parcial.",
+        "stem": "¿Cuál es la estrategia adyuvante guiada por respuesta patológica indicada para esta paciente en recursos limitados con pago parcial?",
+        "rationale": "En el ensayo KATHERINE, T-DM1 demostró una reducción del 50% en el riesgo de recaída o muerte frente a trastuzumab en pacientes con enfermedad residual invasiva post-neoadyuvancia. Sin embargo, en un entorno de recursos limitados con pago parcial, los ADC como T-DM1 no se encuentran disponibles. La regla metodológica de OncoTrainer para recursos limitados con pago parcial establece que ante la no disponibilidad de ADCs, la conducta médica correcta es completar el tratamiento estándar con Trastuzumab IV hasta alcanzar 1 año total (ensayos HERA / NCCTG N9831). (DOI: 10.1056/nejmoa1814017) (DOI: 10.1056/nejmoa052306)",
+        "title": "Manejo adyuvante de enfermedad residual invasiva en recursos limitados con pago parcial",
+        "options": [
+          {
+            "match_body": "Completar 1 año total de trastuzumab IV adyuvante (administrando los 10 a 14 ciclos restantes hasta completar 18 ciclos).",
+            "explanation": "En el contexto de recursos limitados con pago parcial, donde los conjugados anticuerpo-fármaco (T-DM1 o T-DXd) no están disponibles por restricciones de acceso, la conducta estándar recomendada por guías internacionales es completar 1 año total de terapia adyuvante con trastuzumab IV solo."
+          },
+          {
+            "match_body": "Cambiar la terapia anti-HER2 a trastuzumab emtansina (T-DM1) IV por 14 ciclos.",
+            "explanation": "Aunque T-DM1 es el estándar preferido en acceso completo según el ensayo KATHERINE (HR 0.50), los ADCs no forman parte del formulario disponible en recursos limitados con pago parcial."
+          },
+          {
+            "match_body": "Cambiar la terapia a trastuzumab deruxtecán (T-DXd) IV por 14 ciclos.",
+            "explanation": "T-DXd no está disponible en recursos limitados con pago parcial (recursos intermedios sin ADCs). Además, su indicación específica en adyuvancia está delimitada a enfermedad residual de alto riesgo en acceso completo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "a5a2e86a-3e91-4a9d-afc9-640807276d7c",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente femenina de 42 años, premenopáusica, sin comorbilidades. Acude por nódulo palpable en mama derecha. La mamografía y ecografía muestran una masa tumoral unicentrica de 14 mm. La biopsia con aguja gruesa confirma carcinoma ductal infiltrante de grado 2, RE 0%, RP 0%, HER2 3+ por inmunohistoquímica (HER2-enriquecido). La ecografía axilar y el rastreo de extensión descartan afectación ganglionar o metastásica (cT1c cN0 M0). FEVI basal de 64%. Contexto: Recursos limitados con pago parcial.",
+        "rationale": "Para pacientes con cáncer de mama HER2+ temprano en estadio cT1c cN0 (≤2 cm, ganglios negativos), el ensayo de fase II APT (Tolaney et al.) demostró que la cirugía primaria seguida de paclitaxel semanal con trastuzumab IV por 12 semanas y posterior mantenimiento con trastuzumab hasta 1 año logra una supervivencia libre de enfermedad invasiva a 3 años del 98.7% (IC 95% 97.6 a 99.8). en recursos limitados con pago parcial, esta estrategia es altamente alcanzable y óptima, evitando esquemas poliquimioterápicos más tóxicos o el uso de fármacos no disponibles como pertuzumab o T-DM1.",
+        "title": "Manejo adyuvante de cáncer de mama HER2+ temprano cT1c cN0 en recursos limitados con pago parcial",
+        "options": [
+          {
+            "match_body": "Iniciar quimioterapia neoadyuvante con doxorrubicina, ciclofosfamida y paclitaxel combinado con doble bloqueo anti-HER2 (pertuzumab y trastuzumab).",
+            "explanation": "Aunque la neoadyuvancia es el estándar en tumores ≥T2 o N+, en estadios cT1c N0 la cirugía inicial con adyuvancia desescalada es preferible. Además, pertuzumab no está disponible en recursos limitados con pago parcial, lo que hace que esta opción sea inviable en este contexto."
+          },
+          {
+            "match_body": "Cirugía de conservación mamaria con biopsia de ganglio centinela seguida de quimioterapia adyuvante con paclitaxel semanal por 12 semanas y trastuzumab IV por 1 año.",
+            "explanation": "En tumores pequeños HER2+ cT1c cN0 (≤2 cm sin afectación ganglionar), la cirugía inicial seguida del esquema adyuvante desescalado del estudio APT (paclitaxel semanal + trastuzumab por 12 semanas, seguido de trastuzumab monoterapia hasta completar 1 año) ofrece una excelente supervivencia libre de enfermedad invasiva a 3 años del 98.7% (IC 95% 97.6 a 99.8) con muy baja toxicidad, estando plenamente disponible en recursos limitados con pago parcial."
+          },
+          {
+            "match_body": "Cirugía de conservación mamaria seguida de trastuzumab emtansina (T-DM1) adyuvante en monoterapia por 14 ciclos.",
+            "explanation": "T-DM1 adyuvante no está indicado como tratamiento de primera línea tras cirugía primaria en cT1c N0 sin neoadyuvancia previa. Su indicación principal es en enfermedad residual tras neoadyuvancia. Además, los anticuerpos conjugados (ADCs) como T-DM1 no están disponibles en recursos limitados con pago parcial."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ac7a1411-47af-4f86-a815-692ae974b2bf",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 38 años premenopáusica, previamente sana y deportista (ECOG 0, FEVI basal 68 %), presenta carcinoma ductal infiltrante de mama derecha de 3.0 cm con axila clínicamente negativa (cT2 cN0 M0). Biopsia: RE 0 %, RP 0 %, HER2 3+, Ki-67 65 %. El hospital distrital cuenta con quimioterapia convencional y biosimilar de trastuzumab intravenoso, sin pertuzumab. Contexto: Recursos limitados.",
+        "options": [
+          {
+            "match_body": "Docetaxel más carboplatino y pertuzumab intravenoso.",
+            "explanation": "Incorrecta. Pertuzumab no está disponible en recursos limitados y, además, nunca se administra sin trastuzumab; el esquema propuesto omite el anti-HER2 esencial."
+          },
+          {
+            "match_body": "Doxorrubicina más ciclofosfamida cada 3 semanas por 4 ciclos seguido de paclitaxel semanal más trastuzumab intravenoso por 12 semanas (AC-TH).",
+            "explanation": "Correcta. El esquema secuencial AC seguido de taxano con trastuzumab (AC-TH) es un estándar universal de gran potencia antitumoral validado en los ensayos NSABP B-31 / NCCTG N9831 y BCIRG-006, completamente alcanzable en centros recursos limitados en pacientes con excelente función cardíaca."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b5447cfc-acf2-49de-ab7f-7003d671bdc6",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer posmenopáusica de 63 años operada de entrada (cuadrantectomía y ganglio centinela) por carcinoma ductal infiltrante de 1,5 cm, ganglio centinela negativo (pT1c pN0 M0). HER2 3+ por inmunohistoquímica, RE 90 %, RP 60 %, Ki-67 20 %. FEVI 61 %. Recibirá radioterapia. Contexto: Acceso completo; pertuzumab y todas las terapias de guía están disponibles."
+      }
+    },
+    {
+      "id": "beaf2823-8d5c-411c-ad5f-a07e31247621",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 52 años posmenopáusica con adenocarcinoma mamario ductal infiltrante HER2+ pT2 pN0 M0 completa 6 meses de quimioterapia adyuvante más trastuzumab en un hospital provincial intermedio. Durante el curso de tratamiento, el servicio farmacéutico informa un desabastecimiento prolongado y dificultades de suministro regional de trastuzumab que ponen en riesgo la continuidad de los 12 meses planeados. La paciente se encuentra asintomática y su ecocardiograma muestra FEVI estable del 58 %. Contexto: Recursos limitados con pago parcial.",
+        "stem": "¿Qué opción de manejo cuenta con respaldo científico de no inferioridad para orientar a la paciente en este escenario de recursos limitados con pago parcial?",
+        "title": "Duración del trastuzumab adyuvante en hospital provincial con restricciones de suministro (recursos limitados con pago parcial)",
+        "options": [
+          {
+            "match_body": "Sustituir inmediatamente por pertuzumab en monoterapia por 6 meses adicionales.",
+            "explanation": "Incorrecta. Pertuzumab no está disponible en recursos limitados con pago parcial según la tabla de recursos de OncoTrainer y no tiene indicación como monoterapia adyuvante sin trastuzumab."
+          },
+          {
+            "match_body": "Cambiar a trastuzumab deruxtecan durante 1 año.",
+            "explanation": "Incorrecta. Trastuzumab deruxtecan no está disponible en recursos limitados con pago parcial y no está aprobado en adyuvancia de cáncer de mama temprano operable de entrada."
+          }
+        ]
+      }
+    },
+    {
+      "id": "c6e8ccd2-5694-4b52-96f6-a2ba2d502cbc",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente femenina de 42 años, premenopáusica, diagnosticada de carcinoma ductal infiltrante de mama izquierda cT3 cN2 M0, RE 85%, RP 40%, HER2 3+, Ki-67 30%. Completó tratamiento neoadyuvante con AC-TH, seguido de mastectomía con vaciamiento axilar (ypT2 ypN1a, 3 ganglios positivos) y radioterapia locorregional. Posteriormente completó 12 meses de trastuzumab IV adyuvante. Permanece con niveles hormonales en rango premenopáusico (estradiol y FSH). Contexto: Recursos limitados. Se consulta sobre el esquema de consolidación endocrina adyuvante apropiado para esta paciente de alto riesgo.",
+        "rationale": "Para una paciente premenopáusica con tumor HR+/HER2+ de alto riesgo recurrencial (ypN1a post-neoadyuvancia) en recursos limitados, la combinación de supresión de la función ovárica (goserelina) más un inhibidor de aromatasa (anastrozol/letrozol) por 5 años representa el estándar de mayor eficacia avalado por los ensayos SOFT/TEXT. Opciones de consolidación de acceso completo como neratinib o abemaciclib no están disponibles en este nivel de recursos. (DOI: 10.1056/nejmoa1404037) (DOI: 10.1016/s1470-2045(15)00551-3)",
+        "title": "Manejo endocrino adyuvante de consolidación en cáncer de mama HR+/HER2+ de alto riesgo en recursos limitados",
+        "options": [
+          {
+            "match_body": "Inhibidor de aromatasa (anastrozol oral 1 mg/día) combinado con supresión de la función ovárica (goserelina 3.6 mg SC cada 28 días) por 5 años",
+            "explanation": "En pacientes premenopáusicas con cáncer de mama HR+/HER2+ de alto riesgo (afectación ganglionar y/o quimioterapia previa), la supresión de la función ovárica (OFS) combinada con un inhibidor de aromatasa (anastrozol o letrozol) o tamoxifeno ha demostrado superioridad reduciendo recurrencias en los ensayos SOFT y TEXT. Ambos tipos de fármacos están disponibles en recursos limitados."
+          },
+          {
+            "match_body": "Consolidación extendida con neratinib oral 240 mg/día durante 1 año adicional",
+            "explanation": "Neratinib tras trastuzumab demostró beneficio en el ensayo ExteNET en subgrupos HR+, pero es una terapia no disponible en recursos limitados (exclusiva de acceso completo)."
+          },
+          {
+            "match_body": "Adición de abemaciclib oral 150 mg cada 12 horas combinado con tamoxifeno por 2 años",
+            "explanation": "Los inhibidores de CDK4/6 (abemaciclib/ribociclib) no están disponibles en recursos limitados."
+          },
+          {
+            "match_body": "Olaparib oral 300 mg cada 12 horas por 1 año como terapia de consolidación",
+            "explanation": "Olaparib no está disponible en recursos limitados y solo tiene indicación aprobada en mutaciones germinales demostradas en BRCA1/2 en alto riesgo."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ca54b0fc-e6ff-4215-89c6-fbb16c578e3c",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente femenina de 58 años, posmenopáusica, ECOG 0, sin antecedentes cardiovasculares. Consulta por un nódulo palpable en mama derecha. La biopsia tru-cut confirma un carcinoma ductal infiltrante, RE 85%, RP 40%, HER2 3+ por IHC y Ki-67 30%. La mamografía y resonancia magnética muestran una masa de 4.2 cm con adenopatías axilares ipsilaterales sospechosas confirmadas por punción con aguja fina (cT2 cN1 M0, estadio IIB). La ecocardiografía reporta una FEVI del 60%. Contexto: Recursos limitados con pago parcial.",
+        "rationale": "En el contexto de recursos limitados con pago parcial, pertuzumab no está disponible, por lo que el esquema de doble bloqueo anti-HER2 (TCHP) no puede administrarse. Para pacientes con cáncer de mama HER2+ estadio IIB (cT2 cN1), el estándar neoadyuvante disponible en recursos limitados con pago parcial es la combinación de quimioterapia secuencial con antraciclinas y taxanos asociada a monobloqueo con trastuzumab (AC-TH). El estudio BCIRG-006 (DOI: 10.1056/nejmoa0910383) demostró el beneficio sustancial en supervivencia de incorporar trastuzumab a la quimioterapia. en el entorno de acceso completo (recursos óptimos), la adición de pertuzumab (TCHP) según el ensayo NeoSphere (DOI: 10.1016/s1470-2045(11)70336-9) incrementa significativamente la tasa de pCR de 29% a 45.8%.",
+        "options": [
+          {
+            "match_body": "Docetaxel + Carboplatino + Trastuzumab + Pertuzumab (TCHP) cada 3 semanas por 6 ciclos.",
+            "explanation": "El doble bloqueo con pertuzumab y trastuzumab asociado a quimioterapia (TCHP) es el estándar preferido en acceso completo sustentado por los ensayos NeoSphere y TRYPHAENA. Sin embargo, pertuzumab no se encuentra disponible en la lista de recursos de recursos limitados con pago parcial."
+          },
+          {
+            "match_body": "Trastuzumab emtansina (T-DM1) en monoterapia cada 3 semanas por 6 ciclos.",
+            "explanation": "T-DM1 no está disponible en recursos limitados con pago parcial y además no constituye un estándar aprobado en neoadyuvancia para cáncer de mama HER2+ operable de primera línea."
+          },
+          {
+            "match_body": "AC dosis densa (Doxorrubicina + Ciclofosfamida) seguido de Paclitaxel semanal + Trastuzumab IV.",
+            "explanation": "En el contexto de recursos limitados con pago parcial, pertuzumab no está disponible. Por consiguiente, el esquema neoadyuvante estándar para tumores HER2+ cT2 cN1 consiste en quimioterapia combinada basada en antraciclinas y taxanos junto con trastuzumab en monobloqueo anti-HER2 (ej. AC seguido de TH). Los ensayos pivotales como el BCIRG-006 demostraron la eficacia y seguridad del tratamiento con taxanos y trastuzumab tras antraciclinas."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cb0eae72-d1d2-4f85-8399-bb833557bb2c",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 56 años posmenopáusica sometida a mastectomía radical modificada en un hospital distrital por tumor de mama derecha de 3.0 cm con 2 ganglios axilares comprometidos (pT2 pN1a M0). La inmunohistoquímica confirma RE 90 %, RP 80 %, Ki-67 20 % y HER2 positivo (IHC 3+). El centro dispone de quimioterapia estándar con antraciclinas y taxanos, biosimilar de trastuzumab IV y letrozol. Contexto: Recursos limitados.",
+        "title": "Cáncer HER2+ operado de entrada con ganglios positivos en centro recursos limitados",
+        "options": [
+          {
+            "match_body": "Trastuzumab emtansina (T-DM1) por 14 ciclos.",
+            "explanation": "Incorrecta. T-DM1 no está indicado tras cirugía de entrada ni está disponible en recursos limitados."
+          },
+          {
+            "match_body": "Quimioterapia adyuvante con doxorrubicina y ciclofosfamida seguida de paclitaxel con trastuzumab intravenoso por 1 año (AC-TH) e inhibidor de aromatasa (letrozol) por al menos 5 años.",
+            "explanation": "Correcta. en recursos limitados, la adyuvancia estándar tras cirugía con ganglios positivos se basa en quimioterapia con antraciclinas y taxanos más 1 año de trastuzumab intravenoso (AC-TH), seguida de hormonoterapia con letrozol en tumores con receptores hormonales positivos (B-31/N9831 y BIG 1-98)."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cc2e2287-9f32-40b5-81e6-63bf74567f5b",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 61 años diabética e hipertensa es evaluada en un hospital general provincial tras mastectomía y vaciamiento axilar por carcinoma ductal infiltrante HER2+ de 2.8 cm con 1 de 12 ganglios comprometidos (pT2 pN1a M0). Su FEVI basal es del 53 %. El centro cuenta con oncología médica, soporte para toxicidad hematológica, carboplatino, docetaxel, paclitaxel, doxorrubicina, ciclofosfamida y trastuzumab. Se busca un equilibrio entre alta eficacia curativa y seguridad cardíaca sin pertuzumab ni T-DM1. Contexto: Recursos limitados con pago parcial.",
+        "stem": "¿Cuál es el esquema de tratamiento más recomendado para optimizar la supervivencia evitando la toxicidad de antraciclinas en recursos limitados con pago parcial?",
+        "rationale": "Para evitar la cardiotoxicidad demostrada en el análisis conjunto NSABP B-31 / NCCTG N9831 (hasta 4.1 % de insuficiencia cardíaca clínica severa o muerte cardíaca con esquemas basados en AC), el régimen sin antraciclinas TCH (docetaxel + carboplatino + trastuzumab) proporciona un estándar curativo sin comprometer la función ventricular, siendo plenamente ejecutable en hospitales generales de recursos limitados con pago parcial.",
+        "options": [
+          {
+            "match_body": "Trastuzumab deruxtecan durante 14 ciclos adyuvantes.",
+            "explanation": "Incorrecta. Trastuzumab deruxtecan no está disponible en recursos limitados con pago parcial y no tiene indicación adyuvante en este escenario."
+          },
+          {
+            "match_body": "Docetaxel, carboplatino y trastuzumab (esquema TCH) por 6 ciclos, seguido de trastuzumab en monoterapia hasta completar 1 año.",
+            "explanation": "Correcta. El esquema TCH (docetaxel, carboplatino y trastuzumab por 6 ciclos, seguido de trastuzumab hasta 1 año) está disponible en recursos limitados con pago parcial y ofrece una protección oncológica de alto nivel evitando la cardiotoxicidad miocárdica de las antraciclinas. El ensayo NSABP B-31 / NCCTG N9831 demostró la magnitud del beneficio del bloqueo anti-HER2 (HR 0.48 en DFS, p < 0.0001), pero alertó sobre una incidencia de insuficiencia cardíaca severa del 4.1 % en B-31 y 2.9 % en N9831 cuando se combina con doxorrubicina. En pacientes con riesgo metabólico y cardíaco en recursos limitados con pago parcial, TCH es la alternativa preferida."
+          },
+          {
+            "match_body": "Doble bloqueo con pertuzumab, trastuzumab, docetaxel y carboplatino (TCHP).",
+            "explanation": "Incorrecta. Pertuzumab no está disponible en recursos limitados con pago parcial según la estratificación hospitalaria de recursos de OncoTrainer."
+          }
+        ]
+      }
+    },
+    {
+      "id": "d4eca6e8-c0e9-4365-b422-18a0833dacab",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 57 años con carcinoma de mama HER2+ pT2 pN1a, en el cuarto mes de trastuzumab con pertuzumab adyuvantes tras completar la quimioterapia. Asintomática. La FEVI bajó de 62 % (basal) a 47 % en el ecocardiograma de control. Presión arterial 128/80 mmHg. Contexto: Acceso completo."
+      }
+    },
+    {
+      "id": "d5349d5b-14ef-487a-b5cd-d290946ca8f1",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 50 años, perimenopáusica. Diagnóstico inicial de carcinoma ductal infiltrante cT2 cN0 M0 de mama derecha, RE 90%, RP 65%, HER2 3+. Recibió 6 ciclos de TCHP neoadyuvante. Se realizó tumorectomía más biopsia de ganglio centinela. La patología definitiva muestra un foco residual invasivo en mama de 3 mm (ypT1a) y 0/3 ganglios centinelas comprometidos (ypN0). La paciente no presenta criterios de alto riesgo (era cN0 inicial y logró ypN0). Contexto: Acceso completo.",
+        "stem": "¿Cuál es la conducta terapéutica adyuvante indicada según los estándares vigentes en Acceso completo?"
+      }
+    },
+    {
+      "id": "d715c77b-d447-477c-8c7f-ec6773516869",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente femenina de 47 años, premenopáusica, sin comorbilidades. Consulta por nódulo en mama derecha de 3.2 cm asociado a adenopatía axilar ipsilateral móvil de 1.8 cm. La biopsia con aguja gruesa confirma carcinoma ductal infiltrante, RE 0%, RP 0%, HER2 3+ por inmunohistoquímica y Ki-67 del 45%. La ecografía y mamografía establecen un estadio clínico cT2 cN1 M0. La ecocardiografía muestra una fracción de eyección del ventrículo izquierdo (FEVI) del 63%. Contexto: Recursos limitados, sin disponibilidad de pertuzumab ni anticuerpos conjugados. Se requiere definir el esquema neoadyuvante de primera línea.",
+        "rationale": "En el contexto de recursos limitados, la falta de disponibilidad de pertuzumab restringe la indicación de doble bloqueo neoadyuvante. El esquema quimioterápico basado en antraciclinas y taxanos con trastuzumab IV (AC-TH o TCH) constituye el estándar de tratamiento respaldado por las guías internacionales para lograr tasas adecuadas de respuesta patológica completa en carcinomas HER2+ cT2-4 o cN+. (DOI: 10.1016/s1470-2045(11)70336-9) (DOI: 10.1056/nejmoa0910383)",
+        "options": [
+          {
+            "match_body": "Adición de pertuzumab al esquema secuencial con doxorrubicina, ciclofosfamida, paclitaxel y trastuzumab (AC-THP)",
+            "explanation": "El doble bloqueo anti-HER2 con pertuzumab + trastuzumab (esquema NeoSphere/TRYPHAENA) es el estándar de acceso completo, pero pertuzumab no forma parte del listado de medicamentos esenciales OMS ni está disponible en recursos limitados."
+          },
+          {
+            "match_body": "Esquema secuencial con doxorrubicina y ciclofosfamida seguido de paclitaxel más trastuzumab IV (AC-TH)",
+            "explanation": "En contexto de recursos limitados donde pertuzumab no está disponible, el estándar de tratamiento neoadyuvante para tumores HER2+ T2 N1 consiste en quimioterapia combinada basada en antraciclinas y taxanos asociada a trastuzumab IV (AC-TH). Este esquema demostró altas tasas de respuesta patológica completa (pCR) y supervivencia en los ensayos pivotales como BCIRG-006 y NeoSphere."
+          },
+          {
+            "match_body": "Mastectomía radical inicial seguida de trastuzumab emtansina (T-DM1) adyuvante",
+            "explanation": "La neoadyuvancia está claramente indicada en cT2 cN1 para permitir conservación mamaria y evaluar respuesta in vivo. Además, T-DM1 es un anticuerpo conjugado no disponible en recursos limitados."
+          }
+        ]
+      }
+    },
+    {
+      "id": "d958170e-b00d-4b86-90b9-075c229d51ec",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 46 años con carcinoma ductal infiltrante de mama izquierda cT2 cN0 M0, HER2 3+ por inmunohistoquímica, RE 0 %, RP 0 %, Ki-67 40 %. Recibió neoadyuvancia con taxano y trastuzumab según protocolo y luego mastectomía con biopsia de ganglio centinela. La pieza muestra carcinoma residual invasivo de 1,4 cm (ypT1c) con ganglio centinela negativo (ypN0). FEVI 60 %. Contexto: Acceso completo; todas las terapias recomendadas por guías están disponibles."
+      }
+    },
+    {
+      "id": "d96a17ee-dd8a-4964-a4b5-e2e764cb90af",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 52 años con carcinoma ductal infiltrante de mama derecha cT3 cN1 M0, HER2 3+ por inmunohistoquímica, RE 0 %, RP 0 %. Completó neoadyuvancia con antraciclina, taxano y trastuzumab y luego mastectomía con disección axilar: carcinoma residual de 2,1 cm (ypT2) y 1 ganglio positivo (ypN1a). FEVI 58 %. Contexto: Recursos limitados; hay quimioterapia convencional, hormonoterapia y trastuzumab, sin acceso a anticuerpos conjugados ni a pertuzumab."
+      }
+    },
+    {
+      "id": "d994dc42-9433-4db6-9669-fc2694f500fa",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente de 58 años, posmenopáusica, con antecedente de hipertensión arterial controlada. Presenta un carcinoma ductal infiltrante de mama izquierda estadio cT2 cN1 M0. La biopsia muestra RE 85%, RP 40%, HER2 3+ por inmunohistoquímica y Ki-67 35%. La evaluación cardiaca pretratamiento por ecocardiograma muestra una fracción de eyección del ventrículo izquierdo (FEVI) del 52% (limítrofe) sin síntomas de insuficiencia cardiaca. Se planifica el inicio de tratamiento sistémico neoadyuvante en un centro con disponibilidad completa de terapias dirigidas y biológicas. Contexto: Acceso completo.",
+        "stem": "¿Cuál es el esquema de tratamiento neoadyuvante más adecuado para este paciente en acceso completo, optimizando la tasa de respuesta patológica completa y minimizando el riesgo de cardiotoxicidad?",
+        "rationale": "El tratamiento neoadyuvante del cáncer de mama HER2+ estadio II-III en acceso completo se beneficia del doble bloqueo con trastuzumab y pertuzumab asociado a quimioterapia. En pacientes con FEVI basal limítrofe (52 %), los regímenes libres de antraciclinas como TCHP (docetaxel, carboplatino, trastuzumab y pertuzumab) previenen el daño miocárdico acumulativo. En el ensayo clínico TRYPHAENA (DOI: 10.1093/annonc/mdt182), el brazo TCHP (Brazo C) alcanzó una tasa de respuesta patológica completa (ypT0/is) del 66.2 %, con descensos de FEVI de ≥10 % a <50 % en el 3.9 % de las pacientes. Asimismo, el estudio BCIRG-006 (DOI: 10.1056/nejmoa0910383) confirmó que las tasas de insuficiencia cardíaca congestiva y disfunción cardíaca fueron significativamente mayores con AC-TH frente a TCH (P<0.001). Por ello, TCHP representa la conducta estándar óptima en esta paciente.",
+        "options": [
+          {
+            "match_body": "Esquema neoadyuvante con Docetaxel + Carboplatino + Trastuzumab + Pertuzumab (TCHP) por 6 ciclos",
+            "explanation": "Correcto. El esquema TCHP (Docetaxel + Carboplatino + Trastuzumab + Pertuzumab) es el estándar preferido en acceso completo para pacientes con tumores HER2+ tempranos/localmente avanzados y riesgo cardiovascular elevado o FEVI limítrofe. Ofrece una elevada eficacia neoadyuvante (pCR ypT0/is del 66.2% en el brazo TCHP de TRYPHAENA) con una tasa de disfunción sistólica sintomática del 0% en dicho estudio."
+          }
+        ]
+      }
+    },
+    {
+      "id": "ddf6d573-a2c7-464c-816c-b3ac88f0e6fb",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 48 años con biopsia por aguja gruesa de una lesión de 2,8 cm en mama derecha: carcinoma ductal infiltrante grado 3, RE 0 %, RP 0 %, Ki-67 50 %. HER2 por inmunohistoquímica: 2+ (equívoco). Ganglios clínicamente negativos. Contexto: Recursos limitados con pago parcial; hay hibridación in situ (FISH) disponible."
+      }
+    },
+    {
+      "id": "efbb779a-66c6-4aa0-a6e5-0c590a60264b",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 59 años con cáncer de mama temprano HER2+ pT2 pN0 recibe trastuzumab adyuvante en un centro regional con recursos limitados tras completar quimioterapia. Ha completado 6 meses de trastuzumab sin incidencias. En un ecocardiograma institucional de control, la FEVI cae del 62 % al 47 % de forma asintomática (caída absoluta de 15 puntos). Se suspende el fármaco e inicia enalapril. A las 4 semanas, la FEVI se recupera al 52 %. El centro enfrenta escasez intermitente del anticuerpo y dificultades para ecocardiogramas seriados frecuentes. Contexto: Recursos limitados.",
+        "stem": "¿Cuál es la conducta médica más razonable y sustentada en la evidencia para esta paciente en recursos limitados?",
+        "rationale": "En el ensayo PERSEPHONE (4089 pacientes), 6 meses de trastuzumab no fue inferior a 12 meses para supervivencia libre de enfermedad (DFS a 4 años 89.4 % vs 89.8 %, HR 1.07, IC 90 % 0.93–1.24, no inferioridad p = 0.011), con una tasa de eventos cardíacos severos significativamente menor con 6 meses (3 % vs 8 %, p < 0.0001). Esto proporciona un marco de seguridad clínica en entornos de recursos limitados cuando surgen toxicidades cardíacas o barreras de seguimiento ecocardiográfico.",
+        "options": [
+          {
+            "match_body": "Iniciar inmediatamente trastuzumab deruxtecan por 14 ciclos para evitar toxicidad cardíaca.",
+            "explanation": "Incorrecta. Trastuzumab deruxtecan no está aprobado en adyuvancia estándar pT2 pN0 y no está disponible en recursos limitados."
+          },
+          {
+            "match_body": "Reiniciar trastuzumab para continuar hasta 12 meses si se garantiza monitoreo de FEVI, o considerar consolidar el tratamiento en los 6 meses recibidos basándose en la no inferioridad de PERSEPHONE.",
+            "explanation": "Correcta. Si bien 12 meses es el estándar óptimo, en contextos con toxicidad cardíaca previa y limitaciones para ecocardiogramas seriados en recursos limitados, el ensayo PERSEPHONE demostró que 6 meses de trastuzumab no fue inferior a 12 meses en supervivencia libre de enfermedad (DFS a 4 años 89.4 % vs 89.8 %, HR 1.07, IC 90 % 0.93–1.24, p = 0.011), reduciendo a más de la mitad los eventos cardíacos severos (3 % vs 8 %, p < 0.0001). Si el monitoreo riguroso es viable, reiniciar es prudente; si no, consolidar 6 meses es una alternativa segura."
+          }
+        ]
+      }
+    },
+    {
+      "id": "f0ffc989-79eb-4f9a-ac4d-6165158e4134",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 59 años posmenopáusica con carcinoma ductal infiltrante pT1c pN0 M0 (RE 85 %, RP 80 %, HER2 3+) completó 4 ciclos de docetaxel-ciclofosfamida y 6 meses ininterrumpidos de trastuzumab intravenoso adyuvante con excelente tolerancia (FEVI 63 %). Debido a una crisis de desabastecimiento nacional imprevista en el hospital distrital, no habrá disponibilidad de trastuzumab durante los próximos 6 meses. La paciente está angustiada y consulta qué conducta médica debe seguirse. Contexto: Recursos limitados.",
+        "title": "Desabastecimiento grave de trastuzumab tras 6 meses en centro recursos limitados: consolidación con datos de PERSEPHONE"
+      }
+    },
+    {
+      "id": "deade073-c04a-4714-998c-fce9a1ae8903",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 51 años posmenopáusica en tratamiento con trastuzumab intravenoso adyuvante por carcinoma de mama pT2 pN0 M0 presentó hace 4 semanas una caída asintomática de la FEVI del 58 % basal al 46 %, por lo cual se suspendió temporalmente el anticuerpo y se inició enalapril y carvedilol. El ecocardiograma de control a las 4 semanas informa una FEVI recuperada del 53 % con motilidad conservada y paciente totalmente asintomática. El centro dispone de trastuzumab IV biosimilar. Contexto: Recursos limitados."
+      }
+    },
+    {
+      "id": "df937f01-3a19-4369-a4c6-bc6298e674ba",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 72 años posmenopáusica con hipertensión arterial controlada y artrosis moderada consulta tras cuadrantectomía por nódulo mamario de 1.4 cm con ganglio centinela negativo (pT1c pN0 M0). Biopsia: carcinoma ductal invasivo grado 2, RE 85 %, RP 70 %, HER2 3+, Ki-67 18 %. FEVI basal del 62 %. El hospital distrital dispone de paclitaxel, trastuzumab intravenoso y anastrozol. Contexto: Recursos limitados.",
+        "title": "Tumor HER2+ pT1c pN0 en paciente adulta mayor en recursos limitados: desescalamiento con APT",
+        "options": [
+          {
+            "match_body": "Trastuzumab subcutáneo de dosis fija en monoterapia.",
+            "explanation": "Incorrecta. La vía subcutánea no está disponible en recursos limitados y la monoterapia biológica sin quimioterapia previa no es el esquema estándar."
+          }
+        ]
+      }
+    },
+    {
+      "id": "e7585a57-9224-45f9-b2ec-31ad54d7aaa5",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer posmenopáusica de 60 años con carcinoma ductal infiltrante pT1c pN0 M0, HER2 3+ por inmunohistoquímica, RE 85 %. Recibió 4 ciclos de docetaxel y ciclofosfamida con trastuzumab y continúa trastuzumab de mantenimiento junto con letrozol. Ha completado 6 meses de trastuzumab. La FEVI bajó de 63 % a 54 %, sin síntomas. El suministro de trastuzumab del hospital se racionó y debe priorizarse para pacientes de mayor riesgo. Contexto: Recursos limitados."
+      }
+    },
+    {
+      "id": "f215b680-bd54-4bf9-854b-663a39c92ef2",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Paciente femenina de 39 años, premenopáusica, sin comorbilidades previas, acude por tumoración en mama izquierda. La exploración física muestra un nódulo de 4.2 cm en cuadrante superoexterno y una adenopatía axilar ipsilateral palpable de 1.8 cm, móvil. La biopsia con aguja gruesa confirma un carcinoma ductal infiltrante de grado histológico 3. El perfil de inmunohistoquímica reporta receptor de estrógeno 0%, receptor de progesterona 0%, HER2 3+ (por IHC) y Ki-67 del 65%. La ecografía y la tomografía por emisión de positrones (PET-CT) no evidencian metástasis a distancia, clasificándose como estadio clínico cT2 cN1 M0 (estadio IIB). La función cardíaca basal es normal con una fracción de eyección del ventrículo izquierdo (FEVI) del 64%. Contexto: Acceso completo.",
+        "options": [
+          {
+            "match_body": "Docetaxel + carboplatino + trastuzumab + pertuzumab (régimen TCHP) IV cada 3 semanas por 6 ciclos antes de la cirugía.",
+            "explanation": "En acceso completo, la combinación de docetaxel, carboplatino, trastuzumab y pertuzumab (TCHP) es el tratamiento neoadyuvante de elección para estadios IIB-III HER2+. El ensayo TRYPHAENA demostró una alta tasa de respuesta patológica completa (pCR del 66.2%) manteniendo un excelente perfil de seguridad cardíaca."
+          }
+        ]
+      }
+    },
+    {
+      "id": "f2c6ae48-6060-4cd3-8116-f2faee9b677c",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer posmenopáusica de 58 años con carcinoma ductal infiltrante cT2 cN0 M0, HER2 3+ por inmunohistoquímica, RE 80 %, RP 30 %. Recibió neoadyuvancia con taxano y trastuzumab y luego cuadrantectomía con ganglio centinela: carcinoma residual de 2,3 cm (ypT2) con ganglio centinela negativo (ypN0). Recibirá radioterapia. FEVI 62 %. Contexto: Recursos limitados con pago parcial; hay quimioterapia, hormonoterapia, trastuzumab y pruebas moleculares, pero no anticuerpos conjugados ni pertuzumab."
+      }
+    },
+    {
+      "id": "fc67da34-845a-4b23-8400-adbeb210c838",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "cambio de nomenclatura de Tiers",
+      "changes": {
+        "vignette": "Mujer de 55 años con carcinoma de mama HER2+ pT2 pN1a, RE 70 %. Completó 4 ciclos de doxorrubicina y ciclofosfamida y va a iniciar paclitaxel semanal con trastuzumab. Hipertensa controlada, sin antecedente de cardiopatía. FEVI basal previa a la antraciclina: 64 %. Contexto: Recursos limitados con pago parcial; hay ecocardiografía disponible."
+      }
+    }
+  ]
+}

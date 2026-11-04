@@ -92,8 +92,8 @@ describe('F3.1 - Plantillas de Prompt Versionadas (pipeline/prompts/*.v1.md)', (
       const content = loadTiersDefinition();
       expect(content).toContain('# Definición de Tiers · OncoTrainer');
       expect(content).toContain('Recursos limitados');
-      expect(content).toContain('Recursos intermedios');
-      expect(content).toContain('Recursos óptimos');
+      expect(content).toContain('Recursos limitados con pago parcial');
+      expect(content).toContain('Acceso completo');
       expect(content).toContain('Mama (piloto)');
       expect(content).toContain('Pertuzumab');
       expect(content).toContain('Anticuerpos conjugados (T-DM1, T-DXd, sacituzumab)');

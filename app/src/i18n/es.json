@@ -9,7 +9,7 @@
     "signInWithGoogle": "Continuar con Google",
     "signOut": "Cerrar Sesión",
     "disclaimer": "Acceso exclusivo para residentes y especialistas de oncología médica.",
-    "academicNote": "Evidencia trazable · ESMO & NCCN · Tiers de recursos hospitalarios"
+    "academicNote": "Evidencia trazable · ESMO & NCCN · Contexto de recursos hospitalarios"
   },
   "gamification": {
     "level": "Nivel",
@@ -31,12 +31,12 @@
     "institution": "Hospital o Institución",
     "country": "País",
     "yearsExperience": "Años de experiencia",
-    "tier1Title": "Tier 1 — Óptimo",
-    "tier1Desc": "Disponibilidad completa: terapias diana, doble bloqueo, inmuno-oncología y NGS.",
-    "tier2Title": "Tier 2 — Intermedio",
-    "tier2Desc": "Recursos limitados: acceso a biológicos esenciales y esquemas alternativos costo-efectivos.",
-    "tier3Title": "Tier 3 — Restringido",
-    "tier3Desc": "Recursos básicos: quimioterapia estándar según Lista de Medicamentos Esenciales de la OMS.",
+    "tier1Title": "Acceso completo",
+    "tier1Desc": "Sistema de salud de alto ingreso o seguro internacional.",
+    "tier2Title": "Recursos limitados con pago parcial",
+    "tier2Desc": "La paciente puede costear algunos recursos de su bolsillo.",
+    "tier3Title": "Recursos limitados",
+    "tier3Desc": "Sistema público, sin pago de bolsillo.",
     "diagDisabled": "Disponible cuando haya casos publicados",
     "diagNotice": "La prueba diagnóstica inicial se habilitará cuando el Comité Editorial publique los primeros casos validados.",
     "next": "Continuar",
@@ -114,5 +114,13 @@
       "statusUnauthorized": "No autorizada",
       "filterScenario": "Filtrar por escenario..."
     }
+  },
+  "tiers": {
+    "1": "Acceso completo",
+    "2": "Recursos limitados con pago parcial",
+    "3": "Recursos limitados",
+    "1Desc": "Sistema de salud de alto ingreso o seguro internacional",
+    "2Desc": "La paciente puede costear algunos recursos de su bolsillo",
+    "3Desc": "Sistema público, sin pago de bolsillo"
   }
 }

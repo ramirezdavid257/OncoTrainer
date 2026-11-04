@@ -201,7 +201,7 @@ export default function DevKitPage(): React.ReactElement {
             <div className={styles.colorCard}>
               <div className={styles.colorSwatch} style={{ backgroundColor: 'var(--tier-1)' }} />
               <div className={styles.colorMeta}>
-                <span className={styles.colorName}>Tier 1 (Óptimo)</span>
+                <span className={styles.colorName}>Acceso completo</span>
                 <span className={styles.colorHex}>#2E7D32 (var(--tier-1))</span>
                 <span className={styles.colorRole}>Recurso completo / ESMO MCBS 4-5</span>
               </div>
@@ -209,7 +209,7 @@ export default function DevKitPage(): React.ReactElement {
             <div className={styles.colorCard}>
               <div className={styles.colorSwatch} style={{ backgroundColor: 'var(--tier-2)' }} />
               <div className={styles.colorMeta}>
-                <span className={styles.colorName}>Tier 2 (Intermedio)</span>
+                <span className={styles.colorName}>Recursos limitados con pago parcial</span>
                 <span className={styles.colorHex}>#B26A00 (var(--tier-2))</span>
                 <span className={styles.colorRole}>Recurso limitado / Alternativa costo-efectiva</span>
               </div>
@@ -217,7 +217,7 @@ export default function DevKitPage(): React.ReactElement {
             <div className={styles.colorCard}>
               <div className={styles.colorSwatch} style={{ backgroundColor: 'var(--tier-3)' }} />
               <div className={styles.colorMeta}>
-                <span className={styles.colorName}>Tier 3 (Restringido)</span>
+                <span className={styles.colorName}>Recursos limitados</span>
                 <span className={styles.colorHex}>#B3261E (var(--tier-3))</span>
                 <span className={styles.colorRole}>Recurso básico / Esencial OMS</span>
               </div>
@@ -301,9 +301,9 @@ export default function DevKitPage(): React.ReactElement {
           <div className={styles.componentRow}>
             <span className={styles.demoNote}>TierBadge (Niveles de Recursos):</span>
             <div className={styles.componentGroup}>
-              <TierBadge tier={1}>Tier 1 Óptimo</TierBadge>
-              <TierBadge tier={2}>Tier 2 Intermedio</TierBadge>
-              <TierBadge tier={3}>Tier 3 Restringido</TierBadge>
+              <TierBadge tier={1} />
+              <TierBadge tier={2} />
+              <TierBadge tier={3} />
             </div>
           </div>
 
@@ -484,7 +484,7 @@ export default function DevKitPage(): React.ReactElement {
               kicker="Esquema 1L"
               title="Docetaxel + Trastuzumab + Pertuzumab"
               sub="6 ciclos seguidos de mantenimiento dual hasta progresión"
-              reference="CLEOPATRA (Tier 1)"
+              reference="CLEOPATRA (Acceso completo)"
             />
             <AlgorithmConnector length={24} />
             <BranchLabel>Control</BranchLabel>
@@ -590,7 +590,7 @@ export default function DevKitPage(): React.ReactElement {
                 selected={filters.tier1}
                 onClick={() => toggleFilter('tier1')}
               >
-                Solo Tier 1
+                Solo Acceso completo
               </FilterChip>
             </div>
           </div>
@@ -697,7 +697,7 @@ export default function DevKitPage(): React.ReactElement {
             >
               <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
                 <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
-                  <TierBadge tier={FIXTURE_DRUG_MONOGRAPH.tier}>Tier 1 Óptimo</TierBadge>
+                  <TierBadge tier={FIXTURE_DRUG_MONOGRAPH.tier} />
                   <DrugChip name={FIXTURE_DRUG_MONOGRAPH.name} family={FIXTURE_DRUG_MONOGRAPH.family} emphasis />
                 </div>
                 <p className="ot-type-body-sm" style={{ margin: 0, color: 'var(--ink-secondary)' }}>

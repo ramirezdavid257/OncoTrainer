@@ -12,7 +12,7 @@ OncoTrainer enseña oncología médica como un buen seminario: cada tema se apre
 - Los bancos de preguntas evalúan pero no enseñan.
 
 **Rasgos que lo diferencian:**
-- Tres niveles de recursos en cada escenario: Tier 1 óptimo, Tier 2 intermedio, Tier 3 restringido (contexto económico y asistencial del paciente hipotético de cada caso, no preferencia del usuario).
+- Tres niveles de recursos en cada escenario: Acceso completo (Tier 1), Recursos limitados con pago parcial (Tier 2), Recursos limitados (Tier 3) (contexto económico y asistencial del paciente hipotético de cada caso, no preferencia del usuario).
 - Evidencia trazable: cada respuesta enlaza al ensayo y su DOI.
 - Comunidad que corrige: apelaciones con DOI obligatorio y peso por rol (residente 1, especialista 2, validador del bloque 3); con 5 puntos la pregunta entra en disputa.
 - Casos reales de la comunidad, anonimizados, con el desenlace real desbloqueable.
@@ -64,13 +64,13 @@ Bloque → patología → escenario → Ruta de aprendizaje.
 - **Mapa de la patología:** escenarios con su progreso.
 - **Ruta:** 4 a 8 capítulos por escenario, en orden cronológico.
 - **Pantalla de capítulo**, siempre en este orden: narrativa breve → tarjeta del ensayo → algoritmo parcial con el nodo nuevo resaltado → fármacos del capítulo → 2 o 3 preguntas de control.
-- **Cierre:** algoritmo completo sobre fondo blanco con ramas anotadas por Tier (BranchLabel) y selector exploratorio de recursos; desbloquea los casos y las flashcards del escenario.
+- **Cierre:** algoritmo completo sobre fondo blanco con ramas anotadas por nivel de recursos (BranchLabel) y selector exploratorio de recursos; desbloquea los casos y las flashcards del escenario.
 - **Toxicidades:** bloque transversal (irAEs, TKIs, ADCs, urgencias) con grado CTCAE → conducta → rescate.
 - Referencia visual: `design/stitch-screens/03-capitulo-ruta.png`.
 
 ### Pestaña 3 · Practicar
 - **Casos clínicos** con filtros (bloque, escenario, competencia; sin filtro por Tier para entrenar adaptabilidad en todos los contextos), modo estudio y modo examen cronometrado.
-- **Pantalla de caso:** escenario y Tier explícitos → viñeta → 5 opciones → feedback con justificación, por qué falla cada distractor, ensayos con DOI y nodo del algoritmo → comentarios y apelar. Referencias: `01-caso-clinico.png` y `02-feedback-caso.png`.
+- **Pantalla de caso:** escenario y contexto de recursos explícitos → viñeta → 5 opciones → feedback con justificación, por qué falla cada distractor, ensayos con DOI y nodo del algoritmo → comentarios y apelar. Referencias: `01-caso-clinico.png` y `02-feedback-caso.png`.
 - **Flashcards** por mazo (mama, ginecológico, próstata…, farmacología, toxicidades) con SM-2.
 - **OncoStage:** retos de estadificación TNM.
 
