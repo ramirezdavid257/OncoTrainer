@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import PracticePage from './PracticePage';
 import { practiceService } from './services/practiceService';
+import { flashcardService } from './services/flashcardService';
 import type { BlockTaxonomy } from './services/practiceService';
 
 // Mock de practiceService
@@ -16,6 +17,37 @@ vi.mock('./services/practiceService', async () => {
       fetchQuestionsForScenario: vi.fn(),
       submitAnswer: vi.fn(),
       fetchQuestionFeedback: vi.fn()
+    }
+  };
+});
+
+// Mock de flashcardService
+vi.mock('./services/flashcardService', async () => {
+  const actual = await vi.importActual('./services/flashcardService');
+  return {
+    ...actual,
+    flashcardService: {
+      fetchFlashcardDecksWithStats: vi.fn().mockResolvedValue({
+        decks: [
+          {
+            scenarioId: 'scen-101',
+            scenarioName: 'HER2+ temprano: neoadyuvancia y adyuvancia',
+            scenarioSlug: 'her2-temprano',
+            totalCards: 12,
+            dueCards: 5
+          }
+        ],
+        totalDueCount: 5,
+        totalCardsCount: 12
+      }),
+      fetchFlashcardsForSession: vi.fn().mockResolvedValue([]),
+      submitFlashcardReview: vi.fn().mockResolvedValue({
+        success: true,
+        next_due: '2026-11-05T00:00:00Z',
+        new_interval: 1,
+        new_ease: 250,
+        xp_awarded: 2
+      })
     }
   };
 });
@@ -495,5 +527,62 @@ describe('F6.1 Practicar - Casos Clínicos y Sesión de Entrenamiento', () => {
     expect(screen.getByTestId('case-subtype-luminal_b_her2pos')).toBeInTheDocument();
     expect(screen.getByText('Luminal B HER2+')).toBeInTheDocument();
     expect(screen.getByText(/Tier 2: Intermedio/i)).toBeInTheDocument();
+  });
+
+  it('permite alternar a la modalidad de Flashcards y muestra el contador de tarjetas pendientes', async () => {
+    render(
+      <MemoryRouter>
+        <PracticePage />
+      </MemoryRouter>
+    );
+
+    // Debe existir el toggle de entrenamiento con Casos Clínicos y Flashcards (5 pendientes)
+    const flashcardsTab = await screen.findByRole('button', { name: /Flashcards/i });
+    expect(flashcardsTab).toBeInTheDocument();
+    expect(within(flashcardsTab).getByText('5')).toBeInTheDocument();
+
+    // Cambiar a Flashcards
+    fireEvent.click(flashcardsTab);
+
+    // Debe mostrar la vista de selector de mazos con SM-2
+    expect(screen.getByText(/Repaso Espaciado \(SM-2\)/i)).toBeInTheDocument();
+    expect(screen.getByText(/HER2\+ temprano: neoadyuvancia y adyuvancia/i)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /Repasar todas las pendientes \(5\)/i })).toBeInTheDocument();
+  });
+
+  it('inicia una sesión de repaso de flashcards al pulsar repasar mazo', async () => {
+    (flashcardService.fetchFlashcardsForSession as any).mockResolvedValueOnce([
+      {
+        id: 'fc-test-01',
+        scenario_id: 'scen-101',
+        scenario_name: 'HER2+ temprano',
+        block_id: 'blk-1',
+        deck: 'her2-temprano',
+        front: '¿Cuál es el esquema estándar de adyuvancia en HER2+ residual?',
+        back: 'T-DM1 por 14 ciclos según KATHERINE.',
+        detail: 'Reducción del 50 % en recurrencia.',
+        status: 'published',
+        is_due: true,
+        intervals: { again: '< 10 min', hard: '1 d', good: '3 d', easy: '7 d' }
+      }
+    ]);
+
+    render(
+      <MemoryRouter>
+        <PracticePage />
+      </MemoryRouter>
+    );
+
+    // Cambiar a Flashcards
+    const flashcardsTab = await screen.findByRole('button', { name: /Flashcards/i });
+    fireEvent.click(flashcardsTab);
+
+    // Pulsar botón de repasar pendientes
+    const reviewBtn = await screen.findByRole('button', { name: /Repasar todas las pendientes \(5\)/i });
+    fireEvent.click(reviewBtn);
+
+    // Debe entrar a la sesión de repaso (FlashcardRunner)
+    expect(await screen.findByText(/¿Cuál es el esquema estándar de adyuvancia en HER2\+ residual\?/i)).toBeInTheDocument();
+    expect(screen.getByText(/Tocar para voltear/i)).toBeInTheDocument();
   });
 });
