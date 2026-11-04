@@ -1,0 +1,120 @@
+{
+  "scenario": "tier-nomenclatura-reversion",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-04",
+  "note": "Reversión formal de 18 piezas publicadas indebidamente durante el cambio de nomenclatura de Tiers (docs/review/tier-nomenclatura/REVERTIR_coordinador.md).",
+  "items": [
+    {
+      "id": "e9351d27-ac1a-4271-9ec7-a5465861aac7",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura"
+    },
+    {
+      "id": "a0265712-db22-46b9-9990-f6a863d6bbc0",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura"
+    },
+    {
+      "id": "6fc2fd73-039e-4296-a81e-f8b1e5894de5",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura"
+    },
+    {
+      "id": "6d07bc3b-7aa5-404a-80ed-449dd9890b49",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura"
+    },
+    {
+      "id": "24c0dc04-366c-4c03-b4c7-ab3a081ced59",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura"
+    },
+    {
+      "id": "801abe27-188a-43a9-b5e8-ab7aa8df99b6",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura"
+    },
+    {
+      "id": "4596e08d-2faf-46e5-b99e-48aed19fa4fc",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura"
+    },
+    {
+      "id": "44c14631-06b6-4736-b587-4ccae1f1651f",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura"
+    },
+    {
+      "id": "09cbcc3c-2952-444f-9350-abe1cb65d78b",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura"
+    },
+    {
+      "id": "45093b82-e92d-444f-84da-12df275e6ed9",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura"
+    },
+    {
+      "id": "bb681bc1-1cab-4fa9-82e8-74b479eed483",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura"
+    },
+    {
+      "id": "41a4494d-a371-4c75-8fd1-98e22dd00ac2",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura"
+    },
+    {
+      "id": "ff7ab6bd-b18c-4b0c-9830-d5d827ce8ba3",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura"
+    },
+    {
+      "id": "e991e077-f347-403f-b8e9-dda7a29ee20e",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura"
+    },
+    {
+      "id": "50adf779-c85c-437c-b8a0-7af207526175",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura",
+      "regen_instructions": "Tucatinib es solo de Tier 1. En Tier 2 la correcta debe ser la mejor alternativa disponible (tratamiento local de las metástasis cerebrales y terapia anti-HER2 disponible, p. ej. lapatinib + capecitabina), mencionando que en Tier 1 sería tucatinib + trastuzumab + capecitabina. Usa solo recursos disponibles en el Tier del caso según docs/TIERS.md; la viñeta, la justificación general y las de cada opción deben describir la misma paciente."
+    },
+    {
+      "id": "a083015b-856b-45be-ad7f-890394d4b546",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura",
+      "regen_instructions": "Lapatinib no está disponible en Tier 3: la correcta debe ser solo mantener trastuzumab con cambio de quimioterapia (capecitabina o vinorelbina). Usa solo recursos disponibles en el Tier del caso según docs/TIERS.md; la viñeta, la justificación general y las de cada opción deben describir la misma paciente."
+    },
+    {
+      "id": "93e63682-a87d-4130-be91-aee7d78c4ae7",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura",
+      "regen_instructions": "Incoherencias: viñeta posmenopáusica con Ki-67 22% y cirugía de entrada; justificación premenopáusica con Ki-67 35% y título 'post-neoadyuvancia'; la correcta incluye goserelina sin indicación si es posmenopáusica. Mantén el Tier del caso según docs/TIERS.md; toda cifra de un ensayo debe figurar literalmente en su abstract_snapshot; la viñeta, la justificación general y las justificaciones de cada opción deben describir la misma paciente (edad, estado menopáusico, TNM, Ki-67)."
+    },
+    {
+      "id": "5196e9cc-62df-4fe9-aa66-f4fa59aeaabf",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "reversión: publicada por error en cambio de nomenclatura",
+      "regen_instructions": "Tucatinib es solo de Tier 1 y la viñeta describe una primera línea con pertuzumab, que no existe en Tier 2. Corregir la primera línea a docetaxel + trastuzumab y la correcta a la mejor alternativa de Tier 2. Usa solo recursos disponibles en el Tier del caso según docs/TIERS.md; la viñeta, la justificación general y las de cada opción deben describir la misma paciente."
+    }
+  ]
+}

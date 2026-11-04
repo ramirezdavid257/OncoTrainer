@@ -1473,4 +1473,159 @@ describe('pipeline apply-verdict (F3.5)', () => {
 
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
+
+  it('edit_and_approve es rechazado si la pieza está en rejected, changes_requested o draft_ai', async () => {
+    for (const invalidStatus of ['rejected', 'changes_requested', 'draft_ai']) {
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), `verdict-status-${invalidStatus}-`));
+      const verdictPath = path.join(tmpDir, 'veredicto-invalid-status.json');
+
+      fs.writeFileSync(
+        verdictPath,
+        JSON.stringify({
+          scenario: 'her2-temprano',
+          items: [
+            {
+              id: '40000000-0000-0000-0000-000000000099',
+              entity_type: 'questions',
+              action: 'edit_and_approve',
+              review_note: 'Intento de edit_and_approve sobre estado invalido',
+              changes: {
+                stem: 'Nuevo stem válido para la prueba de estado'
+              }
+            }
+          ]
+        }),
+        'utf8'
+      );
+
+      const updateSpy = vi.fn();
+      const mockSupabase = {
+        from: (table: string) => {
+          if (table === 'questions') {
+            return {
+              select: () => ({
+                eq: (_col: string, val: string) => ({
+                  data: [
+                    {
+                      id: val,
+                      version: 1,
+                      status: invalidStatus,
+                      title: 'Caso',
+                      stem: 'Stem anterior'
+                    }
+                  ],
+                  error: null
+                })
+              }),
+              update: updateSpy
+            };
+          }
+          if (table === 'trials') {
+            return {
+              select: () => ({
+                eq: () => ({ data: [], error: null })
+              })
+            };
+          }
+          return {};
+        }
+      };
+
+      await expect(
+        applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient })
+      ).rejects.toThrow(
+        new RegExp(`edit_and_approve solo procede sobre piezas 'published' o 'auto_verified' \\(estado actual: '${invalidStatus}'\\)`)
+      );
+      expect(updateSpy).not.toHaveBeenCalled();
+
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    }
+  });
+
+  it('reject y regen permiten despublicar formalmente una pieza published y registran el cambio', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verdict-unpublish-'));
+    const verdictPath = path.join(tmpDir, 'veredicto-despublicar.json');
+
+    fs.writeFileSync(
+      verdictPath,
+      JSON.stringify({
+        scenario: 'her2-temprano',
+        reviewer: 'coordinador-ia@oncotrainer.local',
+        items: [
+          {
+            id: '40000000-0000-0000-0000-000000000010',
+            entity_type: 'questions',
+            action: 'reject',
+            review_note: 'reversión: publicada por error en cambio de nomenclatura'
+          },
+          {
+            id: '40000000-0000-0000-0000-000000000020',
+            entity_type: 'questions',
+            action: 'regen',
+            review_note: 'reversión: publicada por error en cambio de nomenclatura',
+            regen_instructions: 'Instrucciones originales del coordinador'
+          }
+        ]
+      }),
+      'utf8'
+    );
+
+    const updatedQuestions: Array<{ id: string; status: string; review_note: string }> = [];
+
+    const mockSupabase = {
+      from: (table: string) => {
+        if (table === 'questions') {
+          return {
+            select: () => ({
+              eq: (_col: string, val: string) => ({
+                data: [
+                  {
+                    id: val,
+                    version: 2,
+                    status: 'published',
+                    title: `Caso publicado ${val}`,
+                    stem: `Stem ${val}`
+                  }
+                ],
+                error: null
+              })
+            }),
+            update: (payload: { status: string; review_note: string }) => ({
+              eq: (_col: string, val: string) => {
+                updatedQuestions.push({ id: val, ...payload });
+                return { error: null };
+              }
+            })
+          };
+        }
+        if (table === 'trials') {
+          return {
+            select: () => ({
+              eq: () => ({ data: [], error: null })
+            })
+          };
+        }
+        return {};
+      }
+    };
+
+    const res = await applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient });
+    expect(res.totalItems).toBe(2);
+    expect(res.rejectedCount).toBe(1);
+    expect(res.regenCount).toBe(1);
+
+    expect(updatedQuestions).toContainEqual({
+      id: '40000000-0000-0000-0000-000000000010',
+      status: 'rejected',
+      review_note: 'reversión: publicada por error en cambio de nomenclatura'
+    });
+
+    const regenItem = updatedQuestions.find(q => q.id === '40000000-0000-0000-0000-000000000020');
+    expect(regenItem).toBeDefined();
+    expect(regenItem?.status).toBe('changes_requested');
+    expect(regenItem?.review_note).toContain('reversión: publicada por error en cambio de nomenclatura');
+    expect(regenItem?.review_note).toContain('Instrucciones originales del coordinador');
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
 });

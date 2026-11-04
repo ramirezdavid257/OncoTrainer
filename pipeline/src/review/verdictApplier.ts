@@ -20,8 +20,6 @@ export interface VerdictOptionChange {
 }
 
 export interface VerdictChanges {
-  tier?: number;
-  molecular_subtypes?: string[];
   vignette?: string;
   stem?: string;
   rationale?: string;
@@ -232,6 +230,12 @@ export async function applyVerdict(
       }
 
       if (item.action === 'edit_and_approve') {
+        if (resolved.status !== 'published' && resolved.status !== 'auto_verified') {
+          preValidationErrors.push(
+            `${itemPrefix}: edit_and_approve solo procede sobre piezas 'published' o 'auto_verified' (estado actual: '${resolved.status}').`
+          );
+        }
+
         const supported = ['questions', 'flashcards', 'route_chapters'];
         if (!supported.includes(resolved.entityType)) {
           preValidationErrors.push(
@@ -473,7 +477,7 @@ export async function applyVerdict(
             kind: oldQ.kind,
             scenario_id: oldQ.scenario_id,
             chapter_id: oldQ.chapter_id,
-            tier: changes.tier !== undefined ? changes.tier : oldQ.tier,
+            tier: oldQ.tier,
             competency: oldQ.competency,
             difficulty: oldQ.difficulty,
             title: changes.title !== undefined ? changes.title : oldQ.title,
@@ -486,7 +490,7 @@ export async function applyVerdict(
             version: newVersion,
             status: 'draft_ai',
             generation_job_id: oldQ.generation_job_id,
-            molecular_subtypes: changes.molecular_subtypes !== undefined ? changes.molecular_subtypes : oldQ.molecular_subtypes
+            molecular_subtypes: oldQ.molecular_subtypes
           };
 
           const { error: insQErr } = await supabase.from('questions').insert(newQuestionPayload);

@@ -81,8 +81,6 @@
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "tier": { "type": "integer", "enum": [1, 2, 3], "description": "Nivel de recursos (1, 2 o 3)" },
-        "molecular_subtypes": { "type": "array", "items": { "type": "string" }, "description": "Subtipos moleculares" },
         "vignette": { "type": "string", "minLength": 10 },
         "stem": { "type": "string", "minLength": 10 },
         "rationale": { "type": "string", "minLength": 10 },
