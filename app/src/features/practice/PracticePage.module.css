@@ -5,6 +5,54 @@
   padding-bottom: var(--space-10);
 }
 
+.typeSwitcher {
+  display: flex;
+  gap: var(--space-2);
+  border-bottom: 1px solid var(--surface-border);
+  padding-bottom: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.typeBtn {
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  padding: var(--space-2) var(--space-3);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--radius-micro);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  transition: all 0.15s ease;
+}
+
+.typeBtn:hover {
+  color: var(--ink-primary);
+  background-color: var(--surface-subtle);
+}
+
+.typeBtnActive {
+  background-color: var(--surface-white);
+  border-color: var(--surface-border);
+  color: var(--color-brand);
+  font-weight: 600;
+}
+
+.duePill {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: var(--radius-micro);
+  font-variant-numeric: tabular-nums;
+  background-color: var(--color-alert-subtle);
+  color: var(--color-alert-text);
+  border: 1px solid var(--color-alert-border);
+}
+
 .loadingBox {
   display: flex;
   align-items: center;
