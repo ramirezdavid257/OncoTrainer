@@ -1,0 +1,129 @@
+{
+  "scenario": "tn-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-02",
+  "note": "Ola 2 · Lote 1: revisión clínica del coordinador. Piezas pendientes de decisión de Tier no se incluyen.",
+  "items": [
+    {
+      "id": "c8c2284f",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "fef57fc4",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "a1b84f7e",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "220ef90a",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "b88a0078",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "b618d72c",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "7ee8ace0",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "ab1e8202",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "ae2ae5a5",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "c7678bd7",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "79285bce",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "9bf9545c",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "1bc6f654",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "308d3a58",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "67c6ca43",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "574442f3",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "226d00a4",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "1f329e08",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "962b03fd",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: En pT1b pN0 triple negativo las guías dicen 'considerar' quimioterapia, por lo que la observación (opción B) también es defendible. Cambiar a pT1c pN0 o reformular para que haya una sola mejor respuesta.",
+      "regen_instructions": "En pT1b pN0 triple negativo las guías dicen 'considerar' quimioterapia, por lo que la observación (opción B) también es defendible. Cambiar a pT1c pN0 o reformular para que haya una sola mejor respuesta. Mantén el Tier del caso según docs/TIERS.md; toda cifra de un ensayo debe figurar literalmente en su abstract_snapshot; la viñeta, la justificación general y las justificaciones de cada opción deben describir la misma paciente (edad, estado menopáusico, TNM, Ki-67)."
+    },
+    {
+      "id": "54aa9c09",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: es una recaída irresecable (pertenece a tn-metastasico) y la justificación afirma un intervalo libre >12 meses que la viñeta no sostiene (diagnóstico hace 14 meses)."
+    }
+  ]
+}

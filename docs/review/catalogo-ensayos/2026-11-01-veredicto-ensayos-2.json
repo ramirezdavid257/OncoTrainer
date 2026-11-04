@@ -1,0 +1,62 @@
+{
+  "scenario": "catalogo-ensayos-mama",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-01",
+  "note": "Segundo lote del catálogo: 6 ensayos reparados (auditoría v3) y 3 bloqueados por checks históricos.",
+  "items": [
+    {
+      "id": "b623ec94-00e7-4e44-8719-b5ac9fdfd723",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "DESTINY-Breast12: Reparado tras auditoría v3: frase reescrita con cifras literales del abstract; verificado por el coordinador."
+    },
+    {
+      "id": "85421185-cc94-4b45-b92e-250456a72f56",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "BCIRG-006: Aprobado en el veredicto anterior; bloqueado solo por filas históricas de verification_checks. Se reaplica tras corregir el gate."
+    },
+    {
+      "id": "fc8adbde-8392-4059-84cd-542c985e7d3f",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "ExteNET: Aprobado en el veredicto anterior; bloqueado solo por filas históricas de verification_checks. Se reaplica tras corregir el gate."
+    },
+    {
+      "id": "af778a27-1c25-43c9-b3e8-4984f3a460b1",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "HannaH: Aprobado en el veredicto anterior; bloqueado solo por filas históricas de verification_checks. Se reaplica tras corregir el gate."
+    },
+    {
+      "id": "d032f596-60bf-4c8f-ae67-3655bb56931d",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "TRYPHAENA: Reparado tras auditoría v3: frase reescrita con cifras literales del abstract; verificado por el coordinador."
+    },
+    {
+      "id": "4f71df94-7a30-4546-b441-e5b4da94ec45",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "EMBER-3: Reparado tras auditoría v3: frase reescrita con cifras literales del abstract; verificado por el coordinador."
+    },
+    {
+      "id": "0ec9828f-a5d9-42e2-b82a-186d3fa5a64e",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "EMBRACA: Reparado tras auditoría v3: frase reescrita con cifras literales del abstract; verificado por el coordinador."
+    },
+    {
+      "id": "ffdc121d-dc1d-4ca5-aba6-3a47f7d839b6",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "ATLAS: Reparado tras auditoría v3: frase reescrita con cifras literales del abstract; verificado por el coordinador."
+    },
+    {
+      "id": "a8299933-4f18-4083-9bd4-9f31f2153681",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "BIG 1-98: Reparado tras auditoría v3: frase reescrita con cifras literales del abstract; verificado por el coordinador."
+    }
+  ]
+}

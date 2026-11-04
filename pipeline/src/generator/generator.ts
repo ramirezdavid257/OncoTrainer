@@ -8,6 +8,7 @@ import { createPipelineSupabaseClient } from '../db/supabaseClient';
 import { loadPipelineConfig } from '../config/env';
 import { normalizeDoi } from '../importer/importer';
 import { shuffleOptionsDeterministically, type OptionItem } from '../utils/shuffleOptions';
+import { resolveDbScenarioSlug } from '../utils/scenarioSlug';
 
 export interface GenerateOptions {
   type: string;
@@ -20,6 +21,7 @@ export interface GenerateOptions {
   isFixture?: boolean;
   client?: SupabaseClient;
   llmClient?: LlmClient;
+  focusNotes?: string;
 }
 
 export interface GenerateResultItem {
@@ -51,6 +53,14 @@ const STYLE_GUIDE = `
 - Viñetas de 80 a 160 palabras; enunciados de una sola pregunta directa; opciones de longitud semejante.
 - Todas las 5 opciones A–E deben llevar explicación exhaustiva ('explanation') justificando el porqué es la conducta correcta o por qué falla en este escenario y Tier.
 `.trim();
+
+export function resolveEffectiveModel(modelEnv?: string): string {
+  const cfg = loadPipelineConfig();
+  if (modelEnv && process.env[modelEnv]) {
+    return process.env[modelEnv]!;
+  }
+  return cfg.llmModelGen || cfg.llmModel || 'gemini-3.5-flash';
+}
 
 export function normalizeEntityItem(type: string, itemData: Record<string, unknown>, tier: number): void {
   if ((type === 'caso_clinico' || type === 'pregunta_control') && itemData.tier === undefined) {
@@ -123,6 +133,20 @@ export async function saveEntityToDatabase(
       }
     }
 
+    const competencyMap: Record<string, string> = {
+      treatment_selection: 'treatment_selection',
+      staging: 'diagnosis_staging',
+      diagnosis_staging: 'diagnosis_staging',
+      adverse_event_management: 'toxicity_management',
+      toxicity_management: 'toxicity_management',
+      biomarker_interpretation: 'diagnosis_staging',
+      prognostication: 'progression_strategy',
+      progression_strategy: 'progression_strategy',
+      dose_adjustment: 'dose_adjustment',
+      pharmacology: 'pharmacology'
+    };
+    const dbCompetency = competencyMap[(itemData.competency as string) || 'treatment_selection'] || 'treatment_selection';
+
     const { data: insertedQ, error: qErr } = await supabase
       .from('questions')
       .insert({
@@ -130,7 +154,7 @@ export async function saveEntityToDatabase(
         scenario_id: scenario.id,
         chapter_id: chapterId,
         tier,
-        competency: (itemData.competency as string) || 'treatment_selection',
+        competency: dbCompetency,
         difficulty: Number(itemData.difficulty || 2),
         title: (itemData.title as string) || String(itemData.stem).slice(0, 80),
         vignette: (itemData.vignette as string) || (isCase ? 'Viñeta clínica' : null),
@@ -138,6 +162,9 @@ export async function saveEntityToDatabase(
         stem: String(itemData.stem),
         rationale: finalRationale,
         guideline_ref: (itemData.guideline_ref as string) || null,
+        molecular_subtypes: Array.isArray(itemData.molecular_subtypes) && itemData.molecular_subtypes.length > 0
+          ? itemData.molecular_subtypes
+          : null,
         status: 'draft_ai',
         origin: 'ai',
         generation_job_id: jobId
@@ -293,10 +320,11 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
     });
 
   // 1. Obtener escenario de la base de datos
+  const dbScenarioSlug = resolveDbScenarioSlug(options.scenarioSlug);
   const { data: scenario, error: scErr } = await supabase
     .from('scenarios')
     .select('id, slug, name, subtype, stage')
-    .eq('slug', options.scenarioSlug)
+    .eq('slug', dbScenarioSlug)
     .maybeSingle();
 
   if (scErr || !scenario) {
@@ -443,7 +471,7 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
         entity_type: type === 'caso_clinico' || type === 'pregunta_control' ? 'questions' : type,
         prompt_key: type,
         prompt_version: `v${loadedPrompt.frontmatter.version || 1}`,
-        model: loadedPrompt.frontmatter.model_env,
+        model: resolveEffectiveModel(loadedPrompt.frontmatter.model_env),
         source_ids: sources.map((s) => s.id),
         status: 'running',
         scope: {
@@ -485,6 +513,7 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
         `${compiledPrompt}\n\n` +
         `Genera un lote de ${currentBatchCount} elementos para el escenario: '${scenario.name}', asignado a: Recursos Nivel ${tier} (Tier ${tier}).\n` +
         `Asegúrate de declarar explícitamente en cada enunciado o viñeta: 'Contexto: Recursos Nivel ${tier} (Tier ${tier})'.\n` +
+        (options.focusNotes ? `\nENFOQUE CLÍNICO PRIORITARIO Y FAMILIAS ASIGNADAS:\n${options.focusNotes}\n\n` : '') +
         `Cada uno de los ${currentBatchCount} elementos debe ser clínicamente distinto.\n\n` +
         `Estructura tu respuesta como un objeto JSON con una única propiedad 'items' que contenga el array de los ${currentBatchCount} elementos:\n` +
         `{\n  "items": [\n    /* ${currentBatchCount} elementos aquí */\n  ]\n}\n\n` +
@@ -633,6 +662,7 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
         `${compiledPrompt}\n\n` +
         `Genera el elemento #${i + 1} para el escenario: '${scenario.name}', asignado a: Recursos Nivel ${tier} (Tier ${tier}). ` +
         `Asegúrate de declarar explícitamente en el enunciado o viñeta: 'Contexto: Recursos Nivel ${tier} (Tier ${tier})'.\n\n` +
+        (options.focusNotes ? `ENFOQUE CLÍNICO PRIORITARIO Y FAMILIAS ASIGNADAS:\n${options.focusNotes}\n\n` : '') +
         `Estructura el JSON obligatoriamente respetando este JSON Schema:\n\`\`\`json\n${schemaContent}\n\`\`\`\n` +
         `IMPORTANTE: En las opciones, usa estrictamente el campo 'body' (NO 'text') para el texto de la opción. Incluye todos los campos requeridos por el esquema.`;
 
@@ -722,7 +752,7 @@ export async function generateContent(options: GenerateOptions): Promise<Generat
     await supabase
       .from('generation_jobs')
       .update({
-        model: report.model,
+        model: report.model || resolveEffectiveModel(loadedPrompt.frontmatter.model_env),
         status: finalStatus,
         items_created: report.createdCount,
         items_rejected_auto: report.rejectedCount,

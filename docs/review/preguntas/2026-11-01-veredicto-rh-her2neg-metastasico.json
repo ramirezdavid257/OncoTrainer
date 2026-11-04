@@ -1,0 +1,162 @@
+{
+  "scenario": "rh-her2neg-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-01",
+  "note": "Revisión de preguntas tras la publicación del catálogo de ensayos. Sustituye a los veredictos ola1-sanas (no aplicados).",
+  "items": [
+    {
+      "id": "e1c06bd7-2f4f-4756-abe9-d81755c31155",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "642d333b-24ad-4d93-9fb0-3666ae225b63",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: La justificación debe sustentar la pregunta (MONALEESA-7, SG), no RIGHT Choice; RIGHT Choice no 'duplicó' la SLP (21.8 vs 12.8 meses).",
+      "changes": {
+        "rationale": "En el ensayo fase III MONALEESA-7, diseñado para mujeres pre o perimenopáusicas con cáncer de mama avanzado RH+/HER2−, la adición de ribociclib a la supresión ovárica con goserelina más inhibidor de aromatasa o tamoxifeno prolongó significativamente la supervivencia global (SG a 42 meses 70.2 % vs 46.0 %; HR 0.71; IC 95 % 0.54–0.95; p = 0.00973). Sin crisis visceral, el triplete endocrino con CDK4/6 es la primera línea de elección; la quimioterapia combinada no es preferible incluso en enfermedad agresiva, como mostró RIGHT Choice.",
+        "options": [
+          {
+            "match_body": "Poliquimioterapia intensiva con docetaxel, doxorrubicina",
+            "explanation": "Incorrecta. En el ensayo RIGHT Choice, ribociclib más goserelina y un inhibidor de aromatasa prolongó la supervivencia libre de progresión frente a la poliquimioterapia combinada (21.8 vs 12.8 meses; HR 0.61; IC 95 % 0.43–0.87; p = 0.003), con mejor tolerabilidad."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b7a054dd-39f0-4255-a453-45a5b76b5b78",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "78e62464-b67c-4806-a9f9-0b497741c906",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "ce50e3df-2c84-4d8d-a2a5-e5a4bc17a320",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "c8d207ee-5bb8-47b3-af9d-7da06fa6881e",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "17ebf7f2-eb11-4d5f-9d98-3a6d9bbad24f",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: La viñeta es sin crisis visceral; la justificación decía 'con crisis visceral'. RIGHT Choice incluyó enfermedad clínicamente agresiva.",
+      "changes": {
+        "rationale": "En mujeres premenopáusicas con cáncer de mama RH+/HER2− avanzado clínicamente agresivo, el ensayo aleatorizado fase II RIGHT Choice mostró que ribociclib más inhibidor de aromatasa y análogo de GnRH prolonga la supervivencia libre de progresión frente a la quimioterapia combinada (21.8 vs 12.8 meses; HR 0.61; IC 95 % 0.43–0.87; p = 0.003), con mejor tolerabilidad. La afectación hepática sin disfunción orgánica no constituye crisis visceral y no obliga a quimioterapia.",
+        "options": [
+          {
+            "match_body": "Ribociclib combinado con terapia endocrina (inhibidor de aromatasa y análogo de GnRH)",
+            "explanation": "Correcta. El ensayo aleatorizado fase II RIGHT Choice comparó ribociclib más terapia endocrina (letrozol o anastrozol más goserelina) con la quimioterapia combinada elegida por el investigador (docetaxel más capecitabina, paclitaxel más gemcitabina o capecitabina más vinorelbina) en mujeres premenopáusicas con enfermedad luminal clínicamente agresiva. La combinación con ribociclib prolongó la mediana de supervivencia libre de progresión (21.8 vs 12.8 meses; HR 0.61; IC 95 % 0.43–0.87; p = 0.003) con menor toxicidad."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b4596c99-2970-4747-82c1-080f9d6f0cea",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "847a41c0-df5f-471e-b01e-5e7c05acc14b",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "9e425bdc-f9a1-45ed-baf2-9984e1084f47",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "be99f159-f2b0-4cf8-aaa9-9117b1e5a5d7",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "26314e85-2e03-4cfc-8c47-e819cde98749",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "60e07387-ade0-4d2d-87ed-a3afb2d757d6",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "2cfd2d55-16fb-40be-a024-6daca31dd3c9",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "cae31eeb-5147-4371-9928-8acb00c2913b",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: El distractor A (bisfosfonatos) tenía la explicación de la opción correcta.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Tratamiento exclusivo con bisfosfonatos",
+            "explanation": "Incorrecta. Los bisfosfonatos son tratamiento de soporte óseo y no controlan la enfermedad. La paciente es candidata a tratamiento activo con sacituzumab govitecán, que prolongó la supervivencia libre de progresión en TROPiCS-02."
+          }
+        ]
+      }
+    },
+    {
+      "id": "5ca11b23-af00-4ec1-83f6-a909842fdcb3",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "6188ba5a-481c-435f-a84f-0c3431936187",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "5fa0ef87-ec74-4e20-8a42-397045cc9bc5",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: Se retira 'más del 80 %': cifra sin fuente citada en la pieza.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Iniciar loperamida al primer signo de heces blandas",
+            "explanation": "Correcta. La diarrea es el evento adverso más frecuente de abemaciclib y suele aparecer en el primer ciclo. La ficha técnica recomienda iniciar loperamida al primer síntoma (4 mg y luego 2 mg tras cada deposición) con abundante hidratación; si la diarrea grado 2 persiste más de 24 horas pese a la loperamida, se suspende abemaciclib hasta grado ≤1 y se reanuda con o sin reducción de dosis según la duración."
+          }
+        ]
+      }
+    },
+    {
+      "id": "b03d4595-138e-4327-b875-e2f57e7de08c",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "ce94ee24-5a17-4ffd-ba5b-33e2dc8982d0",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    }
+  ]
+}

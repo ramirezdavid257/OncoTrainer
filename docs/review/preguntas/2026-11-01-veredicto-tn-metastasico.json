@@ -1,0 +1,128 @@
+{
+  "scenario": "tn-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-01",
+  "note": "Revisión de preguntas tras la publicación del catálogo de ensayos. Sustituye a los veredictos ola1-sanas (no aplicados).",
+  "items": [
+    {
+      "id": "423d4882-cafa-4512-b9b8-3e01df78e22d",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "0184bc27-9a6b-4ef4-83cc-990e919cb698",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "b2cd32e3-ed86-45c9-b5aa-45318ed5433a",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "55253bb5-5898-4486-acaf-6750c0d8d231",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "f126e39f-3078-4b4a-8b28-6dd97a605dcf",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "80addba6-9d17-4f3b-bf0e-dfee866e503e",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "c0d4c877-2a7e-40fb-8425-6b01a13bd62e",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "62fdd4c0-a3ed-4876-b7e5-bcc0c2660253",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "a8c08446-85cb-4e42-bbd6-24cb180c991e",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "81b70544-7910-44ea-8f5e-27b33d0e9249",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "ad14b6d4-4b7d-4b3e-8050-6f5b6d653e27",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "abbdc2dd-31f4-49d5-88a8-717e2fdf3ec9",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "3808c2e5-3aab-40c2-a4b4-dcd6b80b98d4",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "69ad53bc-4047-441d-bf7d-a2325cf1bd03",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "29c8101a-d076-4f9a-9f7e-3825ce10fa7b",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "60cb2e27-5a5f-4b4d-a24f-fe8ef49867c4",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "44d12a10-6ac7-45d1-b1d1-0241f192a04d",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "cdba075c-2f8a-49ab-96de-06f0b3ba7110",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "492352bc-aad7-41a8-b191-f24d23b1b120",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "83487f24-2498-46ce-9561-7d350c753422",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    }
+  ]
+}

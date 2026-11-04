@@ -41,6 +41,86 @@ export interface ClassificationResult {
 }
 
 /**
+ * Extrae el estado de HER2 ('positive' | 'negative' | 'equivocal') siguiendo el orden clínico estricto:
+ * (1) Positivo explícito (IHC 3+, ISH/FISH amplificado, positivo sin negativo ni no amplificado)
+ * (2) Equívoco (2+ sin ISH)
+ * (3) Negativo explícito (IHC 0, IHC 1+, 2+ con ISH no amplificado, HER2 negativo, HER2 0),
+ *     con 0 y 1+ evaluados como token junto a HER2/IHC, nunca como subcadena suelta.
+ */
+export function extractHer2Status(text: string, isHer2Field: boolean = false): 'positive' | 'negative' | 'equivocal' | null {
+  if (!text) return null;
+  const t = text.trim();
+
+  // Comprobar si hay negación explícita de amplificación
+  const hasNoAmplificado = /\b(?:no\s+amplificado|sin\s+amplificaci[óo]n|ish\s+no\s+amplificado|fish\s+no\s+amplificado|ish\s+negativo|fish\s+negativo|cish\s+negativo)\b/i.test(t);
+
+  // (1) POSITIVO EXPLÍCITO:
+  // - IHC 3+, 3+ (con token HER2/IHC o en campo dedicado a HER2)
+  // - ISH / FISH / CISH amplificado (sin "no")
+  // - "positivo" / "+" en contexto HER2 (sin "negativo" ni "no amplificado")
+  const has3Plus = isHer2Field
+    ? (/\b3\+(?!\+)/i.test(t) || /(?:ihc|inmunohistoqu[íi]mica)?\s*3\+/i.test(t))
+    : (/(?:her2|ihc|inmunohistoqu[íi]mica)[^\n\r.,;]*\b3\+(?!\+)/i.test(t) || /\bher2\s*[:=]?\s*3\+(?!\+)/i.test(t));
+
+  const hasIshAmplificado = !hasNoAmplificado && (
+    /\b(?:[fi]?ish|hibridaci[óo]n\s+in\s+situ)[^\n\r.,;]*(?:amplificad[oa]|amplificaci[óo]n|positivo)\b/i.test(t) ||
+    /\b(?:amplificad[oa]|positivo)\s+por\s+(?:[fi]?ish|hibridaci[óo]n)/i.test(t)
+  );
+
+  const hasHer2PositivoDirecto = isHer2Field
+    ? (/\bpositivo\b/i.test(t) && !/\bnegativo\b/i.test(t) && !hasNoAmplificado)
+    : (/(?:her2|c-erbb2)[^\n\r.,;]*\b(?:positivo|\+)\b/i.test(t) && !/(?:her2|c-erbb2)[^\n\r.,;]*\bnegativo\b/i.test(t) && !hasNoAmplificado);
+
+  if (has3Plus || hasIshAmplificado || hasHer2PositivoDirecto) {
+    return 'positive';
+  }
+
+  // (2) EQUÍVOCO:
+  // - 2+ sin ISH (o 2+ con ISH pendiente/sin ISH)
+  // Nota: si tenía FISH amplificado ya retornó 'positive' en (1).
+  // Si tiene ISH no amplificado debe caer en (3) negativo.
+  const has2Plus = isHer2Field
+    ? (/\b2\+(?!\+)/i.test(t) || /equ[íi]voco/i.test(t))
+    : (/(?:her2|ihc|inmunohistoqu[íi]mica)[^\n\r.,;]*\b2\+(?!\+)/i.test(t) || /\bher2\s*[:=]?\s*2\+(?!\+)/i.test(t) || /\bher2\s+equ[íi]voco\b/i.test(t) || /\b2\+\s*\(equ[íi]voco\)/i.test(t));
+
+  if (has2Plus && !hasNoAmplificado && !/\bnegativo\b/i.test(t)) {
+    return 'equivocal';
+  }
+
+  // (3) NEGATIVO EXPLÍCITO:
+  // - IHC 0, IHC 1+
+  // - 2+ con ISH no amplificado
+  // - HER2 negativo, HER2 0, HER2 1+, HER2-
+  // 0 y 1+ solo como token junto a HER2/IHC, NUNCA como subcadena suelta (ej. "2.0", "4.0", "10 %" no son 0).
+  const has0Or1Plus = isHer2Field
+    ? (
+        /\b(?:ihc\s*)?(?:0|1\+(?!\+))\b/i.test(t) ||
+        /(?:^|[^\d.])(?:0|1\+(?!\+))(?:[^\d.]|$)/i.test(t)
+      ) && !/\b\d+\s*%/i.test(t.replace(/\b(?:0|1\+(?!\+))\b/, ''))
+    : (
+        /(?:her2|ihc|inmunohistoqu[íi]mica)[^\n\r.,;]*\b(?:0|1\+(?!\+))\b/i.test(t) ||
+        /\bher2\s*[:=]?\s*(?:0|1\+(?!\+))\b/i.test(t) ||
+        /\bher2\s+(?:0|1\+(?!\+))\b/i.test(t)
+      );
+
+  const hasHer2NegativoDirecto = isHer2Field
+    ? (/\bnegativo\b/i.test(t) || hasNoAmplificado)
+    : (
+        /(?:her2|c-erbb2)[^\n\r.,;]*\bnegativo\b/i.test(t) ||
+        /\bher2\s*-\b/i.test(t) ||
+        /\bher2\s+negativo\b/i.test(t) ||
+        hasNoAmplificado ||
+        /\bnegativo\s+estricto\b/i.test(t)
+      );
+
+  if (has0Or1Plus || hasHer2NegativoDirecto || (has2Plus && hasNoAmplificado)) {
+    return 'negative';
+  }
+
+  return null;
+}
+
+/**
  * Normaliza y extrae el perfil de biomarcadores (RE, RP, Ki-67, HER2) a partir de
  * vignette_data estructurado o del texto clínico disponible (viñeta, título, stem, opciones).
  */
@@ -99,6 +179,10 @@ export function extractBiomarkers(input: {
           const kiM = value.match(/ki-?67\s*[:=]?\s*(\d+)\s*%/i);
           if (kiM) profile.ki67_pct = parseInt(kiM[1], 10);
         }
+        if (profile.her2_status === null) {
+          const her2St = extractHer2Status(value, false);
+          if (her2St) profile.her2_status = her2St;
+        }
       }
 
       // RE individual
@@ -135,19 +219,7 @@ export function extractBiomarkers(input: {
 
       // HER2
       if (label.includes('her2') && profile.her2_status === null) {
-        if (value.includes('2+') || value.includes('equívoco') || value.includes('equivoco')) {
-          if (value.includes('no amplificado') || value.includes('ish negativo') || value.includes('fish negativo')) {
-            profile.her2_status = 'negative';
-          } else if (value.includes('amplificado') || value.includes('ish positivo') || value.includes('fish positivo')) {
-            profile.her2_status = 'positive';
-          } else {
-            profile.her2_status = 'equivocal';
-          }
-        } else if (value.includes('3+') || value.includes('positivo') || value.includes('amplificado')) {
-          profile.her2_status = 'positive';
-        } else if (value.includes('0') || value.includes('1+') || value.includes('negativo')) {
-          profile.her2_status = 'negative';
-        }
+        profile.her2_status = extractHer2Status(value, true);
       }
     }
   }
@@ -161,18 +233,7 @@ export function extractBiomarkers(input: {
 
   // HER2 en texto libre
   if (profile.her2_status === null) {
-    if (
-      /2\+\s*\(equ[íi]voco\)/i.test(fullText) ||
-      /her2[^\n\r.,;]*:\s*2\+\s*\(equ[íi]voco\)/i.test(fullText) ||
-      /her2\s+equ[íi]voco/i.test(fullText) ||
-      /(?:ihc|inmunohistoqu[íi]mica)?\s*2\+\s*(?:\(equ[íi]voco\))?\s*(?:sin\s+(?:prueba\s+de\s+)?(?:ish|fish)|pendiente)/i.test(fullText)
-    ) {
-      profile.her2_status = 'equivocal';
-    } else if (/her2\s*(?:3\+|\+|positivo|amplificado)/i.test(fullText)) {
-      profile.her2_status = 'positive';
-    } else if (/her2\s*(?:0|1\+|-|negativo|no\s+amplificado)/i.test(fullText)) {
-      profile.her2_status = 'negative';
-    }
+    profile.her2_status = extractHer2Status(fullText, false);
   }
 
   // RE / RP combinados en texto libre

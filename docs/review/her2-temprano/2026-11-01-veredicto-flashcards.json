@@ -1,0 +1,17 @@
+{
+  "scenario": "her2-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-01",
+  "note": "Flashcards y capítulos de her2-temprano (ya publicados): una corrección por versión nueva.",
+  "items": [
+    {
+      "id": "7df44643-37a9-41dd-968d-79c53221169e",
+      "entity_type": "flashcards",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: el anverso preguntaba por B-31/N9831, pero el reverso y el ensayo vinculado son de HERA.",
+      "changes": {
+        "front": "¿Cuáles fueron los resultados clave de eficacia y toxicidad cardíaca del análisis interino del ensayo HERA?"
+      }
+    }
+  ]
+}

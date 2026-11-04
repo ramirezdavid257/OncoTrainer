@@ -6,6 +6,7 @@ import { verifyDraftAi } from './verify/verifier';
 import { reshuffleScenarioQuestions } from './utils/shuffleOptions';
 import { exportReviewBatch } from './review/exporter';
 import { applyVerdict } from './review/verdictApplier';
+import { runGenerateOla2 } from './generator/ola2Generator';
 import { createPipelineSupabaseClient } from './db/supabaseClient';
 
 function printHelp(): void {
@@ -43,6 +44,10 @@ Uso del CLI de OncoTrainer Pipeline:
 
   pipeline apply-verdict <archivo-veredicto.json> [--dry-run]
     Aplica decisiones de revisión del Coordinador IA (approve, edit_and_approve, regen, reject) autenticado con su rol.
+
+  pipeline gen-ola2 [--scenario <slug>] [--dry-run]
+    Genera casos clínicos de la Ola 2 para los 6 escenarios (o uno específico),
+    los verifica automáticamente, balancea las opciones y exporta el lote de revisión.
 
 Ejemplos:
   pipeline import fixtures/caso_clinico.valid.json --dry-run
@@ -255,13 +260,42 @@ async function main(): Promise<void> {
         scenarioSlug = args[scIdx + 1];
       }
 
-      console.log(`=== PIPELINE VERIFY: Verificando piezas en draft_ai (escenario: ${scenarioSlug || 'todos'}, job: ${jobId || 'todos'}, limit: ${limit || 'sin límite'}) ===`);
-      const report = await verifyDraftAi({ jobId, limit, scenarioSlug });
+      let entityId: string | undefined;
+      const idIdx = args.indexOf('--id');
+      if (idIdx !== -1 && args[idIdx + 1]) {
+        entityId = args[idIdx + 1];
+      }
+
+      const all = args.includes('--all');
+
+      let maxRegenAttempts: number | undefined;
+      const mrIdx = args.indexOf('--max-regen');
+      if (mrIdx !== -1 && args[mrIdx + 1]) {
+        maxRegenAttempts = parseInt(args[mrIdx + 1], 10);
+      }
+
+      console.log(`=== PIPELINE VERIFY: Verificando piezas (id: ${entityId || 'todas'}, escenario: ${scenarioSlug || 'todos'}, job: ${jobId || 'todos'}, limit: ${limit || 'sin límite'}, all: ${all}) ===`);
+      const report = await verifyDraftAi({ jobId, limit, scenarioSlug, entityId, all, maxRegenAttempts });
 
       console.log(`\nTotal procesadas:   ${report.totalProcessed}`);
       console.log(`Pasan auto_verified: ${report.autoVerified}`);
       console.log(`Requieren cambios:  ${report.changesRequested}`);
       console.log(`Regeneradas:        ${report.regenerated}`);
+
+      if (report.trialResults && report.trialResults.length > 0) {
+        console.log('\n--- Ensayos Clínicos Verificados ---');
+        for (const tr of report.trialResults) {
+          console.log(`* Ensayo ${tr.acronym} (${tr.trialId}) -> ${tr.finalStatus.toUpperCase()}`);
+          if (tr.blockFailures.length > 0) {
+            console.log('  Fallos bloqueantes:');
+            tr.blockFailures.forEach((f) => console.log(`   [BLOCK] ${f}`));
+          }
+          if (tr.warnings.length > 0) {
+            console.log('  Advertencias:');
+            tr.warnings.forEach((w) => console.log(`   [WARN]  ${w}`));
+          }
+        }
+      }
 
       for (const r of report.results) {
         console.log(`\n* Pregunta ${r.questionId} -> ${r.finalStatus.toUpperCase()} (regeneraciones: ${r.regenerationsCount})`);
@@ -404,10 +438,24 @@ async function main(): Promise<void> {
         statusFilter = args[stIdx + 1];
       }
 
+      let outputFileName: string | undefined;
+      const outIdx = args.indexOf('--output-file');
+      if (outIdx !== -1 && args[outIdx + 1]) {
+        outputFileName = args[outIdx + 1];
+      }
+
+      let maxPerBatch: number | undefined;
+      const maxIdx = args.indexOf('--max-per-batch');
+      if (maxIdx !== -1 && args[maxIdx + 1]) {
+        maxPerBatch = parseInt(args[maxIdx + 1], 10);
+      }
+
       console.log(`=== PIPELINE EXPORT-REVIEW: Exportando lote para escenario '${scenarioSlug}' (status: ${statusFilter || 'todos no publicados'}) ===`);
       const result = await exportReviewBatch({
         scenarioSlug,
-        status: statusFilter
+        status: statusFilter,
+        outputFileName,
+        maxPerBatch
       });
 
       console.log(`\nTotal piezas exportadas: ${result.totalPieces}`);
@@ -437,6 +485,13 @@ async function main(): Promise<void> {
         failures.forEach((f) => console.error(`  - [${f.shortId}] (${f.entityType}) ${f.action}: ${f.error}`));
         process.exit(1);
       }
+    } else if (command === 'gen-ola2' || command === 'generate-ola2') {
+      const scIdx = args.indexOf('--scenario');
+      const scenario = scIdx !== -1 && args[scIdx + 1] ? args[scIdx + 1] : undefined;
+      const dryRun = args.includes('--dry-run');
+
+      console.log(`=== PIPELINE GEN-OLA2: Generando casos de Ola 2 ${scenario ? `para '${scenario}'` : 'para todos los escenarios'} ${dryRun ? '(--dry-run)' : ''} ===`);
+      await runGenerateOla2({ scenario, dryRun });
     } else {
       console.error(`Comando desconocido: '${command}'`);
       printHelp();

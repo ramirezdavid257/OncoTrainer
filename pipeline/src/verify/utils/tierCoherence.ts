@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { getRepoRoot } from '../../prompts/promptLoader';
+import { parseTiersMarkdown } from '../../../../scripts/build-tiers';
 
 export interface TierResource {
   name: string;
@@ -26,74 +27,102 @@ export interface TierCoherenceResult {
 
 let cachedTiersData: TiersData | null = null;
 
-export function loadTiersData(): TiersData {
-  if (cachedTiersData) return cachedTiersData;
+export function loadTiersData(forceRefresh = false): TiersData {
+  if (cachedTiersData && !forceRefresh) return cachedTiersData;
 
   const root = getRepoRoot();
-  const tiersJsonPath = path.resolve(root, 'pipeline/data/tiers.json');
+  const tiersMdPath = path.resolve(root, 'docs/TIERS.md');
 
-  if (!fs.existsSync(tiersJsonPath)) {
-    throw new Error(`No se encontró pipeline/data/tiers.json en ${tiersJsonPath}. Ejecuta 'npm run build:tiers'.`);
+  if (fs.existsSync(tiersMdPath)) {
+    const raw = fs.readFileSync(tiersMdPath, 'utf8');
+    cachedTiersData = parseTiersMarkdown(raw);
+    return cachedTiersData;
   }
 
-  const raw = fs.readFileSync(tiersJsonPath, 'utf8');
-  cachedTiersData = JSON.parse(raw) as TiersData;
-  return cachedTiersData;
+  const tiersJsonPath = path.resolve(root, 'pipeline/data/tiers.json');
+  if (fs.existsSync(tiersJsonPath)) {
+    const raw = fs.readFileSync(tiersJsonPath, 'utf8');
+    cachedTiersData = JSON.parse(raw) as TiersData;
+    return cachedTiersData;
+  }
+
+  throw new Error(`No se encontró docs/TIERS.md ni pipeline/data/tiers.json`);
 }
 
 /**
  * Normaliza texto para búsqueda de palabras clave de fármacos/recursos.
  */
-function normalizeForKeywords(text: string): string {
+export function normalizeForKeywords(text: string): string {
   return text
     .toLowerCase()
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .replace(/[-/]/g, ' ')
-    .replace(/\s+/g, ' ');
+    .replace(/\s+/g, ' ')
+    .trim();
 }
 
 /**
  * Verifica si los fármacos o esquemas declarados en drugs_used de la opción correcta
  * son compatibles con el nivel de recursos (Tier).
  *
- * Solo evalúa los fármacos listados en drugs_used, permitiendo que la justificación
- * o los distractores mencionen libremente terapias no disponibles sin falsos bloqueos.
+ * Aplica la Regla 4 de docs/TIERS.md:
+ * "Cualquier recurso que no figure en esta tabla se considera solo de recursos óptimos (Tier 1)
+ * hasta que el Dr. Ramírez lo clasifique."
  */
 export function checkTierCoherenceFromDrugsUsed(
   drugsUsed: string[],
   tier: number,
   tiersData: TiersData = loadTiersData()
 ): TierCoherenceResult {
+  // En Tier 1 (recursos óptimos), todos los fármacos de guías vigentes están disponibles
   if (tier === 1) {
     return { coherent: true, tier };
   }
 
-  for (const drug of drugsUsed || []) {
+  const drugs = (drugsUsed || []).map((d) => d.trim()).filter(Boolean);
+  if (drugs.length === 0) {
+    return { coherent: true, tier };
+  }
+
+  for (const drug of drugs) {
     const normDrug = normalizeForKeywords(drug);
 
-    for (const resource of tiersData.resources) {
-      let isAllowed = true;
-      if (tier === 3) {
-        isAllowed = resource.tier3;
-      } else if (tier === 2) {
-        isAllowed = resource.tier2;
-      }
+    // Buscar recursos clasificados que coincidan con este fármaco
+    const matchingResources: Array<{ resource: TierResource; keyword: string }> = [];
 
-      if (!isAllowed) {
-        for (const kw of resource.keywords) {
-          const normKw = normalizeForKeywords(kw);
-          const regex = new RegExp(`(^|\\s)${normKw.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')}(\\s|$)`, 'i');
-          if (regex.test(normDrug)) {
-            return {
-              coherent: false,
-              disallowedResource: resource.name,
-              matchedKeyword: kw,
-              tier,
-              reason: `La opción correcta prescribe el fármaco '${drug}' (recurso '${resource.name}'), el cual NO está disponible en Tier ${tier} según docs/TIERS.md.`
-            };
-          }
+    for (const resource of tiersData.resources) {
+      for (const kw of resource.keywords) {
+        const normKw = normalizeForKeywords(kw);
+        const regex = new RegExp(`(^|\\s)${normKw.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')}(\\s|$)`, 'i');
+        if (regex.test(normDrug)) {
+          matchingResources.push({ resource, keyword: kw });
+          break;
         }
+      }
+    }
+
+    // Regla 4 de TIERS.md: Lo no listado en la tabla es SOLO de recursos óptimos (Tier 1)
+    if (matchingResources.length === 0) {
+      return {
+        coherent: false,
+        disallowedResource: drug,
+        tier,
+        reason: `El recurso o fármaco '${drug}' no figura en la tabla de docs/TIERS.md y, según la regla 4, se considera disponible únicamente en Tier 1 (recursos óptimos) hasta que sea clasificado formalmente.`
+      };
+    }
+
+    // Si coincide con recursos, comprobar que estén permitidos para este Tier
+    for (const match of matchingResources) {
+      const isAllowed = tier === 3 ? match.resource.tier3 : match.resource.tier2;
+      if (!isAllowed) {
+        return {
+          coherent: false,
+          disallowedResource: match.resource.name,
+          matchedKeyword: match.keyword,
+          tier,
+          reason: `La opción correcta prescribe el fármaco '${drug}' (recurso '${match.resource.name}'), el cual NO está disponible en Tier ${tier} según docs/TIERS.md.`
+        };
       }
     }
   }
@@ -111,7 +140,6 @@ export function checkTierCoherence(
   tier: number,
   tiersData: TiersData = loadTiersData()
 ): TierCoherenceResult {
-  // En Tier 1 (recursos óptimos), todos los recursos de guía están disponibles
   if (tier === 1) {
     return { coherent: true, tier };
   }
@@ -129,7 +157,6 @@ export function checkTierCoherence(
     if (!isAllowed) {
       for (const kw of resource.keywords) {
         const normKw = normalizeForKeywords(kw);
-        // Comprobar coincidencia como palabra o frase completa
         const regex = new RegExp(`(^|\\s)${normKw.replace(/[-/\\^$*+?.()|[\]{}]/g, '\\$&')}(\\s|$)`, 'i');
         if (regex.test(targetText)) {
           return {

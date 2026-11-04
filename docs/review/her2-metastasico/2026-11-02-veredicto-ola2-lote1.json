@@ -1,0 +1,98 @@
+{
+  "scenario": "her2-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-02",
+  "note": "Ola 2 · Lote 1: revisión clínica del coordinador. Piezas pendientes de decisión de Tier no se incluyen.",
+  "items": [
+    {
+      "id": "8c6ccc9a",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "e3d364ba",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "4675077f",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "afa4094e",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "c3bee31a",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "29481142",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "39b8eaed",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "c15128a6",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "4aa99e5e",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "c3238530",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "c6867c3e",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "84c76374",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "c1781a5e",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: duplica a 8c6ccc9a (Tier 1, CLEOPATRA en primera línea)."
+    },
+    {
+      "id": "494c8209",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: duplica a 4aa99e5e (Tier 3, taxano + trastuzumab en primera línea)."
+    },
+    {
+      "id": "204c7a3d",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: duplica a 4675077f y, con progresión solo en SNC y enfermedad sistémica controlada, la conducta estándar es tratamiento local manteniendo la terapia sistémica; cambiar a tucatinib no es la única respuesta correcta."
+    }
+  ]
+}

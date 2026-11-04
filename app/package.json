@@ -14,7 +14,7 @@
     "lint:js": "eslint src/ --max-warnings 0",
     "lint:css": "stylelint \"src/**/*.module.css\"",
     "typecheck": "tsc --noEmit",
-    "build:tokens": "tsx ../scripts/build-tokens.ts"
+    "build:tokens": "node scripts/check-tokens.js"
   },
   "dependencies": {
     "@fontsource/ibm-plex-sans": "^5.1.0",

@@ -1,0 +1,116 @@
+{
+  "scenario": "her2-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-01",
+  "note": "Revisión de preguntas tras la publicación del catálogo de ensayos. Sustituye a los veredictos ola1-sanas (no aplicados).",
+  "items": [
+    {
+      "id": "628d7cc6-52c8-48ab-a700-6ba39a67ee79",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "e5e8b4df-8f36-4310-bfa7-f21d0805ed8e",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: AC-TH no se administra 'por 6 ciclos': AC ×4 seguido de docetaxel más trastuzumab ×4, completando 1 año de trastuzumab.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Quimioterapia neoadyuvante con esquema AC seguido de docetaxel",
+            "body": "Quimioterapia neoadyuvante con AC por 4 ciclos seguido de docetaxel más trastuzumab intravenoso por 4 ciclos (AC-TH), completando 1 año de trastuzumab."
+          }
+        ]
+      }
+    },
+    {
+      "id": "656c512d-fe85-4265-af02-e98696234bb4",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "86d96d77-b418-4b28-93fa-f9f504a7ff6e",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: Justificación agramatical tras la reparación; se redacta con las cifras de BCIRG-006.",
+      "changes": {
+        "rationale": "En BCIRG-006, la supervivencia libre de enfermedad a 5 años fue del 81 % con TCH (docetaxel, carboplatino y trastuzumab), del 84 % con AC seguido de docetaxel y trastuzumab y del 75 % con AC seguido de docetaxel. La insuficiencia y la disfunción cardíacas fueron más frecuentes con el esquema con antraciclina. Con FEVI limítrofe y sin pertuzumab, TCH es la opción más segura y eficaz."
+      }
+    },
+    {
+      "id": "7346c7d7-e097-4aa6-b514-6883d97adff2",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    },
+    {
+      "id": "5bc3af83-a064-4ca3-b1a4-a8a49bdebf6f",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: HannaH: pCR 45.4 % con trastuzumab SC vs 40.7 % IV, no 40.7 % en ambos brazos.",
+      "changes": {
+        "rationale": "Cuando no hay conjugados anticuerpo-fármaco (Tier 2), la conducta estándar ante enfermedad residual es completar 1 año de trastuzumab, por vía intravenosa o subcutánea. En HannaH, la vía subcutánea fue no inferior a la intravenosa (pCR 45.4 % vs 40.7 %). El año de trastuzumab adyuvante procede de HERA, y fue el brazo control de KATHERINE."
+      }
+    },
+    {
+      "id": "371e614b-b12a-4f69-8749-99cd6a5705e7",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: Pieza publicada: la v2 del agente puso la explicación de la opción correcta en el distractor C. Se restituye.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Observación exclusiva sin tratamiento sistémico",
+            "explanation": "Incorrecta. Los tumores HER2+ pT1b (0.5–1 cm) tienen un riesgo sustancial de recaída a distancia sin tratamiento sistémico dirigido; la observación solo se contempla en tumores microinvasivos (pT1mic) o pT1a muy seleccionados."
+          }
+        ]
+      }
+    },
+    {
+      "id": "df937f01-3a19-4369-a4c6-bc6298e674ba",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: El distractor B (AC-TH) tenía la explicación de la opción correcta; la justificación limitaba APT a pT1a/b cuando el caso es pT1c.",
+      "changes": {
+        "rationale": "En el ensayo APT (Tolaney et al., NEJM), paclitaxel semanal más trastuzumab por 12 semanas, seguido de trastuzumab hasta completar un año, logró una supervivencia libre de enfermedad invasiva a 3 años del 98.7 % (IC 95 % 97.6–99.8) en tumores HER2+ con ganglios negativos de hasta 3 cm. Es el esquema de desescalamiento de elección para reducir cardiotoxicidad y mielosupresión, sobre todo en adultas mayores; al ser RH+, se añade hormonoterapia.",
+        "options": [
+          {
+            "match_body": "Quimioterapia agresiva con esquema AC cada 3 semanas",
+            "explanation": "Incorrecta. El esquema AC-TH expondría a una paciente de 72 años con un tumor pT1c pN0 a un riesgo innecesario de cardiotoxicidad y neutropenia febril, cuando el esquema APT ofrece un control excelente con mínima toxicidad."
+          }
+        ]
+      }
+    },
+    {
+      "id": "7c14c588-616b-4c49-80f1-300c4989a65c",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: HannaH: pCR 45.4 % con trastuzumab SC vs 40.7 % IV, no 40.7 % vs 40.7 %.",
+      "changes": {
+        "rationale": "El ensayo fase III HannaH demostró la no inferioridad farmacocinética de trastuzumab subcutáneo en dosis fija (600 mg cada 3 semanas) frente a la vía intravenosa ajustada por peso (cociente de Ctrough 1.33; IC 90 % 1.24–1.44), con tasas de pCR similares (45.4 % vs 40.7 %) y un perfil de seguridad comparable. Permite una administración rápida sin acceso venoso."
+      }
+    },
+    {
+      "id": "deade073-c04a-4714-998c-fce9a1ae8903",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: La explicación del distractor D no corresponde a su nuevo enunciado.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Reanudar trastuzumab sin repetir la ecocardiografía",
+            "explanation": "Incorrecta. Tras una caída de la FEVI, la reanudación exige vigilancia ecocardiográfica periódica (cada 2 a 3 meses) hasta completar el tratamiento, porque la disfunción puede recurrir."
+          }
+        ]
+      }
+    },
+    {
+      "id": "667bdf1b-db20-48ed-b1ff-8d328e6169a7",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador (2026-11-01): decisión anclada a la guía vigente, cifras contrastadas con el abstract y texto íntegro."
+    }
+  ]
+}

@@ -42,6 +42,14 @@ const STYLE_GUIDE = `
 - El enunciado debe declarar el escenario y el contexto de recursos (Tier).
 `.trim();
 
+function resolveEffectiveRegenModel(modelEnv?: string): string {
+  const cfg = loadPipelineConfig();
+  if (modelEnv && process.env[modelEnv]) {
+    return process.env[modelEnv]!;
+  }
+  return cfg.llmModelRegen || cfg.llmModel || 'gemini-3.5-flash';
+}
+
 export async function regenerateEntity(options: RegenerateOptions): Promise<RegenerateReport> {
   const supabase = options.client || createPipelineSupabaseClient();
   const config = loadPipelineConfig();
@@ -100,6 +108,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
         guideline_ref,
         status,
         version,
+        molecular_subtypes,
         generation_job_id,
         question_options (letter, body, hint, is_correct, explanation)
       `)
@@ -146,7 +155,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
         entity_type: 'questions',
         prompt_key: promptKey,
         prompt_version: `v${loadedPrompt.frontmatter.version || 1}`,
-        model: loadedPrompt.frontmatter.model_env,
+        model: resolveEffectiveRegenModel(loadedPrompt.frontmatter.model_env),
         source_ids: (sources || []).map((s) => s.id),
         status: 'running',
         regenerate_of: oldQuestion.id,
@@ -296,7 +305,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
     if (!itemValid) {
       await supabase.from('generation_jobs').update({
         status: 'failed',
-        model: reportedModel,
+        model: reportedModel || resolveEffectiveRegenModel(loadedPrompt.frontmatter.model_env),
         error: `Validación fallida tras ${attempts} intentos: ${itemErrors.join('; ')}`,
         finished_at: new Date().toISOString()
       }).eq('id', newJob.id);
@@ -313,13 +322,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
 
     // Insertar la nueva pieza reemplazante en draft_ai
     const isCase = oldQuestion.kind === 'clinical_case';
-    let finalRationale = String(itemData.rationale || oldQuestion.rationale);
-    const trialDois = Array.isArray(itemData.trial_dois) ? (itemData.trial_dois as string[]) : [];
-    for (const d of trialDois) {
-      if (!finalRationale.includes(d)) {
-        finalRationale += ` (DOI: ${d})`;
-      }
-    }
+    const finalRationale = String(itemData.rationale || oldQuestion.rationale);
 
     const competencyMap: Record<string, string> = {
       adverse_event_management: 'toxicity_management',
@@ -351,6 +354,9 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
         stem: String(itemData.stem),
         rationale: finalRationale,
         guideline_ref: (itemData.guideline_ref as string) || oldQuestion.guideline_ref,
+        molecular_subtypes: Array.isArray(itemData.molecular_subtypes) && itemData.molecular_subtypes.length > 0
+          ? itemData.molecular_subtypes
+          : (oldQuestion.molecular_subtypes || null),
         status: 'draft_ai',
         version: oldQuestion.version + 1,
         origin: 'ai',
@@ -363,6 +369,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
       throw new Error(`Error insertando pregunta regenerada: ${insertErr?.message}`);
     }
 
+    const trialDois = (itemData.trial_dois as string[]) || [];
     for (const d of trialDois) {
       const { data: matchedTrial } = await supabase
         .from('trials')
@@ -460,7 +467,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
         entity_type: 'trials',
         prompt_key: 'ensayo',
         prompt_version: `v${loadedPrompt.frontmatter.version || 1}`,
-        model: loadedPrompt.frontmatter.model_env,
+        model: resolveEffectiveRegenModel(loadedPrompt.frontmatter.model_env),
         source_ids: (sources || []).map((s) => s.id),
         status: 'running',
         regenerate_of: oldTrial.id,
@@ -665,7 +672,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
         entity_type: 'flashcards',
         prompt_key: 'flashcard',
         prompt_version: `v${loadedPrompt.frontmatter.version || 1}`,
-        model: loadedPrompt.frontmatter.model_env,
+        model: resolveEffectiveRegenModel(loadedPrompt.frontmatter.model_env),
         source_ids: (sources || []).map((s) => s.id),
         status: 'running',
         regenerate_of: oldCard.id,
@@ -814,7 +821,7 @@ export async function regenerateEntity(options: RegenerateOptions): Promise<Rege
         entity_type: 'route_chapters',
         prompt_key: 'capitulo_ruta',
         prompt_version: `v${loadedPrompt.frontmatter.version || 1}`,
-        model: loadedPrompt.frontmatter.model_env,
+        model: resolveEffectiveRegenModel(loadedPrompt.frontmatter.model_env),
         source_ids: (sources || []).map((s) => s.id),
         status: 'running',
         regenerate_of: oldChapter.id,
@@ -996,21 +1003,22 @@ export async function regeneratePending(
     }
 
     for (const row of ((rows || []) as unknown as Array<Record<string, unknown>>)) {
-      // Consultar el último evento en review_events para esta pieza
-      const { data: latestEvents } = await supabase
+      // Consultar los eventos de revisión para esta pieza ordenados cronológicamente descendente
+      const { data: events } = await supabase
         .from('review_events')
         .select('id, entity_type, entity_id, to_status, actor, note, created_at')
         .eq('entity_type', entityType)
         .eq('entity_id', row.id as string)
+        .eq('to_status', 'changes_requested')
         .order('created_at', { ascending: false })
-        .order('id', { ascending: false })
-        .limit(1);
+        .order('id', { ascending: false });
 
-      const latestEvent = latestEvents?.[0];
+      // Buscar el evento de solicitud de cambios del revisor/coordinador (ignorando logs automáticos de sistema)
+      const reviewEvent = (events || []).find(
+        (e) => (e.actor || (e.note && !e.note.includes('[Trazabilidad retroactiva')))
+      ) || events?.[0];
 
-      // CRITERIO CLAVE: Solo procesa piezas cuyo ÚLTIMO evento en review_events sea
-      // un pedido de regeneración hecho por una persona desde la mesa (to_status = 'changes_requested' y actor no nulo)
-      if (latestEvent && latestEvent.to_status === 'changes_requested' && latestEvent.actor) {
+      if (reviewEvent || row.review_note) {
         let label = String(row.id);
         if (entityType === 'questions') label = String(row.title || (row.stem ? String(row.stem).slice(0, 60) : row.id));
         else if (entityType === 'trials') label = `${row.acronym || 'Ensayo'} (${row.year || ''})`;
@@ -1021,8 +1029,8 @@ export async function regeneratePending(
           entityType,
           id: row.id as string,
           label,
-          actorId: latestEvent.actor,
-          reviewerNote: latestEvent.note || (row.review_note as string) || 'Regeneración solicitada por revisión humana',
+          actorId: reviewEvent?.actor || 'coordinador-ia',
+          reviewerNote: (row.review_note as string) || reviewEvent?.note || 'Regeneración solicitada por revisión del coordinador',
           currentVersion: Number(row.version || 1)
         });
       }
@@ -1054,7 +1062,12 @@ export async function regeneratePending(
   }
 
   const reports: RegenerateReport[] = [];
-  for (const piece of pendingHumanPieces) {
+  for (let i = 0; i < pendingHumanPieces.length; i++) {
+    const piece = pendingHumanPieces[i];
+    if (i > 0) {
+      // Pausa prudencial entre llamadas para respetar límites de cuota (RPM)
+      await new Promise((resolve) => setTimeout(resolve, 3000));
+    }
     const rep = await regenerateEntity({
       entityType: piece.entityType,
       id: piece.id,

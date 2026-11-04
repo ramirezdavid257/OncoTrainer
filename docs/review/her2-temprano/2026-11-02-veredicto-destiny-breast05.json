@@ -1,0 +1,26 @@
+{
+  "scenario": "her2-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-02",
+  "note": "DESTINY-Breast05 y los dos casos que lo citan.",
+  "items": [
+    {
+      "id": "94cb0766",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado: DOI y PMID verificados; HR 0.47 (IC 95% 0.34–0.66), iDFS a 3 años 92.4% vs 83.7%, EPI 9.6% vs 1.6% coinciden con el abstract."
+    },
+    {
+      "id": "963c95e8",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    },
+    {
+      "id": "4d0fdbd9",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado."
+    }
+  ]
+}

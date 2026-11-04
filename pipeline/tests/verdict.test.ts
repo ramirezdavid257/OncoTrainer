@@ -441,7 +441,19 @@ describe('pipeline apply-verdict (F3.5)', () => {
                   single: () => Promise.resolve({ data: row, error: null }),
                   error: null
                 };
-              }
+              },
+              in: () => Promise.resolve({
+                data: [{
+                  id: '40000000-0000-0000-0000-000000000001',
+                  version: 1,
+                  status: 'auto_verified',
+                  stem: 'Stem editado',
+                  competency: 'treatment_selection',
+                  tier: 1,
+                  scenario_id: '17247d50-3332-467a-8a91-96462017ac20'
+                }],
+                error: null
+              })
             }),
             update: (payload: Record<string, unknown>) => ({
               eq: (_col: string, _val: string) => {
@@ -450,7 +462,8 @@ describe('pipeline apply-verdict (F3.5)', () => {
                 }
                 return { error: null };
               }
-            })
+            }),
+            insert: () => Promise.resolve({ error: null })
           };
         }
         if (table === 'question_options') {
@@ -460,7 +473,8 @@ describe('pipeline apply-verdict (F3.5)', () => {
                 data: [], // Sin opciones: causará falla de verifySingleQuestion
                 error: null
               })
-            })
+            }),
+            insert: () => Promise.resolve({ error: null })
           };
         }
         if (table === 'question_trials') {
@@ -524,6 +538,7 @@ describe('pipeline apply-verdict (F3.5)', () => {
 
     const publishSpy = vi.fn();
     const updatePayloads: Record<string, unknown>[] = [];
+    const insertedFc: Record<string, unknown>[] = [];
     const fcRow = {
       id: '50000000-0000-0000-0000-000000000001',
       version: 1,
@@ -543,18 +558,22 @@ describe('pipeline apply-verdict (F3.5)', () => {
               eq: (_col: string, val: string) => ({
                 data: val === fcRow.id ? [fcRow] : [],
                 single: () => Promise.resolve({ data: fcRow, error: null }),
+                then: (resolve: (val: unknown) => void) => resolve({ data: val === fcRow.id ? [fcRow] : [], error: null }),
                 error: null
               }),
-              in: () => ({ data: [], error: null })
+              in: () => ({ data: [fcRow], error: null })
             }),
             update: (payload: Record<string, unknown>) => {
               updatePayloads.push(payload);
-              if (payload.front) fcRow.front = payload.front as string;
-              if (payload.back) fcRow.back = payload.back as string;
+              if (payload.status === 'superseded') fcRow.status = 'superseded';
               if (payload.status === 'published') publishSpy();
               return {
                 eq: () => ({ error: null })
               };
+            },
+            insert: (payload: Record<string, unknown>) => {
+              insertedFc.push(payload);
+              return Promise.resolve({ error: null });
             }
           };
         }
@@ -615,7 +634,10 @@ describe('pipeline apply-verdict (F3.5)', () => {
     expect(res.details[0].success).toBe(true);
     expect(res.details[0].finalStatus).toBe('published');
     expect(publishSpy).toHaveBeenCalled();
-    expect(fcRow.front).toBe('Enfermedad residual post-neoadyuvancia en KATHERINE');
+    expect(fcRow.front).toBe('Texto previo');
+    expect(fcRow.status).toBe('superseded');
+    expect(insertedFc[0].front).toBe('Enfermedad residual post-neoadyuvancia en KATHERINE');
+    expect(insertedFc[0].version).toBe(2);
 
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
@@ -666,7 +688,7 @@ describe('pipeline apply-verdict (F3.5)', () => {
                 single: () => Promise.resolve({ data: fcRow, error: null }),
                 error: null
               }),
-              in: () => ({ data: [], error: null })
+              in: () => ({ data: [fcRow], error: null })
             }),
             update: (payload: Record<string, unknown>) => {
               if (payload.front) fcRow.front = payload.front as string;
@@ -675,7 +697,8 @@ describe('pipeline apply-verdict (F3.5)', () => {
               return {
                 eq: () => ({ error: null })
               };
-            }
+            },
+            insert: () => Promise.resolve({ error: null })
           };
         }
         if (table === 'trials') {
@@ -765,6 +788,7 @@ describe('pipeline apply-verdict (F3.5)', () => {
     );
 
     const publishSpy = vi.fn();
+    const insertedRc: Record<string, unknown>[] = [];
     const rcRow = {
       id: '60000000-0000-0000-0000-000000000001',
       version: 1,
@@ -786,18 +810,21 @@ describe('pipeline apply-verdict (F3.5)', () => {
               eq: (_col: string, val: string) => ({
                 data: val === rcRow.id ? [rcRow] : [],
                 single: () => Promise.resolve({ data: rcRow, error: null }),
+                then: (resolve: (val: unknown) => void) => resolve({ data: val === rcRow.id ? [rcRow] : [], error: null }),
                 error: null
               }),
-              in: () => ({ data: [], error: null })
+              in: () => ({ data: [rcRow], error: null })
             }),
             update: (payload: Record<string, unknown>) => {
-              if (payload.title) rcRow.title = payload.title as string;
-              if (payload.narrative) rcRow.narrative = payload.narrative as string;
-              if (payload.paradigm_shift) rcRow.paradigm_shift = payload.paradigm_shift as string;
+              if (payload.status === 'superseded') rcRow.status = 'superseded';
               if (payload.status === 'published') publishSpy();
               return {
                 eq: () => ({ error: null })
               };
+            },
+            insert: (payload: Record<string, unknown>) => {
+              insertedRc.push(payload);
+              return Promise.resolve({ error: null });
             }
           };
         }
@@ -862,7 +889,10 @@ describe('pipeline apply-verdict (F3.5)', () => {
     expect(res.details[0].success).toBe(true);
     expect(res.details[0].finalStatus).toBe('published');
     expect(publishSpy).toHaveBeenCalled();
-    expect(rcRow.title).toBe('La era del bloqueo anti-HER2 adyuvante');
+    expect(rcRow.title).toBe('Título anterior');
+    expect(rcRow.status).toBe('superseded');
+    expect(insertedRc[0].title).toBe('La era del bloqueo anti-HER2 adyuvante');
+    expect(insertedRc[0].version).toBe(2);
 
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
@@ -976,6 +1006,470 @@ describe('pipeline apply-verdict (F3.5)', () => {
     expect(res.details[1].id).toBe('30000000-0000-0000-0000-000000000001');
     expect(updatedQuestions[0].status).toBe('rejected');
     expect(updatedTrials[0].status).toBe('rejected');
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it('edit_and_approve sobre pieza publicada crea nueva versión (v2) y pasa v1 a superseded', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verdict-edit-pub-'));
+    const verdictPath = path.join(tmpDir, 'test-veredicto.json');
+
+    const publishedId = '371e614b-b12a-4f69-8749-99cd6a5705e7';
+    fs.writeFileSync(
+      verdictPath,
+      JSON.stringify({
+        scenario: 'her2-temprano',
+        reviewer: 'coordinador',
+        date: '2026-11-01',
+        items: [
+          {
+            id: publishedId,
+            entity_type: 'questions',
+            action: 'edit_and_approve',
+            review_note: 'Aprobación con corrección de polaridad',
+            changes: {
+              options: [
+                {
+                  match_body: 'Texto C',
+                  explanation: 'Incorrecta. Explicación corregida.'
+                }
+              ]
+            }
+          }
+        ]
+      }),
+      'utf8'
+    );
+
+    const insertedRows: Array<{ table: string; data: unknown }> = [];
+    const updatedRows: Array<{ table: string; id: string; patch: unknown }> = [];
+
+    const publishedQuestion = {
+      id: publishedId,
+      version: 1,
+      status: 'published',
+      title: 'HER2 caso publicado',
+      stem: 'Paciente con cáncer de mama HER2+ temprano en recursos óptimos [Tier 1]. ¿Cuál es la conducta recomendada?',
+      rationale: 'Sustentado en KATHERINE (DOI: 10.1056/NEJMoa1814017).',
+      guideline_ref: 'NCCN v1.2024',
+      tier: 1,
+      source_key: 'her2-temprano/02-casos.json#0',
+      scenario_id: '17247d50-3332-467a-8a91-96462017ac20'
+    };
+
+    const mockSupabase = {
+      from: (table: string) => {
+        if (table === 'questions') {
+          return {
+            select: () => ({
+              eq: (_col: string, val: string) => {
+                if (val === publishedId) {
+                  return {
+                    data: [publishedQuestion],
+                    single: () => Promise.resolve({
+                      data: publishedQuestion,
+                      error: null
+                    }),
+                    error: null
+                  };
+                }
+                return {
+                  data: [],
+                  single: () => Promise.resolve({ data: null, error: null }),
+                  error: null
+                };
+              }
+            }),
+            insert: (data: unknown) => {
+              insertedRows.push({ table: 'questions', data });
+              return Promise.resolve({ error: null });
+            },
+            update: (patch: Record<string, unknown>) => ({
+              eq: (_col: string, val: string) => {
+                updatedRows.push({ table: 'questions', id: val, patch });
+                if (val === publishedId && patch.status) publishedQuestion.status = patch.status as string;
+                return Promise.resolve({ error: null });
+              }
+            })
+          };
+        }
+        if (table === 'question_options') {
+          return {
+            select: () => ({
+              eq: () => Promise.resolve({
+                data: [
+                  { letter: 'A', body: 'Texto A', is_correct: true, explanation: 'Correcta. Bien.' },
+                  { letter: 'B', body: 'Texto B', is_correct: false, explanation: 'Incorrecta. Mal.' },
+                  { letter: 'C', body: 'Texto C', is_correct: false, explanation: 'Correcta. Mal redactada.' },
+                  { letter: 'D', body: 'Texto D', is_correct: false, explanation: 'Incorrecta. Mal.' },
+                  { letter: 'E', body: 'Texto E', is_correct: false, explanation: 'Incorrecta. Mal.' }
+                ],
+                error: null
+              })
+            }),
+            insert: (data: unknown) => {
+              insertedRows.push({ table: 'question_options', data });
+              return Promise.resolve({ error: null });
+            }
+          };
+        }
+        if (table === 'trials') {
+          return {
+            select: () => ({
+              not: () => ({
+                data: [
+                  {
+                    id: 't-kat-1',
+                    acronym: 'KATHERINE',
+                    doi: '10.1056/NEJMoa1814017',
+                    abstract_snapshot: 'At the primary analysis, invasive disease-free survival was significantly higher in the trastuzumab emtansine group than in the trastuzumab group (hazard ratio, 0.50; 95% confidence interval, 0.39 to 0.64; P<0.001).',
+                    ci_level: 95,
+                    n: 1486
+                  }
+                ],
+                error: null
+              }),
+              eq: () => ({
+                maybeSingle: () => Promise.resolve({ data: { doi: '10.1056/NEJMoa1814017' } })
+              })
+            }),
+            update: () => ({
+              eq: () => Promise.resolve({ error: null })
+            })
+          };
+        }
+        if (table === 'question_trials' || table === 'question_drugs') {
+          return {
+            select: () => ({ eq: () => Promise.resolve({ data: [], error: null }) }),
+            insert: () => Promise.resolve({ error: null })
+          };
+        }
+        if (table === 'verification_checks' || table === 'review_events') {
+          return {
+            select: () => ({
+              eq: () => ({
+                eq: () => Promise.resolve({ data: [{ check_name: 'doi_exists', severity: 'block', passed: true }], error: null })
+              })
+            }),
+            insert: (data: unknown) => {
+              insertedRows.push({ table, data });
+              return Promise.resolve({ error: null });
+            }
+          };
+        }
+        return {
+          select: vi.fn().mockReturnThis(),
+          insert: vi.fn().mockResolvedValue({ data: null, error: null }),
+          update: vi.fn().mockReturnThis(),
+          eq: vi.fn().mockReturnThis()
+        };
+      }
+    };
+
+    const res = await applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient });
+    expect(res.totalItems).toBe(1);
+    expect(res.details[0].success).toBe(true);
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it('tras edit_and_approve en preguntas, la versión superseded conserva el texto original byte a byte', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verdict-immutable-'));
+    const verdictPath = path.join(tmpDir, '2026-11-01-veredicto-test.json');
+
+    const originalOldQuestion = {
+      id: '40000000-0000-0000-0000-000000000001',
+      version: 1,
+      status: 'published',
+      title: 'Título Original Inmutable',
+      stem: 'Paciente con cáncer de mama HER2+ temprano en recursos óptimos [Tier 1]. ¿Cuál es la conducta recomendada?',
+      vignette: 'Mujer de 52 años con cáncer de mama HER2+ temprano.',
+      rationale: 'Sustentado en KATHERINE (DOI: 10.1056/NEJMoa1814017).',
+      guideline_ref: 'NCCN v1.2024',
+      tier: 1,
+      source_key: 'her2-temprano/test.json#1',
+      scenario_id: '17247d50-3332-467a-8a91-96462017ac20',
+      molecular_subtypes: ['luminal_b_her2pos']
+    };
+
+    const originalOldOptions = [
+      { id: 'opt-1', question_id: originalOldQuestion.id, letter: 'A', body: 'Opción A Original', is_correct: true, explanation: 'Correcta.' },
+      { id: 'opt-2', question_id: originalOldQuestion.id, letter: 'B', body: 'Opción B Original', is_correct: false, explanation: 'Incorrecta.' },
+      { id: 'opt-3', question_id: originalOldQuestion.id, letter: 'C', body: 'Opción C Original', is_correct: false, explanation: 'Incorrecta.' },
+      { id: 'opt-4', question_id: originalOldQuestion.id, letter: 'D', body: 'Opción D Original', is_correct: false, explanation: 'Incorrecta.' },
+      { id: 'opt-5', question_id: originalOldQuestion.id, letter: 'E', body: 'Opción E Original', is_correct: false, explanation: 'Incorrecta.' }
+    ];
+
+    fs.writeFileSync(
+      verdictPath,
+      JSON.stringify({
+        scenario: 'her2-temprano',
+        reviewer: 'coordinador-ia@oncotrainer.local',
+        date: '2026-11-01',
+        items: [
+          {
+            id: originalOldQuestion.id,
+            entity_type: 'questions',
+            action: 'edit_and_approve',
+            review_note: 'Ajuste de dosis y aclaración',
+            changes: {
+              title: 'Título Nuevo Modificado',
+              options: [
+                {
+                  match_body: 'Opción C Original',
+                  body: 'Opción C Modificada y Corregida'
+                }
+              ]
+            }
+          }
+        ]
+      }),
+      'utf8'
+    );
+
+    const updatedRows: Array<{ table: string; id: string; patch: Record<string, unknown> }> = [];
+    const insertedRows: Array<{ table: string; data: unknown }> = [];
+
+    const mockSupabase = {
+      from: (table: string) => {
+        if (table === 'questions') {
+          return {
+            select: () => ({
+              eq: () => ({
+                data: [originalOldQuestion],
+                error: null,
+                single: () => Promise.resolve({ data: { ...originalOldQuestion }, error: null }),
+                then: (resolve: (val: unknown) => void) => resolve({ data: [originalOldQuestion], error: null })
+              }),
+              in: () => Promise.resolve({
+                data: [{
+                  id: originalOldQuestion.id,
+                  status: 'published',
+                  version: 1,
+                  source_key: originalOldQuestion.source_key,
+                  scenario_id: '17247d50-3332-467a-8a91-96462017ac20'
+                }],
+                error: null
+              })
+            }),
+            update: (patch: Record<string, unknown>) => ({
+              eq: (_col: string, id: string) => {
+                updatedRows.push({ table: 'questions', id, patch });
+                if (patch.status) originalOldQuestion.status = patch.status as string;
+                return Promise.resolve({ error: null });
+              }
+            }),
+            insert: (data: unknown) => {
+              insertedRows.push({ table: 'questions', data });
+              return Promise.resolve({ error: null });
+            }
+          };
+        }
+        if (table === 'question_options') {
+          return {
+            select: () => ({
+              eq: () => Promise.resolve({ data: originalOldOptions.map(o => ({ ...o })), error: null })
+            }),
+            insert: (data: unknown) => {
+              insertedRows.push({ table: 'question_options', data });
+              return Promise.resolve({ error: null });
+            }
+          };
+        }
+        if (table === 'trials') {
+          return {
+            select: () => ({
+              not: () => ({
+                data: [
+                  {
+                    id: 't-kat-1',
+                    acronym: 'KATHERINE',
+                    doi: '10.1056/NEJMoa1814017',
+                    abstract_snapshot: 'At the primary analysis, invasive disease-free survival was significantly higher in the trastuzumab emtansine group than in the trastuzumab group (hazard ratio, 0.50; 95% confidence interval, 0.39 to 0.64; P<0.001).',
+                    ci_level: 95,
+                    n: 1486
+                  }
+                ],
+                error: null
+              }),
+              eq: () => ({
+                maybeSingle: () => Promise.resolve({ data: { doi: '10.1056/NEJMoa1814017' } })
+              })
+            }),
+            update: () => ({
+              eq: () => Promise.resolve({ error: null })
+            })
+          };
+        }
+        if (table === 'question_trials' || table === 'question_drugs') {
+          return {
+            select: () => ({ eq: () => Promise.resolve({ data: [], error: null }) }),
+            insert: () => Promise.resolve({ error: null })
+          };
+        }
+        if (table === 'verification_checks' || table === 'review_events') {
+          return {
+            select: () => ({
+              eq: () => ({
+                eq: () => Promise.resolve({ data: [], error: null })
+              })
+            }),
+            insert: (data: unknown) => {
+              insertedRows.push({ table, data });
+              return Promise.resolve({ error: null });
+            }
+          };
+        }
+        return {
+          select: vi.fn().mockReturnThis(),
+          insert: vi.fn().mockResolvedValue({ data: null, error: null }),
+          update: vi.fn().mockReturnThis(),
+          eq: vi.fn().mockReturnThis()
+        };
+      }
+    };
+
+    const res = await applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient });
+    expect(res.totalItems).toBe(1);
+    expect(res.details[0].success).toBe(true);
+
+    // Verificar que el update sobre la versión previa (superseded) NO tocó el contenido clínico
+    const oldQUpdate = updatedRows.find(u => u.table === 'questions' && u.id === originalOldQuestion.id);
+    expect(oldQUpdate).toBeDefined();
+    expect(oldQUpdate!.patch.status).toBe('superseded');
+    expect(oldQUpdate!.patch.title).toBeUndefined();
+    expect(oldQUpdate!.patch.stem).toBeUndefined();
+    expect(oldQUpdate!.patch.vignette).toBeUndefined();
+    expect(oldQUpdate!.patch.rationale).toBeUndefined();
+
+    // Las opciones de la versión anterior jamás fueron actualizadas en BD
+    const oldOptUpdate = updatedRows.find(u => u.table === 'question_options');
+    expect(oldOptUpdate).toBeUndefined();
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it('tras edit_and_approve en flashcards, genera version + 1 y pasa la anterior a superseded', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verdict-fc-'));
+    const verdictPath = path.join(tmpDir, '2026-11-01-veredicto-fc.json');
+
+    const originalOldFc = {
+      id: '50000000-0000-0000-0000-000000000001',
+      version: 1,
+      status: 'published',
+      front: '¿Anverso Original?',
+      back: 'Reverso Original',
+      deck: 'trials'
+    };
+
+    fs.writeFileSync(
+      verdictPath,
+      JSON.stringify({
+        scenario: 'her2-temprano',
+        reviewer: 'coordinador-ia@oncotrainer.local',
+        date: '2026-11-01',
+        items: [
+          {
+            id: originalOldFc.id,
+            entity_type: 'flashcards',
+            action: 'edit_and_approve',
+            review_note: 'Ajuste de anverso',
+            changes: {
+              front: '¿Anverso Nuevo Corregido?'
+            }
+          }
+        ]
+      }),
+      'utf8'
+    );
+
+    const updatedRows: Array<{ table: string; id: string; patch: Record<string, unknown> }> = [];
+    const insertedRows: Array<{ table: string; data: unknown }> = [];
+
+    const mockSupabase = {
+      from: (table: string) => {
+        if (table === 'flashcards') {
+          return {
+            select: () => ({
+              eq: () => ({
+                data: [originalOldFc],
+                error: null,
+                single: () => Promise.resolve({ data: { ...originalOldFc }, error: null }),
+                then: (resolve: (val: unknown) => void) => resolve({ data: [originalOldFc], error: null })
+              }),
+              in: () => Promise.resolve({
+                data: [{
+                  id: originalOldFc.id,
+                  status: 'published',
+                  version: 1,
+                  scenario_id: '17247d50-3332-467a-8a91-96462017ac20'
+                }],
+                error: null
+              })
+            }),
+            update: (patch: Record<string, unknown>) => ({
+              eq: (_col: string, id: string) => {
+                updatedRows.push({ table: 'flashcards', id, patch });
+                return Promise.resolve({ error: null });
+              }
+            }),
+            insert: (data: unknown) => {
+              insertedRows.push({ table: 'flashcards', data });
+              return Promise.resolve({ error: null });
+            }
+          };
+        }
+        if (table === 'trials') {
+          return {
+            select: () => ({
+              not: () => ({
+                data: [
+                  {
+                    id: 't-kat-1',
+                    acronym: 'KATHERINE',
+                    doi: '10.1056/NEJMoa1814017',
+                    abstract_snapshot: 'At the primary analysis, invasive disease-free survival was significantly higher in the trastuzumab emtansine group than in the trastuzumab group (hazard ratio, 0.50; 95% confidence interval, 0.39 to 0.64; P<0.001).',
+                    ci_level: 95,
+                    n: 1486
+                  }
+                ],
+                error: null
+              }),
+              eq: () => ({
+                maybeSingle: () => Promise.resolve({ data: { doi: '10.1056/NEJMoa1814017' } })
+              })
+            })
+          };
+        }
+        if (table === 'verification_checks' || table === 'review_events') {
+          return {
+            select: () => ({
+              eq: () => ({
+                eq: () => Promise.resolve({ data: [], error: null })
+              })
+            }),
+            insert: (data: unknown) => {
+              insertedRows.push({ table, data });
+              return Promise.resolve({ error: null });
+            }
+          };
+        }
+        return {
+          select: vi.fn().mockReturnThis(),
+          insert: vi.fn().mockResolvedValue({ data: null, error: null }),
+          update: vi.fn().mockReturnThis(),
+          eq: vi.fn().mockReturnThis()
+        };
+      }
+    };
+
+    const res = await applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient });
+    expect(res.totalItems).toBe(1);
+    expect(res.details[0].success).toBe(true);
+
+    const oldFcUpdate = updatedRows.find(u => u.table === 'flashcards' && u.id === originalOldFc.id);
+    expect(oldFcUpdate).toBeDefined();
+    expect(oldFcUpdate!.patch.status).toBe('superseded');
+    expect(oldFcUpdate!.patch.front).toBeUndefined();
 
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });

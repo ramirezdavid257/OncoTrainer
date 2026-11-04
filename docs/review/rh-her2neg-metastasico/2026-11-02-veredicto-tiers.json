@@ -1,0 +1,14 @@
+{
+  "scenario": "rh-her2neg-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-02",
+  "note": "Casos pendientes de Tier, tras la clasificación del Dr. Ramírez.",
+  "items": [
+    {
+      "id": "d77b9490",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado tras clasificación de Tiers del 2026-11-02."
+    }
+  ]
+}
