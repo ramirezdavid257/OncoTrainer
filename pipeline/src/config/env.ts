@@ -11,6 +11,7 @@ export interface PipelineConfig {
   llmModelFlashcard: string;
   llmMaxTokens: number;
   supabaseUrl: string;
+  supabaseAnonKey?: string;
   supabaseServiceRoleKey: string;
   contactEmail: string;
   ncbiApiKey?: string;
@@ -90,6 +91,15 @@ export function loadPipelineConfig(overrides: Partial<PipelineConfig> = {}): Pip
     appEnv.VITE_SUPABASE_URL ||
     '';
 
+  const supabaseAnonKey =
+    overrides.supabaseAnonKey ||
+    process.env.SUPABASE_ANON_KEY ||
+    process.env.VITE_SUPABASE_ANON_KEY ||
+    pipelineEnv.SUPABASE_ANON_KEY ||
+    pipelineEnv.VITE_SUPABASE_ANON_KEY ||
+    appEnv.VITE_SUPABASE_ANON_KEY ||
+    '';
+
   const supabaseServiceRoleKey =
     overrides.supabaseServiceRoleKey ||
     process.env.SUPABASE_SERVICE_ROLE_KEY ||
@@ -134,6 +144,7 @@ export function loadPipelineConfig(overrides: Partial<PipelineConfig> = {}): Pip
     llmModelFlashcard,
     llmMaxTokens,
     supabaseUrl,
+    supabaseAnonKey,
     supabaseServiceRoleKey,
     contactEmail,
     ncbiApiKey,

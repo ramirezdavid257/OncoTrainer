@@ -91,7 +91,8 @@ export async function getAuthenticatedCoordinatorClient(
   configOverride?: Partial<PipelineConfig>
 ): Promise<SupabaseClient> {
   const config = loadPipelineConfig(configOverride);
-  const authClient = createClient(config.supabaseUrl, 'sb_publishable', {
+  const anonKey = config.supabaseAnonKey || config.supabaseServiceRoleKey;
+  const authClient = createClient(config.supabaseUrl, anonKey, {
     auth: { autoRefreshToken: false, persistSession: false }
   });
 
