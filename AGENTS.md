@@ -58,14 +58,15 @@ Lee `docs/PRODUCT.md` para el concepto completo y la estructura de la UX.
 14. Si una tarea es ambigua, toma la decisión más razonable, anótala en el reporte como **Supuesto** y sigue. Si la decisión es irreversible o cambia el esquema, el stack o el diseño, **detente y pregunta** en el reporte.
 15. No amplíes el alcance. Si ves algo que falta, anótalo en **Propuestas** del reporte.
 16. Al terminar cada tarea o bloque de tareas, entrega el reporte de `docs/handoff/REPORT_TEMPLATE.md`. El Dr. Ramírez se lo pasará al coordinador.
+17. El agente nunca redacta veredictos approve ni edit_and_approve. Solo aplica los archivos de veredicto que entrega el coordinador. Las ediciones mecánicas solo se aplican a piezas published y requieren un veredicto del coordinador que las autorice. Ninguna operación borra contenido.
 
 ### Proceso de revisión y datos
-17. Los archivos `*-veredicto.json` los redacta SOLO el coordinador. Tú nunca creas ni editas un veredicto; si una pieza necesita aprobación, exportas el lote con `export-review` y te detienes.
-18. Nunca modifiques ids (UUID) de filas existentes con SQL manual. Si un veredicto no coincide con los ids de la base, reporta la discrepancia y detente.
-19. Nunca reimportes un lote ya publicado desde cero.
-20. Nunca ejecutar pruebas que borren o recreen la base ot. Las pruebas automatizadas del esquema de base de datos (`supabase/tests/run.sh`) deben ejecutarse sobre una base temporal separada (`ot_test`), nunca sobre `ot`.
-21. `guideline_ref` obligatorio: todo caso clínico debe estar anclado a una guía clínica formal (ASCO, ESMO, NCCN, etc.) indicando versión y número o acápite de recomendación específica. La respuesta correcta y las cifras estadísticas citadas deben sustentarse exclusivamente en el ensayo clínico y abstract oficial correspondiente.
-22. Nunca despublicar contenido aprobado sin listarlo en el reporte.
+18. Los archivos `*-veredicto.json` los redacta SOLO el coordinador. Tú nunca creas ni editas un veredicto; si una pieza necesita aprobación, exportas el lote con `export-review` y te detienes.
+19. Nunca modifiques ids (UUID) de filas existentes con SQL manual. Si un veredicto no coincide con los ids de la base, reporta la discrepancia y detente.
+20. Nunca reimportes un lote ya publicado desde cero.
+21. Nunca ejecutar pruebas que borren o recreen la base ot. Las pruebas automatizadas del esquema de base de datos (`supabase/tests/run.sh`) deben ejecutarse sobre una base temporal separada (`ot_test`), nunca sobre `ot`.
+22. `guideline_ref` obligatorio: todo caso clínico debe estar anclado a una guía clínica formal (ASCO, ESMO, NCCN, etc.) indicando versión y número o acápite de recomendación específica. La respuesta correcta y las cifras estadísticas citadas deben sustentarse exclusivamente en el ensayo clínico y abstract oficial correspondiente.
+23. Nunca despublicar contenido aprobado sin listarlo en el reporte.
 
 ## 5. Definición de terminado (para cada tarea)
 
