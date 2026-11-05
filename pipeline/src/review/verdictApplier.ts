@@ -161,7 +161,8 @@ export async function applyVerdict(
   }
 
   // 2. Conectar cliente Supabase con sesión del Coordinador IA (si no se inyectó mock en tests)
-  const supabase = options.supabase || (await getAuthenticatedCoordinatorClient());
+  const config = loadPipelineConfig(options.configOverride);
+  const supabase = options.supabase || (await getAuthenticatedCoordinatorClient(options.configOverride));
 
   // 3. FASE DE VALIDACIÓN PREVIA (TODO O NADA)
   // Verificar existencia de todas las piezas, opciones y viabilidad antes de hacer el primer cambio
@@ -234,6 +235,26 @@ export async function applyVerdict(
           preValidationErrors.push(
             `${itemPrefix}: edit_and_approve solo procede sobre piezas 'published' o 'auto_verified' (estado actual: '${resolved.status}').`
           );
+        }
+
+        // Regla: edit_and_approve sobre piezas 'auto_verified' exige un veredicto firmado por el coordinador
+        if (resolved.status === 'auto_verified') {
+          const reviewer =
+            typeof parsedJson === 'object' && parsedJson !== null && !Array.isArray(parsedJson)
+              ? (parsedJson as { reviewer?: string }).reviewer
+              : undefined;
+
+          const isCoordinator =
+            typeof reviewer === 'string' &&
+            reviewer.trim().length > 0 &&
+            (reviewer.toLowerCase().includes('coordinador') ||
+              reviewer === (config.aiCoordinatorEmail || 'coordinador-ia@oncotrainer.local'));
+
+          if (!isCoordinator) {
+            preValidationErrors.push(
+              `${itemPrefix}: edit_and_approve sobre piezas 'auto_verified' exige un veredicto firmado por el coordinador (campo 'reviewer').`
+            );
+          }
         }
 
         const supported = ['questions', 'flashcards', 'route_chapters'];
@@ -317,7 +338,6 @@ export async function applyVerdict(
 
   const executionDetails: ApplyVerdictDetail[] = [];
 
-  const config = loadPipelineConfig(options.configOverride);
   const coordinatorEmail = (parsedJson as Record<string, unknown>).reviewer || config.aiCoordinatorEmail || 'coordinador-ia@oncotrainer.local';
   let coordinatorId: string | null = null;
   try {

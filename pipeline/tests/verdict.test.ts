@@ -37,6 +37,7 @@ describe('pipeline apply-verdict (F3.5)', () => {
       verdictPath,
       JSON.stringify({
         scenario: 'her2-temprano',
+        reviewer: 'coordinador-ia@oncotrainer.local',
         items: [
           {
             id: '40000000-0000-0000-0000-000000000001',
@@ -405,6 +406,7 @@ describe('pipeline apply-verdict (F3.5)', () => {
       verdictPath,
       JSON.stringify({
         scenario: 'her2-temprano',
+        reviewer: 'coordinador-ia@oncotrainer.local',
         items: [
           {
             id: '40000000-0000-0000-0000-000000000001',
@@ -520,6 +522,7 @@ describe('pipeline apply-verdict (F3.5)', () => {
       verdictPath,
       JSON.stringify({
         scenario: 'her2-temprano',
+        reviewer: 'coordinador-ia@oncotrainer.local',
         items: [
           {
             id: '50000000-0000-0000-0000-000000000001',
@@ -650,6 +653,7 @@ describe('pipeline apply-verdict (F3.5)', () => {
       verdictPath,
       JSON.stringify({
         scenario: 'her2-temprano',
+        reviewer: 'coordinador-ia@oncotrainer.local',
         items: [
           {
             id: '50000000-0000-0000-0000-000000000002',
@@ -770,6 +774,7 @@ describe('pipeline apply-verdict (F3.5)', () => {
       verdictPath,
       JSON.stringify({
         scenario: 'her2-temprano',
+        reviewer: 'coordinador-ia@oncotrainer.local',
         items: [
           {
             id: '60000000-0000-0000-0000-000000000001',
@@ -1625,6 +1630,107 @@ describe('pipeline apply-verdict (F3.5)', () => {
     expect(regenItem?.status).toBe('changes_requested');
     expect(regenItem?.review_note).toContain('reversión: publicada por error en cambio de nomenclatura');
     expect(regenItem?.review_note).toContain('Instrucciones originales del coordinador');
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  it('edit_and_approve sobre pieza auto_verified exige veredicto firmado por el coordinador', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verdict-coord-req-'));
+    const verdictUnsignedPath = path.join(tmpDir, 'veredicto-unsigned.json');
+    const verdictSignedPath = path.join(tmpDir, 'veredicto-signed.json');
+
+    const unsignedPayload = {
+      scenario: 'her2-temprano',
+      // Sin campo reviewer (edición mecánica o script sin firma del coordinador)
+      items: [
+        {
+          id: '40000000-0000-0000-0000-000000000030',
+          entity_type: 'questions',
+          action: 'edit_and_approve',
+          review_note: 'Ajuste mecánico de texto sin firma de coordinador',
+          changes: {
+            stem: 'Nuevo stem válido tras edición'
+          }
+        }
+      ]
+    };
+
+    const signedPayload = {
+      scenario: 'her2-temprano',
+      reviewer: 'coordinador-ia@oncotrainer.local',
+      items: [
+        {
+          id: '40000000-0000-0000-0000-000000000030',
+          entity_type: 'questions',
+          action: 'edit_and_approve',
+          review_note: 'Aprobación formal con edición por el coordinador',
+          changes: {
+            stem: 'Nuevo stem válido tras edición'
+          }
+        }
+      ]
+    };
+
+    fs.writeFileSync(verdictUnsignedPath, JSON.stringify(unsignedPayload), 'utf8');
+    fs.writeFileSync(verdictSignedPath, JSON.stringify(signedPayload), 'utf8');
+
+    const mockQuestion = {
+      id: '40000000-0000-0000-0000-000000000030',
+      version: 1,
+      status: 'auto_verified',
+      stem: 'Stem previo',
+      vignette: 'Viñeta clínica completa de al menos 15 palabras para pasar verificación',
+      rationale: 'Justificación detallada de al menos 15 palabras para pasar verificación',
+      competency: 'treatment_selection',
+      tier: 1,
+      scenario_id: '17247d50-3332-467a-8a91-96462017ac20'
+    };
+
+    const mockSupabase = {
+      from: (table: string) => {
+        if (table === 'questions') {
+          return {
+            select: () => ({
+              eq: (_col: string, _val: string) => ({
+                data: [mockQuestion],
+                single: () => Promise.resolve({ data: mockQuestion, error: null }),
+                error: null
+              })
+            })
+          };
+        }
+        if (table === 'question_options') {
+          return {
+            select: () => ({
+              eq: () => ({ data: [], error: null })
+            })
+          };
+        }
+        if (table === 'trials') {
+          return {
+            select: () => ({
+              eq: () => ({ data: [], error: null })
+            })
+          };
+        }
+        return {};
+      }
+    };
+
+    // 1. Debe fallar con error explícito si NO está firmado por el coordinador
+    await expect(
+      applyVerdict(verdictUnsignedPath, { supabase: mockSupabase as unknown as SupabaseClient })
+    ).rejects.toThrow(
+      /edit_and_approve sobre piezas 'auto_verified' exige un veredicto firmado por el coordinador/
+    );
+
+    // 2. En dry-run debe pasar la pre-validación si SÍ está firmado por el coordinador
+    const dryRunRes = await applyVerdict(verdictSignedPath, {
+      supabase: mockSupabase as unknown as SupabaseClient,
+      dryRun: true
+    });
+    expect(dryRunRes.totalItems).toBe(1);
+    expect(dryRunRes.editedAndApprovedCount).toBe(1);
 
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
