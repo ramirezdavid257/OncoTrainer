@@ -3,12 +3,14 @@
   flex-direction: column;
   gap: var(--space-4);
   padding: var(--space-4) 0;
+  max-width: 720px;
+  width: 100%;
 }
 
 .profileCard {
   border: 1px solid var(--surface-border);
-  background-color: var(--surface-white);
-  border-radius: var(--radius-micro);
+  background-color: var(--surface-card-subtle);
+  border-radius: var(--radius-bubble, 16px);
   padding: var(--space-4);
   display: flex;
   flex-direction: column;
@@ -22,9 +24,9 @@
 }
 
 .avatar {
-  width: 48px;
-  height: 48px;
-  border-radius: var(--radius-micro);
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
   background-color: var(--brand);
   color: var(--surface-white);
   display: flex;
@@ -44,14 +46,14 @@
 
 .userName {
   font-family: var(--font-sans);
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--ink-primary);
   margin: 0;
 }
 
 .userRoleText {
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink-secondary);
   margin: 0;
 }
@@ -74,7 +76,7 @@
 .infoItem {
   display: flex;
   justify-content: space-between;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .infoLabel {
@@ -82,6 +84,7 @@
   color: var(--ink-muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
+  font-size: 11px;
 }
 
 .infoValue {
@@ -89,14 +92,103 @@
   font-weight: 600;
 }
 
+/* Tarjeta de Preferencias */
+.prefCard {
+  border: 1px solid var(--surface-border);
+  background-color: var(--surface-card-subtle);
+  border-radius: var(--radius-bubble, 16px);
+  padding: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.prefSectionTitle {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-family: var(--font-mono);
+}
+
+.prefItem {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.prefLabel {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ink-primary);
+}
+
+.prefSub {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin: 2px 0 0 0;
+}
+
+.themeOptionsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.soundToggleRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.themeOptionBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  padding: 10px 12px;
+  background-color: var(--surface-white);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-bubble, 16px);
+  color: var(--ink-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: border-color 0.15s, background-color 0.15s;
+  min-height: 44px;
+}
+
+.themeOptionBtn:hover {
+  background-color: var(--surface-subtle);
+  border-color: var(--brand-edge);
+}
+
+.themeOptionBtn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.themeOptionActive {
+  border-color: var(--brand);
+  border-width: 2px;
+  background-color: var(--surface-white);
+  color: var(--brand);
+  font-weight: 700;
+}
+
 .adminBanner {
   border: 1px solid var(--brand);
   background-color: var(--surface-subtle);
-  border-radius: var(--radius-micro);
-  padding: var(--space-3);
+  border-radius: var(--radius-bubble, 16px);
+  padding: var(--space-4);
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: var(--space-3);
 }
 
 .adminText {
@@ -107,20 +199,20 @@
 
 .adminTitle {
   font-family: var(--font-sans);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 700;
   color: var(--ink-primary);
   margin: 0;
 }
 
 .adminDesc {
-  font-size: 11px;
+  font-size: 12px;
   color: var(--ink-secondary);
   margin: 0;
 }
 
 .logoutSection {
-  margin-top: var(--space-4);
+  margin-top: var(--space-2);
   display: flex;
   flex-direction: column;
 }

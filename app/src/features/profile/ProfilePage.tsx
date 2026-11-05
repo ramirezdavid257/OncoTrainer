@@ -1,6 +1,9 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useAuth } from '../auth/AuthContext';
+import { useTheme } from '../../lib/theme/ThemeContext';
+import { useSound } from '../../lib/sound/SoundContext';
+import { Icon } from '../../design-system/icons/Icon';
 import { AppShell, ScreenHeader, LevelBadge, StreakPill, XpPill, Button, StatusChip } from '../../design-system';
 import { useTabNavigation } from '../navigation/useTabNavigation';
 import { t } from '../../i18n';
@@ -8,6 +11,8 @@ import styles from './ProfilePage.module.css';
 
 export default function ProfilePage(): React.ReactElement {
   const { profile, signOut } = useAuth();
+  const { theme, setTheme } = useTheme();
+  const { soundEnabled, setSoundEnabled } = useSound();
   const navigate = useNavigate();
   const { handleTabChange } = useTabNavigation();
 
@@ -72,6 +77,61 @@ export default function ProfilePage(): React.ReactElement {
             <LevelBadge code={t('gamification.level')} level="1" />
             <XpPill points={0} />
             <StreakPill days={0} />
+          </div>
+        </div>
+
+        {/* Preferencias de UX (Tema y Sonidos) */}
+        <div className={styles.prefCard}>
+          <h3 className={styles.prefSectionTitle}>Preferencias de la Aplicación</h3>
+
+          {/* Selector de Tema */}
+          <div className={styles.prefItem}>
+            <div>
+              <span className={styles.prefLabel}>Tema visual</span>
+              <p className={styles.prefSub}>Elige entre interfaz clara, azul oscuro o según el sistema</p>
+            </div>
+            <div className={styles.themeOptionsGrid}>
+              {(['claro', 'oscuro', 'sistema'] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  className={`${styles.themeOptionBtn} ${theme === mode ? styles.themeOptionActive : ''}`}
+                  onClick={() => setTheme(mode)}
+                  aria-pressed={theme === mode}
+                >
+                  <Icon name={mode === 'oscuro' ? 'moon' : mode === 'claro' ? 'sun' : 'bolt'} size="sm" />
+                  <span>{mode === 'claro' ? 'Claro' : mode === 'oscuro' ? 'Azul Oscuro' : 'Sistema'}</span>
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {/* Toggle de Sonido */}
+          <div className={styles.prefItem} style={{ borderTop: '1px solid var(--surface-border)', paddingTop: 'var(--space-3)' }}>
+            <div>
+              <span className={styles.prefLabel}>Efectos sonoros y hápticos</span>
+              <p className={styles.prefSub}>Tonos sintéticos en casos clínicos y volteo de flashcards</p>
+            </div>
+            <div className={styles.soundToggleRow}>
+              <button
+                type="button"
+                className={`${styles.themeOptionBtn} ${soundEnabled ? styles.themeOptionActive : ''}`}
+                onClick={() => setSoundEnabled(true)}
+                aria-pressed={soundEnabled}
+              >
+                <Icon name="volume" size="sm" />
+                <span>Activado</span>
+              </button>
+              <button
+                type="button"
+                className={`${styles.themeOptionBtn} ${!soundEnabled ? styles.themeOptionActive : ''}`}
+                onClick={() => setSoundEnabled(false)}
+                aria-pressed={!soundEnabled}
+              >
+                <Icon name="volumeMute" size="sm" />
+                <span>Silenciado</span>
+              </button>
+            </div>
           </div>
         </div>
 

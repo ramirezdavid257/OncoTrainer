@@ -35,7 +35,15 @@ describe('build-tokens generator', () => {
 
     // Verify radius & shadow
     expect(css).toContain('--radius-micro: 2px;');
+    expect(css).toContain('--radius-bubble: 16px;');
     expect(css).toContain('--shadow-modal: 0 4px 12px rgba(26, 31, 36, 0.08);');
+
+    // Verify dark tokens
+    expect(css).toContain('[data-theme="dark"] {');
+    expect(css).toContain('--surface-white: #1E2030;');
+    expect(css).toContain('--surface-subtle: #2A2C3B;');
+    expect(css).toContain('--brand: #5B9EE1;');
+    expect(css).toContain('@media (prefers-color-scheme: dark) {');
 
     // Verify font families
     expect(css).toContain('--font-sans: Inter, "IBM Plex Sans"');

@@ -13,7 +13,7 @@
 .selectorCard {
   background-color: var(--surface-white);
   border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
+  border-radius: var(--radius-bubble, 16px);
   padding: var(--space-4);
   display: flex;
   flex-direction: column;
@@ -53,7 +53,7 @@
   padding: var(--space-3);
   background-color: var(--surface-subtle);
   border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
+  border-radius: var(--radius-bubble, 16px);
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -137,13 +137,13 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: var(--space-3);
-  background-color: var(--surface-white);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--surface-card-subtle);
   border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
+  border-radius: var(--radius-bubble, 16px);
   cursor: pointer;
   text-align: left;
-  transition: border-color 0.15s;
+  transition: border-color 0.15s, background-color 0.15s;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -265,12 +265,13 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: var(--space-3);
+  padding: var(--space-3) var(--space-4);
   border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
-  background-color: var(--surface-white);
+  border-radius: var(--radius-bubble, 16px);
+  background-color: var(--surface-card-subtle);
   cursor: pointer;
   text-align: left;
+  transition: border-color 0.15s, background-color 0.15s;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -339,19 +340,29 @@
   margin-top: var(--space-2);
 }
 
+@media (min-width: 768px) {
+  .scenariosList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-3);
+  }
+}
+
 .scenarioItem {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--space-3);
-  background-color: var(--surface-white);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--surface-card-subtle);
   border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
+  border-radius: var(--radius-bubble, 16px);
   cursor: pointer;
+  transition: background-color 0.15s, border-color 0.15s;
 }
 
 .scenarioItem:hover {
   background-color: var(--surface-subtle);
+  border-color: var(--brand-edge);
 }
 
 .scenarioName {

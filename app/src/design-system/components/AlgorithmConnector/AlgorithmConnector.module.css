@@ -2,11 +2,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  color: var(--ink-secondary);
+  color: var(--algorithm-ink-secondary);
 }
 
 .line {
   width: 1px;
   height: 20px;
-  background-color: var(--surface-border);
+  background-color: var(--algorithm-border);
 }

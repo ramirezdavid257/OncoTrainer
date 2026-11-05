@@ -1,5 +1,8 @@
 import React from 'react';
 import { TabBar } from '../../components/TabBar/TabBar';
+import { Icon } from '../../icons/Icon';
+import { useTheme } from '../../../lib/theme/ThemeContext';
+import { useSound } from '../../../lib/sound/SoundContext';
 import styles from './AppShell.module.css';
 
 export interface AppShellProps {
@@ -10,7 +13,7 @@ export interface AppShellProps {
   bottomAction?: React.ReactNode;
   hideTabBar?: boolean;
   className?: string;
-  maxWidth?: 'mobile' | 'wide';
+  maxWidth?: 'mobile' | 'wide' | 'full';
 }
 
 export function AppShell({
@@ -23,27 +26,77 @@ export function AppShell({
   className = '',
   maxWidth = 'mobile'
 }: AppShellProps): React.ReactElement {
+  const { isDark, setTheme } = useTheme();
+  const { soundEnabled, toggleSound } = useSound();
+
+  const handleThemeToggle = () => {
+    setTheme(isDark ? 'claro' : 'oscuro');
+  };
+
   return (
     <div className={`${styles.shell} ${className}`}>
-      <div className={`${styles.container} ${maxWidth === 'wide' ? styles.containerWide : ''}`}>
-        {header ? <header>{header}</header> : null}
-        <main
-          className={`${styles.main} ${bottomAction ? styles.hasBottomAction : ''}`}
-        >
-          {children}
-        </main>
-        {bottomAction ? (
-          <aside className={styles.bottomAction}>
-            <div className={styles.bottomActionInner}>{bottomAction}</div>
-          </aside>
-        ) : null}
-        {!hideTabBar ? (
-          <div className={styles.tabBarWrap}>
-            <div className={styles.tabBarInner}>
-              <TabBar active={activeTab} onChange={onTabChange} />
+      {!hideTabBar ? (
+        <aside className={styles.sidebar} aria-label="Navegación principal lateral">
+          <div className={styles.sidebarHeader}>
+            <div className={styles.brandRow}>
+              <span className={styles.brandTitle}>OncoTrainer</span>
+              <span className={styles.brandTag}>RESIDENCIA</span>
             </div>
+            <p className={styles.brandSubtitle}>Oncología Médica Basada en Evidencia</p>
           </div>
-        ) : null}
+
+          <div className={styles.tabBarInner}>
+            <TabBar active={activeTab} onChange={onTabChange} />
+          </div>
+
+          <div className={styles.sidebarFooter}>
+            <button
+              type="button"
+              className={styles.quickToolBtn}
+              onClick={handleThemeToggle}
+              title={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+              aria-label={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+            >
+              <Icon name={isDark ? 'sun' : 'moon'} size="sm" />
+              <span>{isDark ? 'Tema Claro' : 'Tema Oscuro'}</span>
+            </button>
+
+            <button
+              type="button"
+              className={styles.quickToolBtn}
+              onClick={toggleSound}
+              title={soundEnabled ? 'Silenciar sonidos de feedback' : 'Activar sonidos de feedback'}
+              aria-label={soundEnabled ? 'Silenciar sonidos de feedback' : 'Activar sonidos de feedback'}
+            >
+              <Icon name={soundEnabled ? 'volume' : 'volumeMute'} size="sm" />
+              <span>{soundEnabled ? 'Sonidos Activos' : 'Silenciado'}</span>
+            </button>
+          </div>
+        </aside>
+      ) : null}
+
+      <div className={styles.contentWrap}>
+        <div
+          className={`${styles.container} ${
+            maxWidth === 'wide'
+              ? styles.containerWide
+              : maxWidth === 'full'
+              ? styles.containerFull
+              : ''
+          }`}
+        >
+          {header ? <header>{header}</header> : null}
+          <main
+            className={`${styles.main} ${bottomAction ? styles.hasBottomAction : ''}`}
+          >
+            {children}
+          </main>
+          {bottomAction ? (
+            <aside className={styles.bottomAction}>
+              <div className={styles.bottomActionInner}>{bottomAction}</div>
+            </aside>
+          ) : null}
+        </div>
       </div>
     </div>
   );

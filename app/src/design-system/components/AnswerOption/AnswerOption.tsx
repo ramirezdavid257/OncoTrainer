@@ -1,4 +1,5 @@
 import React from 'react';
+import { Icon } from '../../icons/Icon';
 import styles from './AnswerOption.module.css';
 
 export interface AnswerOptionProps {
@@ -27,6 +28,26 @@ export function AnswerOption({
   const classes = [styles.opt, stateClass, className].filter(Boolean).join(' ');
   const tagText = state !== 'default' ? OPTION_TAGS[state] : null;
 
+  const renderBadgeIcon = () => {
+    if (state === 'correct') {
+      return <Icon name="check" size="sm" strokeWidth={2.5} className={styles.stateIcon} />;
+    }
+    if (state === 'incorrect') {
+      return <Icon name="x" size="sm" strokeWidth={2.5} className={styles.stateIcon} />;
+    }
+    return null;
+  };
+
+  const renderCircleContent = () => {
+    if (state === 'correct') {
+      return <Icon name="check" size="sm" strokeWidth={2.5} />;
+    }
+    if (state === 'incorrect') {
+      return <Icon name="x" size="sm" strokeWidth={2.5} />;
+    }
+    return letter;
+  };
+
   if (interactive) {
     return (
       <button
@@ -35,18 +56,32 @@ export function AnswerOption({
         aria-pressed={state === 'selected'}
         onClick={onClick}
       >
-        <span className={styles.optLetter}>{letter}</span>
+        <span className={styles.optLetter} aria-hidden="true">
+          {renderCircleContent()}
+        </span>
         <span className={styles.optText}>{children}</span>
-        {tagText ? <span className={styles.optTag}>{tagText}</span> : null}
+        {tagText ? (
+          <span className={styles.optTag}>
+            {renderBadgeIcon()}
+            <span>{tagText}</span>
+          </span>
+        ) : null}
       </button>
     );
   }
 
   return (
     <div className={classes} role="region" aria-label={`Opción ${letter} ${tagText}`}>
-      <span className={styles.optLetter}>{letter}</span>
+      <span className={styles.optLetter} aria-hidden="true">
+        {renderCircleContent()}
+      </span>
       <span className={styles.optText}>{children}</span>
-      {tagText ? <span className={styles.optTag}>{tagText}</span> : null}
+      {tagText ? (
+        <span className={styles.optTag}>
+          {renderBadgeIcon()}
+          <span>{tagText}</span>
+        </span>
+      ) : null}
     </div>
   );
 }

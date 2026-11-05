@@ -63,5 +63,48 @@
 .actions {
   display: flex;
   align-items: center;
+  gap: var(--space-2);
+}
+
+.quickControls {
+  display: flex;
+  align-items: center;
   gap: var(--space-1);
+}
+
+.controlBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-bubble, 16px);
+  background-color: var(--surface-card-subtle);
+  border: 1px solid var(--surface-border);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.controlBtn:hover {
+  background-color: var(--surface-subtle);
+  color: var(--ink-primary);
+  border-color: var(--brand-edge);
+}
+
+.controlBtn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.controlMuted {
+  color: var(--ink-muted);
+  opacity: 0.7;
+}
+
+@media (min-width: 768px) {
+  /* En pantallas con barra lateral izquierda, los controles están en el footer de la barra lateral */
+  .quickControls {
+    display: none;
+  }
 }

@@ -1,9 +1,14 @@
 .card {
-  background-color: var(--surface-white);
+  background-color: var(--surface-card-subtle);
   border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
+  border-radius: var(--radius-bubble, 16px);
   padding: var(--space-4);
   box-sizing: border-box;
+  transition: transform 0.2s ease, border-color 0.15s ease;
+}
+
+.card:hover {
+  border-color: var(--brand-edge);
 }
 
 .flash {
@@ -71,9 +76,10 @@
   color: var(--ink-secondary);
   background-color: var(--surface-subtle);
   border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
-  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-bubble, 16px);
+  padding: var(--space-2) var(--space-4);
   cursor: pointer;
+  min-height: 38px;
   transition: background-color 0.15s, color 0.15s;
 }
 
@@ -90,7 +96,7 @@
 .ans {
   background-color: var(--surface-white);
   border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
+  border-radius: var(--radius-bubble, 16px);
   padding: var(--space-3);
   display: flex;
   flex-direction: column;
@@ -121,14 +127,16 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: var(--space-1);
   padding: var(--space-2) var(--space-1);
   background-color: var(--surface-white);
   border: 1px solid;
-  border-radius: var(--radius-micro);
+  border-radius: var(--radius-bubble, 16px);
   cursor: pointer;
   font-family: var(--font-sans);
-  transition: background-color 0.15s;
+  min-height: 48px;
+  transition: background-color 0.15s, transform 0.1s ease;
 }
 
 .rateBtn:focus-visible {

@@ -47,7 +47,10 @@ interface ShadowToken {
 }
 
 interface TokensData {
-  color?: { tokens: ColorToken[] };
+  color?: {
+    tokens: ColorToken[];
+    darkTokens?: ColorToken[];
+  };
   type?: {
     families: { sans: string; data: string; mono: string };
     groups: TypeGroup[];
@@ -65,7 +68,7 @@ export function generateTokensCss(tokens: TokensData): string {
   lines.push('');
   lines.push(':root {');
 
-  // 1. Color tokens
+  // 1. Color tokens (tema claro por defecto)
   lines.push('  /* Colores */');
   if (tokens.color?.tokens) {
     for (const token of tokens.color.tokens) {
@@ -111,6 +114,27 @@ export function generateTokensCss(tokens: TokensData): string {
 
   lines.push('}');
   lines.push('');
+
+  // Tema oscuro: activación explícita [data-theme="dark"] y preferencia de sistema
+  if (tokens.color?.darkTokens && tokens.color.darkTokens.length > 0) {
+    lines.push('/* Tema azul oscuro — activación explícita */');
+    lines.push('[data-theme="dark"] {');
+    for (const token of tokens.color.darkTokens) {
+      lines.push(`  --${token.name}: ${token.value};`);
+    }
+    lines.push('}');
+    lines.push('');
+
+    lines.push('/* Tema azul oscuro — preferencia del sistema */');
+    lines.push('@media (prefers-color-scheme: dark) {');
+    lines.push('  :root:not([data-theme="light"]) {');
+    for (const token of tokens.color.darkTokens) {
+      lines.push(`    --${token.name}: ${token.value};`);
+    }
+    lines.push('  }');
+    lines.push('}');
+    lines.push('');
+  }
 
   // 6. Typography utility classes
   lines.push('/* Clases tipográficas utilitarias */');

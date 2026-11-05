@@ -28,6 +28,15 @@
   --tier-3-line: #B3261E4D;
   --tier-3-edge: #B3261E66;
   --accent-amber-edge: #C98A0066;
+  --surface-card-subtle: #F8FAFC;
+  --algorithm-canvas: #FFFFFF;
+  --algorithm-border: #D9DEE3;
+  --algorithm-ink-primary: #1A1F24;
+  --algorithm-ink-secondary: #5A626A;
+  --algorithm-surface-subtle: #F5F7F9;
+  --algorithm-tier-1: #2E7D32;
+  --algorithm-tier-1-tint: #E8F5E9;
+  --algorithm-tier-1-line: #2E7D324D;
   --scrim: #1A1F2466;
 
   /* Familias tipográficas */
@@ -45,10 +54,93 @@
 
   /* Radios */
   --radius-micro: 2px;
+  --radius-bubble: 16px;
   --radius-none: 0px;
 
   /* Sombras */
   --shadow-modal: 0 4px 12px rgba(26, 31, 36, 0.08);
+}
+
+/* Tema azul oscuro — activación explícita */
+[data-theme="dark"] {
+  --brand: #5B9EE1;
+  --brand-dark: #4A85C2;
+  --brand-light: #253245;
+  --ink-primary: #D4D6E0;
+  --ink-secondary: #9A9DB0;
+  --ink-muted: #7E8299;
+  --surface-white: #1E2030;
+  --surface-subtle: #2A2C3B;
+  --surface-card-subtle: #323547;
+  --surface-border: #3A3D4F;
+  --tier-1: #66BB6A;
+  --tier-1-tint: #1F382B;
+  --tier-2: #FFA726;
+  --tier-2-tint: #3B2E1E;
+  --tier-3: #F27474;
+  --tier-3-tint: #3D2026;
+  --accent-amber: #FFA726;
+  --accent-amber-tint: #3B2E1E;
+  --brand-line: rgba(91, 158, 225, 0.3);
+  --brand-edge: rgba(91, 158, 225, 0.45);
+  --tier-1-line: rgba(102, 187, 106, 0.3);
+  --tier-1-edge: rgba(102, 187, 106, 0.45);
+  --tier-2-line: rgba(255, 167, 38, 0.3);
+  --tier-2-edge: rgba(255, 167, 38, 0.45);
+  --tier-3-line: rgba(242, 116, 116, 0.3);
+  --tier-3-edge: rgba(242, 116, 116, 0.45);
+  --accent-amber-edge: rgba(255, 167, 38, 0.45);
+  --algorithm-canvas: #FFFFFF;
+  --algorithm-border: #D9DEE3;
+  --algorithm-ink-primary: #1A1F24;
+  --algorithm-ink-secondary: #5A626A;
+  --algorithm-surface-subtle: #F5F7F9;
+  --algorithm-tier-1: #2E7D32;
+  --algorithm-tier-1-tint: #E8F5E9;
+  --algorithm-tier-1-line: #2E7D324D;
+  --scrim: rgba(15, 17, 26, 0.75);
+}
+
+/* Tema azul oscuro — preferencia del sistema */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --brand: #5B9EE1;
+    --brand-dark: #4A85C2;
+    --brand-light: #253245;
+    --ink-primary: #D4D6E0;
+    --ink-secondary: #9A9DB0;
+    --ink-muted: #7E8299;
+    --surface-white: #1E2030;
+    --surface-subtle: #2A2C3B;
+    --surface-card-subtle: #323547;
+    --surface-border: #3A3D4F;
+    --tier-1: #66BB6A;
+    --tier-1-tint: #1F382B;
+    --tier-2: #FFA726;
+    --tier-2-tint: #3B2E1E;
+    --tier-3: #F27474;
+    --tier-3-tint: #3D2026;
+    --accent-amber: #FFA726;
+    --accent-amber-tint: #3B2E1E;
+    --brand-line: rgba(91, 158, 225, 0.3);
+    --brand-edge: rgba(91, 158, 225, 0.45);
+    --tier-1-line: rgba(102, 187, 106, 0.3);
+    --tier-1-edge: rgba(102, 187, 106, 0.45);
+    --tier-2-line: rgba(255, 167, 38, 0.3);
+    --tier-2-edge: rgba(255, 167, 38, 0.45);
+    --tier-3-line: rgba(242, 116, 116, 0.3);
+    --tier-3-edge: rgba(242, 116, 116, 0.45);
+    --accent-amber-edge: rgba(255, 167, 38, 0.45);
+    --algorithm-canvas: #FFFFFF;
+    --algorithm-border: #D9DEE3;
+    --algorithm-ink-primary: #1A1F24;
+    --algorithm-ink-secondary: #5A626A;
+    --algorithm-surface-subtle: #F5F7F9;
+    --algorithm-tier-1: #2E7D32;
+    --algorithm-tier-1-tint: #E8F5E9;
+    --algorithm-tier-1-line: #2E7D324D;
+    --scrim: rgba(15, 17, 26, 0.75);
+  }
 }
 
 /* Clases tipográficas utilitarias */

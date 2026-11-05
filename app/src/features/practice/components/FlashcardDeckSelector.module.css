@@ -6,9 +6,9 @@
 }
 
 .overviewCard {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
+  background-color: var(--surface-card-subtle);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-bubble, 16px);
   padding: var(--space-4);
   display: flex;
   flex-direction: column;
@@ -84,19 +84,28 @@
   margin: 0;
 }
 
+@media (min-width: 768px) {
+  .deckList {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: var(--space-4);
+  }
+}
+
 .deckCard {
-  background-color: var(--bg-card);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: var(--space-3) var(--space-4);
+  background-color: var(--surface-card-subtle);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-bubble, 16px);
+  padding: var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
-  transition: border-color 0.15s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
 .deckCard:hover {
-  border-color: var(--border-focus);
+  border-color: var(--brand-edge);
+  background-color: var(--surface-subtle);
 }
 
 .deckTop {

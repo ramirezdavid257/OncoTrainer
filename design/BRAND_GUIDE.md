@@ -61,6 +61,34 @@ Sistema de diseño de OncoTrainer: una app móvil para residentes y especialista
 - Nada de emoji ni ilustraciones. Los mecanismos de acción de los fármacos se dibujan con esquemas de línea del mismo trazo, no con imágenes.
 - No hay logotipo todavía: el nombre se compone en `sans`, peso 600.
 
+## Excepciones y adaptaciones aprobadas (F1.4 · Pasada de UX, Dr. David Ramírez)
+
+1. **Opciones de respuesta estilo burbuja (referencia Antigravity):**
+   - Tarjetas de opción con relleno sutil `surface-card-subtle`, borde de 1px `surface-border`, radio redondeado de 16px (`radius-bubble`), padding 20–24px, sin sombra marcada y texto con interlineado 1.5.
+   - Letra de opción (A–E) en un círculo a la izquierda.
+   - Toda la tarjeta es interactiva con altura mínima de 48px y foco visible por teclado de 2px.
+   - Al seleccionar: borde de 2px en `brand`.
+   - El mismo lenguaje (radio 16px y relleno sutil) se aplica a las tarjetas de flashcards y a las tarjetas del selector de práctica. Cifras clínicas siempre con `tabular-nums`.
+
+2. **Tema azul oscuro:**
+   - Paleta sobria basada en fondo `#1E2030`, superficie `#2A2C3B`, borde `#3A3D4F`, texto principal `#D4D6E0` y secundario `#9A9DB0`.
+   - Contrastes WCAG AA/AAA verificados: acento `#5B9EE1` (4.88:1), correcto/Tier 1 `#66BB6A` (5.84:1), ámbar/Tier 2 `#FFA726` (7.10:1), incorrecto/Tier 3 `#F27474` (4.95:1).
+   - Conmutador de tema ('claro' | 'oscuro' | 'sistema') en la barra superior y en Perfil, con persistencia.
+   - **Regla estricta:** los algoritmos clínicos y las exportaciones PNG se mantienen SIEMPRE en fondo blanco puro `#FFFFFF`, independientemente del tema de la interfaz.
+
+3. **Feedback animado y sonoro:**
+   - Acierto: la opción se tiñe de verde con animación suave de escala (<400ms) y check dibujado; tono ascendente corto (Web Audio API) y vibración háptica leve.
+   - Fallo: la opción se tiñe de rojo con sacudida horizontal breve (~300ms), la correcta se resalta en verde; tono grave corto y vibración háptica; feedback discreto en flashcards al calificar.
+   - Accesibilidad: `@media (prefers-reduced-motion: reduce)` suprime sacudidas y escalas, manteniendo solo transiciones de color.
+   - Todo estado conserva ícono y texto explícito («Correcta», «Incorrecta»); nunca depende únicamente del color. Botón de silencio accesible en la vista de caso y en Perfil.
+
+4. **Diseño responsivo para tableta y escritorio:**
+   - Puntos de quiebre: móvil `<768px`, tableta `768–1199px`, escritorio `≥1200px`.
+   - En tableta y escritorio, la navegación inferior pasa a ser barra lateral (sidebar) izquierda fija, y el contenido aprovecha el ancho completo.
+   - Columna de lectura para textos largos (viñeta clínica, narrativa) limitada a un máximo ergonómico de ~720px.
+   - Pantalla de caso clínico en tableta y escritorio: división en 2 columnas (viñeta, datos y pregunta a la izquierda; opciones y feedback a la derecha).
+   - Flashcards, selector de práctica y mesa de revisión: cuadrículas de 2 a 3 columnas.
+
 ## Componentes
 
 Todos los componentes viven en `window.OncoTrainerDS` y leen sus valores de los tokens. Las piezas centrales del producto son `AnswerOption` y `FeedbackPanel` para los casos, `TrialCard` para la evidencia, `AlgorithmNode` con `BranchLabel` y `AlgorithmConnector` para los algoritmos, `Flashcard` para el repaso y `TierBadge` en todo escenario. La gamificación usa `StreakPill`, `XpPill` y `LevelBadge`; la navegación, `TabBar`.
@@ -70,5 +98,4 @@ Las guías de uso de cada componente parafrasean la hoja de componentes exportad
 ## No sincronizado
 
 - Los archivos de fuente: Inter, IBM Plex Sans y JetBrains Mono se cargan desde Google Fonts.
-- Un tema oscuro: Stitch solo definió el tema claro.
 - Las pantallas completas (caso clínico, feedback, capítulo de la Ruta, ficha del fármaco) quedan como referencia de composición; aquí están sus piezas, no las pantallas.

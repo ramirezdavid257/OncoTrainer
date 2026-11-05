@@ -10,13 +10,13 @@
 }
 
 .branchYes {
-  color: var(--tier-1);
-  background-color: var(--tier-1-tint);
-  border-color: var(--tier-1-line);
+  color: var(--algorithm-tier-1);
+  background-color: var(--algorithm-tier-1-tint);
+  border-color: var(--algorithm-tier-1-line);
 }
 
 .branchNo {
-  color: var(--ink-secondary);
-  background-color: var(--surface-subtle);
-  border-color: var(--surface-border);
+  color: var(--algorithm-ink-secondary);
+  background-color: var(--algorithm-surface-subtle);
+  border-color: var(--algorithm-border);
 }

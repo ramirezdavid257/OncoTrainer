@@ -19,7 +19,10 @@
   cursor: pointer;
   color: var(--ink-secondary);
   font-family: var(--font-sans);
-  transition: color 0.15s;
+  transition: color 0.15s, background-color 0.15s;
+  min-height: 48px;
+  justify-content: center;
+  box-sizing: border-box;
 }
 
 .tab:hover {
@@ -53,4 +56,56 @@
   height: 2px;
   background-color: var(--brand);
   border-radius: var(--radius-micro);
+}
+
+/* En tableta y escritorio (≥ 768px), se adapta a navegación vertical en barra lateral */
+@media (min-width: 768px) {
+  .tabs {
+    display: flex;
+    flex-direction: column;
+    border-top: none;
+    padding: var(--space-3) var(--space-2);
+    gap: var(--space-1);
+    width: 100%;
+  }
+
+  .tab {
+    flex-direction: row;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-3);
+    border-radius: var(--radius-bubble, 16px);
+    width: 100%;
+    min-height: 48px;
+    justify-content: flex-start;
+  }
+
+  .tab:hover {
+    background-color: var(--surface-card-subtle);
+    color: var(--ink-primary);
+  }
+
+  .tabName {
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .tabOn {
+    background-color: var(--surface-card-subtle);
+    color: var(--brand);
+  }
+
+  .tabOn .tabName {
+    font-weight: 600;
+  }
+
+  .tabOn::before {
+    top: 50%;
+    transform: translateY(-50%);
+    left: 0;
+    width: 3px;
+    height: 24px;
+    background-color: var(--brand);
+    border-radius: 0 var(--radius-micro) var(--radius-micro) 0;
+  }
 }

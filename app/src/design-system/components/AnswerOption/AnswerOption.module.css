@@ -1,21 +1,25 @@
 .opt {
   display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
-  padding: var(--space-3);
-  background-color: var(--surface-white);
+  align-items: center;
+  gap: var(--space-4);
+  padding: 20px 22px;
+  background-color: var(--surface-card-subtle);
   border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
+  border-radius: var(--radius-bubble, 16px);
   cursor: pointer;
   font-family: var(--font-sans);
   text-align: left;
   width: 100%;
+  min-height: 48px;
   box-sizing: border-box;
-  transition: border-color 0.15s, background-color 0.15s;
+  box-shadow: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+  position: relative;
 }
 
 .opt:hover {
   border-color: var(--brand-edge);
+  background-color: var(--surface-subtle);
 }
 
 .opt:focus-visible {
@@ -24,42 +28,55 @@
 }
 
 .optLetter {
-  width: 24px;
-  height: 24px;
+  width: 32px;
+  height: 32px;
   flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: center;
   border: 1px solid var(--surface-border);
-  background-color: var(--surface-subtle);
-  border-radius: var(--radius-micro);
+  background-color: var(--surface-white);
+  border-radius: 50%;
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 600;
   color: var(--ink-secondary);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .optText {
   flex: 1;
   font-size: 15px;
-  line-height: 1.375;
+  line-height: 1.5;
   color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
 }
 
 .optTag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 11px;
   font-weight: 600;
   text-transform: uppercase;
-  padding: 2px var(--space-1);
+  padding: 4px 10px;
   border: 1px solid;
-  border-radius: var(--radius-micro);
+  border-radius: var(--radius-bubble, 16px);
   white-space: nowrap;
 }
 
+.stateIcon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Estado seleccionado */
 .selected {
   border: 2px solid var(--brand);
-  padding: 11px;
+  background-color: var(--surface-card-subtle);
+  padding: 19px 21px; /* compensa borde de 2px */
 }
 
 .selected .optLetter {
@@ -75,13 +92,41 @@
 .selected .optTag {
   color: var(--brand);
   border-color: var(--brand);
+  background-color: var(--surface-subtle);
 }
 
+/* Animaciones de feedback */
+@keyframes popSuccess {
+  0% {
+    transform: scale(1);
+  }
+  40% {
+    transform: scale(1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes shakeError {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  20%, 60% {
+    transform: translateX(-4px);
+  }
+  40%, 80% {
+    transform: translateX(4px);
+  }
+}
+
+/* Estado correcto */
 .correct {
   border: 2px solid var(--tier-1);
   background-color: var(--tier-1-tint);
-  padding: 11px;
+  padding: 19px 21px;
   cursor: default;
+  animation: popSuccess 0.35s ease-out;
 }
 
 .correct .optLetter {
@@ -97,13 +142,16 @@
 .correct .optTag {
   color: var(--tier-1);
   border-color: var(--tier-1);
+  background-color: var(--surface-white);
 }
 
+/* Estado incorrecto */
 .incorrect {
   border: 2px solid var(--tier-3);
   background-color: var(--tier-3-tint);
-  padding: 11px;
+  padding: 19px 21px;
   cursor: default;
+  animation: shakeError 0.3s ease-in-out;
 }
 
 .incorrect .optLetter {
@@ -119,4 +167,16 @@
 .incorrect .optTag {
   color: var(--tier-3);
   border-color: var(--tier-3);
+  background-color: var(--surface-white);
+}
+
+/* Respeto estricto a prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .correct,
+  .incorrect {
+    animation: none !important;
+  }
+  .opt {
+    transition: none !important;
+  }
 }

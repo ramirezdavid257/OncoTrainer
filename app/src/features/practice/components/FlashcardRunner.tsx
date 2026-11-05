@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Flashcard } from '../../../design-system/components/Flashcard/Flashcard';
 import { Toast } from '../../../design-system';
+import { useSound } from '../../../lib/sound/SoundContext';
 import { flashcardService, type FlashcardItem } from '../services/flashcardService';
 import styles from './FlashcardRunner.module.css';
 
@@ -34,6 +35,7 @@ export default function FlashcardRunner({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [requeuedCount, setRequeuedCount] = useState(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const { playFlip, playSuccess, playError } = useSound();
 
   const [ratings, setRatings] = useState<{
     again: number;
@@ -56,6 +58,11 @@ export default function FlashcardRunner({
 
     try {
       setIsSubmitting(true);
+      if (rating === 'good' || rating === 'easy') {
+        playSuccess();
+      } else {
+        playError();
+      }
       await flashcardService.submitFlashcardReview(currentCard.id, rating);
 
       // Actualizar contadores de calificación
@@ -148,7 +155,10 @@ export default function FlashcardRunner({
           answer={currentCard.back}
           detail={currentCard.detail || undefined}
           intervals={currentCard.intervals}
-          onFlip={() => setIsFlipped((prev) => !prev)}
+          onFlip={() => {
+            playFlip();
+            setIsFlipped((prev) => !prev);
+          }}
           onRate={isFlipped ? handleRate : undefined}
         />
       </div>
