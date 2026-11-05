@@ -30,7 +30,24 @@
 **Justificación general:** En el ensayo clínico fase 3 monarchE, pacientes con cáncer de mama temprano RH+/HER2− y alto riesgo clínico-patológico (definido como ≥ 4 ganglios positivos, o 1 a 3 ganglios positivos con tumor ≥ 5 cm, grado 3 o Ki-67 central ≥ 20%) fueron aleatorizadas a terapia endocrina con o sin abemaciclib (150 mg dos veces al día por 2 años). En el análisis interino preplanificado de eficacia, entre 5,637 pacientes aleatorizadas se observaron 323 eventos de IDFS. Abemaciclib más terapia endocrina demostró una supervivencia libre de enfermedad invasiva superior frente a terapia endocrina sola (P = .01; hazard ratio, 0.75; 95% CI, 0.60 to 0.93), con tasas de IDFS a 2 años de 92.2% frente a 88.7%. La paciente cumple los criterios de la cohorte 1 (pT3 ≥ 5 cm y pN1a con Ki-67 28%), por lo que abemaciclib por 2 años más un inhibidor de aromatasa es la terapia de elección.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---
 
@@ -60,7 +77,24 @@
 **Justificación general:** En mujeres premenopáusicas con cáncer de mama temprano RH+/HER2− de características tumorales de bajo riesgo biológico (Luminal A, Ki-67 10%, grado histológico 1) y ganglios axilares negativos (pN0), el tratamiento hormonal con tamoxifeno 20 mg/día por 5 a 10 años constituye el estándar de oro adyuvante. El metaanálisis de EBCTCG confirmó el beneficio sostenido de tamoxifeno en reducir la recurrencia y la mortalidad por cáncer de mama. En un hospital con recursos limitados, tamoxifeno es el agente esencial plenamente disponible.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---
 
@@ -90,7 +124,42 @@
 **Justificación general:** En el ensayo clínico fase 3 RxPONDER (SWOG S1007), entre mujeres posmenopáusicas con cáncer de mama temprano RH+/HER2−, 1 a 3 ganglios axilares positivos y un Recurrence Score de 25 o menor, la supervivencia libre de enfermedad invasiva a 5 años fue del 91.3% en el grupo que recibió quimioendocrinoterapia y del 91.9% en el grupo que recibió terapia endocrina sola, sin diferencia estadísticamente significativa (hazard ratio para enfermedad invasiva o muerte, 1.02; 95% confidence interval [CI], 0.82 to 1.26; P = 0.89). En cambio, en mujeres premenopáusicas sí se observó beneficio con quimioterapia. Por consiguiente, en esta paciente posmenopáusica de 61 años con bajo riesgo genómico según el Recurrence Score, la quimioterapia citotóxica puede omitirse con seguridad, recomendándose terapia endocrina exclusiva con un inhibidor de aromatasa.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ❌ [BLOCK] `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---
 
@@ -120,7 +189,24 @@
 **Justificación general:** En el ensayo clínico USOR 9735, pacientes con cáncer de mama operable fueron aleatorizadas a recibir 4 ciclos de docetaxel 75 mg/m² más ciclofosfamida 600 mg/m² (TC) frente a 4 ciclos de doxorrubicina 60 mg/m² más ciclofosfamida 600 mg/m² (AC) cada 3 semanas. A una mediana de seguimiento de 7 años, la supervivencia libre de enfermedad (DFS) favoreció significativamente a TC frente a AC (81% vs 75%; P = .033; hazard ratio [HR], 0.74; 95% CI, 0.56 to 0.98), y la supervivencia global (OS) también mejoró significativamente (87% vs 82%; P = .032; HR, 0.69; 95% CI, 0.50 to 0.97). En una paciente con cardiopatía previa y FEVI limítrofe del 48%, el esquema TC por 4 ciclos evita por completo la toxicidad miocárdica de las antraciclinas con superioridad clínica demostrada.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---
 
@@ -150,7 +236,24 @@
 **Justificación general:** En el ensayo clínico fase 3 OlympiA, pacientes con cáncer de mama temprano HER2− de alto riesgo y mutación patogénica germinal en BRCA1 o BRCA2 fueron asignadas tras completar quimioterapia y cirugía a recibir olaparib adyuvante (300 mg dos veces al día durante 1 año) o placebo. Para pacientes con receptores hormonales positivos que recibieron quimioterapia neoadyuvante, la elegibilidad requería enfermedad residual invasiva y un puntaje CPS+EG ≥ 3. La tasa de supervivencia libre de enfermedad invasiva a 3 años fue del 85.9% en el grupo de olaparib frente al 77.1% en el grupo placebo (diferencia, 8.8 puntos porcentuales; 95% CI, 4.5 to 13.0; hazard ratio para enfermedad invasiva o muerte, 0.58; 99.5% CI, 0.41 to 0.82; P < 0.001). En esta paciente premenopáusica con residual ypT2 ypN1a y CPS+EG de 4, olaparib combinado con terapia endocrina adyuvante (supresión ovárica más inhibidor de aromatasa o tamoxifeno) es la conducta de elección.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---
 
@@ -180,7 +283,24 @@
 **Justificación general:** En el ensayo clínico internacional fase 3 NATALEE, se evaluó ribociclib a una dosis de 400 mg por día durante 3 años (esquema de 3 semanas activo y 1 de descanso) más un inhibidor de aromatasa no esteroideo (letrozol 2.5 mg/día o anastrozol 1 mg/día por ≥ 5 años) en comparación con un inhibidor de aromatasa solo en pacientes con cáncer de mama temprano RH+/HER2− estadio II o III. En el análisis interino preplanificado, se demostró un beneficio estadísticamente significativo en supervivencia libre de enfermedad invasiva (IDFS), con una tasa de IDFS a 3 años del 90.4% con ribociclib más inhibidor de aromatasa frente al 87.1% con inhibidor de aromatasa solo (hazard ratio para enfermedad invasiva, recurrencia o muerte, 0.75; 95% confidence interval, 0.62 to 0.91; P = 0.003). La dosis de ribociclib adyuvante evaluada y establecida es de 400 mg/día (a diferencia de la dosis de 600 mg/día utilizada en cáncer metastásico), con una duración de 3 años.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---
 
@@ -210,7 +330,28 @@
 **Justificación general:** En mujeres premenopáusicas con cáncer de mama RH+/HER2− de alto riesgo (jóvenes, ganglios positivos, tratadas con quimioterapia previa), el ensayo clínico SOFT demostró que la adición de supresión de la función ovárica (OFS) a tamoxifeno reduce significativamente el riesgo de recurrencia en comparación con tamoxifeno solo. En recursos limitados, la supresión de la función ovárica mediante agonistas de GnRH (goserelina) o cirugía combinada con tamoxifeno 20 mg/día constituye la conducta estándar recomendada.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---
 
@@ -240,7 +381,24 @@
 **Justificación general:** El tamoxifeno incrementa el riesgo de eventos tromboembólicos venosos y está formalmente contraindicado en pacientes con antecedentes de trombosis venosa profunda o tromboembolismo pulmonar mayor. En mujeres premenopáusicas con esta contraindicación que requieren hormonoterapia adyuvante, la alternativa estándar consiste en la supresión de la función ovárica (quirúrgica mediante salpingo-ooforectomía bilateral o médica mediante agonistas de GnRH como goserelina) combinada con un inhibidor de aromatasa oral (anastrozol o letrozol). En recursos limitados, tanto los análogos de GnRH como la cirugía ovárica y los inhibidores de aromatasa forman parte de la canasta disponible.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---
 
@@ -270,6 +428,23 @@
 **Justificación general:** En el ensayo clínico fase 3 monarchE, pacientes con cáncer de mama temprano RH+/HER2− y alto riesgo clínico-patológico (definido como ≥ 4 ganglios positivos, o 1 a 3 ganglios con tumor ≥ 5 cm, grado 3 o Ki-67 ≥ 20%) fueron aleatorizadas a terapia endocrina estándar con o sin abemaciclib (150 mg dos veces al día por 2 años). En el análisis interino preplanificado, entre 5,637 pacientes aleatorizadas se registraron 323 eventos de IDFS. Abemaciclib más terapia endocrina demostró una superioridad significativa en supervivencia libre de enfermedad invasiva (P = .01; hazard ratio, 0.75; 95% CI, 0.60 to 0.93), con tasas a 2 años de 92.2% frente a 88.7%. En esta paciente posmenopáusica de 60 años con 5 ganglios positivos (pN2a), la asociación de abemaciclib por 2 años a un inhibidor de aromatasa (anastrozol o letrozol) constituye la pauta de intensificación indicada.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---

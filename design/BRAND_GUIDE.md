@@ -72,7 +72,7 @@ Sistema de diseño de OncoTrainer: una app móvil para residentes y especialista
 
 2. **Tema azul oscuro:**
    - Paleta sobria basada en fondo `#1E2030`, superficie `#2A2C3B`, borde `#3A3D4F`, texto principal `#D4D6E0` y secundario `#9A9DB0`.
-   - Contrastes WCAG AA/AAA verificados: acento `#5B9EE1` (4.88:1), correcto/Tier 1 `#66BB6A` (5.84:1), ámbar/Tier 2 `#FFA726` (7.10:1), incorrecto/Tier 3 `#F27474` (4.95:1).
+   - Contrastes WCAG AA/AAA verificados y testeados automáticamente: acento `#6B93F0` (5.41:1 sobre canvas, 4.64:1 sobre superficie), correcto/Tier 1 `#66BB6A` (6.81:1 sobre canvas, 5.84:1 sobre superficie), ámbar/Tier 2 `#FFA726` (8.28:1 sobre canvas, 7.10:1 sobre superficie), incorrecto/Tier 3 `#F06A5E` (5.31:1 sobre canvas, 4.55:1 sobre superficie).
    - Conmutador de tema ('claro' | 'oscuro' | 'sistema') en la barra superior y en Perfil, con persistencia.
    - **Regla estricta:** los algoritmos clínicos y las exportaciones PNG se mantienen SIEMPRE en fondo blanco puro `#FFFFFF`, independientemente del tema de la interfaz.
 

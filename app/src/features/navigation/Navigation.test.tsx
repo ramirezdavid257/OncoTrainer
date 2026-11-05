@@ -97,7 +97,7 @@ describe('F2.3 - Navegación de 5 pestañas y control de rol en /admin', () => {
     // Navigate to Aprender
     const aprenderTab = screen.getByRole('button', { name: /aprender/i });
     fireEvent.click(aprenderTab);
-    expect(await screen.findByText('Ruta clínica en preparación')).toBeInTheDocument();
+    expect(await screen.findByText(/Rutas de Decisión Oncológica/i)).toBeInTheDocument();
 
     // Navigate to Practicar
     const practicarTab = screen.getByRole('button', { name: /practicar/i });

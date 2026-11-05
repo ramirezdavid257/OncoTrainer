@@ -1,0 +1,325 @@
+.chapterContainer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  width: 100%;
+  max-width: 840px;
+  margin: 0 auto;
+  padding-bottom: var(--space-10);
+}
+
+.topBarNavigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-2);
+}
+
+.backBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--brand);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 6px 10px;
+  border-radius: var(--radius-micro, 2px);
+  transition: background-color 0.15s ease;
+}
+
+.backBtn:hover {
+  background-color: var(--surface-subtle);
+}
+
+.stepperSection {
+  background-color: var(--surface-white);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-bubble, 16px);
+  padding: var(--space-4);
+}
+
+.stepperHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-3);
+}
+
+.stepperKicker {
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-secondary);
+}
+
+.stepperProgressText {
+  font-family: var(--font-data);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--brand);
+}
+
+.progressBarTrack {
+  width: 100%;
+  height: 6px;
+  background-color: var(--surface-border);
+  border-radius: 9999px;
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+}
+
+.progressBarFill {
+  height: 100%;
+  background-color: var(--brand);
+  border-radius: 9999px;
+  transition: width 0.3s ease;
+}
+
+.stepsRow {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+  gap: var(--space-2);
+  text-align: center;
+}
+
+.stepItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  padding: 4px;
+}
+
+.stepCircle {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-data);
+  font-size: 11px;
+  font-weight: 700;
+  margin-bottom: 4px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--surface-border);
+  color: var(--ink-secondary);
+  transition: all 0.2s ease;
+}
+
+.stepActive .stepCircle {
+  background-color: var(--brand);
+  border-color: var(--brand);
+  color: var(--surface-white);
+}
+
+.stepDone .stepCircle {
+  background-color: var(--tier-1);
+  border-color: var(--tier-1);
+  color: var(--surface-white);
+}
+
+.stepLabel {
+  font-family: var(--font-sans);
+  font-size: 10px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  line-height: 1.2;
+}
+
+.stepActive .stepLabel {
+  color: var(--brand);
+  font-weight: 700;
+}
+
+.cardSection {
+  background-color: var(--surface-white);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-bubble, 16px);
+  padding: var(--space-5);
+}
+
+.sectionHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  margin-bottom: var(--space-3);
+  padding-bottom: var(--space-2);
+  border-bottom: 1px solid var(--surface-border);
+}
+
+.sectionTitle {
+  font-family: var(--font-sans);
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.chapterTitle {
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin-top: 0;
+  margin-bottom: var(--space-2);
+  line-height: 1.3;
+}
+
+.chapterMetaRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+  font-family: var(--font-data);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin-bottom: var(--space-4);
+}
+
+.chapterMetaItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.narrativeBody {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--ink-primary);
+  max-width: 720px;
+  text-align: left;
+}
+
+.narrativeBody p {
+  margin-top: 0;
+  margin-bottom: var(--space-3);
+}
+
+.paradigmCallout {
+  background-color: var(--surface-subtle);
+  border-left: 4px solid var(--brand);
+  border-radius: var(--radius-micro, 2px);
+  padding: var(--space-3) var(--space-4);
+  margin: var(--space-4) 0;
+}
+
+.paradigmTitle {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--brand);
+  margin-bottom: 4px;
+}
+
+.paradigmText {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.trialsGrid {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.drugsWrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.footerActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.completeBtn {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 12px 24px;
+  border-radius: var(--radius-micro, 2px);
+  background-color: var(--brand);
+  color: var(--surface-white);
+  border: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  transition: opacity 0.2s ease;
+}
+
+.completeBtn:hover:not(:disabled) {
+  opacity: 0.9;
+}
+
+.completeBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.completedBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: var(--radius-micro, 2px);
+  background-color: var(--tier-1-tint);
+  color: var(--tier-1);
+  font-family: var(--font-data);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.navArrowsGroup {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.navArrowBtn {
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: var(--radius-micro, 2px);
+  background-color: var(--surface-white);
+  border: 1px solid var(--surface-border);
+  color: var(--ink-primary);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.navArrowBtn:hover:not(:disabled) {
+  background-color: var(--surface-subtle);
+}
+
+.navArrowBtn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}

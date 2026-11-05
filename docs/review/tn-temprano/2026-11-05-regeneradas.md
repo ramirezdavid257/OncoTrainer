@@ -30,6 +30,23 @@
 **Justificación general:** El cáncer de mama triple negativo presenta un comportamiento biológico agresivo. Para pacientes posmenopáusicas de 52 años operadas de entrada con estadios pT1c pN0 (> 1.0 cm, RE 0%, RP 0%, HER2 0, Ki-67 45%), las guías NCCN y ESMO recomiendan de manera formal la quimioterapia adyuvante sistémica para reducir el riesgo de recaída a distancia. El esquema de docetaxel más ciclofosfamida (TC) por 4 ciclos ha demostrado reducir significativamente el riesgo de recurrencia y mortalidad frente a esquemas basados en antraciclinas de primera generación en estadios tempranos, constituyendo la mejor opción terapéutica disponible en recursos limitados con pago parcial.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---

@@ -30,7 +30,24 @@
 **Justificación general:** En el ensayo clínico PALOMA-2, los eventos adversos de grado 3 o 4 más frecuentes con palbociclib más letrozol fueron neutropenia (en 66.4% frente a 1.4% con placebo), pero la neutropenia febril se reportó en solo 1.8% de los pacientes. La neutropenia inducida por inhibidores de CDK4/6 es mediada por senescencia de progenitores en médula ósea y no es apoptótica. Cuando se presenta neutropenia grado 3 (RAN entre 500 y 999/mcL) el día 1 de un ciclo, la conducta estandarizada consiste en diferir el inicio del ciclo hasta que el RAN se recupere a grado ≤ 2 (≥ 1000/mcL). Si es el primer episodio, se reanuda a la misma dosis de 125 mg/día; no se reduce dosis en el primer episodio ni se suspende definitivamente el fármaco.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---
 
@@ -60,6 +77,27 @@
 **Justificación general:** En una paciente posmenopáusica de 54 años con cáncer de mama metastásico RH+/HER2− (RE 80 %, RP 30 %, HER2 1+, Ki-67 20 %) que ha desarrollado resistencia endocrina tras haber progresado a una primera línea con inhibidor de aromatasa (letrozol) y a una segunda línea con SERD en monoterapia (fulvestrant), el manejo estándar requiere la transición a quimioterapia paliativa. Ante la progresión visceral hepática multifocal en ausencia de crisis visceral fulminante, la recomendación de las guías internacionales es preferir la quimioterapia secuencial en monoterapia sobre la poliquimioterapia combinada, reduciendo la toxicidad sin comprometer la supervivencia. En acceso completo, las opciones preferentes en enfermedad HER2-low pretratada incluyen anticuerpos conjugados como trastuzumab deruxtecan (DESTINY-Breast04) o sacituzumab govitecan (TROPiCS-02). Sin embargo, en un entorno de recursos limitados, la capecitabina en monoterapia por vía oral es el estándar más efectivo y tolerable disponible en la lista de medicamentos esenciales de la OMS.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---

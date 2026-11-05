@@ -6,6 +6,7 @@ import { useSound } from '../../lib/sound/SoundContext';
 import { Icon } from '../../design-system/icons/Icon';
 import { AppShell, ScreenHeader, LevelBadge, StreakPill, XpPill, Button, StatusChip } from '../../design-system';
 import { useTabNavigation } from '../navigation/useTabNavigation';
+import { supabase } from '../../lib/supabase';
 import { t } from '../../i18n';
 import styles from './ProfilePage.module.css';
 
@@ -39,6 +40,25 @@ export default function ProfilePage(): React.ReactElement {
   const handleSignOut = async () => {
     await signOut();
     navigate('/', { replace: true });
+  };
+
+  const persistPreferences = async (mode: 'claro' | 'oscuro' | 'sistema', sound: boolean) => {
+    if (!profile?.id) return;
+    try {
+      await supabase.rpc('set_preferences', { theme: mode, sound_enabled: sound });
+    } catch {
+      // Ignorar fallos de red silenciosamente, el valor queda persistido en localStorage
+    }
+  };
+
+  const handleThemeChange = (mode: 'claro' | 'oscuro' | 'sistema') => {
+    setTheme(mode);
+    void persistPreferences(mode, soundEnabled);
+  };
+
+  const handleSoundToggle = (enabled: boolean) => {
+    setSoundEnabled(enabled);
+    void persistPreferences(theme, enabled);
   };
 
   return (
@@ -96,7 +116,7 @@ export default function ProfilePage(): React.ReactElement {
                   key={mode}
                   type="button"
                   className={`${styles.themeOptionBtn} ${theme === mode ? styles.themeOptionActive : ''}`}
-                  onClick={() => setTheme(mode)}
+                  onClick={() => handleThemeChange(mode)}
                   aria-pressed={theme === mode}
                 >
                   <Icon name={mode === 'oscuro' ? 'moon' : mode === 'claro' ? 'sun' : 'bolt'} size="sm" />
@@ -116,7 +136,7 @@ export default function ProfilePage(): React.ReactElement {
               <button
                 type="button"
                 className={`${styles.themeOptionBtn} ${soundEnabled ? styles.themeOptionActive : ''}`}
-                onClick={() => setSoundEnabled(true)}
+                onClick={() => handleSoundToggle(true)}
                 aria-pressed={soundEnabled}
               >
                 <Icon name="volume" size="sm" />
@@ -125,7 +145,7 @@ export default function ProfilePage(): React.ReactElement {
               <button
                 type="button"
                 className={`${styles.themeOptionBtn} ${!soundEnabled ? styles.themeOptionActive : ''}`}
-                onClick={() => setSoundEnabled(false)}
+                onClick={() => handleSoundToggle(false)}
                 aria-pressed={!soundEnabled}
               >
                 <Icon name="volumeMute" size="sm" />

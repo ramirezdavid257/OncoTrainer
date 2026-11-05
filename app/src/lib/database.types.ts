@@ -2288,6 +2288,9 @@ isOneToOne: false
 "complete_chapter":
 { Args: { "p_chapter_id": string }; Returns: undefined
                            },
+"set_preferences":
+{ Args: { "theme": "claro" | "oscuro" | "sistema"; "sound_enabled": boolean }; Returns: undefined
+                           },
 "content_payload":
 { Args: { "r": Json }; Returns: Json
                            },

@@ -63,7 +63,7 @@
 
 /* Tema azul oscuro — activación explícita */
 [data-theme="dark"] {
-  --brand: #5B9EE1;
+  --brand: #6B93F0;
   --brand-dark: #4A85C2;
   --brand-light: #253245;
   --ink-primary: #D4D6E0;
@@ -77,7 +77,7 @@
   --tier-1-tint: #1F382B;
   --tier-2: #FFA726;
   --tier-2-tint: #3B2E1E;
-  --tier-3: #F27474;
+  --tier-3: #F06A5E;
   --tier-3-tint: #3D2026;
   --accent-amber: #FFA726;
   --accent-amber-tint: #3B2E1E;
@@ -104,7 +104,7 @@
 /* Tema azul oscuro — preferencia del sistema */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --brand: #5B9EE1;
+    --brand: #6B93F0;
     --brand-dark: #4A85C2;
     --brand-light: #253245;
     --ink-primary: #D4D6E0;
@@ -118,7 +118,7 @@
     --tier-1-tint: #1F382B;
     --tier-2: #FFA726;
     --tier-2-tint: #3B2E1E;
-    --tier-3: #F27474;
+    --tier-3: #F06A5E;
     --tier-3-tint: #3D2026;
     --accent-amber: #FFA726;
     --accent-amber-tint: #3B2E1E;

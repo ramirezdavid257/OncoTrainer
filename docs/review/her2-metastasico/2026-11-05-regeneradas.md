@@ -30,7 +30,24 @@
 **Justificación general:** En un entorno de recursos limitados con pago parcial, ante la progresión sistémica a primera línea con docetaxel y trastuzumab, la combinación de lapatinib oral (1250 mg/día) más capecitabina oral (2000 mg/m²/día, días 1 a 14 cada 21 días) es la mejor opción anti-HER2 disponible. En acceso completo, la terapia de elección con mayor nivel de evidencia es trastuzumab deruxtecan según el ensayo DESTINY-Breast03 (o combinaciones basadas en tucatinib como en HER2CLIMB), pero estos fármacos no están disponibles en este nivel de recursos.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---
 
@@ -60,7 +77,24 @@
 **Justificación general:** En metástasis cerebrales oligometastásicas (1 a 4 lesiones pequeñas) de cáncer de mama HER2+, el tratamiento local ablativo con radiocirugía estereotáctica (SRS) es la modalidad preferida para maximizar el control local preservando la función neurocognitiva, en combinación con terapia sistémica anti-HER2 disponible como lapatinib más capecitabina, régimen con penetración y actividad documentada en el sistema nervioso central. En un entorno de acceso completo, la terapia sistémica con mayor categoría de evidencia cerebral sería tucatinib más trastuzumab y capecitabina según el ensayo HER2CLIMB, pero tucatinib no está disponible en recursos limitados con pago parcial.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---
 
@@ -90,7 +124,42 @@
 **Justificación general:** En cáncer de mama metastásico HER2+ en un entorno de recursos limitados con pago parcial, donde los anticuerpos conjugados de alto costo (T-DXd y T-DM1) y tucatinib no están disponibles, la combinación oral de lapatinib (1250 mg/día) con capecitabina (2000 mg/m²/día, días 1 a 14 cada 21 días) representa la mejor alternativa terapéutica anti-HER2 aprobada y disponible. En el ensayo clínico de referencia de Geyer et al., la adición de lapatinib a capecitabina demostró una prolongación estadísticamente significativa en el tiempo hasta la progresión (hazard ratio, 0.49; 95% confidence interval, 0.34 to 0.71; P < 0.001) en comparación con capecitabina sola. En un entorno de acceso completo, la terapia estándar de segunda línea recomendada en guías internacionales sería trastuzumab deruxtecan.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ❌ [BLOCK] `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---
 
@@ -120,6 +189,41 @@
 **Justificación general:** En un hospital con recursos limitados, donde no se dispone de lapatinib, tucatinib ni anticuerpos conjugados (T-DM1 o T-DXd), el principio oncológico fundamental en cáncer HER2+ avanzado consiste en mantener el bloqueo anti-HER2 con trastuzumab más allá de la progresión, cambiando el agente citotóxico acompañante a capecitabina oral (o vinorelbina intravenosa). En el ensayo pivotal de von Minckwitz et al. (TBP / GBG 26), la continuación de trastuzumab tras progresión previa combinada con capecitabina prolongó significativamente el tiempo hasta la progresión (hazard ratio, 0.69; 95% CI, 0.48 to 0.97) en comparación con capecitabina sola.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ❌ [BLOCK] `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---

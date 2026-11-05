@@ -195,10 +195,36 @@ do $$ begin
     if sqlerrm like 'FALLO%' then raise; end if;
   end;
   begin
+    update public.profiles set role = 'editor' where id = auth.uid();
+    raise exception 'FALLO: un residente se convirtió en editor';
+  exception when others then
+    if sqlerrm like 'FALLO%' then raise; end if;
+  end;
+  begin
     perform public.award_xp(auth.uid(), 9999, 'trampa');
     raise exception 'FALLO: un residente se dio XP';
   exception when insufficient_privilege then null;
   end;
+
+  -- Preferencias: usuario autenticado actualiza theme y sound_enabled vía RPC set_preferences
+  perform public.set_preferences('oscuro', false);
+  if not exists (select 1 from public.profiles where id = auth.uid() and theme = 'oscuro' and sound_enabled = false) then
+    raise exception 'FALLO: set_preferences no persistió las preferencias correctamente';
+  end if;
+
+  -- Tema inválido debe ser rechazado
+  begin
+    perform public.set_preferences('tema_inventado', true);
+    raise exception 'FALLO: set_preferences aceptó un tema inválido';
+  exception when others then
+    if sqlerrm like 'FALLO%' then raise; end if;
+  end;
+
+  -- Usuario puede actualizar sus datos de perfil/onboarding normales
+  update public.profiles set institution = 'Hospital Clínico Central' where id = auth.uid();
+  if not exists (select 1 from public.profiles where id = auth.uid() and institution = 'Hospital Clínico Central') then
+    raise exception 'FALLO: no se pudo actualizar institution del propio perfil';
+  end if;
 end $$;
 select 'ok  el residente no escribe contenido, no cambia su rol ni se da XP';
 reset role;

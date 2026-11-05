@@ -59,7 +59,7 @@ async function exportReview19() {
   const { data: checks } = await sb
     .from('verification_checks')
     .select('*')
-    .in('target_id', TARGET_19_IDS);
+    .in('entity_id', TARGET_19_IDS);
 
   // Group by canonical scenario folder
   const groups = new Map<string, any[]>();
@@ -94,7 +94,7 @@ async function exportReview19() {
         .filter(qt => qt.question_id === q.id)
         .map(qt => qt.trials)
         .filter(Boolean);
-      const qChecks = (checks || []).filter(c => c.target_id === q.id);
+      const qChecks = (checks || []).filter(c => c.entity_id === q.id && c.version === q.version);
 
       const shortId = q.id.slice(0, 8);
       lines.push(`## ${idx + 1}. [CASO CLÍNICO] ${q.title || shortId} — ID corto: \`${shortId}\``);

@@ -30,7 +30,24 @@
 **Justificación general:** En pacientes con cáncer de mama triple negativo avanzado que han recibido dos o más líneas sistémicas previas de tratamiento (o una recaída precoz dentro de los 12 meses tras completar el esquema neoadyuvante/adyuvante más una línea por enfermedad metastásica), el anticuerpo conjugado contra Trop-2 sacituzumab govitecan constituye la opción preferida de tratamiento en entornos con disponibilidad de acceso completo. En el ensayo pivotal de fase III ASCENT, sacituzumab govitecan demostró una reducción estadísticamente significativa en el riesgo de progresión de la enfermedad y de muerte en comparación con la quimioterapia estándar a elección del médico.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---
 
@@ -60,7 +77,42 @@
 **Justificación general:** En cáncer de mama triple negativo metastásico en un entorno de recursos limitados, donde no se dispone de eribulina ni de anticuerpos conjugados como sacituzumab govitecan, la monoterapia con capecitabina oral (o vinorelbina) constituye la alternativa estándar recomendada con adecuada tolerabilidad y eficacia paliativa. El ensayo ASCENT evaluó sacituzumab govitecan frente a quimioterapia elegida por el médico (eribulina, vinorelbina, capecitabina o gemcitabina); en el brazo de quimioterapia de elección, la mediana de supervivencia libre de progresión fue de 1.7 meses (95% CI, 1.5 to 2.6) y la tasa de respuesta objetiva fue de 5%. En acceso completo, la opción preferente de guía en segunda línea sería sacituzumab govitecan.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---
 
@@ -90,6 +142,41 @@
 **Justificación general:** En pacientes con cáncer de mama triple negativo metastásico pretratadas con taxanos, platinos y capecitabina, atendidas en un hospital con recursos limitados donde eribulina y los anticuerpos conjugados no están disponibles, la vinorelbina intravenosa en monoterapia (o gemcitabina) representa la mejor alternativa citotóxica aprobada y disponible. En el ensayo ASCENT, los agentes de quimioterapia elegidos por el médico incluyeron eribulina, vinorelbina, capecitabina y gemcitabina, mostrando una mediana de supervivencia global de 6.7 meses (95% CI, 5.8 to 7.7) en el grupo de quimioterapia. En acceso completo, la terapia de elección sería sacituzumab govitecan.
 
 **Checks de verificación:**
-- ⚠️ **SIN VERIFICAR**: Sin checks registrados
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
+- ✅ `schema_valid`: OK
+- ✅ `one_correct_four_distractors`: OK
+- ✅ `explanation_polarity`: OK
+- ✅ `scenario_and_tier_in_stem`: OK
+- ✅ `no_legacy_tier_mentions`: OK
+- ✅ `vignette_rationale_coherence`: OK
+- ✅ `tier_drugs_available`: OK
+- ✅ `molecular_subtypes_match`: OK
+- ✅ `doi_exists`: OK
+- ✅ `doi_title_match`: OK
+- ✅ `pubmed_exists`: OK
+- ✅ `trial_registered`: OK
+- ✅ `numbers_match_abstract`: OK
+- ✅ `rationale_contains_doi`: OK
+- ✅ `drugs_in_catalog`: OK
+- ✅ `near_duplicate`: OK
+- ✅ `answer_position_balance`: OK
+- ✅ `text_integrity`: OK
 
 ---

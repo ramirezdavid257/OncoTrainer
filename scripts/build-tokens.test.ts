@@ -42,7 +42,8 @@ describe('build-tokens generator', () => {
     expect(css).toContain('[data-theme="dark"] {');
     expect(css).toContain('--surface-white: #1E2030;');
     expect(css).toContain('--surface-subtle: #2A2C3B;');
-    expect(css).toContain('--brand: #5B9EE1;');
+    expect(css).toContain('--brand: #6B93F0;');
+    expect(css).toContain('--tier-3: #F06A5E;');
     expect(css).toContain('@media (prefers-color-scheme: dark) {');
 
     // Verify font families
@@ -70,5 +71,100 @@ describe('build-tokens generator', () => {
     expect(css).toContain('--brand: #123456;');
     expect(css).toContain('--surface-white: #FAFAFA;');
     expect(css).not.toContain('--brand: #1F4E79;');
+  });
+
+  describe('WCAG AA contrast validation for light and dark themes', () => {
+    function luminance(r: number, g: number, b: number): number {
+      const a = [r, g, b].map((v) => {
+        v /= 255;
+        return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+      });
+      return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
+    }
+
+    function hexToRgb(hex: string): [number, number, number] {
+      hex = hex.replace('#', '').trim();
+      if (hex.length === 8) hex = hex.slice(0, 6);
+      return [
+        parseInt(hex.slice(0, 2), 16),
+        parseInt(hex.slice(2, 4), 16),
+        parseInt(hex.slice(4, 6), 16)
+      ];
+    }
+
+    function calcContrast(hex1: string, hex2: string): number {
+      const [r1, g1, b1] = hexToRgb(hex1);
+      const [r2, g2, b2] = hexToRgb(hex2);
+      const l1 = luminance(r1, g1, b1);
+      const l2 = luminance(r2, g2, b2);
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    }
+
+    it('verifies all text and semantic foreground tokens achieve at least 4.5:1 contrast against surface backgrounds', () => {
+      const tokensPath = path.resolve(__dirname, '../design/tokens.json');
+      const tokens = JSON.parse(fs.readFileSync(tokensPath, 'utf-8'));
+
+      const lightMap: Record<string, string> = {};
+      for (const t of tokens.color.tokens) lightMap[t.name] = t.value;
+
+      const darkMap: Record<string, string> = {};
+      for (const t of tokens.color.darkTokens) darkMap[t.name] = t.value;
+
+      // Pares semánticos de texto/fondo para Tema Claro
+      const lightChecks = [
+        { fg: 'ink-primary', bg: 'surface-white' },
+        { fg: 'ink-primary', bg: 'surface-subtle' },
+        { fg: 'ink-primary', bg: 'surface-card-subtle' },
+        { fg: 'ink-secondary', bg: 'surface-white' },
+        { fg: 'ink-secondary', bg: 'surface-subtle' },
+        { fg: 'ink-secondary', bg: 'surface-card-subtle' },
+        { fg: 'brand', bg: 'surface-white' },
+        { fg: 'brand', bg: 'surface-subtle' },
+        { fg: 'tier-1', bg: 'surface-white' },
+        { fg: 'tier-3', bg: 'surface-white' }
+      ];
+
+      for (const c of lightChecks) {
+        const fgHex = lightMap[c.fg];
+        const bgHex = lightMap[c.bg];
+        expect(fgHex, `Missing light token ${c.fg}`).toBeDefined();
+        expect(bgHex, `Missing light token ${c.bg}`).toBeDefined();
+        const ratio = calcContrast(fgHex, bgHex);
+        expect(
+          ratio,
+          `Light theme contrast failed for ${c.fg} (${fgHex}) on ${c.bg} (${bgHex}): ratio ${ratio.toFixed(2)} < 4.5:1`
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+
+      // Pares semánticos de texto/fondo para Tema Oscuro
+      const darkChecks = [
+        { fg: 'ink-primary', bg: 'surface-white' },
+        { fg: 'ink-primary', bg: 'surface-subtle' },
+        { fg: 'ink-primary', bg: 'surface-card-subtle' },
+        { fg: 'ink-secondary', bg: 'surface-white' },
+        { fg: 'ink-secondary', bg: 'surface-subtle' },
+        { fg: 'ink-secondary', bg: 'surface-card-subtle' },
+        { fg: 'brand', bg: 'surface-white' },
+        { fg: 'brand', bg: 'surface-subtle' },
+        { fg: 'tier-1', bg: 'surface-white' },
+        { fg: 'tier-1', bg: 'surface-subtle' },
+        { fg: 'tier-2', bg: 'surface-white' },
+        { fg: 'tier-2', bg: 'surface-subtle' },
+        { fg: 'tier-3', bg: 'surface-white' },
+        { fg: 'tier-3', bg: 'surface-subtle' }
+      ];
+
+      for (const c of darkChecks) {
+        const fgHex = darkMap[c.fg];
+        const bgHex = darkMap[c.bg];
+        expect(fgHex, `Missing dark token ${c.fg}`).toBeDefined();
+        expect(bgHex, `Missing dark token ${c.bg}`).toBeDefined();
+        const ratio = calcContrast(fgHex, bgHex);
+        expect(
+          ratio,
+          `Dark theme contrast failed for ${c.fg} (${fgHex}) on ${c.bg} (${bgHex}): ratio ${ratio.toFixed(2)} < 4.5:1`
+        ).toBeGreaterThanOrEqual(4.5);
+      }
+    });
   });
 });

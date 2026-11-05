@@ -1,13 +1,19 @@
-function luminance(r: number, g: number, b: number): number {
-  const a = [r, g, b].map(v => {
+import fs from 'node:fs';
+import path from 'node:path';
+
+export function luminance(r: number, g: number, b: number): number {
+  const a = [r, g, b].map((v) => {
     v /= 255;
     return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
   });
   return a[0] * 0.2126 + a[1] * 0.7152 + a[2] * 0.0722;
 }
 
-function hexToRgb(hex: string): [number, number, number] {
+export function hexToRgb(hex: string): [number, number, number] {
   hex = hex.replace('#', '');
+  if (hex.length === 3) {
+    hex = hex.split('').map((c) => c + c).join('');
+  }
   return [
     parseInt(hex.substring(0, 2), 16),
     parseInt(hex.substring(2, 4), 16),
@@ -15,7 +21,7 @@ function hexToRgb(hex: string): [number, number, number] {
   ];
 }
 
-function contrast(hex1: string, hex2: string): number {
+export function getContrast(hex1: string, hex2: string): number {
   const rgb1 = hexToRgb(hex1);
   const rgb2 = hexToRgb(hex2);
   const lum1 = luminance(rgb1[0], rgb1[1], rgb1[2]);
@@ -25,30 +31,32 @@ function contrast(hex1: string, hex2: string): number {
   return (brightest + 0.05) / (darkest + 0.05);
 }
 
-const bgCanvas = '#1E2030';
-const bgSurface = '#2A2C3B';
+function run() {
+  const tokensPath = path.resolve(__dirname, '../design/tokens.json');
+  const tokens = JSON.parse(fs.readFileSync(tokensPath, 'utf8'));
 
-console.log('--- BASE TEXT CONTRASTS ---');
-console.log('Text Primary #D4D6E0 on Canvas #1E2030:', contrast('#D4D6E0', bgCanvas).toFixed(2));
-console.log('Text Primary #D4D6E0 on Surface #2A2C3B:', contrast('#D4D6E0', bgSurface).toFixed(2));
-console.log('Text Secondary #9A9DB0 on Canvas #1E2030:', contrast('#9A9DB0', bgCanvas).toFixed(2));
-console.log('Text Secondary #9A9DB0 on Surface #2A2C3B:', contrast('#9A9DB0', bgSurface).toFixed(2));
+  const bgCanvas = tokens.darkTokens['color-bg-canvas'];
+  const bgSurface = tokens.darkTokens['color-surface-card'];
 
-// Test Accent candidates (e.g. #4B96D6, #5C9CE6, #64B5F6, etc.)
-console.log('\n--- ACCENT CANDIDATES ---');
-for (const acc of ['#1F4E79', '#4D88C7', '#5B9EE1', '#64B5F6', '#70A6E8']) {
-  console.log(`Accent ${acc} on Canvas: ${contrast(acc, bgCanvas).toFixed(2)}, on Surface: ${contrast(acc, bgSurface).toFixed(2)}`);
+  console.log(`Canvas oscuro: ${bgCanvas}, Superficie oscura: ${bgSurface}`);
+
+  const candidates = [
+    { name: 'Acento propuesto (#6B93F0)', hex: '#6B93F0' },
+    { name: 'Incorrecto propuesto (#F06A5E)', hex: '#F06A5E' },
+    { name: 'Acento actual (#4B7BE5)', hex: tokens.darkTokens['color-accent'] },
+    { name: 'Incorrecto actual (#EA4335)', hex: tokens.darkTokens['feedback-incorrect'] },
+    { name: 'Correcto actual (#34A853)', hex: tokens.darkTokens['feedback-correct'] },
+    { name: 'Texto primario (#D4D6E0)', hex: tokens.darkTokens['text-primary'] },
+    { name: 'Texto secundario (#9A9DB0)', hex: tokens.darkTokens['text-secondary'] }
+  ];
+
+  for (const c of candidates) {
+    const onCanvas = getContrast(c.hex, bgCanvas);
+    const onSurface = getContrast(c.hex, bgSurface);
+    console.log(`${c.name} -> Canvas: ${onCanvas.toFixed(2)}:1 (>=4.5: ${onCanvas >= 4.5 ? 'PASS' : 'FAIL'}), Surface: ${onSurface.toFixed(2)}:1 (>=4.5: ${onSurface >= 4.5 ? 'PASS' : 'FAIL'})`);
+  }
 }
 
-// Test Correct (Verde) candidates
-console.log('\n--- CORRECT (VERDE) CANDIDATES ---');
-for (const green of ['#2E7D32', '#4CAF50', '#66BB6A', '#81C784', '#4EBA6F']) {
-  console.log(`Green ${green} on Canvas: ${contrast(green, bgCanvas).toFixed(2)}, on Surface: ${contrast(green, bgSurface).toFixed(2)}`);
+if (process.argv[1]?.endsWith('calc-contrasts.ts')) {
+  run();
 }
-
-// Test Amber candidates
-console.log('\n--- AMBER (TIER 2 / GAMIFICATION) CANDIDATES ---');
-for (const amb of ['#FFA726', '#FFB74D', '#E5A024', '#F59E0B']) {
-  console.log(`Amber ${amb} on Canvas: ${contrast(amb, bgCanvas).toFixed(2)}, on Surface: ${contrast(amb, bgSurface).toFixed(2)}`);
-}
-
