@@ -34,6 +34,9 @@ En la interfaz siempre se muestra el nombre del nivel, no el número de Tier. En
 | Eribulina | No | Sí | Sí |
 | Tucatinib | No | No | Sí |
 | Atezolizumab | No | No | Sí |
+| Gemcitabina | Sí | Sí | Sí |
+| Nab-paclitaxel | No | Sí | Sí |
+| Doxorrubicina liposomal pegilada | No | Sí | Sí |
 | Neratinib | No | No | Sí |
 | Pertuzumab | No | No | Sí |
 | Anticuerpos conjugados (T-DM1, T-DXd, sacituzumab) | No | No | Sí |

@@ -317,6 +317,36 @@
       ]
     },
     {
+      "name": "Gemcitabina",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": true,
+      "keywords": [
+        "gemcitabina"
+      ]
+    },
+    {
+      "name": "Nab-paclitaxel",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": false,
+      "keywords": [
+        "nab-paclitaxel"
+      ]
+    },
+    {
+      "name": "Doxorrubicina liposomal pegilada",
+      "block": "mama",
+      "tier1": true,
+      "tier2": true,
+      "tier3": false,
+      "keywords": [
+        "doxorrubicina liposomal pegilada"
+      ]
+    },
+    {
       "name": "Neratinib",
       "block": "mama",
       "tier1": true,
