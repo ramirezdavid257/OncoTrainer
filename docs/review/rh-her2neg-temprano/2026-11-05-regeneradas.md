@@ -476,10 +476,29 @@
 
 **Justificación general:** En mujeres premenopáusicas con carcinoma mamario temprano RH+/HER2− (RE 80%, RP 40%, grado 3) con mutación patogénica germinal en BRCA1 que presentan enfermedad residual invasiva post-neoadyuvancia ypT2 ypN1a y puntaje CPS+EG de 3 (derivado de estadio clínico inicial IIIA [cT3 cN1 M0], grado 3 y estado de receptores hormonales), el ensayo fase 3 OlympiA validó el uso de olaparib oral (300 mg cada 12 horas) durante 1 año en adición al tratamiento endocrino estándar. En el análisis intermedio preespecificado con mediana de seguimiento de 2.5 años, olaparib logró una supervivencia libre de enfermedad invasiva a 3 años de 85.9% frente a 77.1% con placebo (diferencia, 8.8 puntos porcentuales; IC 95%: 4.5 a 13.0; HR 0.58; IC 99.5%: 0.41 a 0.82; P < 0.001) y supervivencia libre de enfermedad a distancia a 3 años de 87.5% frente a 80.4% (diferencia, 7.1 puntos porcentuales; IC 95%: 3.0 a 11.1; HR 0.57; IC 99.5%: 0.39 a 0.83; P < 0.001). En recursos limitados con pago parcial, los inhibidores de PARP están disponibles bajo cobertura compartida.
 
-**Verificación automática (0 checks):**
-- Total: 0 | Aprobados: 0 | Fallidos: 0
+**Verificación automática (18 checks en BD):**
+- Total: 18 | Aprobados: 18 | Fallidos: 0
+- ✅ `schema_valid`: passed
+- ✅ `one_correct_four_distractors`: passed
+- ✅ `explanation_polarity`: passed
+- ✅ `scenario_and_tier_in_stem`: passed
+- ✅ `no_legacy_tier_mentions`: passed
+- ✅ `vignette_rationale_coherence`: passed
+- ✅ `tier_drugs_available`: passed
+- ✅ `molecular_subtypes_match`: passed
+- ✅ `doi_exists`: passed
+- ✅ `doi_title_match`: passed
+- ✅ `pubmed_exists`: passed
+- ✅ `trial_registered`: passed
+- ✅ `numbers_match_abstract`: passed
+- ✅ `rationale_contains_doi`: passed
+- ✅ `drugs_in_catalog`: passed
+- ✅ `near_duplicate`: passed
+- ✅ `answer_position_balance`: passed
+- ✅ `text_integrity`: passed
 
 ---
+
 
 ### Caso Clínico Regenerado: `c53b3af3` (sustituye a `11205aea`)
 
@@ -508,7 +527,26 @@
 
 **Justificación general:** En mujeres premenopáusicas con cáncer de mama temprano RH+/HER2− (RE 95%, RP 90%, Ki-67 10%, grado histológico 1) de bajo riesgo clínico-patológico con ganglios axilares negativos (pN0), el tratamiento hormonal de elección es tamoxifeno 20 mg/día por 5 a 10 años. En el ensayo clínico SOFT, las pacientes premenopáusicas que no requirieron quimioterapia presentaron un pronóstico favorable a 8 años con tamoxifeno en monoterapia, por lo que la adición de supresión de la función ovárica no aporta un beneficio clínico relevante que justifique su toxicidad en este subgrupo de bajo riesgo. En el entorno de recursos limitados, tamoxifeno es el agente oncológico esencial plenamente disponible.
 
-**Verificación automática (0 checks):**
-- Total: 0 | Aprobados: 0 | Fallidos: 0
+**Verificación automática (18 checks en BD):**
+- Total: 18 | Aprobados: 18 | Fallidos: 0
+- ✅ `schema_valid`: passed
+- ✅ `one_correct_four_distractors`: passed
+- ✅ `explanation_polarity`: passed
+- ✅ `scenario_and_tier_in_stem`: passed
+- ✅ `no_legacy_tier_mentions`: passed
+- ✅ `vignette_rationale_coherence`: passed
+- ✅ `tier_drugs_available`: passed
+- ✅ `molecular_subtypes_match`: passed
+- ✅ `doi_exists`: passed
+- ✅ `doi_title_match`: passed
+- ✅ `pubmed_exists`: passed
+- ✅ `trial_registered`: passed
+- ✅ `numbers_match_abstract`: passed
+- ✅ `rationale_contains_doi`: passed
+- ✅ `drugs_in_catalog`: passed
+- ✅ `near_duplicate`: passed
+- ✅ `answer_position_balance`: passed
+- ✅ `text_integrity`: passed
 
 ---
+

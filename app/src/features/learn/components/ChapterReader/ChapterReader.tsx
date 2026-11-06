@@ -23,7 +23,10 @@ const REAL_NODE_IDS = {
   NODE_7_COMPLETE: 'a1000001-0000-4000-8000-000000000007',
   NODE_8_KATHERINE: 'a1000001-0000-4000-8000-000000000008',
   NODE_9_RESIDUAL_DECISION: 'a1000001-0000-4000-8000-000000000009',
-  NODE_10_TDXD: 'a1000001-0000-4000-8000-000000000010'
+  NODE_10_TDXD: 'a1000001-0000-4000-8000-000000000010',
+  NODE_11_SURG_PT1A: 'a1000001-0000-4000-8000-000000000011',
+  NODE_12_SURG_HIGH_RISK: 'a1000001-0000-4000-8000-000000000012',
+  NODE_13_ENDOCRINE_NERATINIB: 'a1000001-0000-4000-8000-000000000013'
 };
 
 // Mapeo pedagógico de nodos encendidos según el capítulo para HER2+ temprano (con UUIDs reales y alias fixture)
@@ -33,17 +36,18 @@ const CHAPTER_PARTIAL_NODES_MAP: Record<number, { partialIds: string[]; highligh
     highlightId: REAL_NODE_IDS.NODE_1_DIAG
   },
   2: {
+    // Ajuste 3: HERA y NSABP B-31 fueron de adyuvancia tras cirugía en mayor riesgo (...012)
     partialIds: [
       REAL_NODE_IDS.NODE_1_DIAG,
       REAL_NODE_IDS.NODE_2_STAGE,
       REAL_NODE_IDS.NODE_3_SURGERY,
-      REAL_NODE_IDS.NODE_7_COMPLETE,
+      REAL_NODE_IDS.NODE_12_SURG_HIGH_RISK,
       'node-1-diag',
       'node-2-stage-dec',
       'node-3-surgery',
       'node-7-complete-trast'
     ],
-    highlightId: REAL_NODE_IDS.NODE_7_COMPLETE
+    highlightId: REAL_NODE_IDS.NODE_12_SURG_HIGH_RISK
   },
   3: {
     partialIds: [
@@ -59,9 +63,11 @@ const CHAPTER_PARTIAL_NODES_MAP: Record<number, { partialIds: string[]; highligh
     highlightId: REAL_NODE_IDS.NODE_4_APT
   },
   4: {
+    // Ajuste 4: APHINITY fue adyuvante tras cirugía en riesgo mayor; incluye ...012
     partialIds: [
       REAL_NODE_IDS.NODE_1_DIAG,
       REAL_NODE_IDS.NODE_2_STAGE,
+      REAL_NODE_IDS.NODE_12_SURG_HIGH_RISK,
       REAL_NODE_IDS.NODE_5_NEOADJ,
       REAL_NODE_IDS.NODE_6_PCR,
       REAL_NODE_IDS.NODE_7_COMPLETE,

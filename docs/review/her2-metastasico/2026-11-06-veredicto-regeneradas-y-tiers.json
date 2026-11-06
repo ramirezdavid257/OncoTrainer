@@ -1,0 +1,42 @@
+{
+  "scenario": "her2-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-06",
+  "note": "Regeneradas v4 y auditoría de entornos tras TIERS.md del 2026-11-05.",
+  "items": [
+    {
+      "id": "60e3488a",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado (regenerada v4, revisión 2026-11-06)."
+    },
+    {
+      "id": "123ee13e",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: retirada de publicación por incoherencia con docs/TIERS.md: la opción correcta usa lapatinib en recursos limitados (lapatinib está disponible desde pago parcial). La correcta debe ser mantener trastuzumab cambiando el citotóxico (capecitabina o vinorelbina). Si con ese cambio queda igual a e1ea6d87 (publicada), déjala para que el coordinador la rechace como duplicado.",
+      "regen_instructions": "la opción correcta usa lapatinib en recursos limitados (lapatinib está disponible desde pago parcial). La correcta debe ser mantener trastuzumab cambiando el citotóxico (capecitabina o vinorelbina). Si con ese cambio queda igual a e1ea6d87 (publicada), déjala para que el coordinador la rechace como duplicado. Redáctala tú con caso_clinico.v6; respeta docs/TIERS.md; cifras literales del abstract_snapshot; verifica que no duplique otra pieza publicada del mismo escenario y entorno."
+    },
+    {
+      "id": "f7d934ce",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: retirada de publicación por incoherencia con docs/TIERS.md: la opción correcta usa tucatinib en pago parcial (tucatinib es solo de acceso completo). Pasa el caso a acceso completo (tier 1) o, si se queda en pago parcial, la correcta debe ser la mejor alternativa disponible (lapatinib + capecitabina), mencionando que en acceso completo sería tucatinib.",
+      "regen_instructions": "la opción correcta usa tucatinib en pago parcial (tucatinib es solo de acceso completo). Pasa el caso a acceso completo (tier 1) o, si se queda en pago parcial, la correcta debe ser la mejor alternativa disponible (lapatinib + capecitabina), mencionando que en acceso completo sería tucatinib. Redáctala tú con caso_clinico.v6; respeta docs/TIERS.md; cifras literales del abstract_snapshot; verifica que no duplique otra pieza publicada del mismo escenario y entorno."
+    },
+    {
+      "id": "6052605b",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: retirada de publicación por incoherencia con docs/TIERS.md: manejo de toxicidad de tucatinib en un entorno donde tucatinib no está disponible. Pasa el caso a acceso completo (tier 1) sin cambiar la conducta clínica.",
+      "regen_instructions": "manejo de toxicidad de tucatinib en un entorno donde tucatinib no está disponible. Pasa el caso a acceso completo (tier 1) sin cambiar la conducta clínica. Redáctala tú con caso_clinico.v6; respeta docs/TIERS.md; cifras literales del abstract_snapshot; verifica que no duplique otra pieza publicada del mismo escenario y entorno."
+    },
+    {
+      "id": "e3183cc0",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: retirada de publicación por incoherencia con docs/TIERS.md: manejo de hepatotoxicidad de tucatinib en pago parcial, donde tucatinib no está disponible. Pasa el caso a acceso completo (tier 1) sin cambiar la conducta clínica.",
+      "regen_instructions": "manejo de hepatotoxicidad de tucatinib en pago parcial, donde tucatinib no está disponible. Pasa el caso a acceso completo (tier 1) sin cambiar la conducta clínica. Redáctala tú con caso_clinico.v6; respeta docs/TIERS.md; cifras literales del abstract_snapshot; verifica que no duplique otra pieza publicada del mismo escenario y entorno."
+    }
+  ]
+}

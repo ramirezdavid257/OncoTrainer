@@ -255,7 +255,26 @@
 
 **Justificación general:** En pacientes con carcinoma mamario metastásico HER2+ (IHC 3+, RE 0%, RP 0%) que presentan progresión simultánea intracraneal y extracraneal tras primera línea con trastuzumab y taxano, la estrategia óptima requiere control local y sistémico. El tratamiento local ablativo de elección para metástasis cerebrales oligometastásicas (la mayor de 1.4 cm) es la radiocirugía estereotáctica (SRS), que maximiza el control local preservando la función neurocognitiva frente a la radioterapia holocraneal. Paralelamente, la progresión extracraneal exige una nueva línea sistémica: en recursos limitados con pago parcial, el régimen disponible con penetración en el sistema nervioso central y eficacia antitumoral documentada es lapatinib oral más capecitabina. Aunque en acceso completo el régimen con tucatinib evaluado en HER2CLIMB demostró una supervivencia libre de progresión al año de 24.9% vs 0% (HR 0.48; IC 95%: 0.34 a 0.69; P < 0.001) en pacientes con metástasis cerebrales, tucatinib no se encuentra disponible en recursos limitados con pago parcial.
 
-**Verificación automática (0 checks):**
-- Total: 0 | Aprobados: 0 | Fallidos: 0
+**Verificación automática (18 checks en BD):**
+- Total: 18 | Aprobados: 18 | Fallidos: 0
+- ✅ `schema_valid`: passed
+- ✅ `one_correct_four_distractors`: passed
+- ✅ `explanation_polarity`: passed
+- ✅ `scenario_and_tier_in_stem`: passed
+- ✅ `no_legacy_tier_mentions`: passed
+- ✅ `vignette_rationale_coherence`: passed
+- ✅ `tier_drugs_available`: passed
+- ✅ `molecular_subtypes_match`: passed
+- ✅ `doi_exists`: passed
+- ✅ `doi_title_match`: passed
+- ✅ `pubmed_exists`: passed
+- ✅ `trial_registered`: passed
+- ✅ `numbers_match_abstract`: passed
+- ✅ `rationale_contains_doi`: passed
+- ✅ `drugs_in_catalog`: passed
+- ✅ `near_duplicate`: passed
+- ✅ `answer_position_balance`: passed
+- ✅ `text_integrity`: passed
 
 ---
+

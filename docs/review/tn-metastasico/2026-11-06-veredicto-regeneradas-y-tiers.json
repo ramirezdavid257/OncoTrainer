@@ -1,0 +1,15 @@
+{
+  "scenario": "tn-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-06",
+  "note": "Regeneradas v4 y auditoría de entornos tras TIERS.md del 2026-11-05.",
+  "items": [
+    {
+      "id": "c0288ae6",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: retirada de publicación por incoherencia con docs/TIERS.md: la viñeta da por conocida una mutación germinal BRCA en recursos limitados, donde la prueba germinal no está disponible. Explica en la viñeta que la mutación se documentó sin costo para la paciente (p. ej., estudio familiar o programa de investigación) o elimina el dato BRCA y reformula para que haya una sola mejor respuesta.",
+      "regen_instructions": "la viñeta da por conocida una mutación germinal BRCA en recursos limitados, donde la prueba germinal no está disponible. Explica en la viñeta que la mutación se documentó sin costo para la paciente (p. ej., estudio familiar o programa de investigación) o elimina el dato BRCA y reformula para que haya una sola mejor respuesta. Redáctala tú con caso_clinico.v6; respeta docs/TIERS.md; cifras literales del abstract_snapshot; verifica que no duplique otra pieza publicada del mismo escenario y entorno."
+    }
+  ]
+}

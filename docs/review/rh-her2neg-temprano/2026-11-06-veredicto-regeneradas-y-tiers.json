@@ -1,0 +1,20 @@
+{
+  "scenario": "rh-her2neg-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-06",
+  "note": "Regeneradas v4 y auditoría de entornos tras TIERS.md del 2026-11-05.",
+  "items": [
+    {
+      "id": "cd9beb56",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado (regenerada v4, revisión 2026-11-06)."
+    },
+    {
+      "id": "c53b3af3",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado (regenerada v4, revisión 2026-11-06)."
+    }
+  ]
+}
