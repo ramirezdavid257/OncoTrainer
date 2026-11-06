@@ -1,0 +1,64 @@
+{
+  "scenario": "rh-her2neg-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-05",
+  "note": "Revisión de las 19 regeneradas (exportes 2026-11-05-regeneradas.md).",
+  "items": [
+    {
+      "id": "0b150529",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado (regenerada, revisión 2026-11-05)."
+    },
+    {
+      "id": "3a84b945",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado (regenerada, revisión 2026-11-05)."
+    },
+    {
+      "id": "8776b407",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado (regenerada, revisión 2026-11-05)."
+    },
+    {
+      "id": "9f8f2afa",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado (regenerada, revisión 2026-11-05)."
+    },
+    {
+      "id": "dfed3d9e",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado (regenerada, revisión 2026-11-05)."
+    },
+    {
+      "id": "fcf93892",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado (regenerada, revisión 2026-11-05)."
+    },
+    {
+      "id": "8a54306f",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: Error de estadificación: cT3 cN1 M0 es estadio IIIA, no IIIB. Con IIIA, grado 3 y RE+, y ypT2 ypN1a, el CPS+EG es 3 (no 4); sigue siendo elegible para OlympiA. Corrige estadio y puntaje en viñeta y justificaciones; la conducta correcta se mantiene.",
+      "regen_instructions": "Error de estadificación: cT3 cN1 M0 es estadio IIIA, no IIIB. Con IIIA, grado 3 y RE+, y ypT2 ypN1a, el CPS+EG es 3 (no 4); sigue siendo elegible para OlympiA. Corrige estadio y puntaje en viñeta y justificaciones; la conducta correcta se mantiene. Redáctala tú con la plantilla caso_clinico.v6; toda cifra literal del abstract_snapshot; viñeta y justificaciones describen la misma paciente; respeta docs/TIERS.md."
+    },
+    {
+      "id": "11205aea",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: La conducta (tamoxifeno 5-10 años en premenopáusica luminal A pT2 pN0) es correcta, pero el ensayo vinculado es el metaanálisis EBCTCG de dosis densas, que no respalda la hormonoterapia. Vincula una fuente pertinente del catálogo (p. ej., SOFT/TEXT para justificar por qué no se agrega supresión ovárica en bajo riesgo) o no cites ensayo en la justificación.",
+      "regen_instructions": "La conducta (tamoxifeno 5-10 años en premenopáusica luminal A pT2 pN0) es correcta, pero el ensayo vinculado es el metaanálisis EBCTCG de dosis densas, que no respalda la hormonoterapia. Vincula una fuente pertinente del catálogo (p. ej., SOFT/TEXT para justificar por qué no se agrega supresión ovárica en bajo riesgo) o no cites ensayo en la justificación. Redáctala tú con la plantilla caso_clinico.v6; toda cifra literal del abstract_snapshot; viñeta y justificaciones describen la misma paciente; respeta docs/TIERS.md."
+    },
+    {
+      "id": "c7f3393c",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: duplica a 480ccfc7 (publicado: recursos limitados, 38 años, pT2 pN1, Ki-67 30%), que tiene como correcta supresión ovárica + exemestano; este caso enseña tamoxifeno para el mismo perfil y contradice al publicado."
+    }
+  ]
+}

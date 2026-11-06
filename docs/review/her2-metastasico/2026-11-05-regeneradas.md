@@ -227,3 +227,35 @@
 - ✅ `text_integrity`: OK
 
 ---
+
+### Caso Clínico Regenerado: `60e3488a` (sustituye a `601de8f9`)
+
+- **ID corto:** `60e3488a` | **ID previo sustituido:** `601de8f9`
+- **UUID:** `60e3488a-d502-4016-9ed4-c1ad2d2a3112` | **Tipo:** `clinical_case` | **Tier:** 2 (Recursos limitados con pago parcial) | **Competencia:** `treatment_selection`
+- **Dificultad:** 3/3 | **Versión:** v4 | **Estado:** `auto_verified`
+- **Guía clínica:** ESMO Metastatic Breast Cancer 2024: Sec 3.4 / NCCN Breast Cancer v4.2026: BINV-18
+- **Ensayos respaldados:** **HER2CLIMB** (10.1056/nejmoa1914609)
+
+**Viñeta clínica:**
+> Mujer de 53 años con carcinoma mamario metastásico HER2+ (IHC 3+, RE 0%, RP 0%), que presenta progresión tumoral simultánea documentada a nivel intracraneal (la resonancia magnética cerebral revela tres metástasis encefálicas intraparenquimatosas, la mayor de 1.4 cm) y a nivel extracraneal (nuevas lesiones hepáticas y pulmonares en tomografía de estadificación) tras 10 meses de tratamiento de primera línea con trastuzumab más taxano. Mantiene ECOG 1. Contexto: Recursos limitados con pago parcial.
+
+**Pregunta:** ¿Cuál es la estrategia terapéutica integral más apropiada y disponible en este entorno asistencial?
+
+**Opciones:**
+- **[A]** Tratamiento ablativo local con radiocirugía estereotáctica (SRS) de las metástasis cerebrales, combinado con terapia sistémica anti-HER2 con lapatinib más capecitabina. **(CORRECTA)**
+  - *Justificación:* SRS proporciona excelente control local con menor toxicidad neurocognitiva que la radioterapia holocraneal en metástasis cerebrales oligometastásicas, y lapatinib más capecitabina ofrece actividad sistémica e intracraneal disponible en recursos limitados con pago parcial.
+- **[B]** Tucatinib oral más trastuzumab y capecitabina difiriendo cualquier tratamiento de radioterapia local.
+  - *Justificación:* En el ensayo HER2CLIMB, tucatinib demostró beneficio intracraneal (supervivencia libre de progresión al año de 24.9% vs 0%; HR 0.48; IC 95%: 0.34 a 0.69; P < 0.001), pero está restringido exclusivamente a acceso completo y no está disponible en este centro asistencial.
+- **[C]** Radioterapia holocraneal de cerebro total exclusiva suspendiendo de forma definitiva el tratamiento anti-HER2.
+  - *Justificación:* La radioterapia holocraneal asocia deterioro cognitivo innecesario en oligometástasis y suspender la terapia anti-HER2 ante progresión extracraneal activa empeora el pronóstico.
+- **[D]** Trastuzumab deruxtecan (T-DXd) en monoterapia sin radioterapia local.
+  - *Justificación:* Trastuzumab deruxtecan es un anticuerpo conjugado de alto costo restringido exclusivamente al entorno de acceso completo según la matriz de recursos de OncoTrainer.
+- **[E]** Quimioterapia sistémica con cisplatino más etopósido sin terapia anti-HER2 ni radioterapia dirigida.
+  - *Justificación:* Carece de bloqueo biológico anti-HER2 dirigido frente a la diana tumoral y resulta francamente inferior en control intracraneal y supervivencia.
+
+**Justificación general:** En pacientes con carcinoma mamario metastásico HER2+ (IHC 3+, RE 0%, RP 0%) que presentan progresión simultánea intracraneal y extracraneal tras primera línea con trastuzumab y taxano, la estrategia óptima requiere control local y sistémico. El tratamiento local ablativo de elección para metástasis cerebrales oligometastásicas (la mayor de 1.4 cm) es la radiocirugía estereotáctica (SRS), que maximiza el control local preservando la función neurocognitiva frente a la radioterapia holocraneal. Paralelamente, la progresión extracraneal exige una nueva línea sistémica: en recursos limitados con pago parcial, el régimen disponible con penetración en el sistema nervioso central y eficacia antitumoral documentada es lapatinib oral más capecitabina. Aunque en acceso completo el régimen con tucatinib evaluado en HER2CLIMB demostró una supervivencia libre de progresión al año de 24.9% vs 0% (HR 0.48; IC 95%: 0.34 a 0.69; P < 0.001) en pacientes con metástasis cerebrales, tucatinib no se encuentra disponible en recursos limitados con pago parcial.
+
+**Verificación automática (0 checks):**
+- Total: 0 | Aprobados: 0 | Fallidos: 0
+
+---

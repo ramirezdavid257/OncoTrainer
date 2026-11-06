@@ -1,0 +1,33 @@
+{
+  "scenario": "her2-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-05",
+  "note": "Revisión de las 19 regeneradas (exportes 2026-11-05-regeneradas.md).",
+  "items": [
+    {
+      "id": "e1ea6d87",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado (regenerada, revisión 2026-11-05)."
+    },
+    {
+      "id": "601de8f9",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: Con progresión solo en SNC y enfermedad extracraneal estable, la conducta estándar es tratamiento local (radiocirugía) manteniendo la terapia sistémica en curso; cambiar a lapatinib + capecitabina no es la única respuesta correcta. Reescribe la viñeta con progresión intracraneal Y extracraneal tras trastuzumab + taxano, de modo que radiocirugía + lapatinib + capecitabina sea la única mejor opción en recursos limitados con pago parcial.",
+      "regen_instructions": "Con progresión solo en SNC y enfermedad extracraneal estable, la conducta estándar es tratamiento local (radiocirugía) manteniendo la terapia sistémica en curso; cambiar a lapatinib + capecitabina no es la única respuesta correcta. Reescribe la viñeta con progresión intracraneal Y extracraneal tras trastuzumab + taxano, de modo que radiocirugía + lapatinib + capecitabina sea la única mejor opción en recursos limitados con pago parcial. Redáctala tú con la plantilla caso_clinico.v6; toda cifra literal del abstract_snapshot; viñeta y justificaciones describen la misma paciente; respeta docs/TIERS.md."
+    },
+    {
+      "id": "4c385a74",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: duplica a ef128250 (publicado: pago parcial, segunda línea tras docetaxel + trastuzumab → lapatinib + capecitabina) y cita DESTINY-Breast03 como ensayo de respaldo de una conducta que ese ensayo no evaluó."
+    },
+    {
+      "id": "66cf5f16",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: duplica a ef128250 (publicado) con la misma conducta correcta en el mismo entorno."
+    }
+  ]
+}

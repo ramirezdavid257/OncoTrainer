@@ -52,6 +52,8 @@ export interface ScenarioRouteData {
     percentage: number;
     is_route_completed: boolean;
   };
+  nodes?: AlgorithmNodeItem[];
+  edges?: AlgorithmEdgeItem[];
 }
 
 export interface LearnScenarioSummary {
@@ -272,6 +274,8 @@ export const learnService = {
     const total = detailedChapters.length;
     const completed = detailedChapters.filter(c => c.is_completed).length;
 
+    const algorithm = await this.getAlgorithm(scenario.id);
+
     return {
       scenario: {
         id: scenario.id,
@@ -286,7 +290,9 @@ export const learnService = {
         completed,
         percentage: total > 0 ? Math.round((completed / total) * 100) : 0,
         is_route_completed: total > 0 && completed >= total
-      }
+      },
+      nodes: algorithm.nodes,
+      edges: algorithm.edges
     };
   },
 

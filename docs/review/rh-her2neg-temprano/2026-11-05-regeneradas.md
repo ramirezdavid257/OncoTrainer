@@ -448,3 +448,67 @@
 - ✅ `text_integrity`: OK
 
 ---
+
+### Caso Clínico Regenerado: `cd9beb56` (sustituye a `8a54306f`)
+
+- **ID corto:** `cd9beb56` | **ID previo sustituido:** `8a54306f`
+- **UUID:** `cd9beb56-2b08-4207-a1ef-6ed689de1fbd` | **Tipo:** `clinical_case` | **Tier:** 2 (Recursos limitados con pago parcial) | **Competencia:** `treatment_selection`
+- **Dificultad:** 2/3 | **Versión:** v4 | **Estado:** `auto_verified`
+- **Guía clínica:** NCCN Breast Cancer v4.2026: BINV-12 / ESMO Early Breast Cancer 2024: Sec 4.4
+- **Ensayos respaldados:** **OlympiA** (10.1056/nejmoa2105215)
+
+**Viñeta clínica:**
+> Mujer de 39 años, premenopáusica, con mutación patogénica germinal confirmada en BRCA1, diagnosticada con carcinoma mamario estadio IIIA (cT3 cN1 M0) RH+/HER2− (RE 80%, RP 40%, HER2 1+, grado 3). Recibe quimioterapia neoadyuvante con 4 ciclos de AC dosis densa seguidos de 4 ciclos de paclitaxel. En la cirugía definitiva (mastectomía con vaciamiento axilar), el estudio patológico demuestra enfermedad residual invasiva: ypT2 ypN1a (tumor residual de 2.8 cm, 2 de 14 ganglios con metástasis), con puntaje CPS+EG de 3. Contexto: Recursos limitados con pago parcial.
+
+**Pregunta:** ¿Cuál es el tratamiento adyuvante sistémico de elección recomendado para reducir el riesgo de recurrencia invasiva según el ensayo clínico OlympiA?
+
+**Opciones:**
+- **[A]** Olaparib oral (300 mg cada 12 horas durante 1 año) en combinación con supresión de la función ovárica y terapia endocrina adyuvante. **(CORRECTA)**
+  - *Justificación:* En pacientes con cáncer de mama temprano RH+/HER2− portadoras de mutación germinal en BRCA1/2 y enfermedad residual post-neoadyuvancia con puntaje CPS+EG ≥ 3, el ensayo OlympiA demostró que 1 año de olaparib adyuvante mejora significativamente la supervivencia libre de enfermedad invasiva a 3 años (85.9% vs 77.1%; HR 0.58; IC 99.5%: 0.41 a 0.82; P < 0.001) y la supervivencia libre de enfermedad a distancia (87.5% vs 80.4%; HR 0.57; IC 99.5%: 0.39 a 0.83; P < 0.001). En recursos limitados con pago parcial, olaparib está disponible bajo esquemas de copago.
+- **[B]** Capecitabina oral en monoterapia durante 6 a 8 ciclos (días 1 a 14 cada 21 días) seguida de terapia endocrina.
+  - *Justificación:* En portadoras de mutación germinal patogénica en BRCA1/2 con enfermedad residual post-neoadyuvancia de alto riesgo (CPS+EG ≥ 3), el inhibidor de PARP olaparib es el tratamiento prioritario con beneficio específico demostrado en OlympiA frente a capecitabina, cuyo beneficio en CREATE-X se evidenció en triple negativo residual.
+- **[C]** Supresión ovárica con agonista de GnRH combinada con tamoxifeno en monoterapia omitiendo inhibidores de PARP.
+  - *Justificación:* Omitir olaparib priva a una paciente de 39 años con residuo de alto riesgo (CPS+EG de 3) y mutación gBRCA1 de una reducción sustancial de recurrencia invasiva demostrada en OlympiA.
+- **[D]** Trastuzumab emtansina (T-DM1) intravenoso durante 14 ciclos.
+  - *Justificación:* Trastuzumab emtansina está indicado exclusivamente en tumores HER2-positivos con enfermedad residual invasiva post-neoadyuvancia según el ensayo KATHERINE, no en tumores HER2-negativos.
+- **[E]** Pembrolizumab adyuvante durante 9 ciclos combinado con tamoxifeno.
+  - *Justificación:* La inmunoterapia adyuvante post-neoadyuvancia está indicada en cáncer triple negativo según KEYNOTE-522, no en tumores luminales RH-positivos.
+
+**Justificación general:** En mujeres premenopáusicas con carcinoma mamario temprano RH+/HER2− (RE 80%, RP 40%, grado 3) con mutación patogénica germinal en BRCA1 que presentan enfermedad residual invasiva post-neoadyuvancia ypT2 ypN1a y puntaje CPS+EG de 3 (derivado de estadio clínico inicial IIIA [cT3 cN1 M0], grado 3 y estado de receptores hormonales), el ensayo fase 3 OlympiA validó el uso de olaparib oral (300 mg cada 12 horas) durante 1 año en adición al tratamiento endocrino estándar. En el análisis intermedio preespecificado con mediana de seguimiento de 2.5 años, olaparib logró una supervivencia libre de enfermedad invasiva a 3 años de 85.9% frente a 77.1% con placebo (diferencia, 8.8 puntos porcentuales; IC 95%: 4.5 a 13.0; HR 0.58; IC 99.5%: 0.41 a 0.82; P < 0.001) y supervivencia libre de enfermedad a distancia a 3 años de 87.5% frente a 80.4% (diferencia, 7.1 puntos porcentuales; IC 95%: 3.0 a 11.1; HR 0.57; IC 99.5%: 0.39 a 0.83; P < 0.001). En recursos limitados con pago parcial, los inhibidores de PARP están disponibles bajo cobertura compartida.
+
+**Verificación automática (0 checks):**
+- Total: 0 | Aprobados: 0 | Fallidos: 0
+
+---
+
+### Caso Clínico Regenerado: `c53b3af3` (sustituye a `11205aea`)
+
+- **ID corto:** `c53b3af3` | **ID previo sustituido:** `11205aea`
+- **UUID:** `c53b3af3-dcdc-4913-b190-e4f1dd80bf1f` | **Tipo:** `clinical_case` | **Tier:** 3 (Recursos limitados) | **Competencia:** `treatment_selection`
+- **Dificultad:** 1/3 | **Versión:** v4 | **Estado:** `auto_verified`
+- **Guía clínica:** NCCN Breast Cancer v4.2026: BINV-12 / ESMO Early Breast Cancer 2024: Sec 4.1
+- **Ensayos respaldados:** **SOFT** (10.1056/nejmoa1803164)
+
+**Viñeta clínica:**
+> Mujer de 46 años, premenopáusica, diagnosticada con carcinoma mamario infiltrante RH+/HER2− (RE 95%, RP 90%, HER2 1+ por IHC, Ki-67 10%, grado histológico 1). Se le realiza cirugía conservadora de mama con biopsia de ganglio centinela, confirmando estadio patológico pT2 pN0 (tumor de 2.4 cm, 0 de 3 ganglios centinela afectados). No recibió quimioterapia debido al perfil Luminal A de bajo riesgo clínico-patológico. Contexto: Recursos limitados.
+
+**Pregunta:** ¿Cuál es el tratamiento adyuvante sistémico estándar y disponible de elección para esta paciente?
+
+**Opciones:**
+- **[A]** Tamoxifeno oral 20 mg/día durante 5 a 10 años. **(CORRECTA)**
+  - *Justificación:* Es el estándar de adyuvancia endocrina en premenopáusicas con tumores Luminal A pT2 pN0, altamente eficaz y plenamente disponible en recursos limitados.
+- **[B]** Anastrozol oral 1 mg/día en monoterapia durante 5 años.
+  - *Justificación:* Los inhibidores de aromatasa en monoterapia están contraindicados en mujeres premenopáusicas con función ovárica conservada debido a que inducen hiperestimulación ovárica.
+- **[C]** Quimioterapia adyuvante con esquema de antraciclinas y taxanos seguida de tamoxifeno.
+  - *Justificación:* En tumores pN0 con perfil biológico clásico Luminal A (grado 1, Ki-67 10%), la quimioterapia citotóxica no aporta beneficio significativo frente al tratamiento endocrino solo.
+- **[D]** Inhibidor de aromatasa combinado con abemaciclib oral durante 2 años.
+  - *Justificación:* Abemaciclib está indicado en pacientes de alto riesgo con compromiso ganglionar según monarchE, y no está disponible en recursos limitados.
+- **[E]** Terapia endocrina combinada con tamoxifeno más anastrozol de forma simultánea.
+  - *Justificación:* La combinación simultánea de tamoxifeno e inhibidores de aromatasa no aporta beneficio adicional y demostró mayor toxicidad en el ensayo ATAC.
+
+**Justificación general:** En mujeres premenopáusicas con cáncer de mama temprano RH+/HER2− (RE 95%, RP 90%, Ki-67 10%, grado histológico 1) de bajo riesgo clínico-patológico con ganglios axilares negativos (pN0), el tratamiento hormonal de elección es tamoxifeno 20 mg/día por 5 a 10 años. En el ensayo clínico SOFT, las pacientes premenopáusicas que no requirieron quimioterapia presentaron un pronóstico favorable a 8 años con tamoxifeno en monoterapia, por lo que la adición de supresión de la función ovárica no aporta un beneficio clínico relevante que justifique su toxicidad en este subgrupo de bajo riesgo. En el entorno de recursos limitados, tamoxifeno es el agente oncológico esencial plenamente disponible.
+
+**Verificación automática (0 checks):**
+- Total: 0 | Aprobados: 0 | Fallidos: 0
+
+---

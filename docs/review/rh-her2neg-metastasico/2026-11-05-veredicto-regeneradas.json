@@ -1,0 +1,20 @@
+{
+  "scenario": "rh-her2neg-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-05",
+  "note": "Revisión de las 19 regeneradas (exportes 2026-11-05-regeneradas.md).",
+  "items": [
+    {
+      "id": "bc9ee6f4",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado (regenerada, revisión 2026-11-05)."
+    },
+    {
+      "id": "cf5b8b2c",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado (regenerada, revisión 2026-11-05)."
+    }
+  ]
+}

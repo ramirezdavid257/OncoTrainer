@@ -1,0 +1,26 @@
+{
+  "scenario": "tn-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-05",
+  "note": "Revisión de las 19 regeneradas (exportes 2026-11-05-regeneradas.md).",
+  "items": [
+    {
+      "id": "15953151",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado (regenerada, revisión 2026-11-05)."
+    },
+    {
+      "id": "3d0ce28c",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado (regenerada, revisión 2026-11-05)."
+    },
+    {
+      "id": "a6b80bd0",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado (regenerada, revisión 2026-11-05)."
+    }
+  ]
+}

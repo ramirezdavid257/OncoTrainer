@@ -12,36 +12,83 @@ import {
 } from '../../../../dev/fixtures/algorithmFixtures';
 import styles from './ChapterReader.module.css';
 
-// Mapeo pedagógico de nodos encendidos según el capítulo para HER2+ temprano
+// UUIDs canónicos del algoritmo clínico HER2+ temprano
+const REAL_NODE_IDS = {
+  NODE_1_DIAG: 'a1000001-0000-4000-8000-000000000001',
+  NODE_2_STAGE: 'a1000001-0000-4000-8000-000000000002',
+  NODE_3_SURGERY: 'a1000001-0000-4000-8000-000000000003',
+  NODE_4_APT: 'a1000001-0000-4000-8000-000000000004',
+  NODE_5_NEOADJ: 'a1000001-0000-4000-8000-000000000005',
+  NODE_6_PCR: 'a1000001-0000-4000-8000-000000000006',
+  NODE_7_COMPLETE: 'a1000001-0000-4000-8000-000000000007',
+  NODE_8_KATHERINE: 'a1000001-0000-4000-8000-000000000008',
+  NODE_9_RESIDUAL_DECISION: 'a1000001-0000-4000-8000-000000000009',
+  NODE_10_TDXD: 'a1000001-0000-4000-8000-000000000010'
+};
+
+// Mapeo pedagógico de nodos encendidos según el capítulo para HER2+ temprano (con UUIDs reales y alias fixture)
 const CHAPTER_PARTIAL_NODES_MAP: Record<number, { partialIds: string[]; highlightId: string }> = {
   1: {
-    partialIds: ['node-1-diag'],
-    highlightId: 'node-1-diag'
+    partialIds: [REAL_NODE_IDS.NODE_1_DIAG, 'node-1-diag'],
+    highlightId: REAL_NODE_IDS.NODE_1_DIAG
   },
   2: {
-    partialIds: ['node-1-diag', 'node-2-stage-dec', 'node-3-surgery', 'node-7-complete-trast'],
-    highlightId: 'node-7-complete-trast'
+    partialIds: [
+      REAL_NODE_IDS.NODE_1_DIAG,
+      REAL_NODE_IDS.NODE_2_STAGE,
+      REAL_NODE_IDS.NODE_3_SURGERY,
+      REAL_NODE_IDS.NODE_7_COMPLETE,
+      'node-1-diag',
+      'node-2-stage-dec',
+      'node-3-surgery',
+      'node-7-complete-trast'
+    ],
+    highlightId: REAL_NODE_IDS.NODE_7_COMPLETE
   },
   3: {
-    partialIds: ['node-1-diag', 'node-2-stage-dec', 'node-3-surgery', 'node-4-apt'],
-    highlightId: 'node-4-apt'
+    partialIds: [
+      REAL_NODE_IDS.NODE_1_DIAG,
+      REAL_NODE_IDS.NODE_2_STAGE,
+      REAL_NODE_IDS.NODE_3_SURGERY,
+      REAL_NODE_IDS.NODE_4_APT,
+      'node-1-diag',
+      'node-2-stage-dec',
+      'node-3-surgery',
+      'node-4-apt'
+    ],
+    highlightId: REAL_NODE_IDS.NODE_4_APT
   },
   4: {
-    partialIds: ['node-1-diag', 'node-2-stage-dec', 'node-5-neoadj', 'node-6-pcr-dec', 'node-7-complete-trast'],
-    highlightId: 'node-5-neoadj'
+    partialIds: [
+      REAL_NODE_IDS.NODE_1_DIAG,
+      REAL_NODE_IDS.NODE_2_STAGE,
+      REAL_NODE_IDS.NODE_5_NEOADJ,
+      REAL_NODE_IDS.NODE_6_PCR,
+      REAL_NODE_IDS.NODE_7_COMPLETE,
+      'node-1-diag',
+      'node-2-stage-dec',
+      'node-5-neoadj',
+      'node-6-pcr-dec',
+      'node-7-complete-trast'
+    ],
+    highlightId: REAL_NODE_IDS.NODE_5_NEOADJ
   },
   5: {
     partialIds: [
+      REAL_NODE_IDS.NODE_6_PCR,
+      REAL_NODE_IDS.NODE_9_RESIDUAL_DECISION,
+      REAL_NODE_IDS.NODE_8_KATHERINE,
+      REAL_NODE_IDS.NODE_10_TDXD,
+      'node-6-pcr-dec',
+      'node-8-katherine',
       'node-1-diag',
       'node-2-stage-dec',
       'node-3-surgery',
       'node-4-apt',
       'node-5-neoadj',
-      'node-6-pcr-dec',
-      'node-7-complete-trast',
-      'node-8-katherine'
+      'node-7-complete-trast'
     ],
-    highlightId: 'node-8-katherine'
+    highlightId: REAL_NODE_IDS.NODE_10_TDXD
   }
 };
 
@@ -152,10 +199,17 @@ export function ChapterReader({
     }
   };
 
-  // Nodos parciales para este capítulo
-  const partialConfig = CHAPTER_PARTIAL_NODES_MAP[currentChapter.position] || {
+  // Nodos parciales para este capítulo (usando node_ids de la BD o el mapa pedagógico)
+  const defaultMapping = CHAPTER_PARTIAL_NODES_MAP[currentChapter.position] || {
     partialIds: FIXTURE_HER2_TEMPRANO_NODES.map(n => n.id),
     highlightId: FIXTURE_HER2_TEMPRANO_NODES[0].id
+  };
+
+  const partialConfig = {
+    partialIds: currentChapter.node_ids && currentChapter.node_ids.length > 0
+      ? Array.from(new Set([...defaultMapping.partialIds, ...currentChapter.node_ids]))
+      : defaultMapping.partialIds,
+    highlightId: defaultMapping.highlightId || (currentChapter.node_ids?.[0] ?? FIXTURE_HER2_TEMPRANO_NODES[0].id)
   };
 
   return (
@@ -313,8 +367,8 @@ export function ChapterReader({
         </div>
 
         <AlgorithmRenderer
-          nodes={FIXTURE_HER2_TEMPRANO_NODES}
-          edges={FIXTURE_HER2_TEMPRANO_EDGES}
+          nodes={routeData?.nodes && routeData.nodes.length > 0 ? routeData.nodes : FIXTURE_HER2_TEMPRANO_NODES}
+          edges={routeData?.edges && routeData.edges.length > 0 ? routeData.edges : FIXTURE_HER2_TEMPRANO_EDGES}
           partialNodeIds={partialConfig.partialIds}
           highlightNodeId={partialConfig.highlightId}
           title={`Algoritmo hasta el Capítulo ${currentChapter.position}`}
