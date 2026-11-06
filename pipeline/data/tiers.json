@@ -2,46 +2,6 @@
   "version": "1.0",
   "resources": [
     {
-      "name": "Código (DB)",
-      "block": "general",
-      "tier1": false,
-      "tier2": true,
-      "tier3": true,
-      "keywords": [
-        "código (db)"
-      ]
-    },
-    {
-      "name": "3",
-      "block": "general",
-      "tier1": true,
-      "tier2": true,
-      "tier3": false,
-      "keywords": [
-        "3"
-      ]
-    },
-    {
-      "name": "2",
-      "block": "general",
-      "tier1": true,
-      "tier2": true,
-      "tier3": false,
-      "keywords": [
-        "2"
-      ]
-    },
-    {
-      "name": "1",
-      "block": "general",
-      "tier1": false,
-      "tier2": true,
-      "tier3": false,
-      "keywords": [
-        "1"
-      ]
-    },
-    {
       "name": "IHC: RE, RP, HER2, Ki-67",
       "block": "mama",
       "tier1": true,
@@ -333,7 +293,9 @@
       "tier2": true,
       "tier3": false,
       "keywords": [
-        "nab-paclitaxel"
+        "nab-paclitaxel",
+        "paclitaxel unido a albumina",
+        "nab paclitaxel"
       ]
     },
     {
@@ -343,7 +305,10 @@
       "tier2": true,
       "tier3": false,
       "keywords": [
-        "doxorrubicina liposomal pegilada"
+        "doxorrubicina liposomal pegilada",
+        "doxorrubicina liposomal",
+        "caelyx",
+        "doxil"
       ]
     },
     {

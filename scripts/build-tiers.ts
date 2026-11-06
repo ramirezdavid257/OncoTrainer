@@ -132,6 +132,15 @@ const DEFAULT_KEYWORD_MAP: Record<string, string[]> = {
     'neratinib'
   ],
   'Pertuzumab': ['pertuzumab'],
+  'Gemcitabina': ['gemcitabina'],
+  'Nab-paclitaxel': ['nab-paclitaxel', 'paclitaxel unido a albumina', 'nab paclitaxel'],
+  'Doxorrubicina liposomal pegilada': ['doxorrubicina liposomal pegilada', 'doxorrubicina liposomal', 'caelyx', 'doxil'],
+  'Vinorelbina': ['vinorelbina'],
+  'Everolimus': ['everolimus'],
+  'Lapatinib': ['lapatinib'],
+  'Eribulina': ['eribulina'],
+  'Tucatinib': ['tucatinib'],
+  'Atezolizumab': ['atezolizumab'],
   'Anticuerpos conjugados (T-DM1, T-DXd, sacituzumab)': [
     'anticuerpos conjugados',
     'anticuerpo conjugado',
@@ -167,6 +176,7 @@ export function parseTiersMarkdown(markdownContent: string): TiersData {
     }
 
     if (!line.startsWith('|')) continue;
+    if (currentBlock === 'general') continue; // Ignorar tabla de definición general de códigos de tiers
     const cells = line.split('|').map((c) => c.trim()).filter((_, idx, arr) => idx > 0 && idx < arr.length - 1);
     if (cells.length < 4) continue;
 
