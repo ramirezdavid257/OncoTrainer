@@ -1,0 +1,153 @@
+{
+  "scenario": "her2-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-08",
+  "note": "Veredicto de reescrituras y reclasificación para dos entornos en her2-temprano (2026-11-08).",
+  "items": [
+    {
+      "id": "97646cb0-40f7-4c41-84c5-79525b0233a1",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos limitados). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 3,
+      "changes": {
+        "title": "Manejo adyuvante de enfermedad residual invasiva en recursos limitados",
+        "vignette": "Paciente de 54 años, posmenopáusica. Diagnosticada de carcinoma ductal infiltrante de mama derecha cT3 cN1 M0, RE 0%, RP 0%, HER2 3+. Recibió quimioterapia neoadyuvante con 4 ciclos de AC seguidos de 4 ciclos de paclitaxel + trastuzumab IV. Tras la mastectomía radical modificada, la anatomía patológica revela tumor residual invasivo de 2.2 cm con 2 ganglios axilares positivos (ypT2 ypN1a). La FEVI post-quimioterapia es del 60%. Contexto: recursos limitados.",
+        "stem": "¿Cuál es la estrategia adyuvante guiada por respuesta patológica indicada para esta paciente en recursos limitados?",
+        "rationale": "En el ensayo KATHERINE, T-DM1 demostró una reducción del 50% en el riesgo de recaída o muerte frente a trastuzumab en pacientes con enfermedad residual invasiva post-neoadyuvancia. Sin embargo, en un entorno de recursos limitados, los ADC como T-DM1 no se encuentran disponibles. La regla metodológica de OncoTrainer para recursos limitados establece que ante la no disponibilidad de ADCs, la conducta médica correcta es completar el tratamiento estándar con Trastuzumab IV hasta alcanzar 1 año total (ensayos HERA / NCCTG N9831). (DOI: 10.1056/nejmoa1814017) (DOI: 10.1056/nejmoa052306)",
+        "options": [
+          {
+            "match_body": "Completar 1 año total de trastuzumab IV adyuvante (administrando los 10 a 14 ciclos restantes hasta completar 18 ciclos).",
+            "explanation": "En el contexto de recursos limitados, donde los conjugados anticuerpo-fármaco (T-DM1 o T-DXd) no están disponibles por restricciones de acceso, la conducta estándar recomendada por guías internacionales es completar 1 año total de terapia adyuvante con trastuzumab IV solo."
+          },
+          {
+            "match_body": "Cambiar la terapia anti-HER2 a trastuzumab emtansina (T-DM1) IV por 14 ciclos.",
+            "explanation": "Aunque T-DM1 es el estándar preferido en recursos óptimos según el ensayo KATHERINE (HR 0.50), los ADCs no forman parte del formulario disponible en recursos limitados."
+          },
+          {
+            "match_body": "Cambiar la terapia a trastuzumab deruxtecán (T-DXd) IV por 14 ciclos.",
+            "explanation": "T-DXd no está disponible en recursos limitados (recursos limitados sin ADCs). Además, su indicación específica en adyuvancia está delimitada a enfermedad residual de alto riesgo en recursos óptimos."
+          }
+        ]
+      }
+    },
+    {
+      "id": "12ac70c7-e17f-4c76-b29a-937b274d6293",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos limitados). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 3,
+      "changes": {
+        "title": "Cáncer de Mama HER2+ Temprano con FEVI Limítrofe en Neoadyuvancia (recursos limitados)",
+        "vignette": "Paciente femenina de 62 años, posmenopáusica, con hipertensión arterial de 10 años de evolución en tratamiento. Presenta tumoración en mama izquierda de 3.2 cm con una adenopatía axilar móvil ipsilateral (cT2 cN1 M0). La biopsia tumoral reporta carcinoma ductal infiltrante, RE 80%, RP 45%, HER2 3+ (Luminal B HER2+). La evaluación ecocardiográfica basal revela una fracción de eyección del ventrículo izquierdo (FEVI) del 52% (limítrofe). Contexto: recursos limitados.",
+        "rationale": "El ensayo BCIRG-006 demostró que las tasas estimadas de supervivencia global fueron del 92% con AC-T más trastuzumab y del 91% con TCH, sin diferencias significativas en eficacia entre ambos regímenes con trastuzumab, mientras que las tasas de insuficiencia cardíaca congestiva y disfunción cardíaca fueron significativamente mayores en el grupo con antraciclinas frente al grupo TCH (P<0.001). En una paciente con FEVI limítrofe (52%) en recursos limitados (donde pertuzumab no está disponible), TCH es la opción de elección por su perfil de eficacia y menor cardiotoxicidad.",
+        "options": [
+          {
+            "match_body": "Trastuzumab emtansina (T-DM1) neoadyuvante en monoterapia por 6 ciclos.",
+            "explanation": "T-DM1 no está indicado como terapia neoadyuvante de primera línea estándar en este escenario. Su uso principal es en la adyuvancia para enfermedad residual tras neoadyuvancia o en enfermedad metastásica. Además, los anticuerpos conjugados (ADCs) como T-DM1 no están disponibles en recursos limitados, lo que lo convierte en una opción inaccesible y no estándar para neoadyuvancia."
+          },
+          {
+            "match_body": "Esquema no antracíclico TCH: docetaxel + carboplatino + trastuzumab IV cada 3 semanas por 6 ciclos.",
+            "explanation": "En una paciente con FEVI limítrofe (52%) e hipertensión, el esquema no antracíclico TCH (docetaxel + carboplatino + trastuzumab) demostró eficacia equivalente en supervivencia global respecto a esquemas con antraciclinas (BCIRG-006) con una tasa significativamente menor de cardiotoxicidad. Al no requerir pertuzumab, está totalmente disponible en recursos limitados y es la opción más segura y efectiva para este perfil de riesgo cardíaco."
+          },
+          {
+            "match_body": "Esquema TCHP: docetaxel + carboplatino + trastuzumab + pertuzumab por 6 ciclos.",
+            "explanation": "Aunque TCHP es un estándar en recursos óptimos para el cáncer de mama HER2+ localmente avanzado, pertuzumab NO está disponible en recursos limitados. Por lo tanto, esta opción no es viable en el contexto dado, a pesar de su alta eficacia."
+          }
+        ]
+      }
+    },
+    {
+      "id": "18428265-aac1-4ed5-8534-1b80b2932753",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos limitados). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 3,
+      "changes": {
+        "title": "Duración del trastuzumab adyuvante en hospital provincial con restricciones de suministro (recursos limitados)",
+        "vignette": "Mujer de 52 años posmenopáusica con adenocarcinoma mamario ductal infiltrante HER2+ pT2 pN0 M0 completa 6 meses de quimioterapia adyuvante más trastuzumab en un hospital provincial intermedio. Durante el curso de tratamiento, el servicio farmacéutico informa un desabastecimiento prolongado y dificultades de suministro regional de trastuzumab que ponen en riesgo la continuidad de los 12 meses planeados. La paciente se encuentra asintomática y su ecocardiograma muestra FEVI estable del 58 %. Contexto: recursos limitados.",
+        "stem": "¿Qué opción de manejo cuenta con respaldo científico de no inferioridad para orientar a la paciente en este escenario de recursos limitados?",
+        "options": [
+          {
+            "match_body": "Sustituir inmediatamente por pertuzumab en monoterapia por 6 meses adicionales.",
+            "explanation": "Incorrecta. Pertuzumab no está disponible en recursos limitados y no tiene indicación como monoterapia adyuvante sin trastuzumab."
+          },
+          {
+            "match_body": "Cambiar a trastuzumab deruxtecan durante 1 año.",
+            "explanation": "Incorrecta. Trastuzumab deruxtecan no está disponible en recursos limitados y no está aprobado en adyuvancia de cáncer de mama temprano operable de entrada."
+          }
+        ]
+      }
+    },
+    {
+      "id": "3fb6cbb9-b557-4440-b8ec-a5c9f4a8d11d",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos limitados). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 3,
+      "changes": {
+        "title": "Residual invasivo de alto riesgo en recursos limitados sin disponibilidad de conjugados de anticuerpo",
+        "vignette": "Mujer de 42 años premenopáusica diagnosticada de cáncer de mama cT3 cN1 M0 (RE 0 %, RP 0 %, HER2 3+) tratada con AC-TH neoadyuvante. La cirugía posneoadyuvante informa persistencia de enfermedad residual ypT2 ypN1a (2 de 4 ganglios positivos). En el hospital de nivel intermedio no se dispone de conjugados de anticuerpo y fármaco (ni T-DXd ni T-DM1), pero se cuenta con trastuzumab IV y subcutáneo. Contexto: recursos limitados.",
+        "rationale": "Cuando no hay conjugados anticuerpo-fármaco (recursos limitados), la conducta estándar ante enfermedad residual es completar 1 año de trastuzumab, por vía intravenosa. En HannaH, la vía subcutánea fue no inferior a la intravenosa (pCR 45.4 % vs 40.7 %). El año de trastuzumab adyuvante procede de HERA, y fue el brazo control de KATHERINE.",
+        "options": [
+          {
+            "match_body": "Completar 1 año total de tratamiento adyuvante con trastuzumab (intravenoso o subcutáneo de dosis fija 600 mg cada 3 semanas).",
+            "explanation": "Correcta. en recursos limitados, donde no están disponibles los anticuerpos conjugados como T-DM1 o T-DXd, la conducta de elección consiste en completar 12 meses de bloqueo con trastuzumab, asociando radioterapia locorregional."
+          },
+          {
+            "match_body": "Administrar neratinib en monoterapia de entrada.",
+            "explanation": "Incorrecta. Neratinib no está disponible en recursos limitados y se administra solo tras completar 1 año de trastuzumab en tumores RH+."
+          }
+        ]
+      }
+    },
+    {
+      "id": "9f47db89-ac2f-476a-a4e7-7818e7dc97f5",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos limitados). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 3,
+      "changes": {
+        "title": "Manejo pos-trastuzumab en cáncer de mama HR+/HER2+ de alto riesgo en recursos limitados",
+        "vignette": "Paciente de 48 años, premenopáusica. Diagnosticada hace 14 meses de carcinoma ductal infiltrante cT3 cN2 M0, RE 75%, RP 60%, HER2 3+. Recibió neoadyuvancia con AC-TH, cirugía (ypT1c ypN1a) y acaba de completar 12 meses de trastuzumab adyuvante IV en combinación con supresión ovárica (goserelina 3.6 mg SC cada 28 días) e inhibidor de aromatasa (letrozol 2.5 mg/día). Mantiene FEVI en 62%. Se discute el esquema terapéutico tras finalizar el año de trastuzumab. Contexto: recursos limitados.",
+        "rationale": "El ensayo ExteNET demostró un beneficio significativo en supervivencia libre de enfermedad invasiva al añadir neratinib durante 1 año tras completar trastuzumab en subgrupos con receptores hormonales positivos de alto riesgo. Sin embargo, neratinib no está disponible en recursos limitados. La conducta óptima en recursos limitados es la intensificación del tratamiento endocrino adyuvante con supresión de la función ovárica e inhibidor de aromatasa (SOFT/TEXT) durante 5 a 10 años, sin prolongar la terapia anti-HER2 ni añadir fármacos no disponibles. (DOI: 10.1016/s1470-2045(15)00551-3) (DOI: 10.1056/nejmoa1404037)",
+        "options": [
+          {
+            "match_body": "Continuar terapia endocrina adyuvante con supresión ovárica (goserelina) más inhibidor de aromatasa (letrozol) hasta completar 5 a 10 años, sin añadir terapia dirigida adicional.",
+            "explanation": "en recursos limitados, neratinib no está disponible. Para una paciente premenopáusica con tumor HR+/HER2+ de alto riesgo que ya completó 1 año de trastuzumab, la conducta correcta es continuar con la terapia endocrina intensificada (goserelina + letrozol por los ensayos SOFT/TEXT) de 5 a 10 años."
+          },
+          {
+            "match_body": "Iniciar neratinib oral a dosis de 240 mg/día durante 1 año adicional junto con loperamida profiláctica.",
+            "explanation": "El inhibidor irreversible pan-HER neratinib está indicado en recursos óptimos para tumores RH+/HER2+ de alto riesgo post-trastuzumab (estudio ExteNET), pero NO está disponible en recursos limitados."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cf6244bb-7cbc-4be3-8310-c01a25d0e31f",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos limitados). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 3,
+      "changes": {
+        "title": "Manejo adyuvante de cáncer de mama HER2+ temprano cT1c cN0 en recursos limitados",
+        "vignette": "Paciente femenina de 42 años, premenopáusica, sin comorbilidades. Acude por nódulo palpable en mama derecha. La mamografía y ecografía muestran una masa tumoral unicentrica de 14 mm. La biopsia con aguja gruesa confirma carcinoma ductal infiltrante de grado 2, RE 0%, RP 0%, HER2 3+ por inmunohistoquímica (HER2-enriquecido). La ecografía axilar y el rastreo de extensión descartan afectación ganglionar o metastásica (cT1c cN0 M0). FEVI basal de 64%. Contexto: recursos limitados.",
+        "rationale": "Para pacientes con cáncer de mama HER2+ temprano en estadio cT1c cN0 (≤2 cm, ganglios negativos), el ensayo de fase II APT (Tolaney et al.) demostró que la cirugía primaria seguida de paclitaxel semanal con trastuzumab IV por 12 semanas y posterior mantenimiento con trastuzumab hasta 1 año logra una supervivencia libre de enfermedad invasiva a 3 años del 98.7% (IC 95% 97.6 a 99.8). en recursos limitados, esta estrategia es altamente alcanzable y óptima, evitando esquemas poliquimioterápicos más tóxicos o el uso de fármacos no disponibles como pertuzumab o T-DM1.",
+        "options": [
+          {
+            "match_body": "Iniciar quimioterapia neoadyuvante con doxorrubicina, ciclofosfamida y paclitaxel combinado con doble bloqueo anti-HER2 (pertuzumab y trastuzumab).",
+            "explanation": "Aunque la neoadyuvancia es el estándar en tumores ≥T2 o N+, en estadios cT1c N0 la cirugía inicial con adyuvancia desescalada es preferible. Además, pertuzumab no está disponible en recursos limitados, lo que hace que esta opción sea inviable en este contexto."
+          },
+          {
+            "match_body": "Cirugía de conservación mamaria con biopsia de ganglio centinela seguida de quimioterapia adyuvante con paclitaxel semanal por 12 semanas y trastuzumab IV por 1 año.",
+            "explanation": "En tumores pequeños HER2+ cT1c cN0 (≤2 cm sin afectación ganglionar), la cirugía inicial seguida del esquema adyuvante desescalado del estudio APT (paclitaxel semanal + trastuzumab por 12 semanas, seguido de trastuzumab monoterapia hasta completar 1 año) ofrece una excelente supervivencia libre de enfermedad invasiva a 3 años del 98.7% (IC 95% 97.6 a 99.8) con muy baja toxicidad, estando plenamente disponible en recursos limitados."
+          },
+          {
+            "match_body": "Cirugía de conservación mamaria seguida de trastuzumab emtansina (T-DM1) adyuvante en monoterapia por 14 ciclos.",
+            "explanation": "T-DM1 adyuvante no está indicado como tratamiento de primera línea tras cirugía primaria en cT1c N0 sin neoadyuvancia previa. Su indicación principal es en enfermedad residual tras neoadyuvancia. Además, los anticuerpos conjugados (ADCs) como T-DM1 no están disponibles en recursos limitados."
+          }
+        ]
+      }
+    }
+  ]
+}

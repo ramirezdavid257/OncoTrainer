@@ -1,0 +1,74 @@
+{
+  "scenario": "rh-her2neg-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-08",
+  "note": "Veredicto de reescrituras y reclasificación para dos entornos en rh-her2neg-temprano (2026-11-08).",
+  "items": [
+    {
+      "id": "3a84b945-5187-48db-a7b9-d001a7ef5e3d",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos óptimos). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 1,
+      "changes": {
+        "title": "Omisión de quimioterapia adyuvante en posmenopáusica con afectación ganglionar y bajo índice de recurrencia en recursos óptimos",
+        "vignette": "Mujer de 61 años, posmenopáusica, operada de carcinoma ductal infiltrante de mama RH+/HER2− (RE 90%, RP 85%, HER2 1+, grado histológico 2). La estadificación patológica reporta pT1c pN1a (tumor de 1.8 cm, 1 ganglio centinela con macrometástasis de 3 ganglios resecados). La plataforma genómica Oncotype DX de 21 genes reporta un Recurrence Score (RS) de 16. Es evaluada en un centro con recursos óptimos."
+      }
+    },
+    {
+      "id": "eb9bc1ce-b229-4c29-a7f8-6408189c6422",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Actualización de textos de entorno para modelo de dos entornos. Conforme al veredicto del coordinador 2026-11-08.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Letrozol por 5 años más denosumab adyuvante por 3 años.",
+            "explanation": "Aunque denosumab es un agente eficaz para la salud ósea, no está explícitamente listado como disponible en un contexto de recursos limitados en la tabla de entornos proporcionada, mientras que el ácido zoledrónico sí lo está. Por lo tanto, esta opción no sería la más apropiada en este escenario de recursos limitados."
+          }
+        ]
+      }
+    },
+    {
+      "id": "6d401975-84fe-437a-bb8e-b8da35de2055",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos limitados). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 3,
+      "changes": {
+        "title": "Quimioterapia adyuvante en cáncer de mama RH+/HER2- con cardiopatía y afectación ganglionar (recursos limitados)",
+        "vignette": "Contexto: recursos limitados. Una paciente de 70 años, posmenopáusica, con antecedentes de insuficiencia cardíaca congestiva (ICC) con una fracción de eyección del ventrículo izquierdo (FEVI) del 45% hace 2 años, se presenta para discutir la quimioterapia adyuvante. Fue diagnosticada con carcinoma ductal invasivo de mama izquierda, pT1c pN1 (2 de 10 ganglios positivos). Los receptores hormonales fueron positivos (RE 80%, RP 75%), HER2 negativo, y Ki-67 del 22%. Se realizó tumorectomía y linfadenectomía axilar. La función cardíaca actual es estable, pero se mantiene la FEVI reducida.",
+        "rationale": "La paciente es posmenopáusica con cáncer de mama RH+/HER2- y afectación ganglionar (2 ganglios positivos), lo que indica la necesidad de quimioterapia adyuvante. Sin embargo, presenta antecedentes de insuficiencia cardíaca congestiva con FEVI reducida, lo que contraindica el uso de antraciclinas debido a su cardiotoxicidad. El régimen de docetaxel y ciclofosfamida (TC) es una alternativa eficaz y segura en este contexto. El ensayo USOR 9735 (DOI: 10.1200/jco.2008.18.4028) comparó AC con TC y demostró que TC es una opción no inferior, con un perfil de toxicidad favorable en ausencia de antraciclinas. Este régimen está disponible en recursos limitados y es la mejor opción para esta paciente."
+      }
+    },
+    {
+      "id": "d7c038c1-622b-49fd-b71c-b5c90844ab88",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos óptimos). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 1,
+      "changes": {
+        "title": "Decisión de quimioterapia adyuvante guiada por Oncotype DX en cáncer de mama RH+/HER2- con afectación ganglionar en posmenopáusica (recursos óptimos)",
+        "vignette": "Contexto: recursos óptimos. Una paciente de 68 años, posmenopáusica, con antecedentes de hipertensión arterial controlada, fue diagnosticada con un carcinoma ductal invasivo de mama izquierda pT2 pN1 (1 de 3 ganglios positivos). Los receptores hormonales son positivos (RE 95%, RP 90%) y HER2 negativo (IHC 1+). El Ki-67 es del 20%. Tras la cirugía y linfadenectomía axilar, se plantea la necesidad de quimioterapia adyuvante antes de iniciar la hormonoterapia. Se realizó una prueba genómica Oncotype DX."
+      }
+    },
+    {
+      "id": "47557d6a-140e-42d0-a84b-8113c0a7d969",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos limitados). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 3,
+      "changes": {
+        "title": "Hormonoterapia adyuvante en cáncer de mama RH+/HER2- premenopáusico con afectación ganglionar (recursos limitados)",
+        "vignette": "Contexto: recursos limitados. Una paciente de 38 años, premenopáusica, fue diagnosticada con carcinoma ductal invasivo de mama izquierda de 2.6 cm y 2 ganglios axilares macrometastásicos (pT2 pN1a). La inmunohistoquímica mostró receptores de estrógeno positivos (90%), receptores de progesterona positivos (85%), HER2 negativo (IHC 0) y Ki-67 del 26%. Recibió quimioterapia adyuvante con esquema AC seguido de paclitaxel completada con éxito. En la consulta multidisciplinaria se evalúa la mejor estrategia de hormonoterapia adyuvante disponible en su nivel hospitalario.",
+        "rationale": "Para pacientes premenopáusicas con cáncer de mama temprano RH+/HER2- de alto riesgo que requirieron quimioterapia adyuvante, el análisis conjunto de los ensayos de fase III SOFT y TEXT demostró que la supresión de la función ovárica combinada con exemestano reduce significativamente el riesgo de recurrencia invasiva frente a tamoxifeno con supresión ovárica (HR 0.72; IC 95% 0.60 a 0.85; P<0.001) a 5 años, con tasas de supervivencia libre de enfermedad del 91.1% vs 87.3%. en recursos limitados, la supresión ovárica mediante análogos de LHRH junto con un inhibidor de aromatasa está plenamente disponible y constituye el estándar de máxima protección.",
+        "options": [
+          {
+            "match_body": "Supresión ovárica con agonista de GnRH más exemestano por 5 años.",
+            "explanation": "Para pacientes premenopáusicas con cáncer de mama RH+ y afectación ganglionar (considerado de alto riesgo), la combinación de supresión ovárica (OS) con un inhibidor de aromatasa (como exemestano) ha demostrado ser superior a tamoxifeno solo o tamoxifeno con OS en términos de supervivencia libre de enfermedad, según los resultados de los ensayos SOFT y TEXT. Esta es la opción más efectiva disponible en recursos limitados para este perfil de paciente."
+          }
+        ]
+      }
+    }
+  ]
+}

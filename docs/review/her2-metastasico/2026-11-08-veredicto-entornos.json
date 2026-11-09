@@ -1,0 +1,51 @@
+{
+  "scenario": "her2-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-08",
+  "note": "Veredicto de reescrituras y reclasificación para dos entornos en her2-metastasico (2026-11-08).",
+  "items": [
+    {
+      "id": "a23fab3d-a8ae-467e-9455-a4dbf18a2c7c",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos limitados). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 3,
+      "changes": {
+        "title": "HER2+ metastásico en centro con recursos limitados: quimioterapia con taxano más trastuzumab",
+        "vignette": "Mujer de 55 años con cáncer de mama HER2 positivo (IHC 3+, RE 0 %, RP 0 %) metastásico óseo y pulmonar de novo. El centro de salud dispone de formulación subcutánea e intravenosa de trastuzumab, taxanos (paclitaxel, docetaxel), capecitabina y tucatinib, pero no tiene cobertura para pertuzumab ni para anticuerpos conjugados en primera línea. FEVI basal 62 %. Contexto: recursos limitados.",
+        "options": [
+          {
+            "match_body": "Taxano (paclitaxel semanal o docetaxel cada 3 semanas) combinado con trastuzumab (intravenoso o subcutáneo) hasta progresión o toxicidad limitante.",
+            "explanation": "Correcta. en recursos limitados, donde no se dispone de pertuzumab, la combinación de un taxano (paclitaxel semanal o docetaxel) con trastuzumab constituye el estándar de tratamiento, respaldado por el ensayo pivotal Slamon 2001 (NEJM 2001), que demostró una prolongación significativa de la supervivencia global (25.1 meses vs 20.3 meses; p = 0.01) y duplicación de la tasa de respuesta objetiva."
+          }
+        ]
+      }
+    },
+    {
+      "id": "2f71faa2-d624-4897-8b13-9cb1dae3fcf4",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos limitados). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 3,
+      "changes": {
+        "vignette": "Mujer de 52 años, posmenopáusica, sin comorbilidades significativas (ECOG 0), consulta por masa mamaria derecha de 6 cm con adenopatías axilares palpables. La biopsia confirma carcinoma ductal infiltrante, subtipo luminal b HER2+, RE positivo, RP positivo, HER2 positivo (ISH 3+) y Ki-67 de 35%. La tomografía computarizada muestra múltiples lesiones osteolíticas en columna vertebral y metástasis hepáticas únicas. Contexto: recursos limitados. ¿Cuál es la conducta terapéutica inicial más adecuada?",
+        "stem": "¿Cuál es el esquema sistémico de primera línea indicado en este escenario clínico según los recursos disponibles en recursos limitados?",
+        "rationale": "En pacientes con carcinoma de mama HER2+ avanzado en un contexto de recursos limitados, donde el pertuzumab no está disponible, el tratamiento de primera línea se basa en la combinación de un taxano (docetaxel) con trastuzumab intravenoso, demostrando eficacia en la supervivencia libre de progresión y respuesta objetiva. (DOI: 10.1056/NEJM200103153441101) (DOI: 10.1200/JCO.2010.30.8213)",
+        "options": [
+          {
+            "match_body": "Administrar docetaxel combinado con trastuzumab intravenoso y pertuzumab intravenoso cada 3 semanas.",
+            "explanation": "Aunque el triple esquema con pertuzumab es el estándar global en recursos óptimos, en el contexto de recursos limitados el pertuzumab no se encuentra disponible."
+          },
+          {
+            "match_body": "Iniciar tratamiento con trastuzumab deruxtecan en monoterapia.",
+            "explanation": "Trastuzumab deruxtecan no está disponible en recursos limitados y, además, su indicación actual aprobada con sólida evidencia en primera línea aún no sustituye al estándar de inducción con taxano y trastuzumab."
+          },
+          {
+            "match_body": "Administrar docetaxel combinado con trastuzumab intravenoso cada 3 semanas, omitiendo pertuzumab.",
+            "explanation": "en recursos limitados, al no disponer de pertuzumab, el estándar de primera línea consiste en la combinación de quimioterapia con taxano (docetaxel) y el bloqueo anti-HER2 con trastuzumab intravenoso, logrando controlar eficazmente la enfermedad visceral."
+          }
+        ]
+      }
+    }
+  ]
+}

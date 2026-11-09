@@ -1,0 +1,50 @@
+{
+  "scenario": "multi",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-08",
+  "note": "Reclasificación a dos entornos: rechazos de piezas sin respuesta correcta en ninguno de los dos entornos (los parecidos se conservan como ejercicios adicionales).",
+  "items": [
+    {
+      "id": "fb72cb4a",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador (modelo de dos entornos): rechazado: en óptimos lapatinib + capecitabina no es la segunda línea correcta (T-DXd, DESTINY-Breast03) y lapatinib no está en recursos limitados."
+    },
+    {
+      "id": "31943eb0",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador (modelo de dos entornos): rechazado: en óptimos la segunda línea tras quimioinmunoterapia es sacituzumab govitecán (ASCENT), no eribulina, y eribulina no está en recursos limitados."
+    },
+    {
+      "id": "eacee77f",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador (modelo de dos entornos): rechazado: mismo problema: en óptimos la preferida es sacituzumab govitecán; en limitados no hay eribulina."
+    },
+    {
+      "id": "dba74e92",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador (modelo de dos entornos): rechazado: en óptimos, con PIK3CA mutado y recaída durante la hormonoterapia adyuvante, la preferida es inavolisib + palbociclib + fulvestrant (INAVO120), no fulvestrant + CDK4/6."
+    },
+    {
+      "id": "60e3488a",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador (modelo de dos entornos): rechazado: en óptimos lapatinib + capecitabina no es la mejor opción (tucatinib o T-DXd) y lapatinib no está en recursos limitados."
+    },
+    {
+      "id": "8c9c0541",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador (modelo de dos entornos): rechazado: incoherente en ambos entornos: en limitados no hubo CDK4/6 previo posible; en óptimos la segunda línea tras CDK4/6 depende de ESR1/PIK3CA/AKT y fulvestrant solo no es la mejor opción."
+    },
+    {
+      "id": "fcacbd59",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador (modelo de dos entornos): rechazado: incoherente en ambos entornos: PIK3CA y CDK4/6 previos no existen en limitados; en óptimos con PIK3CA mutado la preferida es alpelisib o capivasertib + fulvestrant."
+    }
+  ]
+}

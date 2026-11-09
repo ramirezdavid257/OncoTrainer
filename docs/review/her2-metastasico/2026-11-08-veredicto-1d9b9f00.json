@@ -1,0 +1,18 @@
+{
+  "scenario": "her2-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-08",
+  "note": "Reclasificación a recursos limitados de pieza 1d9b9f00 (aprobada en 2026-11-08-veredicto-1d9b9f00.md)",
+  "items": [
+    {
+      "id": "1d9b9f00",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "target_tier": 3,
+      "review_note": "Revisión clínica del coordinador (modelo de dos entornos): reclassify_tier a recursos limitados (target_tier 3) con la única reescritura de vignette aprobada.",
+      "changes": {
+        "vignette": "Mujer de 53 años con cáncer de mama HER2 positivo metastásico bien controlado sistémicamente con paclitaxel y trastuzumab presenta una crisis comicial aislada. La resonancia magnética cerebral con contraste evidencia una lesión metastásica única de 2.1 cm en corteza parietal derecha con edema circundante moderado, sin otras lesiones encefálicas. La tomografía toracoabdominal confirma respuesta completa extracraneal. Se dispone de radiocirugía estereotáctica (SRS) y de radioterapia holocraneal. Contexto: recursos limitados."
+      }
+    }
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "scenario": "rh-her2neg-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-08",
+  "note": "Veredicto de reescrituras y reclasificación para dos entornos en rh-her2neg-metastasico (2026-11-08).",
+  "items": [
+    {
+      "id": "1a194a2b-ea0f-4aff-a9b8-fbefb9d8b06f",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos óptimos). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 1,
+      "changes": {
+        "title": "Manejo de toxicidad gastrointestinal por abemaciclib en recursos óptimos",
+        "vignette": "Contexto: recursos óptimos. Mujer de 56 años con cáncer de mama metastásico RH+/HER2− en tratamiento de primera línea con fulvestrant y abemaciclib (150 mg cada 12 horas). Al octavo día de iniciar el tratamiento, acude por cuadro de diarrea acuosa de 5 episodios al día sin productos patológicos, febrícula ni datos de deshidratación grave o alteración hemodinámica. Se descartan causas infecciosas agudas urgentes.",
+        "stem": "¿Cuál es la conducta médica inicial más adecuada para el manejo de la diarrea grado 2 asociada a abemaciclib en recursos óptimos?"
+      }
+    },
+    {
+      "id": "79ac178e-cb0d-4064-872a-dfa878d1d2ab",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos óptimos). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 1,
+      "changes": {
+        "title": "Terapia de primera línea en posmenopáusica con metástasis óseas y pulmonares RH+/HER2− de biología agresiva (recursos óptimos)",
+        "vignette": "Contexto: recursos óptimos. Mujer de 71 años, postmenopáusica, con antecedentes de hipertensión arterial leve, que consulta por dolor lumbar persistente de tres meses de evolución. La tomografía computarizada y gammagrafía confirman múltiples lesiones líticas en columna dorsal y fémur izquierdo, así como dos nódulos pulmonares periféricos en lóbulo inferior derecho, sin disnea ni crisis visceral. La biopsia ósea bajo TAC demuestra metástasis de adenocarcinoma mamario con RE 90%, RP 45%, HER2 negativo (IHC 0) y Ki-67 del 28%. Mantiene ECOG 1 con perfil metabólico normal. en recursos óptimos, se selecciona la terapia inicial.",
+        "rationale": "Para una paciente posmenopáusica con metástasis óseas y pulmonares de cáncer de mama RH+/HER2- sin compromiso orgánico crítico, las guías internacionales establecen de forma unánime que la combinación de un inhibidor de aromatasa (letrozol) junto a un inhibidor de CDK4/6 (ribociclib o abemaciclib) es superior a la hormonoterapia sola o a la quimioterapia, prolongando la supervivencia libre de progresión y global con preservación de la calidad de vida. Este régimen se encuentra cubierto y disponible en recursos óptimos.",
+        "options": [
+          {
+            "match_body": "Iniciar tratamiento con tamoxifeno en monoterapia.",
+            "explanation": "Aunque el tamoxifeno está disponible en ambos entornos, los inhibidores de aromatasa o fulvestrant combinados con inhibidores de CDK4/6 han demostrado superioridad categórica frente a la monoterapia endocrina clásica en pacientes postmenopáusicas con enfermedad metastásica."
+          },
+          {
+            "match_body": "Iniciar tratamiento de primera línea con inhibidor de CDK4/6 (ribociclib) asociado a inhibidor de aromatasa no esteroideo (letrozol).",
+            "explanation": "La combinación de un inhibidor de CDK4/6 (ribociclib) junto con terapia endocrina (letrozol) constituye el estándar de tratamiento de primera línea para el cáncer de mama avanzado RH+/HER2−, demostrando una mejora estadísticamente significativa en la supervivencia global en estudios fase III como MONALEESA-2. Esta opción está plenamente disponible en el entorno de recursos óptimos."
+          },
+          {
+            "match_body": "Iniciar tratamiento con el anticuerpo conjugado trastuzumab deruxtecan.",
+            "explanation": "Trastuzumab deruxtecan está indicado en enfermedad HER2-low o HER2-positive tras líneas previas de tratamiento sistémico, y pertenece a la categoría de anticuerpos conjugados restringida a recursos óptimos. No está disponible ni indicado como primera línea en este perfil."
+          },
+          {
+            "match_body": "Iniciar tratamiento de primera línea con sacituzumab govitecan en monoterapia.",
+            "explanation": "Sacituzumab govitecan es un anticuerpo conjugado dirigido contra Trop-2 indicado en líneas avanzadas tras quimioterapia y hormonoterapia previa, no como terapia de primera línea. Su uso en primera línea sobre la terapia endocrina con inhibidores de CDK4/6 no está recomendado."
+          }
+        ]
+      }
+    },
+    {
+      "id": "9b9190cc-0e2d-4888-8f28-de4de4ab484d",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos óptimos). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 1,
+      "changes": {
+        "title": "Metastásico con mutación germinal en BRCA1/2 en recursos óptimos: terapia dirigida con talazoparib (EMBRACA)",
+        "vignette": "Mujer de 51 años con adenocarcinoma ductal infiltrante metastásico RH+/HER2− (RE 60 %, RP 40 %, HER2 0) portadora confirmada de mutación patogénica en BRCA1 presenta progresión tumoral tras recibir dos líneas endocrinas previas con inhibidores de ciclinas. El hospital cuenta con cobertura de inhibidores de PARP orales (talazoparib, olaparib) y quimioterapias estándar citotóxicas. Contexto: recursos óptimos.",
+        "options": [
+          {
+            "match_body": "Trastuzumab deruxtecan de entrada.",
+            "explanation": "Incorrecta. El tumor es HER2 0 (no HER2-low) y en recursos óptimos los anticuerpos conjugados no están disponibles."
+          },
+          {
+            "match_body": "Quimioterapia combinada con cisplatino más gemcitabina de entrada.",
+            "explanation": "Incorrecta. Disponiendo de talazoparib en recursos óptimos, la terapia oral dirigida con PARPi es preferida sobre la quimioterapia intravenosa por mayor PFS y preservación de la calidad de vida."
+          }
+        ]
+      }
+    },
+    {
+      "id": "8519b0e1-ea1c-4d42-9e36-c7134128646e",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos óptimos). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 1,
+      "changes": {
+        "vignette": "Contexto: recursos óptimos. Mujer de 64 años, postmenopáusica, diagnosticada de carcinoma ductal infiltrante de mama metastásico de novo con afectación ósea múltiple y hepática leve. ECOG 0. Se realizan estudios moleculares y de biomarcadores que confirman receptor de estrógenos positivo (95%), receptor de progesterona positivo (60%), HER2 negativo (0 por inmunohistoquímica), Ki-67 del 14% y mutación germinal en BRCA1/2 negativa. Se valora el inicio de tratamiento sistémico de primera línea adecuado para este contexto.",
+        "stem": "¿Cuál es la conducta terapéutica de primera línea más adecuada en este escenario clínico según los recursos disponibles en recursos óptimos?",
+        "rationale": "En pacientes postmenopáusicas con cáncer de mama avanzado RH+/HER2−, la combinación de un inhibidor de CDK4/6 (como ribociclib, palbociclib o abemaciclib) con terapia endocrina (inhibidor de aromatasa o fulvestrant) es el estándar de manejo avalado por guías internacionales y disponible en recursos óptimos, logrando incrementos significativos en la supervivencia libre de progresión y global frente a la hormonoterapia sola.",
+        "options": [
+          {
+            "match_body": "Administrar sacituzumab govitecan como primera línea sistémica.",
+            "body": "Sacituzumab govitecán es un conjugado anticuerpo-fármaco indicado en líneas posteriores, tras quimioterapia y hormonoterapia previas; no es una opción de primera línea.",
+            "explanation": "Sacituzumab govitecán es un conjugado anticuerpo-fármaco indicado en líneas posteriores, tras quimioterapia y hormonoterapia previas; no es una opción de primera línea."
+          },
+          {
+            "match_body": "Iniciar tratamiento con letrozol en monoterapia sin inhibidores de CDK4/6.",
+            "explanation": "La hormonoterapia en monoterapia es inferior en términos de supervivencia libre de progresión frente a la combinación con inhibidores de CDK4/6. en recursos óptimos se dispone de inhibidores de CDK4/6, por lo que la monoterapia representa un subtratamiento."
+          }
+        ]
+      }
+    },
+    {
+      "id": "cd9adb58-7020-486b-9262-316542f09dc5",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos óptimos). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 1,
+      "changes": {
+        "title": "Selección de tratamiento en paciente premenopáusica con enfermedad RH+/HER2− agresiva en recursos óptimos",
+        "vignette": "Contexto: recursos óptimos. Paciente femenina de 41 años, premenopáusica, diagnosticada de carcinoma ductal infiltrante de mama RH+/HER2− metastásico de novo (RE 80%, RP 50%, Ki-67 45%, HER2 0) con afectación hepática múltiple moderada pero sin insuficiencia orgánica ni crisis visceral franca. Se busca una estrategia sistémica inicial altamente eficaz que preserve la calidad de vida y evite la quimioterapia citotóxica inmediata si es posible.",
+        "stem": "¿Cuál es la opción terapéutica inicial más adecuada para esta paciente premenopáusica según la evidencia y los recursos óptimos?",
+        "rationale": "En mujeres premenopáusicas con cáncer de mama metastásico RH+/HER2−, la combinación de supresión ovárica con análogos de GnRH, hormonoterapia y un inhibidor de CDK4/6 (como ribociclib, respaldado por el ensayo MONALEESA-7) es el tratamiento de elección de primera línea, incluso ante enfermedad con alta carga tumoral o Ki-67 elevado, siempre que no exista crisis visceral. Los recursos óptimos permiten el uso de esta combinación. (DOI: 10.1056/NEJMoa1903765) (DOI: 10.1200/JCO.24.00144)",
+        "options": [
+          {
+            "match_body": "Supresión ovárica con análogo de GnRH asociada a inhibidor de aromatasa y un inhibidor de CDK4/6.",
+            "explanation": "El ensayo MONALEESA-7 demostró un beneficio significativo en supervivencia global al asociar ribociclib a la terapia endocrina (inhibidor de aromatasa o tamoxifeno) más supresión ovárica en mujeres premenopáusicas. Esta estrategia es el estándar preferido frente a la quimioterapia en ausencia de crisis visceral, estando disponible en recursos óptimos."
+          },
+          {
+            "match_body": "Sacituzumab govitecan en primera línea metastásica.",
+            "explanation": "Sacituzumab govitecan no está indicado como primera línea en tumores RH+/HER2− (está indicado en líneas avanzadas tras quimioterapia y hormonoterapia previa)."
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "scenario": "her2-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-08",
+  "note": "Regeneradas de e19c95a7 y 8a746a67 (2026-11-08-regeneradas.md).",
+  "items": [
+    {
+      "id": "246ca23d",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado. Regenerada de e19c95a7 o 8a746a67 (exporte 2026-11-08); cifras de HER2CLIMB verificadas contra el abstract."
+    },
+    {
+      "id": "ed465a76",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: aprobado. Regenerada de e19c95a7 o 8a746a67 (exporte 2026-11-08); conducta de transaminitis grado 2 conforme a la ficha técnica de tucatinib."
+    }
+  ]
+}

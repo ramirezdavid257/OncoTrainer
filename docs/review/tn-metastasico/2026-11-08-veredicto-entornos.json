@@ -1,0 +1,99 @@
+{
+  "scenario": "tn-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-08",
+  "note": "Veredicto de reescrituras y reclasificación para dos entornos en tn-metastasico (2026-11-08).",
+  "items": [
+    {
+      "id": "55bcd307-d324-4095-a088-8b87bc4e5be1",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos óptimos). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 1,
+      "changes": {
+        "vignette": "Contexto: recursos óptimos. Mujer de 52 años, posmenopáusica, ECOG 1, con antecedentes de hipertensión arterial controlada, que presenta metástasis pulmonares y ganglionares mediastínicas sincrónicas por carcinoma ductal infiltrante de mama triple negativo. La biopsia de una lesión pulmonar confirma RE 0%, RP 0% y HER2 negativo (Score 0). El estudio IHC revela PD-L1 con un CPS de 15. La función renal, hepática y cardiaca se encuentran dentro de la normalidad. Se evalúa el esquema de tratamiento sistémico inicial disponible en este nivel asistencial.",
+        "stem": "¿Cuál es la conducta terapéutica de primera línea más adecuada para esta paciente en el contexto de recursos óptimos?",
+        "rationale": "En pacientes con cáncer de mama triple negativo avanzado y expresión de PD-L1 con un CPS >= 10, la adición de pembrolizumab a la quimioterapia estándar de primera línea prolonga significativamente la supervivencia global y la supervivencia libre de progresión, consolidándose como el tratamiento de referencia en entornos con disponibilidad de inmunoterapia (recursos óptimos). (DOI: 10.1016/S0140-6736(20)32531-9) (DOI: 10.1056/NEJMoa2202809)",
+        "options": [
+          {
+            "match_body": "Iniciar pembrolizumab en combinación con quimioterapia (paclitaxel o nab-paclitaxel o carboplatino-gemcitabina)",
+            "explanation": "En el contexto de recursos óptimos, la combinación de pembrolizumab con quimioterapia constituye el estándar de primera línea para pacientes con cáncer de mama triple negativo metastásico y PD-L1 CPS >= 10, demostrando una mejora estadísticamente significativa en la supervivencia libre de progresión y supervivencia global."
+          },
+          {
+            "match_body": "Administrar monoterapia exclusiva con sacituzumab govitecan",
+            "explanation": "Aunque sacituzumab govitecan es un agente muy activo, su indicación validada y disponible en contextos óptimos se sitúa en líneas posteriores (segunda línea en adelante) tras quimioterapia previa, y no constituye la primera línea de elección. Además, este conjugado no está indicado como tratamiento de primera línea."
+          }
+        ]
+      }
+    },
+    {
+      "id": "74137189-f4b3-47a0-8e02-e46aa3abec97",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos óptimos). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 1,
+      "changes": {
+        "title": "Triple negativo metastásico en recursos óptimos con PD-L1 CPS ≥10: pembrolizumab más paclitaxel convencional semanal",
+        "vignette": "Mujer de 52 años con carcinoma mamario ductal infiltrante triple negativo metastásico (RE 0 %, RP 0 %, HER2 0) de novo con metástasis hepáticas y ganglionares. El laboratorio de patología molecular reporta PD-L1 CPS de 18 (positivo ≥10 con anticuerpo 22C3). El hospital de recursos óptimos dispone de pembrolizumab y de quimioterapias citotóxicas estándar (paclitaxel convencional, gemcitabina, carboplatino), pero no dispone de nab-paclitaxel por limitaciones de catálogo. La paciente tolera premedicación con dexametasona y antihistamínicos. Contexto: recursos óptimos.",
+        "rationale": "En el ensayo clínico de fase III KEYNOTE-355, el beneficio de pembrolizumab en supervivencia global y libre de progresión fue consistente independientemente de si el socio de quimioterapia utilizado fue paclitaxel convencional, nab-paclitaxel o gemcitabina-carboplatino, respaldando plenamente el uso de paclitaxel convencional en entornos de recursos óptimos.",
+        "options": [
+          {
+            "match_body": "Pembrolizumab intravenoso combinado con paclitaxel convencional semanal (80-90 mg/m2 los días 1, 8 y 15 cada 28 días) o gemcitabina más carboplatino.",
+            "explanation": "Correcta. En el ensayo KEYNOTE-355, los compañeros de quimioterapia permitidos incluyeron paclitaxel convencional semanal, nab-paclitaxel o gemcitabina-carboplatino, demostrando beneficio consistente en todos los estratos de quimioterapia. En centros de recursos óptimos sin nab-paclitaxel, la combinación de pembrolizumab con paclitaxel convencional semanal (con premedicación estándar) o gemcitabina-carboplatino es el tratamiento de elección."
+          }
+        ]
+      }
+    },
+    {
+      "id": "1bcd1fc2-4ae1-4ee2-a580-b4a924ef0b41",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos óptimos). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 1,
+      "changes": {
+        "vignette": "Contexto: recursos óptimos. Paciente femenina de 38 años con antecedente de cáncer de mama triple negativo estadio IIB tratado hace 24 meses mediante quimioterapia neoadyuvante (antraciclinas y taxanos), cirugía conservadora y radioterapia. En el seguimiento sintomático, presenta dolor sordo en hipocondrio derecho. La tomografía computarizada confirma metástasis hepáticas múltiples y lesiones óseas blásticas. La rebiopsia hepática ratifica adenocarcinoma mamario con RE 0 %, RP 0 %, HER2 0, y Ki-67 80 %. La prueba de PD-L1 (22C3) reporta un CPS de 0. El estudio genético germinal identifica una variante patogénica en BRCA1. Su estado funcional es ECOG 1.",
+        "rationale": "El ensayo OlympiAD demostró que olaparib monoterapia proporciona una supervivencia libre de progresión estadísticamente superior en comparación con la quimioterapia estándar elegida por el médico (7.0 meses vs 4.2 meses; hazard ratio 0.58; IC 95% 0.43 a 0.80; P<0.001) en pacientes con cáncer de mama metastásico HER2 negativo y mutaciones germinales en BRCA1/2. en recursos óptimos, el estudio genético de BRCA y los inhibidores de PARP (olaparib y talazoparib) están disponibles y representan la conducta de elección en primera línea para pacientes gBRCA positivos sin indicación de inmunoterapia.",
+        "options": [
+          {
+            "match_body": "Sacituzumab govitecan en monoterapia",
+            "body": "Sacituzumab govitecán es una opción en líneas posteriores; en primera línea con mutación germinal en BRCA la conducta preferida es un inhibidor de PARP.",
+            "explanation": "Sacituzumab govitecán es una opción en líneas posteriores; en primera línea con mutación germinal en BRCA la conducta preferida es un inhibidor de PARP."
+          },
+          {
+            "match_body": "Olaparib en monoterapia oral",
+            "explanation": "En pacientes con cáncer de mama metastásico HER2 negativo y mutación patogénica germinal en BRCA1 o BRCA2, los inhibidores de PARP (olaparib o talazoparib) demostraron una superioridad estadísticamente significativa en supervivencia libre de progresión y tasa de respuesta objetiva en comparación con la quimioterapia estándar en los ensayos OlympiAD y EMBRACA. Al ser un entorno de recursos óptimos, los inhibidores de PARP están disponibles."
+          }
+        ]
+      }
+    },
+    {
+      "id": "0fe83131-62af-4846-b2ac-6d64decf7b47",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos óptimos). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 1,
+      "changes": {
+        "title": "Triple negativo metastásico sin dianas moleculares en recursos óptimos (PD-L1 negativo, gBRCA salvaje): quimioterapia estándar",
+        "vignette": "Mujer de 56 años con adenocarcinoma mamario ductal infiltrante triple negativo metastásico hepático y ganglionar de novo (RE 0 %, RP 0 %, HER2 0). El estudio molecular reporta PD-L1 CPS de 2 (negativo, umbral <10) y panel germinal sin mutaciones en BRCA1 ni BRCA2 (salvaje). En el hospital provincial de nivel intermedio no se dispone de anticuerpos conjugados (sacituzumab govitecan ni datopotamab deruxtecan), pero se cuenta con quimioterapia estándar citotóxica intravenosa. La paciente presenta buen estado general (ECOG 0) y función orgánica normal. Contexto: recursos óptimos.",
+        "rationale": "En el ensayo clínico de fase III KEYNOTE-355, la adición de pembrolizumab a la quimioterapia de primera línea en cáncer de mama triple negativo avanzado prolongó de forma estadísticamente significativa la supervivencia global mediana a 23.0 meses frente a 16.1 meses exclusivamente en pacientes con PD-L1 CPS ≥10 (HR 0.73; IC 95 % 0.55–0.95; p bilateral = 0.0185), sin demostrar beneficio en pacientes con CPS <10. Por tanto, ante PD-L1 CPS <10 y sin mutación germinal en BRCA (KEYNOTE-355), la quimioterapia citotóxica estándar (como paclitaxel semanal, nab-paclitaxel o gemcitabina más carboplatino) en monoterapia o combinación sin pembrolizumab es la indicación correcta en recursos óptimos. Como contraste clínico, en centros con recursos óptimos, las guías ESMO 2026 recomiendan considerar anticuerpos conjugados como datopotamab deruxtecan o sacituzumab govitecan si se encuentran disponibles.",
+        "options": [
+          {
+            "match_body": "Quimioterapia estándar citotóxica (como paclitaxel semanal o gemcitabina más carboplatino) sin pembrolizumab; en KEYNOTE-355 no se demostró beneficio en supervivencia con CPS <10.",
+            "explanation": "Correcta. En pacientes con cáncer de mama triple negativo metastásico con PD-L1 CPS <10 y sin mutación germinal en BRCA, el ensayo KEYNOTE-355 demostró que la adición de pembrolizumab no aporta beneficio estadísticamente significativo en supervivencia, siendo la quimioterapia sola el tratamiento estándar de elección en entornos recursos óptimos. Como contraste, en recursos óptimos las guías ESMO 2026 recomiendan considerar anticuerpos conjugados si están disponibles."
+          }
+        ]
+      }
+    },
+    {
+      "id": "fa4f31cb-3163-4edb-a3d5-0da404666e02",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos óptimos). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 1,
+      "changes": {
+        "title": "Triple negativo metastásico con mutación en gBRCA1/2 en recursos óptimos: monoterapia con talazoparib (EMBRACA)",
+        "vignette": "Mujer de 44 años con cáncer de mama metastásico triple negativo (RE 0 %, RP 0 %, HER2 0, Ki-67 75 %) y confirmación de mutación patogénica en BRCA2 presenta progresión tras una primera línea de quimioterapia. El hospital dispone de cobertura de inhibidores de PARP orales (talazoparib y olaparib), pero no de anticuerpos conjugados. La paciente mantiene ECOG 1 con hemoglobina de 11.2 g/dL y plaquetas de 180.000/mm3. Contexto: recursos óptimos."
+      }
+    }
+  ]
+}

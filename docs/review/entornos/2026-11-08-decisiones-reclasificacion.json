@@ -1,0 +1,83 @@
+{
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-08",
+  "a_recursos_limitados": [
+    "63df2683",
+    "cf6244bb",
+    "18428265",
+    "1d9b9f00"
+  ],
+  "a_recursos_optimos": [
+    "ff1c3673",
+    "5f81d002",
+    "0fe83131",
+    "e3c38e87",
+    "4c4d1c5c",
+    "a3498dcd",
+    "792ca50c",
+    "e1fb336e",
+    "ef4fdc4c",
+    "9b9190cc",
+    "bc9ee6f4",
+    "53aaeb14",
+    "16feb3d9",
+    "0b150529",
+    "cd9beb56",
+    "3a84b945",
+    "8174be6f"
+  ],
+  "motivo_cambios_de_categoria": {
+    "ff1c3673": "la pregunta (elegibilidad para pembrolizumab según KEYNOTE-522) solo tiene sentido donde pembrolizumab está disponible.",
+    "5f81d002": "en recursos limitados duplicaría a la pieza publicada de capecitabina en residual sin inmunoterapia; en óptimos enseña por qué no se usa pembrolizumab (enfermedad autoinmune activa).",
+    "0fe83131": "la viñeta usa PD-L1 y BRCA germinal, que no existen en recursos limitados; la conducta (quimioterapia sin pembrolizumab con CPS < 10) es correcta en óptimos.",
+    "e3c38e87": "en limitados duplicaría a 226d00a4; en óptimos (pT2 pN1 operada de entrada) la dosis densa sigue siendo correcta y no duplica a a1b84f7e (pT1c pN0).",
+    "1d9b9f00": "El Dr. Ramírez confirmó (2026-11-08) que la radiocirugía estereotáctica está disponible en recursos limitados."
+  },
+  "ediciones_adicionales": {
+    "3fb6cbb9": "eliminar la mención de trastuzumab subcutáneo (no disponible en recursos limitados)",
+    "a23fab3d": "eliminar la mención de trastuzumab subcutáneo (no disponible en recursos limitados)"
+  },
+  "casos_parecidos_conservados": {
+    "descripcion": "Casos parecidos (no idénticos) a otro publicado del mismo escenario y entorno. Decisión del Dr. Ramírez (2026-11-08): se publican como un caso más, sin etiqueta ni vínculo; el objetivo es tener muchos casos para practicar sin repetir. El caso con el que se parecen se indica solo como referencia.",
+    "a_recursos_limitados": {
+      "6d401975": "961e5631",
+      "5869def3": "3d0ce28c",
+      "47557d6a": "480ccfc7",
+      "687ecd79": "574442f3",
+      "97646cb0": "7e719516",
+      "3fb6cbb9": "7e719516",
+      "95e86994": "7e719516",
+      "12ac70c7": "14d7738c",
+      "6d6d3ab7": "14d7738c",
+      "a81cb9d0": "14d7738c",
+      "0dc4d720": "d715c77b",
+      "9f47db89": "c6e8ccd2",
+      "2f71faa2": "4aa99e5e",
+      "a23fab3d": "4aa99e5e",
+      "c48b333f": "c6867c3e"
+    },
+    "a_recursos_optimos": {
+      "899f5870": "4c4d1c5c",
+      "74137189": "c141ddf2",
+      "55bcd307": "c141ddf2",
+      "7ed40679": "b618d72c",
+      "232699fc": "b618d72c",
+      "f59c7d70": "c8c2284f",
+      "fa8eb376": "c8c2284f",
+      "e374591c": "fef57fc4",
+      "09bb00a3": "fef57fc4",
+      "b634f665": "7ee8ace0",
+      "1bcd1fc2": "e3a2599f",
+      "fa4f31cb": "e3a2599f",
+      "a8d35b6d": "cd9beb56",
+      "1a194a2b": "ef4fdc4c",
+      "3aacdd78": "62ba38e7",
+      "cd9adb58": "62ba38e7",
+      "8519b0e1": "2e17da74",
+      "79ac178e": "2e17da74",
+      "d7c038c1": "3a84b945",
+      "1cf02b6a": "3a84b945",
+      "fcf93892": "0b150529"
+    }
+  }
+}

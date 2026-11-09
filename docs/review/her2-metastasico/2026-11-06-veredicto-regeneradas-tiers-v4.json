@@ -1,0 +1,34 @@
+{
+  "scenario": "her2-metastasico",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-06",
+  "note": "Revisión de las 5 regeneradas por entornos (2026-11-06-regeneradas.md).",
+  "items": [
+    {
+      "id": "ed5acff6",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: duplica a e1ea6d87 (publicado: recursos limitados, segunda línea, mantener trastuzumab y cambiar a capecitabina). Clínicamente correcto."
+    },
+    {
+      "id": "e19c95a7",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: HER2CLIMB exigía trastuzumab, pertuzumab y T-DM1 previos, y en acceso completo la segunda línea tras taxano + HP es T-DXd (DESTINY-Breast03), no tucatinib. Reescribe la viñeta como tercera línea o posterior tras progresión a T-DXd (y T-DM1), sin metástasis cerebrales (ya cubiertas por 4675077f). No incluyas T-DM1 entre las opciones para no crear dos respuestas defendibles, y explica en la justificación que T-DM1 también es una alternativa válida tras T-DXd.",
+      "regen_instructions": "HER2CLIMB exigía trastuzumab, pertuzumab y T-DM1 previos, y en acceso completo la segunda línea tras taxano + HP es T-DXd (DESTINY-Breast03), no tucatinib. Reescribe la viñeta como tercera línea o posterior tras progresión a T-DXd (y T-DM1), sin metástasis cerebrales (ya cubiertas por 4675077f). No incluyas T-DM1 entre las opciones para no crear dos respuestas defendibles, y explica en la justificación que T-DM1 también es una alternativa válida tras T-DXd. Redáctala tú con caso_clinico.v6; respeta docs/TIERS.md; cifras literales del abstract_snapshot."
+    },
+    {
+      "id": "d83890a2",
+      "entity_type": "questions",
+      "action": "reject",
+      "review_note": "Revisión clínica del coordinador: rechazado: duplica la viñeta de 8a746a67 (misma paciente, mismo día y misma diarrea grado 2) con una conducta distinta sobre tucatinib; además, la ficha técnica de tucatinib no exige interrumpirlo por diarrea grado 2."
+    },
+    {
+      "id": "8a746a67",
+      "entity_type": "questions",
+      "action": "regen",
+      "review_note": "Revisión clínica del coordinador: la conducta sobre la transaminitis grado 2 es correcta (continuar tucatinib con control semanal), pero la viñeta suma diarrea grado 2 y la opción correcta no interrumpe capecitabina, que por su ficha técnica se suspende con diarrea grado 2 hasta grado 0-1. Elimina la diarrea de la viñeta para que el caso evalúe solo la hepatotoxicidad según la ficha técnica de tucatinib (grado 2: continuar con control; grado 3: suspender y reanudar a 250 mg cada 12 h; ALT/AST > 3 LSN con bilirrubina > 2 LSN: suspender definitivamente).",
+      "regen_instructions": "la conducta sobre la transaminitis grado 2 es correcta (continuar tucatinib con control semanal), pero la viñeta suma diarrea grado 2 y la opción correcta no interrumpe capecitabina, que por su ficha técnica se suspende con diarrea grado 2 hasta grado 0-1. Elimina la diarrea de la viñeta para que el caso evalúe solo la hepatotoxicidad según la ficha técnica de tucatinib (grado 2: continuar con control; grado 3: suspender y reanudar a 250 mg cada 12 h; ALT/AST > 3 LSN con bilirrubina > 2 LSN: suspender definitivamente). Redáctala tú con caso_clinico.v6; respeta docs/TIERS.md; cifras literales del abstract_snapshot."
+    }
+  ]
+}

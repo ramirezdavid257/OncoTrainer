@@ -1,0 +1,49 @@
+{
+  "scenario": "tn-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-08",
+  "note": "Veredicto de reescrituras y reclasificación para dos entornos en tn-temprano (2026-11-08).",
+  "items": [
+    {
+      "id": "7ed40679-cdc8-4b37-8805-5e9778756e28",
+      "entity_type": "questions",
+      "action": "reclassify_tier",
+      "review_note": "Reclasificación al modelo de dos entornos (Recursos óptimos). Conforme al veredicto del coordinador 2026-11-08.",
+      "target_tier": 1,
+      "changes": {
+        "vignette": "Paciente femenina de 34 años, premenopáusica, sin comorbilidades. Consulta por hallazgo de un nódulo mamario izquierdo de 3.5 cm asociado a adenopatía axilar ipsilateral palpable y móvil de 1.8 cm. La biopsia con aguja de corte del tumor mamario revela un adenocarcinoma ductal infiltrante de alto grado. El perfil inmunohistoquímico muestra receptores de estrógeno 0%, receptores de progesterona 0%, HER2 0 y Ki-67 75%. La ecografía y la biopsia por aspiración de la adenopatía axilar confirman compromiso metastásico ganglionar. Las pruebas de extensión staging son negativas para enfermedad a distancia (cT2 cN1 M0). Contexto: recursos óptimos.",
+        "rationale": "En el cáncer de mama triple negativo (CMTN) temprano de alto riesgo (estadio II o III, clasificado por cT2-4 o cN1-2), la adición de pembrolizumab a la quimioterapia neoadyuvante basada en paclitaxel, carboplatino y antraciclinas/ciclofosfamida incrementó de forma estadísticamente significativa la tasa de respuesta patológica completa (pCR) y demostró un beneficio clínicamente relevante en la supervivencia libre de eventos (EFS) y supervivencia global (OS) en el ensayo KEYNOTE-522. En un contexto de recursos óptimos, donde el pembrolizumab y la quimioterapia estándar se encuentran disponibles, este esquema constituye el estándar prioritario de tratamiento independientemente del estado de PD-L1. (DOI: 10.1056/nejmoa1910549) (DOI: 10.1056/nejmoa2112651) (DOI: 10.1056/nejmoa2409932)",
+        "options": [
+          {
+            "match_body": "Carboplatino semanal + paclitaxel semanal concurrentes con pembrolizumab, seguido de doxorrubicina + ciclofosfamida cada 3 semanas concurrentes con pembrolizumab.",
+            "explanation": "El esquema del ensayo KEYNOTE-522 (carboplatino + paclitaxel seguido de antraciclina + ciclofosfamida con pembrolizumab concurrente) es el estándar de atención de neoadyuvancia para el cáncer de mama triple negativo estadio II o III, independientemente de la expresión de PD-L1. Este esquema se encuentra disponible en recursos óptimos ya que incluye pembrolizumab y quimioterapia estándar."
+          },
+          {
+            "match_body": "Doxorrubicina + ciclofosfamida cada 3 semanas seguido de paclitaxel semanal en monoterapia, sin inmunoterapia ni platinos.",
+            "explanation": "Omitir el carboplatino y el pembrolizumab en una paciente con estadio II (cT2 cN1) con recursos disponibles de recursos óptimos subtrata a la paciente, privándola del beneficio demostrado en supervivencia libre de eventos y supervivencia global del esquema KEYNOTE-522."
+          },
+          {
+            "match_body": "Sacituzumab govitecan en combinación con pembrolizumab por 4 ciclos neoadyuvantes.",
+            "body": "Sacituzumab govitecán es un conjugado anticuerpo-fármaco que no está aprobado ni indicado en el tratamiento neoadyuvante del cáncer de mama temprano.",
+            "explanation": "Sacituzumab govitecán es un conjugado anticuerpo-fármaco que no está aprobado ni indicado en el tratamiento neoadyuvante del cáncer de mama temprano."
+          }
+        ]
+      }
+    },
+    {
+      "id": "696593e2-7d97-4033-9c42-9e580af42e0e",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Actualización de textos de entorno para modelo de dos entornos. Conforme al veredicto del coordinador 2026-11-08.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Pembrolizumab adyuvante IV cada 3 semanas hasta completar 9 ciclos.",
+            "body": "El esquema con pembrolizumab adyuvante (KEYNOTE-522) es el estándar en recursos óptimos cuando se administró pembrolizumab neoadyuvante; en recursos limitados no está disponible.",
+            "explanation": "El esquema con pembrolizumab adyuvante (KEYNOTE-522) es el estándar en recursos óptimos cuando se administró pembrolizumab neoadyuvante; en recursos limitados no está disponible."
+          }
+        ]
+      }
+    }
+  ]
+}
