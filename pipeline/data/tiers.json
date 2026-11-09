@@ -151,6 +151,16 @@
       ]
     },
     {
+      "name": "Radioterapia externa y radiocirugía estereotáctica (SRS)",
+      "block": "mama",
+      "tier1": true,
+      "tier2": false,
+      "tier3": true,
+      "keywords": [
+        "radioterapia externa y radiocirugía estereotáctica (srs)"
+      ]
+    },
+    {
       "name": "FISH/ISH HER2, Oncotype DX y otras pruebas genómicas",
       "block": "mama",
       "tier1": true,

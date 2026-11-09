@@ -26,6 +26,7 @@ En la interfaz siempre se muestra el nombre del entorno. En ningún texto visibl
 | Vinorelbina | Sí | Sí |
 | Everolimus | Sí | Sí |
 | Gemcitabina | Sí | Sí |
+| Radioterapia externa y radiocirugía estereotáctica (SRS) | Sí | Sí |
 | FISH/ISH HER2, Oncotype DX y otras pruebas genómicas | No | Sí |
 | Pembrolizumab | No | Sí |
 | Inhibidores de CDK4/6 | No | Sí |
