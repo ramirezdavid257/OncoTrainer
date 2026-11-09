@@ -117,7 +117,7 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
       id: 'q-1',
       scenario_id: 'sc-1',
       tier: 1,
-      stem: '¿Cuál es la conducta adyuvante en carcinoma de mama HER2+ residual en contexto de acceso completo?',
+      stem: '¿Cuál es la conducta adyuvante en carcinoma de mama HER2+ residual en contexto de recursos óptimos?',
       rationale: `En el ensayo KATHERINE (DOI: ${KATHERINE_DOI}), T-DM1 demostró HR 0.50 (IC 95%: 0.39-0.64; p < 0.001) a 3 años con tasa de 88.3 %.`,
       guideline_ref: 'NCCN 2024 / ESMO 2024',
       question_options: [
@@ -1284,8 +1284,8 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
       id: 'q-doi-warn',
       scenario_id: 'sc-1',
       tier: 1,
-      vignette: "Mujer de 50 años con cáncer de mama HER2+ evaluada para adyuvancia clínica en contexto de acceso completo.",
-      stem: "Paciente con cáncer de mama HER2+ en contexto de acceso completo. ¿Conducta?",
+      vignette: "Mujer de 50 años con cáncer de mama HER2+ evaluada para adyuvancia clínica en contexto de recursos óptimos.",
+      stem: "Paciente con cáncer de mama HER2+ en contexto de recursos óptimos. ¿Conducta?",
       rationale: "En el ensayo (DOI 10.1056/NEJMoa1814017) se observó beneficio.",
       question_options: [
         { letter: 'A', body: 'T-DM1', is_correct: true, explanation: 'Estándar.', drugs_used: ['trastuzumab emtansina'] },
@@ -1369,8 +1369,8 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
       id: 'q-10',
       scenario_id: 'sc-1',
       tier: 1,
-      vignette: "Mujer de 50 años con cáncer de mama HER2+ evaluada para adyuvancia clínica en contexto de acceso completo.",
-      stem: "Paciente con cáncer de mama HER2+ en contexto de acceso completo. ¿Conducta?",
+      vignette: "Mujer de 50 años con cáncer de mama HER2+ evaluada para adyuvancia clínica en contexto de recursos óptimos.",
+      stem: "Paciente con cáncer de mama HER2+ en contexto de recursos óptimos. ¿Conducta?",
       rationale: "Rationale limpia sin DOI.",
       question_options: [
         { letter: 'A', body: 'T-DM1', is_correct: true, explanation: 'Estándar.', drugs_used: ['trastuzumab emtansina'] },
@@ -1601,8 +1601,8 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
       id: 'q-audit-test',
       scenario_id: 'sc-1',
       tier: 1,
-      vignette: 'Contexto: Acceso completo. Paciente de 52 años, premenopáusica, con carcinoma de mama ductal invasivo cT2 cN0 (RE 90 %, RP 80 %, HER2 0, Ki-67 15 %).',
-      stem: '¿Cuál es la conducta adyuvante indicada con acceso completo?',
+      vignette: 'Contexto: Recursos óptimos. Paciente de 52 años, premenopáusica, con carcinoma de mama ductal invasivo cT2 cN0 (RE 90 %, RP 80 %, HER2 0, Ki-67 15 %).',
+      stem: '¿Cuál es la conducta adyuvante indicada con recursos óptimos?',
       rationale: 'En el ensayo KATHERINE, T-DM1 demostró HR 0.50 (IC 95%: 0.39-0.64; p < 0.001) a 3 años con tasa de 88.3 %.',
       guideline_ref: 'NCCN 2024 / ESMO 2024',
       question_options: [
@@ -1615,24 +1615,8 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
     };
 
     describe('scenario_and_tier_in_stem: comparación de Tier del enunciado con campo tier', () => {
-      it('pasa si el contexto nuevo (Acceso completo) coincide con tier 1', async () => {
+      it('pasa si el contexto nuevo (Recursos óptimos) coincide con tier 1', async () => {
         const res = await verifySingleQuestion(baseCase, {
-          client: mockSupabase,
-          crossrefClient: mockCrossref,
-          pubmedClient: mockPubMed
-        });
-        const c = res.checks.find((chk) => chk.check_name === 'scenario_and_tier_in_stem');
-        expect(c?.passed).toBe(true);
-      });
-
-      it('pasa si el contexto nuevo (Recursos limitados con pago parcial) coincide con tier 2', async () => {
-        const q = {
-          ...baseCase,
-          tier: 2,
-          vignette: 'Contexto: Recursos limitados con pago parcial. Paciente de 52 años con carcinoma de mama...',
-          stem: '¿Cuál es la conducta en recursos limitados con pago parcial?'
-        };
-        const res = await verifySingleQuestion(q, {
           client: mockSupabase,
           crossrefClient: mockCrossref,
           pubmedClient: mockPubMed
@@ -1657,12 +1641,12 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
         expect(c?.passed).toBe(true);
       });
 
-      it('falla si el enunciado declara Recursos limitados con pago parcial pero el campo es Tier 1', async () => {
+      it('falla si el enunciado usa nomenclatura previa (Acceso completo)', async () => {
         const q = {
           ...baseCase,
           tier: 1,
-          vignette: 'Contexto: Recursos limitados con pago parcial. Paciente de 52 años con carcinoma de mama...',
-          stem: '¿Cuál es la conducta en recursos limitados con pago parcial?'
+          vignette: 'Contexto: Acceso completo. Paciente de 52 años con carcinoma de mama...',
+          stem: '¿Cuál es la conducta con acceso completo?'
         };
         const res = await verifySingleQuestion(q, {
           client: mockSupabase,
@@ -1671,7 +1655,22 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
         });
         const c = res.checks.find((chk) => chk.check_name === 'scenario_and_tier_in_stem');
         expect(c?.passed).toBe(false);
-        expect(res.blockFailures.some((b) => b.includes('declara contexto Recursos limitados con pago parcial (Tier 2) pero el campo tier de la pieza es Tier 1'))).toBe(true);
+      });
+
+      it('falla si el enunciado usa nomenclatura previa (Recursos limitados con pago parcial)', async () => {
+        const q = {
+          ...baseCase,
+          tier: 1,
+          vignette: 'Contexto: Recursos limitados con pago parcial. Paciente de 52 años con carcinoma de mama...',
+          stem: '¿Cuál es la conducta?'
+        };
+        const res = await verifySingleQuestion(q, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed
+        });
+        const c = res.checks.find((chk) => chk.check_name === 'scenario_and_tier_in_stem');
+        expect(c?.passed).toBe(false);
       });
 
       it('falla si el enunciado declara Recursos limitados pero el campo es Tier 1', async () => {
@@ -1690,9 +1689,26 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
         expect(c?.passed).toBe(false);
         expect(res.blockFailures.some((b) => b.includes('declara contexto Recursos limitados (Tier 3) pero el campo tier de la pieza es Tier 1'))).toBe(true);
       });
+
+      it('falla si el enunciado declara Recursos óptimos pero el campo es Tier 3', async () => {
+        const q = {
+          ...baseCase,
+          tier: 3,
+          vignette: 'Contexto: Recursos óptimos. Paciente de 52 años con cáncer de mama...',
+          stem: '¿Cuál es la conducta en recursos óptimos?'
+        };
+        const res = await verifySingleQuestion(q, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed
+        });
+        const c = res.checks.find((chk) => chk.check_name === 'scenario_and_tier_in_stem');
+        expect(c?.passed).toBe(false);
+        expect(res.blockFailures.some((b) => b.includes('declara contexto Recursos óptimos (Tier 1) pero el campo tier de la pieza es Tier 3'))).toBe(true);
+      });
     });
 
-    describe('no_legacy_tier_mentions: rechazo de nomenclatura obsoleta Tier 1/2/3', () => {
+    describe('no_legacy_tier_mentions: rechazo de nomenclatura obsoleta y términos prohibidos', () => {
       it('pasa cuando la pieza usa exclusivamente la nueva nomenclatura', async () => {
         const res = await verifySingleQuestion(baseCase, {
           client: mockSupabase,
@@ -1706,7 +1722,7 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
       it('bloquea la pieza si la viñeta incluye "Tier 1"', async () => {
         const q = {
           ...baseCase,
-          vignette: 'Contexto: Acceso completo [Tier 1]. Paciente de 52 años con carcinoma de mama...'
+          vignette: 'Contexto: Recursos óptimos [Tier 1]. Paciente de 52 años con carcinoma de mama...'
         };
         const res = await verifySingleQuestion(q, {
           client: mockSupabase,
@@ -1715,7 +1731,7 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
         });
         const c = res.checks.find((chk) => chk.check_name === 'no_legacy_tier_mentions');
         expect(c?.passed).toBe(false);
-        expect(res.blockFailures.some((b) => b.includes('Se detectó mención obsoleta de nomenclatura de Tiers'))).toBe(true);
+        expect(res.blockFailures.some((b) => b.includes('Se detectó mención obsoleta o prohibida'))).toBe(true);
       });
 
       it('bloquea la pieza si la justificación incluye "Tier 3"', async () => {
@@ -1748,15 +1764,105 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
         const c = res.checks.find((chk) => chk.check_name === 'no_legacy_tier_mentions');
         expect(c?.passed).toBe(false);
       });
-    });
 
-    describe('tier_drugs_available: aplicación de Regla 4 de TIERS.md', () => {
-      it('falla en Tier 2 si prescribe un fármaco no listado en TIERS.md (ej. inavolisib, regla 4 = solo Tier 1)', async () => {
+      it('bloquea la pieza si incluye "pago parcial"', async () => {
         const q = {
           ...baseCase,
-          tier: 2,
-          vignette: 'Contexto: Recursos Nivel 2 (Tier 2). Paciente de 52 años con cáncer de mama...',
-          stem: '¿Cuál es la conducta en recursos intermedios [Tier 2]?',
+          rationale: 'Esta opción requiere pago parcial de bolsillo.'
+        };
+        const res = await verifySingleQuestion(q, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed
+        });
+        const c = res.checks.find((chk) => chk.check_name === 'no_legacy_tier_mentions');
+        expect(c?.passed).toBe(false);
+      });
+
+      it('bloquea la pieza si incluye "acceso completo"', async () => {
+        const q = {
+          ...baseCase,
+          vignette: 'Contexto: Acceso completo. Paciente de 52 años...'
+        };
+        const res = await verifySingleQuestion(q, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed
+        });
+        const c = res.checks.find((chk) => chk.check_name === 'no_legacy_tier_mentions');
+        expect(c?.passed).toBe(false);
+      });
+
+      it('bloquea la pieza si incluye la palabra "Tier" aislada', async () => {
+        const q = {
+          ...baseCase,
+          rationale: 'Dependiendo del Tier del hospital, la conducta difiere.'
+        };
+        const res = await verifySingleQuestion(q, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed
+        });
+        const c = res.checks.find((chk) => chk.check_name === 'no_legacy_tier_mentions');
+        expect(c?.passed).toBe(false);
+      });
+    });
+
+    describe('no_retired_tier_two: bloqueo de tier = 2 en contenido nuevo', () => {
+      it('bloquea pieza nueva (isNewPiece = true) si tier = 2', async () => {
+        const q = {
+          ...baseCase,
+          tier: 2
+        };
+        const res = await verifySingleQuestion(q, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed,
+          isNewPiece: true
+        });
+        const c = res.checks.find((chk) => chk.check_name === 'no_retired_tier_two');
+        expect(c?.passed).toBe(false);
+        expect(res.blockFailures.some((b) => b.includes('Tier 2 ha sido retirado'))).toBe(true);
+      });
+
+      it('pasa pieza nueva (isNewPiece = true) si tier = 1 o tier = 3', async () => {
+        const res1 = await verifySingleQuestion(baseCase, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed,
+          isNewPiece: true
+        });
+        const c1 = res1.checks.find((chk) => chk.check_name === 'no_retired_tier_two');
+        expect(c1?.passed).toBe(true);
+
+        const q3 = {
+          ...baseCase,
+          tier: 3,
+          vignette: 'Contexto: Recursos limitados. Paciente de 52 años con carcinoma de mama ductal...',
+          stem: '¿Cuál es la conducta en recursos limitados?',
+          question_options: [
+            { letter: 'A', body: 'Trastuzumab adyuvante estándar', is_correct: true, explanation: 'Correcta. Trastuzumab biosimilar en limitados.', drugs_used: ['trastuzumab'] },
+            ...baseCase.question_options.slice(1)
+          ]
+        };
+        const res3 = await verifySingleQuestion(q3, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed,
+          isNewPiece: true
+        });
+        const c3 = res3.checks.find((chk) => chk.check_name === 'no_retired_tier_two');
+        expect(c3?.passed).toBe(true);
+      });
+    });
+
+    describe('tier_drugs_available: aplicación de Regla 4 de TIERS.md con tabla de dos entornos', () => {
+      it('falla en Recursos limitados (Tier 3) si prescribe un fármaco no listado en TIERS.md (ej. inavolisib, regla 4 = solo Recursos óptimos)', async () => {
+        const q = {
+          ...baseCase,
+          tier: 3,
+          vignette: 'Contexto: Recursos limitados. Paciente de 52 años con cáncer de mama...',
+          stem: '¿Cuál es la conducta en recursos limitados?',
           question_options: [
             { letter: 'A', body: 'Inavolisib más fulvestrant', is_correct: true, explanation: 'Correcta. Esquema dirigido.', drugs_used: ['inavolisib', 'fulvestrant'] },
             { letter: 'B', body: 'Trastuzumab monoterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: ['trastuzumab'] },
@@ -1796,12 +1902,12 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
         expect(c?.passed).toBe(true);
       });
 
-      it('falla en Tier 2 si prescribe un fármaco con Tier 2 = No (ej. pertuzumab o T-DM1)', async () => {
+      it('falla en Recursos limitados (Tier 3) si prescribe un fármaco exclusivo de óptimos (ej. pertuzumab o T-DM1)', async () => {
         const q = {
           ...baseCase,
-          tier: 2,
-          vignette: 'Contexto: Recursos Nivel 2 (Tier 2). Paciente de 52 años con cáncer de mama...',
-          stem: '¿Cuál es la conducta en recursos intermedios [Tier 2]?',
+          tier: 3,
+          vignette: 'Contexto: Recursos limitados. Paciente de 52 años con cáncer de mama...',
+          stem: '¿Cuál es la conducta en recursos limitados?',
           question_options: [
             { letter: 'A', body: 'Pertuzumab más trastuzumab', is_correct: true, explanation: 'Correcta. Doble bloqueo.', drugs_used: ['pertuzumab', 'trastuzumab'] },
             { letter: 'B', body: 'Trastuzumab monoterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: ['trastuzumab'] },
@@ -1817,7 +1923,30 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
         });
         const c = res.checks.find((chk) => chk.check_name === 'tier_drugs_available');
         expect(c?.passed).toBe(false);
-        expect(res.blockFailures.some((b) => b.includes('NO está disponible en Tier 2'))).toBe(true);
+        expect(res.blockFailures.some((b) => b.includes('NO está disponible en Recursos limitados'))).toBe(true);
+      });
+
+      it('pasa en Recursos limitados (Tier 3) si prescribe fármacos disponibles (ej. trastuzumab, gemcitabina)', async () => {
+        const q = {
+          ...baseCase,
+          tier: 3,
+          vignette: 'Contexto: Recursos limitados. Paciente de 52 años con cáncer de mama...',
+          stem: '¿Cuál es la conducta en recursos limitados?',
+          question_options: [
+            { letter: 'A', body: 'Gemcitabina más carboplatino', is_correct: true, explanation: 'Correcta. Esquema disponible.', drugs_used: ['gemcitabina', 'carboplatino'] },
+            { letter: 'B', body: 'Trastuzumab monoterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: ['trastuzumab'] },
+            { letter: 'C', body: 'Observación', is_correct: false, explanation: 'Incorrecta.', drugs_used: [] },
+            { letter: 'D', body: 'Quimioterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: ['paclitaxel'] },
+            { letter: 'E', body: 'Radioterapia', is_correct: false, explanation: 'Incorrecta.', drugs_used: [] }
+          ]
+        };
+        const res = await verifySingleQuestion(q, {
+          client: mockSupabase,
+          crossrefClient: mockCrossref,
+          pubmedClient: mockPubMed
+        });
+        const c = res.checks.find((chk) => chk.check_name === 'tier_drugs_available');
+        expect(c?.passed).toBe(true);
       });
     });
 
@@ -1868,8 +1997,8 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
       });
     });
 
-    describe('near_duplicate: misma conducta correcta en el mismo escenario y Tier', () => {
-      it('falla como duplicado si un caso hermano del mismo escenario y Tier tiene exactamente los mismos fármacos en la opción correcta', async () => {
+    describe('misma conducta correcta en el mismo escenario y entorno', () => {
+      it('pasa a severidad warn (no bloquea near_duplicate) si un caso hermano del mismo escenario y entorno tiene los mismos fármacos pero viñeta distinta', async () => {
         const mockSbWithSibling = {
           ...mockSupabase,
           from: (table: string) => {
@@ -1905,9 +2034,14 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
           crossrefClient: mockCrossref,
           pubmedClient: mockPubMed
         });
-        const c = res.checks.find((chk) => chk.check_name === 'near_duplicate');
-        expect(c?.passed).toBe(false);
-        expect(res.blockFailures.some((b) => b.includes('Misma conducta farmacológica correcta'))).toBe(true);
+        const cNearDup = res.checks.find((chk) => chk.check_name === 'near_duplicate');
+        expect(cNearDup?.passed).toBe(true);
+        expect(res.blockFailures.some((b) => b.includes('Misma conducta farmacológica'))).toBe(false);
+
+        const cSameConduct = res.checks.find((chk) => chk.check_name === 'same_conduct_sibling');
+        expect(cSameConduct?.passed).toBe(false);
+        expect(cSameConduct?.severity).toBe('warn');
+        expect(res.warnings.some((w) => w.includes('Misma conducta farmacológica correcta'))).toBe(true);
       });
     });
   });
@@ -1915,3 +2049,4 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
 });
 
 });
+

@@ -1054,7 +1054,7 @@ describe('pipeline apply-verdict (F3.5)', () => {
       version: 1,
       status: 'published',
       title: 'HER2 caso publicado',
-      stem: 'Paciente con cáncer de mama HER2+ temprano en contexto de acceso completo. ¿Cuál es la conducta recomendada?',
+      stem: 'Paciente con cáncer de mama HER2+ temprano en contexto de recursos óptimos. ¿Cuál es la conducta recomendada?',
       rationale: 'Sustentado en KATHERINE (DOI: 10.1056/NEJMoa1814017).',
       guideline_ref: 'NCCN v1.2024',
       tier: 1,
@@ -1186,7 +1186,7 @@ describe('pipeline apply-verdict (F3.5)', () => {
       version: 1,
       status: 'published',
       title: 'Título Original Inmutable',
-      stem: 'Paciente con cáncer de mama HER2+ temprano en contexto de acceso completo. ¿Cuál es la conducta recomendada?',
+      stem: 'Paciente con cáncer de mama HER2+ temprano en contexto de recursos óptimos. ¿Cuál es la conducta recomendada?',
       vignette: 'Mujer de 52 años con cáncer de mama HER2+ temprano.',
       rationale: 'Sustentado en KATHERINE (DOI: 10.1056/NEJMoa1814017).',
       guideline_ref: 'NCCN v1.2024',
@@ -1353,6 +1353,221 @@ describe('pipeline apply-verdict (F3.5)', () => {
     fs.rmSync(tmpDir, { recursive: true, force: true });
   });
 
+  it('edit_and_approve para questions: actualiza la explicación de una opción por match_body y publica la nueva versión con el texto nuevo', async () => {
+    const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verdict-opt-exp-'));
+    const verdictPath = path.join(tmpDir, '2026-11-08-veredicto-opt-exp.json');
+
+    const originalOldQuestion = {
+      id: '40000000-0000-0000-0000-000000000099',
+      version: 1,
+      status: 'published',
+      title: 'Título de caso clínico de prueba para match_body',
+      stem: '¿Cuál es la conducta adyuvante recomendada en una paciente con carcinoma de mama HER2+ y enfermedad residual invasiva en recursos óptimos?',
+      vignette: 'Mujer de 48 años con cáncer de mama HER2+ metastásico. Contexto: Recursos óptimos.',
+      vignette_data: [{ label: 'Edad', value: '48 años' }],
+      rationale: 'En KATHERINE (DOI: 10.1056/NEJMoa1814017), T-DM1 demostró reducción de recurrencia.',
+      guideline_ref: 'NCCN Guidelines Breast Cancer v4.2026: BINV-16',
+      source_key: 'her2-opt-match-body-test',
+      competency: 'treatment_selection',
+      tier: 1,
+      scenario_id: '17247d50-3332-467a-8a91-96462017ac20',
+      molecular_subtypes: ['her2_enriquecido']
+    };
+
+    const originalOldOptions = [
+      {
+        question_id: originalOldQuestion.id,
+        letter: 'A',
+        body: 'Trastuzumab emtansina (T-DM1) intravenoso en adyuvancia.',
+        is_correct: true,
+        explanation: 'Correcta. En KATHERINE se demostró reducción.',
+        drugs_used: ['trastuzumab emtansina']
+      },
+      {
+        question_id: originalOldQuestion.id,
+        letter: 'B',
+        body: 'Trastuzumab en monoterapia.',
+        is_correct: false,
+        explanation: 'Explicación antigua de opción B antes de edición.',
+        drugs_used: ['trastuzumab']
+      },
+      {
+        question_id: originalOldQuestion.id,
+        letter: 'C',
+        body: 'Doxorrubicina liposomal pegilada en monoterapia.',
+        is_correct: false,
+        explanation: 'Explicación antigua de opción C que será sustituida.',
+        drugs_used: []
+      },
+      {
+        question_id: originalOldQuestion.id,
+        letter: 'D',
+        body: 'Paclitaxel semanal.',
+        is_correct: false,
+        explanation: 'Incorrecta.',
+        drugs_used: ['paclitaxel']
+      },
+      {
+        question_id: originalOldQuestion.id,
+        letter: 'E',
+        body: 'Observación clínica.',
+        is_correct: false,
+        explanation: 'Incorrecta.',
+        drugs_used: []
+      }
+    ];
+
+    const newExplanationC = 'Explicación NUEVA y actualizada de la opción C tras edit_and_approve por match_body.';
+
+    fs.writeFileSync(
+      verdictPath,
+      JSON.stringify({
+        scenario: 'her2-temprano',
+        reviewer: 'coordinador-ia@oncotrainer.local',
+        date: '2026-11-08',
+        items: [
+          {
+            id: originalOldQuestion.id,
+            entity_type: 'questions',
+            action: 'edit_and_approve',
+            review_note: 'Aprobado con edición de explicación por match_body',
+            changes: {
+              options: [
+                {
+                  match_body: 'Doxorrubicina liposomal pegilada en monoterapia',
+                  explanation: newExplanationC
+                }
+              ]
+            }
+          }
+        ]
+      }),
+      'utf8'
+    );
+
+    const updatedRows: Array<{ table: string; id: string; patch: Record<string, unknown> }> = [];
+    const insertedRows: Array<{ table: string; data: unknown }> = [];
+
+    const mockSupabase = {
+      from: (table: string) => {
+        if (table === 'questions') {
+          return {
+            select: () => ({
+              eq: () => ({
+                data: [originalOldQuestion],
+                error: null,
+                single: () => Promise.resolve({ data: { ...originalOldQuestion }, error: null }),
+                then: (resolve: (val: unknown) => void) => resolve({ data: [originalOldQuestion], error: null })
+              }),
+              in: () => Promise.resolve({
+                data: [{
+                  id: originalOldQuestion.id,
+                  status: 'published',
+                  version: 1,
+                  source_key: originalOldQuestion.source_key,
+                  scenario_id: originalOldQuestion.scenario_id
+                }],
+                error: null
+              })
+            }),
+            update: (patch: Record<string, unknown>) => ({
+              eq: (_col: string, id: string) => {
+                updatedRows.push({ table: 'questions', id, patch });
+                if (patch.status) originalOldQuestion.status = patch.status as string;
+                return Promise.resolve({ error: null });
+              }
+            }),
+            insert: (data: unknown) => {
+              insertedRows.push({ table: 'questions', data });
+              return Promise.resolve({ error: null });
+            }
+          };
+        }
+        if (table === 'question_options') {
+          return {
+            select: () => ({
+              eq: () => Promise.resolve({ data: originalOldOptions.map(o => ({ ...o })), error: null })
+            }),
+            insert: (data: unknown) => {
+              insertedRows.push({ table: 'question_options', data });
+              return Promise.resolve({ error: null });
+            }
+          };
+        }
+        if (table === 'trials') {
+          return {
+            select: () => ({
+              not: () => ({
+                data: [
+                  {
+                    id: 't-kat-1',
+                    acronym: 'KATHERINE',
+                    doi: '10.1056/NEJMoa1814017',
+                    abstract_snapshot: 'At the primary analysis, invasive disease-free survival was significantly higher in the trastuzumab emtansine group than in the trastuzumab group (hazard ratio, 0.50; 95% confidence interval, 0.39 to 0.64; P<0.001).',
+                    ci_level: 95,
+                    n: 1486
+                  }
+                ],
+                error: null
+              }),
+              eq: () => ({
+                maybeSingle: () => Promise.resolve({ data: { doi: '10.1056/NEJMoa1814017' } })
+              })
+            }),
+            update: () => ({
+              eq: () => Promise.resolve({ error: null })
+            })
+          };
+        }
+        if (table === 'question_trials' || table === 'question_drugs') {
+          return {
+            select: () => ({ eq: () => Promise.resolve({ data: [], error: null }) }),
+            insert: () => Promise.resolve({ error: null })
+          };
+        }
+        if (table === 'verification_checks' || table === 'review_events') {
+          return {
+            select: () => ({
+              eq: () => ({
+                eq: () => Promise.resolve({ data: [], error: null })
+              })
+            }),
+            insert: (data: unknown) => {
+              insertedRows.push({ table, data });
+              return Promise.resolve({ error: null });
+            }
+          };
+        }
+        return {
+          select: vi.fn().mockReturnThis(),
+          insert: vi.fn().mockResolvedValue({ data: null, error: null }),
+          update: vi.fn().mockReturnThis(),
+          eq: vi.fn().mockReturnThis()
+        };
+      }
+    };
+
+    const res = await applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient });
+    expect(res.totalItems).toBe(1);
+    expect(res.details[0].success).toBe(true);
+    expect(res.details[0].action).toBe('edit_and_approve');
+    expect(res.details[0].finalStatus).toBe('published');
+
+    // Verificar que la nueva versión v2 tiene la opción C con la nueva explicación
+    const insertedOptionsCall = insertedRows.find(r => r.table === 'question_options');
+    expect(insertedOptionsCall).toBeDefined();
+    const insertedOptions = insertedOptionsCall!.data as Array<{ letter: string; body: string; explanation: string }>;
+    const optC = insertedOptions.find(o => o.letter === 'C');
+    expect(optC).toBeDefined();
+    expect(optC!.explanation).toBe(newExplanationC);
+
+    // Verificar que la nueva versión fue publicada
+    const newQUpdate = updatedRows.find(u => u.table === 'questions' && u.patch.status === 'published');
+    expect(newQUpdate).toBeDefined();
+
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
   it('tras edit_and_approve en flashcards, genera version + 1 y pasa la anterior a superseded', async () => {
     const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'verdict-fc-'));
     const verdictPath = path.join(tmpDir, '2026-11-01-veredicto-fc.json');
@@ -1509,10 +1724,10 @@ describe('pipeline apply-verdict (F3.5)', () => {
           if (table === 'questions') {
             return {
               select: () => ({
-                eq: (_col: string, val: string) => ({
+                eq: (_col: string, _val: string) => ({
                   data: [
                     {
-                      id: val,
+                      id: _val,
                       version: 1,
                       status: invalidStatus,
                       title: 'Caso',
@@ -1733,5 +1948,359 @@ describe('pipeline apply-verdict (F3.5)', () => {
     expect(dryRunRes.editedAndApprovedCount).toBe(1);
 
     fs.rmSync(tmpDir, { recursive: true, force: true });
+  });
+
+  describe('reclassify_tier: acción de reclasificación de entorno', () => {
+    it('falla si el veredicto no está firmado por el coordinador', async () => {
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reclassify-unsigned-'));
+      const verdictPath = path.join(tmpDir, '2026-11-06-veredicto-test.json');
+
+      const mockQuestion = {
+        id: '50000000-0000-0000-0000-000000000001',
+        version: 1,
+        status: 'published',
+        tier: 2,
+        title: 'Caso a reclasificar',
+        stem: '¿Conducta?',
+        vignette: 'Viñeta clínica para reclasificar...',
+        rationale: 'Rationale...',
+        competency: 'treatment_selection',
+        scenario_id: '17247d50-3332-467a-8a91-96462017ac20'
+      };
+
+      fs.writeFileSync(
+        verdictPath,
+        JSON.stringify({
+          scenario: 'her2-temprano',
+          reviewer: 'agente-ia@oncotrainer.local', // No es el coordinador
+          date: '2026-11-06',
+          items: [
+            {
+              id: mockQuestion.id,
+              entity_type: 'questions',
+              action: 'reclassify_tier',
+              target_tier: 1,
+              review_note: 'Reclasificación a recursos óptimos',
+              changes: {
+                stem: '¿Cuál es la conducta en recursos óptimos?'
+              }
+            }
+          ]
+        }),
+        'utf8'
+      );
+
+      const mockSupabase = {
+        from: (table: string) => {
+          if (table === 'questions') {
+            return {
+              select: () => ({
+                eq: (_col: string, _val: string) => ({
+                  data: [mockQuestion],
+                  single: () => Promise.resolve({ data: mockQuestion, error: null }),
+                  error: null
+                })
+              })
+            };
+          }
+          return {};
+        }
+      };
+
+      await expect(
+        applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient })
+      ).rejects.toThrow(/reclassify_tier exige un veredicto firmado por el coordinador/);
+
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    });
+
+    it('crea versión nueva (v2), asigna target_tier y pasa la versión previa a superseded', async () => {
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reclassify-signed-'));
+      const verdictPath = path.join(tmpDir, '2026-11-06-veredicto-signed.json');
+
+      const questionId = '50000000-0000-0000-0000-000000000002';
+      const mockQuestion = {
+        id: questionId,
+        version: 1,
+        status: 'published',
+        tier: 2,
+        title: 'Caso en Tier 2',
+        stem: '¿Conducta en recursos intermedios?',
+        vignette: 'Contexto: Recursos limitados con pago parcial. Paciente de 52 años con cáncer de mama ductal...',
+        rationale: 'Sustentado en KATHERINE (DOI: 10.1056/NEJMoa1814017).',
+        guideline_ref: 'NCCN v1.2024',
+        scenario_id: '17247d50-3332-467a-8a91-96462017ac20',
+        source_key: 'her2-temprano/test-reclass.json#1',
+        molecular_subtypes: ['luminal_b_her2pos']
+      };
+
+      const mockOptions = [
+        { id: 'opt-1', question_id: questionId, letter: 'A', body: 'T-DM1 adyuvante', is_correct: true, explanation: 'Correcta.' },
+        { id: 'opt-2', question_id: questionId, letter: 'B', body: 'Trastuzumab', is_correct: false, explanation: 'Incorrecta.' },
+        { id: 'opt-3', question_id: questionId, letter: 'C', body: 'Observación', is_correct: false, explanation: 'Incorrecta.' },
+        { id: 'opt-4', question_id: questionId, letter: 'D', body: 'Quimioterapia', is_correct: false, explanation: 'Incorrecta.' },
+        { id: 'opt-5', question_id: questionId, letter: 'E', body: 'Radioterapia', is_correct: false, explanation: 'Incorrecta.' }
+      ];
+
+      fs.writeFileSync(
+        verdictPath,
+        JSON.stringify({
+          scenario: 'her2-temprano',
+          reviewer: 'coordinador-ia@oncotrainer.local',
+          date: '2026-11-06',
+          items: [
+            {
+              id: questionId,
+              entity_type: 'questions',
+              action: 'reclassify_tier',
+              target_tier: 1,
+              review_note: 'Aprobada reclasificación a Recursos óptimos',
+              changes: {
+                title: 'Caso en recursos óptimos',
+                vignette: 'Contexto: Recursos óptimos. Paciente de 52 años con cáncer de mama ductal...',
+                stem: '¿Cuál es la conducta recomendada en recursos óptimos?',
+                options: [
+                  {
+                    match_body: 'T-DM1 adyuvante',
+                    body: 'T-DM1 adyuvante en recursos óptimos',
+                    explanation: 'Correcta en recursos óptimos.'
+                  }
+                ]
+              }
+            }
+          ]
+        }),
+        'utf8'
+      );
+
+      const insertedRows: Array<{ table: string; data: unknown }> = [];
+      const updatedRows: Array<{ table: string; id: string; patch: unknown }> = [];
+
+      const mockSupabase = {
+        from: (table: string) => {
+          if (table === 'questions') {
+            return {
+              select: () => ({
+                eq: (_col: string, _val: string) => ({
+                  data: [mockQuestion],
+                  single: () => Promise.resolve({ data: mockQuestion, error: null }),
+                  error: null
+                })
+              }),
+              insert: (data: unknown) => {
+                insertedRows.push({ table: 'questions', data });
+                return Promise.resolve({ error: null });
+              },
+              update: (patch: Record<string, unknown>) => ({
+                eq: (_col: string, val: string) => {
+                  updatedRows.push({ table: 'questions', id: val, patch });
+                  return Promise.resolve({ error: null });
+                }
+              })
+            };
+          }
+          if (table === 'question_options') {
+            return {
+              select: () => ({
+                eq: () => Promise.resolve({ data: mockOptions, error: null })
+              }),
+              insert: (data: unknown) => {
+                insertedRows.push({ table: 'question_options', data });
+                return Promise.resolve({ error: null });
+              }
+            };
+          }
+          if (table === 'question_trials' || table === 'question_drugs') {
+            return {
+              select: () => ({ eq: () => Promise.resolve({ data: [], error: null }) }),
+              insert: () => Promise.resolve({ error: null })
+            };
+          }
+          if (table === 'trials') {
+            return {
+              select: () => ({
+                not: () => ({
+                  data: [
+                    {
+                      id: 't-kat-1',
+                      acronym: 'KATHERINE',
+                      doi: '10.1056/NEJMoa1814017',
+                      abstract_snapshot: 'At the primary analysis, invasive disease-free survival was significantly higher in the trastuzumab emtansine group than in the trastuzumab group (hazard ratio, 0.50; 95% confidence interval, 0.39 to 0.64; P<0.001).',
+                      ci_level: 95,
+                      n: 1486
+                    }
+                  ],
+                  error: null
+                }),
+                eq: () => ({
+                  maybeSingle: () => Promise.resolve({ data: { doi: '10.1056/NEJMoa1814017' } })
+                })
+              }),
+              update: () => ({
+                eq: () => Promise.resolve({ error: null })
+              })
+            };
+          }
+          if (table === 'verification_checks' || table === 'review_events') {
+            return {
+              select: () => ({
+                eq: () => ({
+                  eq: () => Promise.resolve({ data: [{ check_name: 'doi_exists', severity: 'block', passed: true }], error: null })
+                })
+              }),
+              insert: (data: unknown) => {
+                insertedRows.push({ table, data });
+                return Promise.resolve({ error: null });
+              }
+            };
+          }
+          return {
+            select: vi.fn().mockReturnThis(),
+            insert: vi.fn().mockResolvedValue({ data: null, error: null }),
+            update: vi.fn().mockReturnThis(),
+            eq: vi.fn().mockReturnThis()
+          };
+        }
+      };
+
+      const res = await applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient });
+      expect(res.totalItems).toBe(1);
+      expect(res.details[0].success).toBe(true);
+      expect(res.reclassifiedCount).toBe(1);
+
+      // Versión previa pasa a superseded
+      const supersededUpdate = updatedRows.find((r) => r.id === questionId);
+      expect(supersededUpdate).toBeDefined();
+      expect((supersededUpdate?.patch as Record<string, unknown>).status).toBe('superseded');
+
+      // Nueva versión insertada con tier = 1 y version = 2
+      const newQuestionInsert = insertedRows.find((r) => r.table === 'questions');
+      expect(newQuestionInsert).toBeDefined();
+      const newQData = newQuestionInsert?.data as Record<string, unknown>;
+      expect(newQData.tier).toBe(1);
+      expect(newQData.version).toBe(2);
+      expect(newQData.stem).toBe('¿Cuál es la conducta recomendada en recursos óptimos?');
+
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    });
+
+    it('si la nueva versión falla a mitad de camino, borra la versión nueva y restaura la original', async () => {
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'reclassify-rollback-'));
+      const verdictPath = path.join(tmpDir, '2026-11-06-veredicto-rollback.json');
+
+      const questionId = '50000000-0000-0000-0000-000000000003';
+      const mockQuestion = {
+        id: questionId,
+        version: 1,
+        status: 'published',
+        tier: 2,
+        title: 'Caso en Tier 2',
+        stem: '¿Conducta?',
+        vignette: 'Contexto: Recursos limitados con pago parcial.',
+        rationale: 'Sustentado en KATHERINE (DOI: 10.1056/NEJMoa1814017).',
+        review_note: 'Nota original',
+        guideline_ref: 'NCCN v1.2024',
+        scenario_id: '17247d50-3332-467a-8a91-96462017ac20',
+        source_key: 'her2-temprano/test-rollback.json#1'
+      };
+      const mockOptions = ['A', 'B', 'C', 'D', 'E'].map((letter, i) => ({
+        id: `opt-${letter}`,
+        question_id: questionId,
+        letter,
+        body: `Opción ${letter}`,
+        is_correct: i === 0,
+        explanation: 'Explicación.'
+      }));
+
+      fs.writeFileSync(
+        verdictPath,
+        JSON.stringify({
+          scenario: 'her2-temprano',
+          reviewer: 'coordinador-ia@oncotrainer.local',
+          date: '2026-11-06',
+          items: [
+            {
+              id: questionId,
+              entity_type: 'questions',
+              action: 'reclassify_tier',
+              target_tier: 1,
+              review_note: 'Reclasificación que fallará al copiar opciones',
+              changes: { vignette: 'Contexto: Recursos óptimos.' }
+            }
+          ]
+        }),
+        'utf8'
+      );
+
+      const updatedRows: Array<{ table: string; id: string; patch: Record<string, unknown> }> = [];
+      const deletedRows: Array<{ table: string; col: string; val: string }> = [];
+      const insertedQuestions: Array<Record<string, unknown>> = [];
+      const deletable = (table: string) => ({
+        eq: (col: string, val: string) => {
+          deletedRows.push({ table, col, val });
+          return Promise.resolve({ error: null });
+        }
+      });
+
+      const mockSupabase = {
+        from: (table: string) => {
+          if (table === 'questions') {
+            return {
+              select: () => ({
+                eq: () => ({
+                  data: [mockQuestion],
+                  single: () => Promise.resolve({ data: mockQuestion, error: null }),
+                  error: null
+                })
+              }),
+              insert: (data: Record<string, unknown>) => {
+                insertedQuestions.push(data);
+                return Promise.resolve({ error: null });
+              },
+              update: (patch: Record<string, unknown>) => ({
+                eq: (_col: string, val: string) => {
+                  updatedRows.push({ table, id: val, patch });
+                  return Promise.resolve({ error: null });
+                }
+              }),
+              delete: () => deletable(table)
+            };
+          }
+          if (table === 'question_options') {
+            return {
+              select: () => ({ eq: () => Promise.resolve({ data: mockOptions, error: null }) }),
+              insert: () => Promise.resolve({ error: { message: 'fallo simulado al copiar opciones' } }),
+              delete: () => deletable(table)
+            };
+          }
+          return {
+            select: () => ({
+              eq: () => Promise.resolve({ data: [], error: null }),
+              not: () => ({ data: [], error: null })
+            }),
+            insert: () => Promise.resolve({ error: null }),
+            update: () => ({ eq: () => Promise.resolve({ error: null }) }),
+            delete: () => deletable(table)
+          };
+        }
+      };
+
+      const res = await applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient });
+      expect(res.details[0].success).toBe(false);
+      expect(res.details[0].error).toMatch(/fallo simulado al copiar opciones/);
+      expect(res.details[0].error).toMatch(/Se revirtió el cambio/);
+
+      const newId = insertedQuestions[0]?.id as string;
+      expect(newId).toBeDefined();
+      // La versión nueva se borra
+      expect(deletedRows.some((d) => d.table === 'questions' && d.col === 'id' && d.val === newId)).toBe(true);
+      // La original pasa a superseded y luego vuelve a su estado previo
+      const originalUpdates = updatedRows.filter((r) => r.id === questionId);
+      expect(originalUpdates[0].patch.status).toBe('superseded');
+      expect(originalUpdates.at(-1)?.patch.status).toBe('published');
+      expect(originalUpdates.at(-1)?.patch.review_note).toBe('Nota original');
+
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    });
   });
 });

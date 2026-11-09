@@ -591,6 +591,22 @@ export async function verifySingleQuestion(
   });
   if (!schemaValid) blockFailures.push('Campos requeridos de la pregunta incompletos.');
 
+  // 1b. Check: no_retired_tier_two (block en contenido nuevo)
+  if (isNewPiece) {
+    const isTierTwo = tier === 2;
+    checks.push({
+      check_name: 'no_retired_tier_two',
+      passed: !isTierTwo,
+      severity: 'block',
+      detail: { tier, isNewPiece }
+    });
+    if (isTierTwo) {
+      blockFailures.push(
+        'El nivel de recursos Tier 2 ha sido retirado (modelo de dos entornos, decisión 2026-11-06). Todo contenido nuevo debe usar Tier 1 (Recursos óptimos) o Tier 3 (Recursos limitados).'
+      );
+    }
+  }
+
   // 2. Check: one_correct_four_distractors (block)
   const totalOptions = questionOpts.length;
   const correctOptions = questionOpts.filter((o) => o.is_correct);
@@ -648,36 +664,38 @@ export async function verifySingleQuestion(
   }
 
   // 3. Check: scenario_and_tier_in_stem (block)
+  // Acepta únicamente los dos nombres oficiales aprobados:
+  // - "Recursos óptimos" para Tier 1
+  // - "Recursos limitados" para Tier 3
   const fullEnunciado = `${vignette} ${stem}`.toLowerCase();
   const mentionsTier1 =
-    fullEnunciado.includes('acceso completo') ||
-    fullEnunciado.includes('tier 1') ||
-    fullEnunciado.includes('nivel 1') ||
     fullEnunciado.includes('recursos optimos') ||
     fullEnunciado.includes('recursos óptimos');
-  const mentionsTier2 =
-    fullEnunciado.includes('recursos limitados con pago parcial') ||
-    fullEnunciado.includes('tier 2') ||
-    fullEnunciado.includes('nivel 2') ||
-    fullEnunciado.includes('recursos intermedios');
   const mentionsTier3 =
-    (fullEnunciado.includes('recursos limitados') && !fullEnunciado.includes('recursos limitados con pago parcial')) ||
-    fullEnunciado.includes('tier 3') ||
-    fullEnunciado.includes('nivel 3') ||
-    fullEnunciado.includes('recursos restringidos');
-  const mentionsAnyTier = mentionsTier1 || mentionsTier2 || mentionsTier3 || fullEnunciado.includes('contexto');
+    fullEnunciado.includes('recursos limitados') &&
+    !fullEnunciado.includes('pago parcial');
 
   let tierMismatch = false;
   let detectedTierText = '';
-  if (mentionsTier1 && tier !== 1) {
+  let validTierMention = false;
+
+  if (tier === 1) {
+    if (mentionsTier1 && !mentionsTier3) {
+      validTierMention = true;
+    } else if (mentionsTier3) {
+      tierMismatch = true;
+      detectedTierText = 'Recursos limitados (Tier 3)';
+    }
+  } else if (tier === 3) {
+    if (mentionsTier3 && !mentionsTier1) {
+      validTierMention = true;
+    } else if (mentionsTier1) {
+      tierMismatch = true;
+      detectedTierText = 'Recursos óptimos (Tier 1)';
+    }
+  } else {
     tierMismatch = true;
-    detectedTierText = 'Acceso completo (Tier 1)';
-  } else if (mentionsTier2 && tier !== 2) {
-    tierMismatch = true;
-    detectedTierText = 'Recursos limitados con pago parcial (Tier 2)';
-  } else if (mentionsTier3 && tier !== 3) {
-    tierMismatch = true;
-    detectedTierText = 'Recursos limitados (Tier 3)';
+    detectedTierText = `Tier ${tier} (retirado)`;
   }
 
   // Verificar si menciona patología o escenario
@@ -689,33 +707,37 @@ export async function verifySingleQuestion(
     fullEnunciado.includes('cancer') ||
     fullEnunciado.includes('cáncer');
 
-  const scenarioAndTierOk = mentionsAnyTier && mentionsScenario && !tierMismatch;
+  const scenarioAndTierOk = validTierMention && mentionsScenario && !tierMismatch;
   checks.push({
     check_name: 'scenario_and_tier_in_stem',
     passed: scenarioAndTierOk,
     severity: 'block',
-    detail: { mentionsAnyTier, mentionsScenario, tier, mentionsTier1, mentionsTier2, mentionsTier3, tierMismatch }
+    detail: { validTierMention, mentionsScenario, tier, mentionsTier1, mentionsTier3, tierMismatch }
   });
   if (!scenarioAndTierOk) {
     if (tierMismatch) {
-      blockFailures.push(`Discrepancia en contexto de recursos: el enunciado/viñeta declara contexto ${detectedTierText} pero el campo tier de la pieza es Tier ${tier}.`);
+      blockFailures.push(
+        `Discrepancia en contexto de recursos: el enunciado/viñeta declara contexto ${detectedTierText} pero el campo tier de la pieza es Tier ${tier}.`
+      );
     } else {
-      blockFailures.push('El enunciado o viñeta debe declarar explícitamente el escenario patológico y el contexto de recursos (Acceso completo, Recursos limitados con pago parcial o Recursos limitados).');
+      blockFailures.push(
+        'El enunciado o viñeta debe declarar explícitamente el escenario patológico y el contexto de recursos utilizando exclusivamente los nombres oficiales: "Recursos óptimos" o "Recursos limitados".'
+      );
     }
   }
 
   // 3a. Check: no_legacy_tier_mentions (block)
-  // Rechaza explícitamente menciones obsoletas de "Tier 1/2/3" o "Nivel 1/2/3" en textos visibles
+  // Rechaza explícitamente menciones obsoletas de "Tier", "Tier 1/2/3", "Nivel 1/2/3", "pago parcial" y "acceso completo" en textos visibles
   const allQuestionVisibleText = [
     String(question.title || ''),
     vignette,
     stem,
     rationale,
-    ...questionOpts.map(o => String(o.body || '')),
-    ...questionOpts.map(o => String(o.explanation || ''))
+    ...questionOpts.map((o) => String(o.body || '')),
+    ...questionOpts.map((o) => String(o.explanation || ''))
   ].join('\n');
 
-  const legacyTierRegex = /\b(tier\s*[123]|nivel\s*[123]|tier\s*[123]\s*[/–-]\s*[123])\b/gi;
+  const legacyTierRegex = /\b(tiers?|nivel\s*[123]|pago\s*parcial|acceso\s*completo)\b/gi;
   const legacyTierMatches = Array.from(new Set(allQuestionVisibleText.match(legacyTierRegex) || []));
   const noLegacyTierPassed = legacyTierMatches.length === 0;
 
@@ -728,7 +750,7 @@ export async function verifySingleQuestion(
 
   if (!noLegacyTierPassed) {
     blockFailures.push(
-      `Se detectó mención obsoleta de nomenclatura de Tiers (${legacyTierMatches.join(', ')}). Debe utilizarse la nueva nomenclatura: 'Acceso completo', 'Recursos limitados con pago parcial' o 'Recursos limitados'.`
+      `Se detectó mención obsoleta o prohibida de nomenclatura (${legacyTierMatches.join(', ')}). Debe utilizarse exclusivamente la nueva nomenclatura: 'Recursos óptimos' o 'Recursos limitados'.`
     );
   }
 
@@ -1127,6 +1149,8 @@ export async function verifySingleQuestion(
   let maxSim = 0;
   let duplicateOfId: string | null = null;
   let duplicateReason = '';
+  let hasSameConduct = false;
+  let sameConductSiblingId: string | null = null;
   const currentFullText = (vignette ? vignette + ' ' : '') + stem;
   const currentNormText = normalizeText(currentFullText);
 
@@ -1141,9 +1165,9 @@ export async function verifySingleQuestion(
     // Excluir piezas en rejected o superseded
     if (sibling.status === 'rejected' || sibling.status === 'superseded') continue;
 
-    // Control adicional: dos casos del mismo escenario y Tier con la misma conducta correcta
+    // Control informativo/aviso: dos casos del mismo escenario y Tier con la misma conducta correcta (severidad warn)
     const siblingTier = Number(sibling.tier ?? tier);
-    if (siblingTier === tier && currentCorrectDrugs.length > 0) {
+    if (siblingTier === tier && currentCorrectDrugs.length > 0 && !hasSameConduct) {
       const siblingOpts = sibling.question_options || [];
       const siblingCorrect = siblingOpts.find(o => o.is_correct === true);
       const siblingCorrectDrugs = ((siblingCorrect?.drugs_used as string[]) || [])
@@ -1155,10 +1179,8 @@ export async function verifySingleQuestion(
         siblingCorrectDrugs.length === currentCorrectDrugs.length &&
         siblingCorrectDrugs.every((d, i) => d === currentCorrectDrugs[i])
       ) {
-        maxSim = 1.0;
-        duplicateOfId = sibling.id;
-        duplicateReason = `Misma conducta farmacológica correcta (${currentCorrectDrugs.join(', ')}) en el mismo escenario y Tier ${tier}`;
-        break;
+        hasSameConduct = true;
+        sameConductSiblingId = sibling.id;
       }
     }
 
@@ -1172,6 +1194,7 @@ export async function verifySingleQuestion(
     }
   }
 
+  // near_duplicate bloquea solo copias casi literales (similitud de texto >= 0.85 en viñeta + enunciado)
   const isDuplicate = maxSim >= duplicateThreshold;
   checks.push({
     check_name: 'near_duplicate',
@@ -1183,6 +1206,25 @@ export async function verifySingleQuestion(
   if (isDuplicate) {
     blockFailures.push(
       `Posible duplicado detectado: ${duplicateReason || `similitud de ${(maxSim * 100).toFixed(1)}%`} con pregunta '${duplicateOfId}'.`
+    );
+  }
+
+  // Que dos casos del mismo escenario y entorno tengan la misma conducta correcta pasa a severidad warn
+  checks.push({
+    check_name: 'same_conduct_sibling',
+    passed: !hasSameConduct,
+    severity: 'warn',
+    detail: {
+      hasSameConduct,
+      siblingId: sameConductSiblingId,
+      drugs: currentCorrectDrugs,
+      tier
+    }
+  });
+
+  if (hasSameConduct) {
+    warnings.push(
+      `Misma conducta farmacológica correcta (${currentCorrectDrugs.join(', ')}) detectada en pregunta '${sameConductSiblingId}' del mismo escenario y entorno.`
     );
   }
 
@@ -1391,10 +1433,10 @@ export async function verifySingleFlashcard(
     blockFailures.push(...fcIntegrity.failures);
   }
 
-  const fcLegacyMatches = Array.from(new Set(fcText.match(/\b(tier\s*[123]|nivel\s*[123]|tier\s*[123]\s*[/–-]\s*[123])\b/gi) || []));
+  const fcLegacyMatches = Array.from(new Set(fcText.match(/\b(tiers?|nivel\s*[123]|pago\s*parcial|acceso\s*completo)\b/gi) || []));
   const noLegacyTierPassed = fcLegacyMatches.length === 0;
   if (!noLegacyTierPassed) {
-    blockFailures.push(`no_legacy_tier_mentions: Se detectó mención obsoleta de Tiers (${fcLegacyMatches.join(', ')}).`);
+    blockFailures.push(`no_legacy_tier_mentions: Se detectó mención obsoleta o prohibida (${fcLegacyMatches.join(', ')}).`);
   }
 
   const checks: VerificationCheckItem[] = [
@@ -1556,10 +1598,10 @@ export async function verifySingleRouteChapter(
     blockFailures.push(...rcIntegrity.failures);
   }
 
-  const rcLegacyMatches = Array.from(new Set(rcText.match(/\b(tier\s*[123]|nivel\s*[123]|tier\s*[123]\s*[/–-]\s*[123])\b/gi) || []));
+  const rcLegacyMatches = Array.from(new Set(rcText.match(/\b(tiers?|nivel\s*[123]|pago\s*parcial|acceso\s*completo)\b/gi) || []));
   const noLegacyTierPassed = rcLegacyMatches.length === 0;
   if (!noLegacyTierPassed) {
-    blockFailures.push(`no_legacy_tier_mentions: Se detectó mención obsoleta de Tiers (${rcLegacyMatches.join(', ')}).`);
+    blockFailures.push(`no_legacy_tier_mentions: Se detectó mención obsoleta o prohibida (${rcLegacyMatches.join(', ')}).`);
   }
 
   const checks: VerificationCheckItem[] = [

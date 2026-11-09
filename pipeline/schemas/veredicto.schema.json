@@ -42,16 +42,27 @@
         },
         "action": {
           "type": "string",
-          "enum": ["approve", "edit_and_approve", "regen", "reject"]
+          "enum": ["approve", "edit_and_approve", "regen", "reject", "reclassify_tier"]
         },
         "review_note": {
           "type": "string",
           "minLength": 3,
           "description": "Justificación clínica obligatoria de la decisión"
         },
+        "target_tier": {
+          "type": "integer",
+          "enum": [1, 3],
+          "description": "Nuevo entorno de recursos asignado (1 = Recursos óptimos, 3 = Recursos limitados)"
+        },
+        "target_tiers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "enum": [1, 3] },
+          "description": "Nuevos entornos viables para nodos de algoritmo ([1, 3], [1] o [3])"
+        },
         "changes": {
           "$ref": "#/definitions/verdictChanges",
-          "description": "Cambios explícitos requeridos para edit_and_approve"
+          "description": "Cambios explícitos requeridos para edit_and_approve o reclassify_tier"
         },
         "regen_instructions": {
           "type": "string",
@@ -62,6 +73,14 @@
         {
           "if": {
             "properties": { "action": { "const": "edit_and_approve" } }
+          },
+          "then": {
+            "required": ["changes"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "action": { "const": "reclassify_tier" } }
           },
           "then": {
             "required": ["changes"]
@@ -88,6 +107,16 @@
         "title": { "type": "string" },
         "front": { "type": "string", "minLength": 1 },
         "back": { "type": "string", "minLength": 1 },
+        "detail": { "type": "string" },
+        "kicker": { "type": "string" },
+        "tier_note": { "type": "string" },
+        "tier": { "type": "integer", "enum": [1, 3] },
+        "target_tier": { "type": "integer", "enum": [1, 3] },
+        "tiers": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "integer", "enum": [1, 3] }
+        },
         "narrative": { "type": "string", "minLength": 1 },
         "paradigm_shift": { "type": "string", "minLength": 1 },
         "options": {
