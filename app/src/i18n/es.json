@@ -31,12 +31,10 @@
     "institution": "Hospital o Institución",
     "country": "País",
     "yearsExperience": "Años de experiencia",
-    "tier1Title": "Acceso completo",
-    "tier1Desc": "Sistema de salud de alto ingreso o seguro internacional.",
-    "tier2Title": "Recursos limitados con pago parcial",
-    "tier2Desc": "La paciente puede costear algunos recursos de su bolsillo.",
+    "tier1Title": "Recursos óptimos",
+    "tier1Desc": "Todo lo que recomiendan las guías vigentes (sistema de alto ingreso o seguro internacional).",
     "tier3Title": "Recursos limitados",
-    "tier3Desc": "Sistema público, sin pago de bolsillo.",
+    "tier3Desc": "Hospital público, sin pago de bolsillo.",
     "diagDisabled": "Disponible cuando haya casos publicados",
     "diagNotice": "La prueba diagnóstica inicial se habilitará cuando el Comité Editorial publique los primeros casos validados.",
     "next": "Continuar",
@@ -116,11 +114,11 @@
     }
   },
   "tiers": {
-    "1": "Acceso completo",
-    "2": "Recursos limitados con pago parcial",
+    "1": "Recursos óptimos",
+    "2": "Recursos limitados con pago parcial (por reclasificar)",
     "3": "Recursos limitados",
-    "1Desc": "Sistema de salud de alto ingreso o seguro internacional",
-    "2Desc": "La paciente puede costear algunos recursos de su bolsillo",
-    "3Desc": "Sistema público, sin pago de bolsillo"
+    "1Desc": "Todo lo que recomiendan las guías vigentes (sistema de alto ingreso o seguro internacional)",
+    "2Desc": "Entorno retirado (en proceso de reclasificación)",
+    "3Desc": "Hospital público, sin pago de bolsillo"
   }
 }

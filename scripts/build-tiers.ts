@@ -178,7 +178,7 @@ export function parseTiersMarkdown(markdownContent: string): TiersData {
     if (!line.startsWith('|')) continue;
     if (currentBlock === 'general') continue; // Ignorar tabla de definición general de códigos de tiers
     const cells = line.split('|').map((c) => c.trim()).filter((_, idx, arr) => idx > 0 && idx < arr.length - 1);
-    if (cells.length < 4) continue;
+    if (cells.length < 3) continue;
 
     // Ignorar encabezados o separadores
     if (cells[0].toLowerCase() === 'recurso' || cells[0].toLowerCase() === 'bloque' || cells[0].startsWith('---')) {
@@ -188,21 +188,20 @@ export function parseTiersMarkdown(markdownContent: string): TiersData {
     let resourceName = '';
     let block = currentBlock;
     let t3Str = '';
-    let t2Str = '';
     let t1Str = '';
 
-    if (cells.length === 4) {
-      // Formato: | Recurso | Limitados (3) | Intermedios (2) | Óptimos (1) |
-      [resourceName, t3Str, t2Str, t1Str] = cells;
-    } else if (cells.length === 5) {
-      // Formato: | Bloque | Recurso | Limitados (3) | Intermedios (2) | Óptimos (1) |
+    if (cells.length === 3) {
+      // Formato: | Recurso | Recursos limitados (3) | Recursos óptimos (1) |
+      [resourceName, t3Str, t1Str] = cells;
+    } else if (cells.length === 4) {
+      // Formato: | Bloque | Recurso | Recursos limitados (3) | Recursos óptimos (1) |
       const blockCell = cells[0];
       block = blockCell.toLowerCase();
-      [, resourceName, t3Str, t2Str, t1Str] = cells;
+      [, resourceName, t3Str, t1Str] = cells;
     }
 
     const tier3 = t3Str.toLowerCase().includes('sí') || t3Str.toLowerCase().includes('si');
-    const tier2 = t2Str.toLowerCase().includes('sí') || t2Str.toLowerCase().includes('si');
+    const tier2 = false; // Tier 2 retirado en el modelo de dos entornos (2026-11-06)
     const tier1 = t1Str.toLowerCase().includes('sí') || t1Str.toLowerCase().includes('si');
 
     // Palabras clave

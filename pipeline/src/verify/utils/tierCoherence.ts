@@ -108,20 +108,20 @@ export function checkTierCoherenceFromDrugsUsed(
         coherent: false,
         disallowedResource: drug,
         tier,
-        reason: `El recurso o fármaco '${drug}' no figura en la tabla de docs/TIERS.md y, según la regla 4, se considera disponible únicamente en Tier 1 (recursos óptimos) hasta que sea clasificado formalmente.`
+        reason: `El recurso o fármaco '${drug}' no figura en la tabla de docs/TIERS.md y, según la regla 4, se considera disponible únicamente en Recursos óptimos (Tier 1) hasta que sea clasificado formalmente.`
       };
     }
 
     // Si coincide con recursos, comprobar que estén permitidos para este Tier
     for (const match of matchingResources) {
-      const isAllowed = tier === 3 ? match.resource.tier3 : match.resource.tier2;
+      const isAllowed = tier === 3 ? match.resource.tier3 : (tier === 1 ? true : false);
       if (!isAllowed) {
         return {
           coherent: false,
           disallowedResource: match.resource.name,
           matchedKeyword: match.keyword,
           tier,
-          reason: `La opción correcta prescribe el fármaco '${drug}' (recurso '${match.resource.name}'), el cual NO está disponible en Tier ${tier} según docs/TIERS.md.`
+          reason: `La opción correcta prescribe el fármaco '${drug}' (recurso '${match.resource.name}'), el cual NO está disponible en ${tier === 3 ? 'Recursos limitados' : `Tier ${tier}`} según docs/TIERS.md.`
         };
       }
     }
@@ -151,7 +151,7 @@ export function checkTierCoherence(
     if (tier === 3) {
       isAllowed = resource.tier3;
     } else if (tier === 2) {
-      isAllowed = resource.tier2;
+      isAllowed = false;
     }
 
     if (!isAllowed) {
@@ -164,7 +164,7 @@ export function checkTierCoherence(
             disallowedResource: resource.name,
             matchedKeyword: kw,
             tier,
-            reason: `La opción correcta utiliza el recurso '${resource.name}' (${kw}), el cual NO está disponible en Tier ${tier} según docs/TIERS.md.`
+            reason: `La opción correcta utiliza el recurso '${resource.name}' (${kw}), el cual NO está disponible en ${tier === 3 ? 'Recursos limitados' : `Tier ${tier}`} según docs/TIERS.md.`
           };
         }
       }

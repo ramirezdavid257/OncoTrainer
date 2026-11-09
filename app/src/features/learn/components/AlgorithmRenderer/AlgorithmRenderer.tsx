@@ -201,15 +201,7 @@ export function AlgorithmRenderer({
               className={`${styles.tierBtn} ${currentTier === 1 ? styles.tierBtnActive : ''}`}
               onClick={() => handleTierChange(1)}
             >
-              Acceso completo (Tier 1)
-            </button>
-            <button
-              type="button"
-              data-testid="tier-filter-2"
-              className={`${styles.tierBtn} ${currentTier === 2 ? styles.tierBtnActive : ''}`}
-              onClick={() => handleTierChange(2)}
-            >
-              Pago parcial (Tier 2)
+              Recursos óptimos
             </button>
             <button
               type="button"
@@ -217,7 +209,7 @@ export function AlgorithmRenderer({
               className={`${styles.tierBtn} ${currentTier === 3 ? styles.tierBtnActive : ''}`}
               onClick={() => handleTierChange(3)}
             >
-              Recursos limitados (Tier 3)
+              Recursos limitados
             </button>
           </div>
         </div>

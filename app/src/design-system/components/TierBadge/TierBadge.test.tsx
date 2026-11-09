@@ -3,9 +3,9 @@ import { describe, it, expect } from 'vitest';
 import TierBadge from './TierBadge';
 
 describe('TierBadge', () => {
-  it('renders default Tier 1 label (Acceso completo)', () => {
+  it('renders default Tier 1 label (Recursos óptimos)', () => {
     render(<TierBadge tier={1} />);
-    expect(screen.getByText('Acceso completo')).toBeInTheDocument();
+    expect(screen.getByText('Recursos óptimos')).toBeInTheDocument();
   });
 
   it('renders default Tier 2 label (Recursos limitados con pago parcial)', () => {

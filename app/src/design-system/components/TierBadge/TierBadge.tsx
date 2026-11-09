@@ -8,7 +8,7 @@ export interface TierBadgeProps {
 }
 
 const TIER_LABELS: Record<1 | 2 | 3, string> = {
-  1: 'Acceso completo',
+  1: 'Recursos óptimos',
   2: 'Recursos limitados con pago parcial',
   3: 'Recursos limitados'
 };

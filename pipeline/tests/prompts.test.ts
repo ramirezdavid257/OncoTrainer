@@ -90,10 +90,9 @@ describe('F3.1 - Plantillas de Prompt Versionadas (pipeline/prompts/*.v1.md)', (
       expect(fs.existsSync(tiersFile)).toBe(true);
 
       const content = loadTiersDefinition();
-      expect(content).toContain('# Definición de Tiers · OncoTrainer');
+      expect(content).toContain('# Entornos de recursos · OncoTrainer');
       expect(content).toContain('Recursos limitados');
-      expect(content).toContain('Recursos limitados con pago parcial');
-      expect(content).toContain('Acceso completo');
+      expect(content).toContain('Recursos óptimos');
       expect(content).toContain('Mama (piloto)');
       expect(content).toContain('Pertuzumab');
       expect(content).toContain('Anticuerpos conjugados (T-DM1, T-DXd, sacituzumab)');
@@ -106,8 +105,9 @@ describe('F3.1 - Plantillas de Prompt Versionadas (pipeline/prompts/*.v1.md)', (
 
       const rendered = loaded.render();
       expect(rendered).not.toContain('{{tabla_tiers}}');
-      expect(rendered).toContain('# Definición de Tiers · OncoTrainer');
-      expect(rendered).toContain('Quimioterapia convencional, hormonoterapia y trastuzumab');
+      expect(rendered).toContain('# Entornos de recursos · OncoTrainer');
+      expect(rendered).toContain('Recursos limitados');
+      expect(rendered).toContain('Recursos óptimos');
       expect(rendered).toContain('Anticuerpos conjugados (T-DM1, T-DXd, sacituzumab)');
     });
 
@@ -117,8 +117,9 @@ describe('F3.1 - Plantillas de Prompt Versionadas (pipeline/prompts/*.v1.md)', (
 
       const rendered = loaded.render();
       expect(rendered).not.toContain('{{tabla_tiers}}');
-      expect(rendered).toContain('# Definición de Tiers · OncoTrainer');
-      expect(rendered).toContain('Quimioterapia convencional, hormonoterapia y trastuzumab');
+      expect(rendered).toContain('# Entornos de recursos · OncoTrainer');
+      expect(rendered).toContain('Recursos limitados');
+      expect(rendered).toContain('Recursos óptimos');
       expect(rendered).toContain('Inhibidores de CDK4/6');
     });
   });

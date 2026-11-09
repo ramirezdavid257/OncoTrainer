@@ -49,4 +49,35 @@ describe('F3.3 - Sincronización TIERS.md <-> tiers.json', () => {
     expect(adc.tier2).toBe(false);
     expect(adc.tier3).toBe(false);
   });
+
+  it('en el modelo de dos entornos (2026-11-06), todos los recursos tienen tier2 = false y los de pago parcial previo son solo tier 1', () => {
+    const root = path.resolve(__dirname, '../..');
+    const tiersJsonPath = path.resolve(root, 'pipeline/data/tiers.json');
+    const json = JSON.parse(fs.readFileSync(tiersJsonPath, 'utf8'));
+
+    // Todos los recursos deben tener tier2 en false (retirado)
+    for (const r of json.resources) {
+      expect(r.tier2).toBe(false);
+      expect(r.tier1).toBe(true); // Todo recurso aprobado está disponible en recursos óptimos
+    }
+
+    // Fármacos que antes eran de pago parcial (lapatinib, nab-paclitaxel, doxorrubicina liposomal) ahora son solo tier 1
+    const lapatinib = json.resources.find((r: { name: string }) => r.name.toLowerCase().includes('lapatinib'));
+    expect(lapatinib).toBeDefined();
+    expect(lapatinib.tier1).toBe(true);
+    expect(lapatinib.tier2).toBe(false);
+    expect(lapatinib.tier3).toBe(false);
+
+    const nabPaclitaxel = json.resources.find((r: { name: string }) => r.name.toLowerCase().includes('nab-paclitaxel'));
+    expect(nabPaclitaxel).toBeDefined();
+    expect(nabPaclitaxel.tier1).toBe(true);
+    expect(nabPaclitaxel.tier2).toBe(false);
+    expect(nabPaclitaxel.tier3).toBe(false);
+
+    // Fármacos disponibles en recursos limitados (tier 3)
+    const gemcitabina = json.resources.find((r: { name: string }) => r.name.toLowerCase().includes('gemcitabina'));
+    expect(gemcitabina).toBeDefined();
+    expect(gemcitabina.tier3).toBe(true);
+    expect(gemcitabina.tier1).toBe(true);
+  });
 });

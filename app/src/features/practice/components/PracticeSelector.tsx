@@ -369,7 +369,7 @@ export default function PracticeSelector({
           <span>ℹ️</span>
           <span>
             <strong>Sin filtro por recursos:</strong> Cada caso clínico especifica el contexto de recursos
-            del paciente (Acceso completo, Recursos limitados con pago parcial o Recursos limitados). Los casos se mezclan para
+            del paciente (Recursos óptimos o Recursos limitados). Los casos se mezclan para
             entrenar tu adaptabilidad clínica real en cualquier entorno hospitalario.
           </span>
         </div>

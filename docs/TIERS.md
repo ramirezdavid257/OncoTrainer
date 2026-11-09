@@ -1,55 +1,57 @@
-# Definición de Tiers · OncoTrainer
+# Entornos de recursos · OncoTrainer
 
-El campo `tier` (1, 2 o 3 en la base de datos) describe el contexto económico y de recursos del paciente hipotético de cada caso clínico. Es informativo: la respuesta correcta es la mejor conducta disponible en ese contexto. No condiciona el perfil del usuario ni las preguntas que ve.
+Decisión del Dr. Ramírez (2026-11-06): dos entornos, en los extremos. Sustituye la clasificación de tres niveles.
 
-En la interfaz siempre se muestra el nombre del nivel, no el número de Tier. En ningún texto visible debe quedar "Tier 1/2/3".
+El campo `tier` describe el contexto económico y de recursos de la paciente hipotética de cada caso. Es informativo: la respuesta correcta es la mejor conducta disponible en ese contexto. No condiciona el perfil del usuario ni las preguntas que ve.
 
-| Código (DB) | Nombre visible | Descripción asistencial | Definición de recursos |
-|---|---|---|---|
-| 3 | Recursos limitados | Sistema público, sin pago de bolsillo | Quimioterapia convencional, hormonoterapia y trastuzumab. Sin inmunoterapia, sin pruebas genómicas ni FISH. |
-| 2 | Recursos limitados con pago parcial | La paciente puede costear algunos recursos de su bolsillo | Todo lo anterior, más pruebas de mayor costo (FISH, Oncotype DX, otras pruebas genómicas), inmunoterapia, inhibidores de CDK4/6 y terapias agnósticas. Sin anticuerpos conjugados ni otras terapias de alto costo. |
-| 1 | Acceso completo | Sistema de salud de alto ingreso o seguro internacional | Todo lo que recomiendan las guías vigentes. |
+En la interfaz siempre se muestra el nombre del entorno. En ningún texto visible debe aparecer "Tier", "Nivel 1/2/3", "pago parcial" ni "acceso completo".
+
+| Código (DB) | Nombre visible | Descripción |
+|---|---|---|
+| 3 | Recursos limitados | Hospital público, sin pago de bolsillo |
+| 1 | Recursos óptimos | Todo lo que recomiendan las guías vigentes (sistema de alto ingreso o seguro internacional) |
+| 2 | (retirado) | No se usa. Ningún contenido nuevo puede tener tier = 2. |
 
 ## Mama (piloto)
 
-| Recurso | Recursos limitados (3) | Recursos limitados con pago parcial (2) | Acceso completo (1) |
-|---|---|---|---|
-| IHC: RE, RP, HER2, Ki-67 | Sí | Sí | Sí |
-| Quimioterapia convencional (antraciclinas, ciclofosfamida, taxanos, platinos, capecitabina, ifosfamida/mesna) | Sí | Sí | Sí |
-| Hormonoterapia (tamoxifeno, inhibidores de aromatasa) | Sí | Sí | Sí |
-| Trastuzumab | Sí | Sí | Sí |
-| FISH/ISH HER2, Oncotype DX y otras pruebas genómicas | No | Sí | Sí |
-| Pembrolizumab | No | Sí | Sí |
-| Inhibidores de CDK4/6 | No | Sí | Sí |
-| Terapias agnósticas | No | Sí | Sí |
-| Agonistas de GnRH (goserelina, leuprolida) | Sí | Sí | Sí |
-| Ácido zoledrónico | Sí | Sí | Sí |
-| G-CSF (filgrastim) | Sí | Sí | Sí |
-| Prueba germinal BRCA1/2 | No | Sí | Sí |
-| Olaparib | No | Sí | Sí |
-| Trastuzumab subcutáneo | No | Sí | Sí |
-| Vinorelbina | Sí | Sí | Sí |
-| Everolimus | Sí | Sí | Sí |
-| Lapatinib | No | Sí | Sí |
-| Eribulina | No | Sí | Sí |
-| Tucatinib | No | No | Sí |
-| Atezolizumab | No | No | Sí |
-| Gemcitabina | Sí | Sí | Sí |
-| Nab-paclitaxel | No | Sí | Sí |
-| Doxorrubicina liposomal pegilada | No | Sí | Sí |
-| Neratinib | No | No | Sí |
-| Pertuzumab | No | No | Sí |
-| Anticuerpos conjugados (T-DM1, T-DXd, sacituzumab) | No | No | Sí |
+| Recurso | Recursos limitados | Recursos óptimos |
+|---|---|---|
+| IHC: RE, RP, HER2, Ki-67 | Sí | Sí |
+| Quimioterapia convencional (antraciclinas, ciclofosfamida, taxanos, platinos, capecitabina, ifosfamida/mesna) | Sí | Sí |
+| Hormonoterapia (tamoxifeno, inhibidores de aromatasa) | Sí | Sí |
+| Trastuzumab | Sí | Sí |
+| Agonistas de GnRH (goserelina, leuprolida) | Sí | Sí |
+| Ácido zoledrónico | Sí | Sí |
+| G-CSF (filgrastim) | Sí | Sí |
+| Vinorelbina | Sí | Sí |
+| Everolimus | Sí | Sí |
+| Gemcitabina | Sí | Sí |
+| FISH/ISH HER2, Oncotype DX y otras pruebas genómicas | No | Sí |
+| Pembrolizumab | No | Sí |
+| Inhibidores de CDK4/6 | No | Sí |
+| Terapias agnósticas | No | Sí |
+| Prueba germinal BRCA1/2 | No | Sí |
+| Olaparib | No | Sí |
+| Trastuzumab subcutáneo | No | Sí |
+| Lapatinib | No | Sí |
+| Eribulina | No | Sí |
+| Tucatinib | No | Sí |
+| Atezolizumab | No | Sí |
+| Nab-paclitaxel | No | Sí |
+| Doxorrubicina liposomal pegilada | No | Sí |
+| Neratinib | No | Sí |
+| Pertuzumab | No | Sí |
+| Anticuerpos conjugados (T-DM1, T-DXd, sacituzumab) | No | Sí |
 
 ## Otros bloques (clasificación parcial; se completa al llegar a cada bloque)
 
-| Bloque | Recurso | Recursos limitados (3) | Recursos limitados con pago parcial (2) | Acceso completo (1) |
-|---|---|---|---|---|
-| Próstata | Abiraterona | No | Sí | Sí |
+| Bloque | Recurso | Recursos limitados | Recursos óptimos |
+|---|---|---|---|
+| Próstata | Abiraterona | No | Sí |
 
 ## Reglas para el generador
-1. La respuesta correcta solo puede usar recursos disponibles en el contexto de recursos (Tier) del caso.
-2. Si la conducta de guía no está disponible, la correcta es la mejor alternativa disponible, y la justificación debe mencionar cuál sería la conducta en acceso completo.
-3. Un distractor puede ser la conducta de un nivel superior; la explicación debe aclarar que no está disponible en ese contexto.
-4. Cualquier recurso que no figure en esta tabla se considera solo de acceso completo hasta que el Dr. Ramírez lo clasifique.
+1. La respuesta correcta solo puede usar recursos disponibles en el entorno del caso.
+2. En recursos limitados, si la conducta de guía no está disponible, la correcta es la mejor alternativa disponible, y la justificación debe mencionar cuál sería la conducta en recursos óptimos.
+3. En recursos limitados, un distractor puede ser la conducta de recursos óptimos; la explicación debe aclarar que no está disponible en ese entorno.
+4. Cualquier recurso que no figure en esta tabla se considera solo de recursos óptimos hasta que el Dr. Ramírez lo clasifique.
 5. Esta tabla tiene prioridad sobre `drug_tier_availability` mientras esa tabla esté vacía; cuando se llene desde la mesa (F4.3), deben coincidir.
