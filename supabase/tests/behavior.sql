@@ -78,7 +78,7 @@ delete from public.trials where acronym = 'PERSEPHONE-TEST';
 select 'ok  ci_level: default 95, acepta 90 y rechaza valores fuera de [80, 99]';
 
 insert into public.questions (id, kind, scenario_id, tier, competency, title, vignette, stem, rationale, status)
-select '40000000-0000-0000-0000-000000000001', 'clinical_case', s.id, 2, 'treatment_selection',
+select '40000000-0000-0000-0000-000000000001', 'clinical_case', s.id, 1, 'treatment_selection',
        'HER2+ con enfermedad residual', 'Mujer de 48 años, HER2+, enfermedad residual tras TCHP.',
        '¿Cuál es la estrategia adyuvante recomendada?', 'KATHERINE: T-DM1 reduce 50 % el riesgo de recurrencia invasiva.', 'draft_ai'
 from public.scenarios s where s.slug = 'her2-temprano';
@@ -1245,6 +1245,46 @@ begin
 end $$;
 
 select 'ok  subtipos moleculares de mama: enum, escenarios, junction, vista publica y trigger';
+
+-- 10. Modelo de dos entornos: restricción questions_active_tier_check (tier IN (1, 3))
+do $$
+declare
+  v_sc_id uuid;
+begin
+  select id into v_sc_id from public.scenarios where slug = 'her2-temprano';
+
+  -- 10a. Intento de insertar pieza activa con tier = 2 debe fallar por constraint
+  begin
+    insert into public.questions (id, kind, scenario_id, tier, competency, vignette, stem, rationale, status)
+    values ('40000000-0000-0000-0000-0000000000a6', 'clinical_case', v_sc_id, 2, 'treatment_selection',
+            'Viñeta tier 2', 'Stem', 'Rationale', 'draft_ai');
+    raise exception 'FALLO: debió rechazar tier = 2 en pieza activa';
+  exception when check_violation then
+    null;
+  end;
+
+  -- 10b. Piezas con tier = 1 y tier = 3 son aceptadas
+  insert into public.questions (id, kind, scenario_id, tier, competency, vignette, stem, rationale, status)
+  values ('40000000-0000-0000-0000-0000000000a7', 'clinical_case', v_sc_id, 1, 'treatment_selection',
+          'Viñeta tier 1', 'Stem', 'Rationale', 'draft_ai');
+
+  insert into public.questions (id, kind, scenario_id, tier, competency, vignette, stem, rationale, status)
+  values ('40000000-0000-0000-0000-0000000000a8', 'clinical_case', v_sc_id, 3, 'treatment_selection',
+          'Viñeta tier 3', 'Stem', 'Rationale', 'draft_ai');
+
+  -- 10c. Pieza superseded puede conservar tier = 2 por trazabilidad histórica inmutable
+  insert into public.questions (id, kind, scenario_id, tier, competency, vignette, stem, rationale, status)
+  values ('40000000-0000-0000-0000-0000000000a9', 'clinical_case', v_sc_id, 2, 'treatment_selection',
+          'Viñeta histórica', 'Stem', 'Rationale', 'superseded');
+
+  delete from public.questions where id in (
+    '40000000-0000-0000-0000-0000000000a7',
+    '40000000-0000-0000-0000-0000000000a8',
+    '40000000-0000-0000-0000-0000000000a9'
+  );
+end $$;
+
+select 'ok  modelo de dos entornos: restricción questions_active_tier_check';
 
 -- Limpieza de fixtures de prueba (regla 2: toda prueba purga sus fixtures al terminar)
 update public.questions set status = 'draft_ai' where id::text like '40000000-%';

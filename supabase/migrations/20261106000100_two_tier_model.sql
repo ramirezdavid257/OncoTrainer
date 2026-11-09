@@ -1,10 +1,6 @@
 -- 20261106000100_two_tier_model.sql
 -- Transición al modelo de dos entornos: 3 = Recursos limitados, 1 = Recursos óptimos.
--- Tier 2 queda retirado.
--- 1. Actualiza perfiles existentes que tengan default_tier = 2 a 3.
--- 2. Cambia el valor por defecto de profiles.default_tier a 3.
--- La columna no se usa para seleccionar preguntas: el entorno es contexto del caso, no del usuario.
--- NOTA: No se agrega aún restricción CHECK sobre questions.tier porque existen piezas en Tier 2 pendientes de reclasificación por el coordinador.
+-- Tier 2 queda retirado (decisión clínica del Dr. David Ramírez, 2026-11-06).
 
 -- 1. Actualizar perfiles con default_tier = 2 a 3
 UPDATE public.profiles
@@ -17,3 +13,13 @@ ALTER TABLE public.profiles
 
 -- 3. Actualizar comentario documental en la columna
 COMMENT ON COLUMN public.profiles.default_tier IS 'Columna heredada, sin uso: el entorno de recursos (3 = Recursos limitados, 1 = Recursos óptimos) es contexto de cada caso y no filtra ni condiciona la práctica del usuario (decisión del Dr. Ramírez, 2026-11-06). Tier 2 retirado.';
+
+-- 4. Restricción final de integridad sobre questions.tier:
+-- Solo admite entornos 1 (óptimos) y 3 (limitados) para piezas activas (no superseded ni rejected).
+-- Las versiones históricas superseded o rejected conservan tier = 2 por trazabilidad inmutable.
+ALTER TABLE public.questions
+  DROP CONSTRAINT IF EXISTS questions_active_tier_check;
+
+ALTER TABLE public.questions
+  ADD CONSTRAINT questions_active_tier_check
+  CHECK (status IN ('superseded', 'rejected') OR tier IN (1, 3));
