@@ -294,9 +294,9 @@ export async function applyVerdict(
             }
           }
         } else if (resolved.entityType === 'flashcards') {
-          if (!item.changes?.front && !item.changes?.back) {
+          if (!item.changes?.front && !item.changes?.back && !item.changes?.detail) {
             preValidationErrors.push(
-              `${itemPrefix}: edit_and_approve para flashcards requiere cambios en 'front' o 'back'.`
+              `${itemPrefix}: edit_and_approve para flashcards requiere cambios en 'front', 'back' o 'detail'.`
             );
           }
         } else if (resolved.entityType === 'route_chapters') {
@@ -772,7 +772,7 @@ export async function applyVerdict(
             toxicity_id: oldFc.toxicity_id,
             front: changes.front !== undefined ? changes.front : oldFc.front,
             back: changes.back !== undefined ? changes.back : oldFc.back,
-            detail: oldFc.detail,
+            detail: changes.detail !== undefined ? changes.detail : oldFc.detail,
             status: 'draft_ai',
             version: newVersion,
             origin: oldFc.origin,
@@ -1035,6 +1035,7 @@ export async function applyVerdict(
               source_key: oldQ.source_key,
               version: newVersion,
               status: 'draft_ai',
+              publication_mode: 'ai_coordinator',
               generation_job_id: oldQ.generation_job_id,
               molecular_subtypes: oldQ.molecular_subtypes
             };
@@ -1050,7 +1051,15 @@ export async function applyVerdict(
 
               if (changes.options) {
                 for (const optChange of changes.options) {
-                  if (normalizeOptionBody(body).includes(normalizeOptionBody(optChange.match_body))) {
+                  const normBody = normalizeOptionBody(body);
+                  const normMatch = normalizeOptionBody(optChange.match_body);
+                  const isMatch =
+                    (normMatch && (normBody.includes(normMatch) || normMatch.includes(normBody))) ||
+                    (optChange.body &&
+                      (normBody.includes(normalizeOptionBody(optChange.body)) ||
+                       normalizeOptionBody(optChange.body).includes(normBody)));
+
+                  if (isMatch) {
                     if (optChange.body !== undefined) body = optChange.body;
                     if (optChange.is_correct !== undefined) is_correct = optChange.is_correct;
                     if (optChange.explanation !== undefined) explanation = optChange.explanation;
@@ -1064,11 +1073,14 @@ export async function applyVerdict(
                 body,
                 hint: o.hint,
                 is_correct,
-                explanation
+                explanation,
+                drugs_used: o.drugs_used
               };
             });
 
-            const { error: insOptErr } = await supabase.from('question_options').insert(newOptionsPayload);
+            // Strip drugs_used for database insertion (table question_options does not have drugs_used column)
+            const dbOptionsPayload = newOptionsPayload.map(({ drugs_used: _drugs_used, ...rest }) => rest);
+            const { error: insOptErr } = await supabase.from('question_options').insert(dbOptionsPayload);
             if (insOptErr) throw new Error(`Error insertando opciones para v${newVersion} de pregunta ${re.id}: ${insOptErr.message}`);
 
             if (oldTrials && oldTrials.length > 0) {
@@ -1120,6 +1132,7 @@ export async function applyVerdict(
             const { error: pubErr } = await supabase
               .from('questions')
               .update({
+                publication_mode: 'ai_coordinator',
                 status: 'published',
                 review_note: item.review_note,
                 reviewed_by: coordinatorId,
@@ -1229,6 +1242,7 @@ export async function applyVerdict(
             const { error: pubErr } = await supabase
               .from('flashcards')
               .update({
+                publication_mode: 'ai_coordinator',
                 status: 'published',
                 review_note: item.review_note,
                 reviewed_by: coordinatorId,
@@ -1352,6 +1366,7 @@ export async function applyVerdict(
             const { error: pubErr } = await supabase
               .from('route_chapters')
               .update({
+                publication_mode: 'ai_coordinator',
                 status: 'published',
                 review_note: item.review_note,
                 reviewed_by: coordinatorId,
