@@ -354,6 +354,7 @@ export async function importFromPath(
 
   // Mapa de DOI (minúsculas) -> trial_id para vincular question_trials
   const doiToTrialId = new Map<string, string>();
+  const cleanedEdgeScenarios = new Set<string>();
 
   // Crear generation_job para este lote
   const allHashes = validItemsToInsert.map((i) => i.hash);
@@ -1076,7 +1077,9 @@ export async function importFromPath(
       }
       const { data: existingCh } = await chQuery.maybeSingle();
 
+      let chapterId: string | null = null;
       if (existingCh) {
+        chapterId = existingCh.id;
         const isChSame =
           existingCh.title === title &&
           existingCh.narrative === narrative &&
@@ -1085,67 +1088,90 @@ export async function importFromPath(
 
         if (isChSame) {
           report.skippedCount++;
-          continue;
+        } else {
+          await supabase
+            .from('route_chapters')
+            .update({
+              title,
+              era: (item.data.era as string) || null,
+              narrative,
+              paradigm_shift: (item.data.paradigm_shift as string) || null,
+              reading_minutes: Number(item.data.reading_minutes || 5),
+              status: 'draft_ai'
+            })
+            .eq('id', existingCh.id);
+          report.createdCount++;
         }
-
-        await supabase
+      } else {
+        const { data: newCh, error: chErr } = await supabase
           .from('route_chapters')
-          .update({
+          .insert({
+            scenario_id: scenarioId,
+            position,
             title,
             era: (item.data.era as string) || null,
             narrative,
             paradigm_shift: (item.data.paradigm_shift as string) || null,
             reading_minutes: Number(item.data.reading_minutes || 5),
-            status: 'draft_ai'
+            status: 'draft_ai',
+            origin: 'ai',
+            generation_job_id: jobId
           })
-          .eq('id', existingCh.id);
+          .select('id')
+          .single();
 
+        if (chErr || !newCh) {
+          report.errors.push({
+            file: item.file,
+            index: item.itemIndex,
+            type: item.type,
+            errors: [`Error insertando capítulo en BD: ${chErr?.message || 'Fallo desconocido'}`]
+          });
+          report.invalidCount++;
+          continue;
+        }
+        chapterId = newCh.id;
         report.createdCount++;
-        continue;
-      }
-
-      const { data: newCh, error: chErr } = await supabase
-        .from('route_chapters')
-        .insert({
-          scenario_id: scenarioId,
-          position,
-          title,
-          era: (item.data.era as string) || null,
-          narrative,
-          paradigm_shift: (item.data.paradigm_shift as string) || null,
-          reading_minutes: Number(item.data.reading_minutes || 5),
-          status: 'draft_ai',
-          origin: 'ai',
-          generation_job_id: jobId
-        })
-        .select('id')
-        .single();
-
-      if (chErr || !newCh) {
-        report.errors.push({
-          file: item.file,
-          index: item.itemIndex,
-          type: item.type,
-          errors: [`Error insertando capítulo en BD: ${chErr?.message || 'Fallo desconocido'}`]
-        });
-        report.invalidCount++;
-        continue;
       }
 
       // Vincular chapter_trials si se proveyeron trial_acronyms
-      if (Array.isArray(item.data.trial_acronyms)) {
+      if (chapterId && Array.isArray(item.data.trial_acronyms)) {
+        if (typeof supabase.from('chapter_trials').delete === 'function') {
+          await supabase.from('chapter_trials').delete().eq('chapter_id', chapterId);
+        }
         for (const acr of item.data.trial_acronyms as string[]) {
           const { data: tr } = await supabase.from('trials').select('id').eq('acronym', acr).maybeSingle();
           if (tr) {
             await supabase.from('chapter_trials').insert({
-              chapter_id: newCh.id,
+              chapter_id: chapterId,
               trial_id: tr.id
             });
           }
         }
       }
 
-      report.createdCount++;
+      // Vincular chapter_drugs si se proveyeron drug_names
+      if (chapterId && Array.isArray(item.data.drug_names)) {
+        if (typeof supabase.from('chapter_drugs').delete === 'function') {
+          await supabase.from('chapter_drugs').delete().eq('chapter_id', chapterId);
+        }
+        for (const dName of item.data.drug_names as string[]) {
+          const norm = normalizeDrugName(dName);
+          const dr = (catalogDrugs || []).find((cd) => {
+            if (normalizeDrugName(cd.generic_name) === norm) return true;
+            if (cd.abbreviation && normalizeDrugName(cd.abbreviation) === norm) return true;
+            if (Array.isArray(cd.brand_names) && cd.brand_names.some((bn: string) => normalizeDrugName(bn) === norm)) return true;
+            return false;
+          });
+          if (dr) {
+            await supabase.from('chapter_drugs').insert({
+              chapter_id: chapterId,
+              drug_id: dr.id,
+              emphasis: 'primary'
+            });
+          }
+        }
+      }
     }
 
     // 5. Tipo: NODO_ALGORITMO
@@ -1166,13 +1192,26 @@ export async function importFromPath(
         continue;
       }
 
-      // Comprobar si ya existe por (scenario_id, title)
-      const { data: existingNode } = await supabase
+      // Comprobar si ya existe por (scenario_id, title) o por (scenario_id, sort) si está en draft_ai
+      let existingNode = null;
+      const { data: byTitle } = await supabase
         .from('algorithm_nodes')
         .select('*')
         .eq('scenario_id', scenarioId)
         .eq('title', title)
         .maybeSingle();
+      existingNode = byTitle;
+
+      if (!existingNode && sort !== undefined) {
+        const { data: bySort } = await supabase
+          .from('algorithm_nodes')
+          .select('*')
+          .eq('scenario_id', scenarioId)
+          .eq('sort', sort)
+          .eq('status', 'draft_ai')
+          .maybeSingle();
+        existingNode = bySort;
+      }
 
       const rawTiers = Array.isArray(item.data.tiers) ? (item.data.tiers as number[]) : [1, 3];
       const tiers = rawTiers.filter((t) => t === 1 || t === 3);
@@ -1266,6 +1305,13 @@ export async function importFromPath(
         continue;
       }
 
+      if (!cleanedEdgeScenarios.has(scenarioId)) {
+        if (typeof supabase.from('algorithm_edges').delete === 'function') {
+          await supabase.from('algorithm_edges').delete().eq('scenario_id', scenarioId);
+        }
+        cleanedEdgeScenarios.add(scenarioId);
+      }
+
       // Buscar nodos origen y destino por título y scenario_id
       const { data: fromNode } = await supabase
         .from('algorithm_nodes')
@@ -1356,6 +1402,9 @@ export async function importFromPath(
         .maybeSingle();
 
       if (ch) {
+        if (typeof supabase.from('chapter_nodes').delete === 'function') {
+          await supabase.from('chapter_nodes').delete().eq('chapter_id', ch.id);
+        }
         for (const nTitle of item.data.node_titles as string[]) {
           const { data: node } = await supabase
             .from('algorithm_nodes')

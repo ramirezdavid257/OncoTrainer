@@ -53,7 +53,10 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
       expect(report.dryRun).toBe(true);
       expect(report.totalItems).toBe(1);
       expect(report.validCount).toBe(1);
-      expect(report.invalidCount).toBe(0);
+      if (report.invalidCount > 0) {
+      console.log('Report errors:', JSON.stringify(report.errors, null, 2));
+    }
+    expect(report.invalidCount).toBe(0);
       expect(report.errors).toHaveLength(0);
     }
   });
@@ -359,6 +362,7 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
                 if (filters.scenario_id && n.scenario_id !== filters.scenario_id) return false;
                 if (filters.title && n.title !== filters.title) return false;
                 if (filters.id && n.id !== filters.id) return false;
+                if (filters.sort !== undefined && n.sort !== filters.sort) return false;
                 return true;
               });
               return Promise.resolve({ data: found ? { ...found } : null, error: null });
@@ -411,13 +415,22 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
                 if (item) Object.assign(item, patch);
                 return Promise.resolve({ data: item, error: null });
               })
-            }))
+            })),
+            delete: vi.fn().mockReturnValue({
+              eq: vi.fn().mockImplementation((_col: string, _val: unknown) => {
+                insertedEdges.length = 0;
+                return Promise.resolve({ data: null, error: null });
+              })
+            })
           };
           return queryObj;
         }
 
         if (table === 'chapter_nodes') {
           return {
+            delete: vi.fn().mockReturnValue({
+              eq: vi.fn().mockResolvedValue({ data: null, error: null })
+            }),
             upsert: vi.fn((payload: Record<string, unknown>) => {
               insertedChapterNodes.push(payload);
               return Promise.resolve({ data: payload, error: null });
@@ -438,7 +451,10 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
           select: vi.fn().mockReturnThis(),
           insert: vi.fn().mockResolvedValue({ data: null, error: null }),
           update: vi.fn().mockReturnThis(),
-          eq: vi.fn().mockResolvedValue({ data: null, error: null })
+          delete: vi.fn().mockReturnValue({ eq: vi.fn().mockResolvedValue({ data: null, error: null }) }),
+          eq: vi.fn().mockResolvedValue({ data: null, error: null }),
+          maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null }),
+          single: vi.fn().mockResolvedValue({ data: null, error: null })
         };
       })
     } as unknown as SupabaseClient;
@@ -542,6 +558,9 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
     });
 
     expect(report.validCount).toBe(3);
+    if (report.invalidCount > 0) {
+      console.log('Report errors:', JSON.stringify(report.errors, null, 2));
+    }
     expect(report.invalidCount).toBe(0);
     expect(report.createdCount).toBe(3);
     expect(insertedTrials).toHaveLength(1);
@@ -709,6 +728,9 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
     });
 
     expect(report.validCount).toBe(2);
+    if (report.invalidCount > 0) {
+      console.log('Report errors:', JSON.stringify(report.errors, null, 2));
+    }
     expect(report.invalidCount).toBe(0);
     expect(report.createdCount).toBe(2);
     expect(insertedTrials[0].doi).toBe(normalizedExpected);
@@ -756,6 +778,9 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
     });
 
     expect(report.validCount).toBe(1);
+    if (report.invalidCount > 0) {
+      console.log('Report errors:', JSON.stringify(report.errors, null, 2));
+    }
     expect(report.invalidCount).toBe(0);
     expect(report.createdCount).toBe(1);
     expect(insertedTrials).toHaveLength(1);
@@ -1085,6 +1110,9 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
       client: mockClient
     });
 
+    if (report.invalidCount > 0) {
+      console.log('Report errors:', JSON.stringify(report.errors, null, 2));
+    }
     expect(report.invalidCount).toBe(0);
     expect(report.createdCount).toBe(4); // 1 chapter + 2 nodes + 1 edge
 

@@ -1,0 +1,98 @@
+[
+  {
+    "acronym": "ABCSG-12",
+    "title": "Endocrine therapy plus zoledronic acid in premenopausal breast cancer.",
+    "year": 2009,
+    "phase": "III",
+    "n": 1803,
+    "population": "Mujeres premenopáusicas con cáncer de mama temprano con receptores hormonales positivos tratadas con supresión ovárica (goserelina).",
+    "design": "Ensayo clínico fase III, aleatorizado 2x2, multicéntrico, evaluando tamoxifeno vs anastrozol, con o sin ácido zoledrónico (4 mg IV cada 6 meses por 3 años).",
+    "primary_endpoint": "Supervivencia libre de enfermedad (DFS)",
+    "hr": 0.64,
+    "ci_low": 0.46,
+    "ci_high": 0.91,
+    "ci_level": 95,
+    "p_value": "= 0.01",
+    "key_results": "Tras una mediana de seguimiento de 47.8 meses, la adición de ácido zoledrónico a la terapia endocrina redujo el riesgo de progresión de la enfermedad en un 36% (HR 0.64; IC 95% 0.46 a 0.91; p=0.01) y produjo una reducción absoluta de 3.2 puntos porcentuales en la supervivencia libre de enfermedad (94.0% con ácido zoledrónico vs 90.8% con terapia endocrina sola). No hubo reducción estadísticamente significativa de la mortalidad (HR 0.60; IC 95% 0.32 a 1.11; p=0.11).",
+    "practice_change": "Demostró el beneficio antitumoral del ácido zoledrónico adyuvante añadido a la supresión ovárica en mujeres premenopáusicas con receptores hormonales positivos.",
+    "citation": "Gnant M, et al. Endocrine therapy plus zoledronic acid in premenopausal breast cancer. N Engl J Med. 2009;360(7):679-691.",
+    "doi": "10.1056/NEJMoa0806285",
+    "pmid": "19213681",
+    "arms": [
+      {
+        "label": "Terapia endocrina + Ácido zoledrónico",
+        "description": "Goserelina (3.6 mg SC cada 28 días) + tamoxifeno (20 mg/día) o anastrozol (1 mg/día) + ácido zoledrónico 4 mg IV cada 6 meses por 3 años.",
+        "is_control": false
+      },
+      {
+        "label": "Terapia endocrina sola",
+        "description": "Goserelina (3.6 mg SC cada 28 días) + tamoxifeno (20 mg/día) o anastrozol (1 mg/día) por 3 años sin ácido zoledrónico.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "ABCSG-18",
+    "title": "Adjuvant denosumab in breast cancer (ABCSG-18): a multicentre, randomised, double-blind, placebo-controlled trial.",
+    "year": 2015,
+    "phase": "III",
+    "n": 3420,
+    "population": "Mujeres posmenopáusicas con cáncer de mama temprano con receptores hormonales positivos tratadas con inhibidores de aromatasa.",
+    "design": "Ensayo clínico prospectivo, aleatorizado 1:1, doble ciego, controlado con placebo, fase 3.",
+    "primary_endpoint": "Tiempo transcurrido hasta la primera fractura clínica",
+    "hr": 0.50,
+    "ci_low": 0.39,
+    "ci_high": 0.65,
+    "ci_level": 95,
+    "p_value": "< 0.0001",
+    "key_results": "Denosumab 60 mg SC cada 6 meses retrasó significativamente el tiempo hasta la primera fractura clínica comparado con placebo (HR 0.50; IC 95% 0.39 a 0.65; p<0.0001; 92 fracturas vs 176). La reducción de fracturas fue consistente tanto en pacientes con T-score basal ≥ -1 (HR 0.44; IC 95% 0.31 a 0.64; p<0.0001) como en < -1 (HR 0.57; IC 95% 0.40 a 0.82; p=0.002). No se registraron casos de osteonecrosis de mandíbula con la pauta de 60 mg cada 6 meses.",
+    "practice_change": "Estableció a denosumab 60 mg SC cada 6 meses como prevención eficaz de la pérdida ósea y fracturas inducidas por inhibidores de aromatasa en posmenopáusicas.",
+    "citation": "Gnant M, et al. Adjuvant denosumab in breast cancer (ABCSG-18): a multicentre, randomised, double-blind, placebo-controlled trial. Lancet. 2015;386(9992):433-443.",
+    "doi": "10.1016/S0140-6736(15)60995-3",
+    "pmid": "26040499",
+    "arms": [
+      {
+        "label": "Denosumab 60 mg",
+        "description": "Denosumab 60 mg subcutáneo cada 6 meses durante el tratamiento con inhibidores de aromatasa.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo",
+        "description": "Inyección subcutánea de placebo cada 6 meses coincidiendo con el inhibidor de aromatasa.",
+        "is_control": true
+      }
+    ]
+  },
+  {
+    "acronym": "D-CARE",
+    "title": "Adjuvant denosumab in early breast cancer (D-CARE): an international, multicentre, randomised, controlled, phase 3 trial.",
+    "year": 2020,
+    "phase": "III",
+    "n": 4509,
+    "population": "Mujeres con cáncer de mama temprano estadios II o III de alto riesgo.",
+    "design": "Ensayo clínico internacional, aleatorizado 1:1, doble ciego, controlado con placebo, fase 3.",
+    "primary_endpoint": "Supervivencia libre de metástasis óseas (BMFS)",
+    "hr": 0.97,
+    "ci_low": 0.82,
+    "ci_high": 1.14,
+    "ci_level": 95,
+    "p_value": "= 0.70",
+    "key_results": "Denosumab 120 mg cada 3-4 semanas durante la quimioterapia (6 meses) y luego cada 12 semanas hasta completar 5 años no mejoró la supervivencia libre de metástasis óseas en comparación con placebo (HR 0.97; IC 95% 0.82 a 1.14; p=0.70; mediana no alcanzada en ningún brazo). La osteonecrosis de mandíbula adjudicada ocurrió en 122 (5%) de 2241 pacientes en el brazo de denosumab vs 4 (<1%) con placebo.",
+    "practice_change": "Confirmó que denosumab a dosis oncológica alta (120 mg) no tiene beneficio antitumoral adyuvante en cáncer de mama temprano, asociándose a un 5% de osteonecrosis de mandíbula.",
+    "citation": "Coleman R, et al. Adjuvant denosumab in early breast cancer (D-CARE): an international, multicentre, randomised, controlled, phase 3 trial. Lancet Oncol. 2020;21(1):60-72.",
+    "doi": "10.1016/S1470-2045(19)30687-4",
+    "pmid": "31806543",
+    "arms": [
+      {
+        "label": "Denosumab 120 mg",
+        "description": "Denosumab 120 mg subcutáneo cada 3-4 semanas por ~6 meses y luego cada 12 semanas hasta completar 5 años.",
+        "is_control": false
+      },
+      {
+        "label": "Placebo",
+        "description": "Placebo subcutáneo con el mismo cronograma de administración por 5 años.",
+        "is_control": true
+      }
+    ]
+  }
+]

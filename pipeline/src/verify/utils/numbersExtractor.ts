@@ -309,6 +309,10 @@ export function isExemptClinicalNumber(numStr: string, contextSnippet: string): 
   if (!numStr || !contextSnippet) return false;
   const clean = normalizeNumberStr(numStr);
 
+  // Solución antiséptica o tópica: "clorhexidina al 0.12 %", "solución al 2 %"
+  if (/(?:clorhexidina|soluci[oó]n|enjuague|colutorio|gel|crema)\s+(?:al\s+)?\d+(?:\.\d+)?\s*%/i.test(contextSnippet)) return true;
+  if (new RegExp(`(?:clorhexidina|soluci[oó]n|enjuague|colutorio)\\s+al\\s+${clean.replace('.', '\\.')}\\s*%`, 'i').test(contextSnippet)) return true;
+
   // 1. Dosis y posología: ej. "300 mg", "10 mg/kg", "1250 mg/m2", "AUC 5", "600 mg", "cada 3 semanas"
   const doseRegex = new RegExp(
     `\\b${clean.replace('.', '\\.')}\\s*(?:mg(?:\\/kg|\\/m[²2]|\\/d[íi]a|\\/dia|\\s+bid|\\s+cada\\s+\\d+\\s+horas)?|mcg|µg|g|AUC|UI)\\b|cada\\s+${clean.replace('.', '\\.')}\\s*(?:semanas?|días?|meses?|horas?)\\b`,
@@ -347,6 +351,8 @@ export function isExemptClinicalNumber(numStr: string, contextSnippet: string): 
   if (new RegExp(`(?:ciclo|semana)\\s+${clean}\\b|\\b${clean}\\.?º?\\s+ciclo\\b|\\b${clean}\\s+días\\b`, 'i').test(contextSnippet)) return true;
 
   // 3. Metadatos de diseño clínico:
+  // Acrónimos y códigos de ensayos clínicos: ej. "ABCSG-12", "ABCSG-18", "B-31", "DB-03"
+  if (new RegExp(`[A-Za-z]+[-–]${clean}\\b`, 'i').test(contextSnippet)) return true;
   // Nivel de intervalo de confianza: "IC 95 %", "CI 90 %", "IC 99 %", "IC 99.5 %"
   if (['95', '90', '99', '99.5', '80'].includes(clean) && /(?:IC|CI|confianza)\s*(?:del\s+|de\s+)?$/i.test(contextSnippet)) return true;
   // Grados CTCAE: "grado 3", "grado 4", "grado 1", "grado 2", "grado 3-4"
@@ -530,7 +536,7 @@ export function extractClinicalStatistics(text: string, _ciLevel = 95): Extracte
   }
 
   // 9. Cifras directas junto a endpoints clínicos (pCR, SG, OS, SLP, PFS, DFS, iDFS, DDFS, SLE, ORR, tasa)
-  const endpointRegex = /\b(?:pCR|SG|OS|SLP|PFS|DFS|iDFS|DDFS|SLE|ORR|tasa(?:\s+de\s+[a-záéíóúñA-ZÁÉÍÓÚÑ]{1,25})?)\b[^\n.]{0,45}?\b([0-9]+(?:\.[0-9]+)?)\b/gi;
+  const endpointRegex = /(?:(?<![a-záéíóúñA-ZÁÉÍÓÚÑ])(?:pCR|SG|OS|SLP|PFS|DFS|iDFS|DDFS|SLE|ORR)(?![a-záéíóúñA-ZÁÉÍÓÚÑ])|\b(?:tasa|Tasa)(?:\s+de\s+[a-záéíóúñA-ZÁÉÍÓÚÑ]{1,25})?\b)[^\n.]{0,45}?\b([0-9]+(?:\.[0-9]+)?)\b/g;
   while ((match = endpointRegex.exec(norm)) !== null) {
     const val = normalizeNumberStr(match[1]);
     const snippet = norm.slice(Math.max(0, match.index - 20), Math.min(norm.length, match.index + 50));
