@@ -2194,9 +2194,9 @@ describe('pipeline apply-verdict (F3.5)', () => {
         version: 1,
         status: 'published',
         tier: 2,
-        title: 'Caso en Tier 2',
-        stem: '¿Conducta?',
-        vignette: 'Contexto: Recursos limitados con pago parcial.',
+        title: 'Caso HER2+ temprano en recursos óptimos',
+        stem: '¿Cuál es la conducta recomendada en recursos óptimos?',
+        vignette: 'Mujer de 52 años con cáncer de mama HER2+ temprano. Contexto: Recursos óptimos.',
         rationale: 'Sustentado en KATHERINE (DOI: 10.1056/NEJMoa1814017).',
         review_note: 'Nota original',
         guideline_ref: 'NCCN v1.2024',
@@ -2225,7 +2225,10 @@ describe('pipeline apply-verdict (F3.5)', () => {
               action: 'reclassify_tier',
               target_tier: 1,
               review_note: 'Reclasificación que fallará al copiar opciones',
-              changes: { vignette: 'Contexto: Recursos óptimos.' }
+              changes: {
+                title: 'Caso HER2+ temprano en recursos óptimos v2',
+                vignette: 'Mujer de 52 años con cáncer de mama HER2+ temprano. Contexto: Recursos óptimos.'
+              }
             }
           ]
         }),
@@ -2299,6 +2302,338 @@ describe('pipeline apply-verdict (F3.5)', () => {
       expect(originalUpdates[0].patch.status).toBe('superseded');
       expect(originalUpdates.at(-1)?.patch.status).toBe('published');
       expect(originalUpdates.at(-1)?.patch.review_note).toBe('Nota original');
+
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    });
+
+    it('una pieza nunca pasa a superseded si la verificación de la nueva versión falla (blindaje atómico)', async () => {
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'atomic-verify-'));
+      const verdictPath = path.join(tmpDir, 'test-atomic-verify.json');
+
+      const questionId = '60000000-0000-0000-0000-000000000001';
+      const mockQuestion = {
+        id: questionId,
+        version: 1,
+        status: 'published',
+        tier: 1,
+        title: 'Cáncer HER2+ temprano en recursos óptimos',
+        stem: '¿Cuál es la conducta recomendada en recursos óptimos?',
+        vignette: 'Mujer de 52 años con cáncer de mama HER2+ temprano. Contexto: Recursos óptimos.',
+        rationale: 'Sustentado en KATHERINE (DOI: 10.1056/NEJMoa1814017).',
+        review_note: 'Nota original',
+        guideline_ref: 'NCCN v1.2024',
+        scenario_id: '17247d50-3332-467a-8a91-96462017ac20',
+        source_key: 'her2-temprano/test-atomic.json#1'
+      };
+      const mockOptions = ['A', 'B', 'C', 'D', 'E'].map((letter, i) => ({
+        id: `opt-${letter}`,
+        question_id: questionId,
+        letter,
+        body: `Opción ${letter}`,
+        is_correct: i === 0,
+        explanation: 'Explicación.'
+      }));
+
+      // Veredicto que introduce un cambio con término obsoleto (Tier) que fallará en verifySingleQuestion
+      fs.writeFileSync(
+        verdictPath,
+        JSON.stringify({
+          scenario: 'her2-temprano',
+          reviewer: 'coordinador-ia@oncotrainer.local',
+          date: '2026-11-09',
+          items: [
+            {
+              id: questionId,
+              entity_type: 'questions',
+              action: 'edit_and_approve',
+              review_note: 'Edición con término prohibido que debe fallar verificación en memoria',
+              changes: {
+                title: 'Pregunta con término prohibido en Tier 1'
+              }
+            }
+          ]
+        }),
+        'utf8'
+      );
+
+      const updatedRows: Array<{ table: string; id: string; patch: Record<string, unknown> }> = [];
+      const mockSupabase = {
+        from: (table: string) => {
+          if (table === 'questions') {
+            return {
+              select: () => ({
+                eq: () => ({
+                  data: [mockQuestion],
+                  single: () => Promise.resolve({ data: mockQuestion, error: null }),
+                  error: null
+                })
+              }),
+              insert: () => Promise.resolve({ error: null }),
+              update: (patch: Record<string, unknown>) => ({
+                eq: (_col: string, val: string) => {
+                  updatedRows.push({ table, id: val, patch });
+                  return Promise.resolve({ error: null });
+                }
+              })
+            };
+          }
+          if (table === 'question_options') {
+            return {
+              select: () => ({ eq: () => Promise.resolve({ data: mockOptions, error: null }) })
+            };
+          }
+          return {
+            select: () => ({
+              eq: () => Promise.resolve({ data: [], error: null }),
+              not: () => ({ data: [], error: null })
+            }),
+            insert: () => Promise.resolve({ error: null }),
+            update: () => ({ eq: () => Promise.resolve({ error: null }) })
+          };
+        }
+      };
+
+      const res = await applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient });
+      expect(res.details[0].success).toBe(false);
+      expect(res.details[0].error).toMatch(/Fallo de verificación tras edición/);
+
+      // BLINDAJE ATÓMICO: La versión previa NUNCA fue tocada con status: 'superseded'
+      const supersededUpdate = updatedRows.find(
+        (u) => u.table === 'questions' && u.id === questionId && u.patch.status === 'superseded'
+      );
+      expect(supersededUpdate).toBeUndefined();
+      expect(mockQuestion.status).toBe('published');
+
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    });
+  });
+
+  describe('restore_superseded: rescate de piezas varadas', () => {
+    it('restaura y publica una versión nueva (v4) a partir de una pieza superseded sin versión activa', async () => {
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'restore-verdict-'));
+      const verdictPath = path.join(tmpDir, 'test-restore-veredicto.json');
+
+      const strandedId = 'fca0b05c-1e01-4eb5-8eb5-87b19df172bb';
+      const mockStranded = {
+        id: strandedId,
+        version: 3,
+        status: 'superseded',
+        tier: 1,
+        title: 'Cáncer HER2+ operado de entrada con ganglios positivos: adyuvancia con doble bloqueo en acceso completo',
+        vignette: 'Mujer de 51 años con cáncer de mama HER2+ temprano pT2 pN1a M0. Contexto: Acceso completo.',
+        stem: '¿Cuál es el esquema de tratamiento sistémico adyuvante más apropiado?',
+        rationale: 'Sustentado en KATHERINE (DOI: 10.1056/NEJMoa1814017).',
+        guideline_ref: 'ASCO 2023',
+        scenario_id: '17247d50-3332-467a-8a91-96462017ac20',
+        source_key: 'her2-temprano/02-casos-ancla.json#11'
+      };
+
+      const mockOptions = [
+        { letter: 'A', body: 'Opción A', is_correct: false, explanation: 'Exp A' },
+        { letter: 'B', body: 'Opción B', is_correct: false, explanation: 'Exp B' },
+        { letter: 'C', body: 'Opción C', is_correct: true, explanation: 'Exp C' },
+        { letter: 'D', body: 'Opción D', is_correct: false, explanation: 'Exp D' },
+        { letter: 'E', body: 'Opción E', is_correct: false, explanation: 'Exp E' }
+      ].map((o) => ({ ...o, id: `opt-${o.letter}`, question_id: strandedId }));
+
+      fs.writeFileSync(
+        verdictPath,
+        JSON.stringify({
+          scenario: 'her2-temprano',
+          reviewer: 'coordinador-ia@oncotrainer.local',
+          date: '2026-11-09',
+          items: [
+            {
+              id: strandedId,
+              entity_type: 'questions',
+              action: 'restore_superseded',
+              review_note: 'Restaurada y publicada en recursos óptimos',
+              changes: {
+                title: 'Cáncer HER2+ operado de entrada con ganglios positivos: adyuvancia con doble bloqueo en recursos óptimos',
+                vignette: 'Mujer de 51 años con cáncer de mama HER2+ temprano pT2 pN1a M0. Contexto: Recursos óptimos.'
+              }
+            }
+          ]
+        }),
+        'utf8'
+      );
+
+      const insertedQuestions: Array<Record<string, unknown>> = [];
+      const updatedQuestions: Array<{ id: string; patch: Record<string, unknown> }> = [];
+      const reviewEvents: Array<Record<string, unknown>> = [];
+
+      const mockSupabase = {
+        from: (table: string) => {
+          if (table === 'questions') {
+            return {
+              select: () => ({
+                eq: (_col: string, val: string) => {
+                  if (val === mockStranded.source_key) {
+                    // Solo existe la versión superseded, no hay activas
+                    return Promise.resolve({ data: [mockStranded], error: null });
+                  }
+                  return {
+                    data: [mockStranded],
+                    single: () => Promise.resolve({ data: mockStranded, error: null }),
+                    error: null
+                  };
+                }
+              }),
+              insert: (data: Record<string, unknown>) => {
+                insertedQuestions.push(data);
+                return Promise.resolve({ error: null });
+              },
+              update: (patch: Record<string, unknown>) => ({
+                eq: (_col: string, val: string) => {
+                  updatedQuestions.push({ id: val, patch });
+                  return Promise.resolve({ error: null });
+                }
+              })
+            };
+          }
+          if (table === 'question_options') {
+            return {
+              select: () => ({
+                eq: () => ({
+                  order: () => Promise.resolve({ data: mockOptions, error: null })
+                })
+              }),
+              insert: () => Promise.resolve({ error: null })
+            };
+          }
+          if (table === 'review_events') {
+            return {
+              insert: (data: Record<string, unknown>) => {
+                reviewEvents.push(data);
+                return Promise.resolve({ error: null });
+              }
+            };
+          }
+          if (table === 'verification_checks') {
+            return {
+              select: () => ({ eq: () => ({ order: () => Promise.resolve({ data: [], error: null }) }) }),
+              insert: () => Promise.resolve({ error: null })
+            };
+          }
+          return {
+            select: () => ({
+              eq: () => Promise.resolve({ data: [], error: null }),
+              not: () => ({ data: [], error: null })
+            }),
+            insert: () => Promise.resolve({ error: null }),
+            update: () => ({ eq: () => Promise.resolve({ error: null }) })
+          };
+        }
+      };
+
+      const res = await applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient });
+      expect(res.details[0].success).toBe(true);
+      expect(res.details[0].action).toBe('restore_superseded');
+      expect(res.details[0].finalStatus).toBe('published');
+      expect(res.restoredCount).toBe(1);
+
+      // Verificamos que se insertó v4 en draft_ai y luego se publicó
+      expect(insertedQuestions.length).toBe(1);
+      const newQ = insertedQuestions[0];
+      expect(newQ.version).toBe(4);
+      expect(newQ.title).toBe('Cáncer HER2+ operado de entrada con ganglios positivos: adyuvancia con doble bloqueo en recursos óptimos');
+      expect(newQ.vignette).toContain('Contexto: Recursos óptimos.');
+
+      const pubUpdate = updatedQuestions.find((u) => u.id === newQ.id);
+      expect(pubUpdate?.patch.status).toBe('published');
+
+      // Se registraron review_events para ambas versiones
+      expect(reviewEvents.some((e) => e.entity_id === newQ.id && e.to_status === 'published')).toBe(true);
+      expect(reviewEvents.some((e: { entity_id?: string; note?: string }) => e.entity_id === strandedId && e.note?.includes('Restaurada'))).toBe(true);
+
+      fs.rmSync(tmpDir, { recursive: true, force: true });
+    });
+
+    it('rechaza restore_superseded si existe una versión activa en el linaje o no está firmado por coordinador', async () => {
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'restore-reject-'));
+      const verdictPath = path.join(tmpDir, 'test-restore-reject.json');
+
+      const strandedId = 'fca0b05c-1e01-4eb5-8eb5-87b19df172bb';
+      const mockStranded = {
+        id: strandedId,
+        version: 3,
+        status: 'superseded',
+        title: 'HER2+ caso',
+        stem: '¿Conducta?',
+        source_key: 'her2-temprano/02-casos-ancla.json#11'
+      };
+
+      // 1. Sin firma de coordinador
+      fs.writeFileSync(
+        verdictPath,
+        JSON.stringify({
+          scenario: 'her2-temprano',
+          reviewer: 'otro-revisor@oncotrainer.local',
+          items: [
+            {
+              id: strandedId,
+              entity_type: 'questions',
+              action: 'restore_superseded',
+              review_note: 'Intento sin firma de coordinador',
+              changes: { title: 'Título nuevo' }
+            }
+          ]
+        }),
+        'utf8'
+      );
+
+      const mockSupabase = {
+        from: (table: string) => {
+          if (table === 'questions') {
+            return {
+              select: () => ({
+                eq: (_col: string, val: string) => {
+                  if (val === mockStranded.source_key) {
+                    // Simular que ya existe una versión publicada activa en el linaje
+                    return Promise.resolve({
+                      data: [mockStranded, { id: 'activa-123', version: 4, status: 'published' }],
+                      error: null
+                    });
+                  }
+                  return {
+                    data: [mockStranded],
+                    single: () => Promise.resolve({ data: mockStranded, error: null }),
+                    error: null
+                  };
+                }
+              })
+            };
+          }
+          return { select: () => ({ eq: () => Promise.resolve({ data: [], error: null }) }) };
+        }
+      };
+
+      await expect(
+        applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient })
+      ).rejects.toThrow(/restore_superseded exige un veredicto firmado por el coordinador/);
+
+      // 2. Con firma de coordinador pero con versión activa en el linaje
+      fs.writeFileSync(
+        verdictPath,
+        JSON.stringify({
+          scenario: 'her2-temprano',
+          reviewer: 'coordinador-ia@oncotrainer.local',
+          items: [
+            {
+              id: strandedId,
+              entity_type: 'questions',
+              action: 'restore_superseded',
+              review_note: 'Intento con versión activa existente',
+              changes: { title: 'Título nuevo' }
+            }
+          ]
+        }),
+        'utf8'
+      );
+
+      await expect(
+        applyVerdict(verdictPath, { supabase: mockSupabase as unknown as SupabaseClient })
+      ).rejects.toThrow(/no tiene ninguna versión published ni draft vigente/);
 
       fs.rmSync(tmpDir, { recursive: true, force: true });
     });

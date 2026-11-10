@@ -42,7 +42,7 @@ export interface VerdictChanges {
 export interface VerdictItem {
   id: string;
   entity_type?: 'questions' | 'trials' | 'flashcards' | 'route_chapters' | 'algorithm_nodes' | string;
-  action: 'approve' | 'edit_and_approve' | 'regen' | 'reject' | 'reclassify_tier';
+  action: 'approve' | 'edit_and_approve' | 'regen' | 'reject' | 'reclassify_tier' | 'restore_superseded';
   review_note: string;
   target_tier?: number;
   target_tiers?: number[];
@@ -84,6 +84,7 @@ export interface ApplyVerdictResult {
   regenCount: number;
   rejectedCount: number;
   reclassifiedCount: number;
+  restoredCount: number;
   details: ApplyVerdictDetail[];
 }
 
@@ -95,6 +96,7 @@ interface ResolvedEntity {
   status: string;
   titleOrLabel: string;
   item: VerdictItem;
+  sourceKey?: string | null;
 }
 
 export async function getAuthenticatedCoordinatorClient(
@@ -370,6 +372,53 @@ export async function applyVerdict(
         }
       }
 
+      if (item.action === 'restore_superseded') {
+        const reviewer =
+          typeof parsedJson === 'object' && parsedJson !== null && !Array.isArray(parsedJson)
+            ? (parsedJson as { reviewer?: string }).reviewer
+            : undefined;
+
+        const isCoordinator =
+          typeof reviewer === 'string' &&
+          reviewer.trim().length > 0 &&
+          (reviewer.toLowerCase().includes('coordinador') ||
+            reviewer === (config.aiCoordinatorEmail || 'coordinador-ia@oncotrainer.local'));
+
+        if (!isCoordinator) {
+          preValidationErrors.push(
+            `${itemPrefix}: restore_superseded exige un veredicto firmado por el coordinador (campo 'reviewer').`
+          );
+        }
+
+        if (resolved.status !== 'superseded') {
+          preValidationErrors.push(
+            `${itemPrefix}: restore_superseded solo procede sobre piezas con estado 'superseded' (estado actual: '${resolved.status}').`
+          );
+        }
+
+        if (resolved.entityType === 'questions') {
+          if (resolved.sourceKey) {
+            const { data: lineageQuestions } = await supabase
+              .from('questions')
+              .select('id, version, status')
+              .eq('source_key', resolved.sourceKey);
+
+            const activePiece = (lineageQuestions || []).find(
+              (q) => q.id !== resolved.id && ['published', 'draft_ai', 'auto_verified', 'changes_requested'].includes(q.status)
+            );
+            if (activePiece) {
+              preValidationErrors.push(
+                `${itemPrefix}: restore_superseded solo procede si el linaje no tiene ninguna versión published ni draft vigente. Se encontró versión activa: ${activePiece.id} (${activePiece.status}).`
+              );
+            }
+          }
+        } else {
+          preValidationErrors.push(
+            `${itemPrefix}: restore_superseded solo está soportado actualmente para questions.`
+          );
+        }
+      }
+
       resolvedEntities.push(resolved);
     } catch (err: unknown) {
       preValidationErrors.push(`${itemPrefix}: ${(err as Error).message}`);
@@ -392,7 +441,7 @@ export async function applyVerdict(
       entityType: re.entityType,
       action: re.item.action,
       success: true,
-      finalStatus: re.item.action === 'approve' || re.item.action === 'edit_and_approve' || re.item.action === 'reclassify_tier' ? 'published' : re.item.action === 'regen' ? 'changes_requested' : 'rejected',
+      finalStatus: re.item.action === 'approve' || re.item.action === 'edit_and_approve' || re.item.action === 'reclassify_tier' || re.item.action === 'restore_superseded' ? 'published' : re.item.action === 'regen' ? 'changes_requested' : 'rejected',
       titleOrLabel: re.titleOrLabel
     }));
 
@@ -405,6 +454,7 @@ export async function applyVerdict(
       regenCount: details.filter((d) => d.action === 'regen').length,
       rejectedCount: details.filter((d) => d.action === 'reject').length,
       reclassifiedCount: details.filter((d) => d.action === 'reclassify_tier').length,
+      restoredCount: details.filter((d) => d.action === 'restore_superseded').length,
       details
     };
   }
@@ -544,8 +594,89 @@ export async function applyVerdict(
           const newId = crypto.randomUUID();
           const newVersion = (oldQ.version || 1) + 1;
 
-          // 1. Pasar versión previa a superseded PRIMERO para liberar el índice único de source_key
-          // La fila anterior NO se modifica salvo status y review_note (conserva texto original byte a byte).
+          // 1. Preparar en memoria nueva versión y opciones
+          const newQuestionPayload = {
+            id: newId,
+            kind: oldQ.kind,
+            scenario_id: oldQ.scenario_id,
+            chapter_id: oldQ.chapter_id,
+            tier: oldQ.tier,
+            competency: oldQ.competency,
+            difficulty: oldQ.difficulty,
+            title: changes.title !== undefined ? changes.title : oldQ.title,
+            vignette: changes.vignette !== undefined ? changes.vignette : oldQ.vignette,
+            vignette_data: oldQ.vignette_data,
+            stem: changes.stem !== undefined ? changes.stem : oldQ.stem,
+            rationale: changes.rationale !== undefined ? changes.rationale : oldQ.rationale,
+            guideline_ref: changes.guideline_ref !== undefined ? changes.guideline_ref : oldQ.guideline_ref,
+            source_key: oldQ.source_key,
+            version: newVersion,
+            status: 'draft_ai',
+            publication_mode: 'ai_coordinator',
+            generation_job_id: oldQ.generation_job_id,
+            molecular_subtypes: oldQ.molecular_subtypes
+          };
+
+          const newOptionsPayload = oldOptions.map((o: Record<string, unknown>) => {
+            let body = String(o.body || '');
+            let is_correct = Boolean(o.is_correct);
+            let explanation = String(o.explanation || '');
+
+            if (changes.options) {
+              for (const optChange of changes.options) {
+                const normBody = normalizeOptionBody(body);
+                const normMatch = normalizeOptionBody(optChange.match_body);
+                const isMatch =
+                  normBody.includes(normMatch) ||
+                  normMatch.includes(normBody) ||
+                  Boolean(
+                    optChange.body &&
+                    (normBody.includes(normalizeOptionBody(optChange.body)) ||
+                     normalizeOptionBody(optChange.body).includes(normBody))
+                  );
+
+                if (isMatch) {
+                  if (optChange.body !== undefined) body = optChange.body;
+                  if (optChange.is_correct !== undefined) is_correct = optChange.is_correct;
+                  if (optChange.explanation !== undefined) explanation = optChange.explanation;
+                }
+              }
+            }
+
+            return {
+              question_id: newId,
+              letter: o.letter,
+              body,
+              hint: o.hint,
+              is_correct,
+              explanation,
+              drugs_used: o.drugs_used
+            };
+          });
+
+          // 2. Ejecutar verificación automática sobre la nueva versión EN MEMORIA antes de tocar la base de datos.
+          // Si verify falla, la versión previa NUNCA pasa a superseded y permanece published.
+          const newQuestion = {
+            ...newQuestionPayload,
+            question_options: newOptionsPayload,
+            trial_ids: (oldTrials || []).map((t: Record<string, unknown>) => t.trial_id)
+          };
+
+          const crossref = new CrossrefClient();
+          const pubmed = new PubMedClient();
+          const verifyReport = await verifySingleQuestion(newQuestion, {
+            client: supabase,
+            crossrefClient: crossref,
+            pubmedClient: pubmed,
+            excludeQuestionIds: [re.id, oldQ.id]
+          });
+          if (verifyReport.blockFailures.length > 0) {
+            throw new Error(
+              `Fallo de verificación tras edición (bloqueante): ${verifyReport.blockFailures.join('; ')}`
+            );
+          }
+
+          // 3. Solo después de que verify pasó exitosamente en memoria, pasar versión previa a superseded
           const { error: superErr } = await supabase
             .from('questions')
             .update({
@@ -565,71 +696,11 @@ export async function applyVerdict(
           });
 
           try {
-            // 2. Insertar nueva versión en draft_ai con los cambios aplicados
-            const newQuestionPayload = {
-              id: newId,
-              kind: oldQ.kind,
-              scenario_id: oldQ.scenario_id,
-              chapter_id: oldQ.chapter_id,
-              tier: oldQ.tier,
-              competency: oldQ.competency,
-              difficulty: oldQ.difficulty,
-              title: changes.title !== undefined ? changes.title : oldQ.title,
-              vignette: changes.vignette !== undefined ? changes.vignette : oldQ.vignette,
-              vignette_data: oldQ.vignette_data,
-              stem: changes.stem !== undefined ? changes.stem : oldQ.stem,
-              rationale: changes.rationale !== undefined ? changes.rationale : oldQ.rationale,
-              guideline_ref: changes.guideline_ref !== undefined ? changes.guideline_ref : oldQ.guideline_ref,
-              source_key: oldQ.source_key,
-              version: newVersion,
-              status: 'draft_ai',
-              publication_mode: 'ai_coordinator',
-              generation_job_id: oldQ.generation_job_id,
-              molecular_subtypes: oldQ.molecular_subtypes
-            };
-
+            // 4. Insertar nueva versión en draft_ai con los cambios aplicados
             const { error: insQErr } = await supabase.from('questions').insert(newQuestionPayload);
             if (insQErr) throw new Error(`Error insertando nueva versión v${newVersion} de pregunta ${re.id}: ${insQErr.message}`);
 
-            // 3. Insertar opciones con cambios aplicados SOLO sobre la nueva versión
-            const newOptionsPayload = oldOptions.map((o: Record<string, unknown>) => {
-              let body = String(o.body || '');
-              let is_correct = Boolean(o.is_correct);
-              let explanation = String(o.explanation || '');
-
-              if (changes.options) {
-                for (const optChange of changes.options) {
-                  const normBody = normalizeOptionBody(body);
-                  const normMatch = normalizeOptionBody(optChange.match_body);
-                  const isMatch =
-                    normBody.includes(normMatch) ||
-                    normMatch.includes(normBody) ||
-                    Boolean(
-                      optChange.body &&
-                      (normBody.includes(normalizeOptionBody(optChange.body)) ||
-                       normalizeOptionBody(optChange.body).includes(normBody))
-                    );
-
-                  if (isMatch) {
-                    if (optChange.body !== undefined) body = optChange.body;
-                    if (optChange.is_correct !== undefined) is_correct = optChange.is_correct;
-                    if (optChange.explanation !== undefined) explanation = optChange.explanation;
-                  }
-                }
-              }
-
-              return {
-                question_id: newId,
-                letter: o.letter,
-                body,
-                hint: o.hint,
-                is_correct,
-                explanation,
-                drugs_used: o.drugs_used
-              };
-            });
-
-            // Strip drugs_used for database insertion (table question_options does not have drugs_used column)
+            // 5. Insertar opciones con cambios aplicados SOLO sobre la nueva versión
             const dbOptionsPayload = newOptionsPayload.map(({ drugs_used: _drugs_used, ...rest }) => rest);
             const { error: insOptErr } = await supabase.from('question_options').insert(dbOptionsPayload);
             if (insOptErr) throw new Error(`Error insertando opciones para v${newVersion} de pregunta ${re.id}: ${insOptErr.message}`);
@@ -644,25 +715,7 @@ export async function applyVerdict(
               if (insDrErr) throw new Error(`Error copiando fármacos a ${newId}: ${insDrErr.message}`);
             }
 
-            // 4. Ejecutar verificación automática sobre la nueva versión
-            const newQuestion = {
-              ...newQuestionPayload,
-              question_options: newOptionsPayload
-            };
-
-            const crossref = new CrossrefClient();
-            const pubmed = new PubMedClient();
-            const verifyReport = await verifySingleQuestion(newQuestion, {
-              client: supabase,
-              crossrefClient: crossref,
-              pubmedClient: pubmed
-            });
-            if (verifyReport.blockFailures.length > 0) {
-              throw new Error(
-                `Fallo de verificación tras edición (bloqueante): ${verifyReport.blockFailures.join('; ')}`
-              );
-            }
-
+            // 6. Insertar controles de verificación ya verificados
             if (verifyReport.checks && verifyReport.checks.length > 0) {
               const checkRows = verifyReport.checks.map((c) => ({
                 entity_type: 'questions',
@@ -678,7 +731,7 @@ export async function applyVerdict(
               if (chkInsErr) throw new Error(`Error insertando checks para nueva versión ${newId}: ${chkInsErr.message}`);
             }
 
-            // 5. Publicar nueva versión con la firma del revisor
+            // 7. Publicar nueva versión con la firma del revisor
             const { error: pubErr } = await supabase
               .from('questions')
               .update({
@@ -998,7 +1051,86 @@ export async function applyVerdict(
           const newVersion = (oldQ.version || 1) + 1;
           const targetTier = item.target_tier ?? changes.target_tier ?? changes.tier ?? oldQ.tier;
 
-          // 1. Pasar versión previa a superseded
+          // 1. Preparar nueva versión y opciones en memoria
+          const newQuestionPayload = {
+            id: newId,
+            kind: oldQ.kind,
+            scenario_id: oldQ.scenario_id,
+            chapter_id: oldQ.chapter_id,
+            tier: targetTier,
+            competency: oldQ.competency,
+            difficulty: oldQ.difficulty,
+            title: changes.title !== undefined ? changes.title : oldQ.title,
+            vignette: changes.vignette !== undefined ? changes.vignette : oldQ.vignette,
+            vignette_data: oldQ.vignette_data,
+            stem: changes.stem !== undefined ? changes.stem : oldQ.stem,
+            rationale: changes.rationale !== undefined ? changes.rationale : oldQ.rationale,
+            guideline_ref: changes.guideline_ref !== undefined ? changes.guideline_ref : oldQ.guideline_ref,
+            source_key: oldQ.source_key,
+            version: newVersion,
+            status: 'draft_ai',
+            publication_mode: 'ai_coordinator',
+            generation_job_id: oldQ.generation_job_id,
+            molecular_subtypes: oldQ.molecular_subtypes
+          };
+
+          const newOptionsPayload = oldOptions.map((o: Record<string, unknown>) => {
+            let body = String(o.body || '');
+            let is_correct = Boolean(o.is_correct);
+            let explanation = String(o.explanation || '');
+
+            if (changes.options) {
+              for (const optChange of changes.options) {
+                const normBody = normalizeOptionBody(body);
+                const normMatch = normalizeOptionBody(optChange.match_body);
+                const isMatch =
+                  (normMatch && (normBody.includes(normMatch) || normMatch.includes(normBody))) ||
+                  (optChange.body &&
+                    (normBody.includes(normalizeOptionBody(optChange.body)) ||
+                     normalizeOptionBody(optChange.body).includes(normBody)));
+
+                if (isMatch) {
+                  if (optChange.body !== undefined) body = optChange.body;
+                  if (optChange.is_correct !== undefined) is_correct = optChange.is_correct;
+                  if (optChange.explanation !== undefined) explanation = optChange.explanation;
+                }
+              }
+            }
+
+            return {
+              question_id: newId,
+              letter: o.letter,
+              body,
+              hint: o.hint,
+              is_correct,
+              explanation,
+              drugs_used: o.drugs_used
+            };
+          });
+
+          // 2. Ejecutar verificación automática sobre la nueva versión EN MEMORIA antes de tocar la base de datos.
+          // Si verify falla, la versión previa NUNCA pasa a superseded y permanece published.
+          const newQuestion = {
+            ...newQuestionPayload,
+            question_options: newOptionsPayload,
+            trial_ids: (oldTrials || []).map((t: Record<string, unknown>) => t.trial_id)
+          };
+
+          const crossref = new CrossrefClient();
+          const pubmed = new PubMedClient();
+          const verifyReport = await verifySingleQuestion(newQuestion, {
+            client: supabase,
+            crossrefClient: crossref,
+            pubmedClient: pubmed,
+            excludeQuestionIds: [re.id, oldQ.id]
+          });
+          if (verifyReport.blockFailures.length > 0) {
+            throw new Error(
+              `Fallo de verificación tras reclassify_tier (bloqueante): ${verifyReport.blockFailures.join('; ')}`
+            );
+          }
+
+          // 3. Solo después de que verify pasó exitosamente en memoria, pasar versión previa a superseded
           const { error: superErr } = await supabase
             .from('questions')
             .update({
@@ -1007,6 +1139,7 @@ export async function applyVerdict(
             })
             .eq('id', re.id);
           if (superErr) throw new Error(`Error pasando a superseded versión previa ${re.id}: ${superErr.message}`);
+
           try {
             await supabase.from('review_events').insert({
               entity_type: 'questions',
@@ -1017,68 +1150,11 @@ export async function applyVerdict(
               note: `Reemplazada por v${newVersion} (${newId}) tras reclassify_tier (a Tier ${targetTier}) del coordinador.`
             });
 
-            // 2. Insertar nueva versión en draft_ai con los cambios aplicados
-            const newQuestionPayload = {
-              id: newId,
-              kind: oldQ.kind,
-              scenario_id: oldQ.scenario_id,
-              chapter_id: oldQ.chapter_id,
-              tier: targetTier,
-              competency: oldQ.competency,
-              difficulty: oldQ.difficulty,
-              title: changes.title !== undefined ? changes.title : oldQ.title,
-              vignette: changes.vignette !== undefined ? changes.vignette : oldQ.vignette,
-              vignette_data: oldQ.vignette_data,
-              stem: changes.stem !== undefined ? changes.stem : oldQ.stem,
-              rationale: changes.rationale !== undefined ? changes.rationale : oldQ.rationale,
-              guideline_ref: changes.guideline_ref !== undefined ? changes.guideline_ref : oldQ.guideline_ref,
-              source_key: oldQ.source_key,
-              version: newVersion,
-              status: 'draft_ai',
-              publication_mode: 'ai_coordinator',
-              generation_job_id: oldQ.generation_job_id,
-              molecular_subtypes: oldQ.molecular_subtypes
-            };
-
+            // 4. Insertar nueva versión en draft_ai con los cambios aplicados
             const { error: insQErr } = await supabase.from('questions').insert(newQuestionPayload);
             if (insQErr) throw new Error(`Error insertando nueva versión v${newVersion} de pregunta ${re.id}: ${insQErr.message}`);
 
-            // 3. Insertar opciones con cambios aplicados
-            const newOptionsPayload = oldOptions.map((o: Record<string, unknown>) => {
-              let body = String(o.body || '');
-              let is_correct = Boolean(o.is_correct);
-              let explanation = String(o.explanation || '');
-
-              if (changes.options) {
-                for (const optChange of changes.options) {
-                  const normBody = normalizeOptionBody(body);
-                  const normMatch = normalizeOptionBody(optChange.match_body);
-                  const isMatch =
-                    (normMatch && (normBody.includes(normMatch) || normMatch.includes(normBody))) ||
-                    (optChange.body &&
-                      (normBody.includes(normalizeOptionBody(optChange.body)) ||
-                       normalizeOptionBody(optChange.body).includes(normBody)));
-
-                  if (isMatch) {
-                    if (optChange.body !== undefined) body = optChange.body;
-                    if (optChange.is_correct !== undefined) is_correct = optChange.is_correct;
-                    if (optChange.explanation !== undefined) explanation = optChange.explanation;
-                  }
-                }
-              }
-
-              return {
-                question_id: newId,
-                letter: o.letter,
-                body,
-                hint: o.hint,
-                is_correct,
-                explanation,
-                drugs_used: o.drugs_used
-              };
-            });
-
-            // Strip drugs_used for database insertion (table question_options does not have drugs_used column)
+            // 5. Insertar opciones con cambios aplicados
             const dbOptionsPayload = newOptionsPayload.map(({ drugs_used: _drugs_used, ...rest }) => rest);
             const { error: insOptErr } = await supabase.from('question_options').insert(dbOptionsPayload);
             if (insOptErr) throw new Error(`Error insertando opciones para v${newVersion} de pregunta ${re.id}: ${insOptErr.message}`);
@@ -1094,25 +1170,7 @@ export async function applyVerdict(
               if (insDrErr) throw new Error(`Error copiando fármacos a ${newId}: ${insDrErr.message}`);
             }
 
-            // 4. Verificación
-            const newQuestion = {
-              ...newQuestionPayload,
-              question_options: newOptionsPayload
-            };
-
-            const crossref = new CrossrefClient();
-            const pubmed = new PubMedClient();
-            const verifyReport = await verifySingleQuestion(newQuestion, {
-              client: supabase,
-              crossrefClient: crossref,
-              pubmedClient: pubmed
-            });
-            if (verifyReport.blockFailures.length > 0) {
-              throw new Error(
-                `Fallo de verificación tras reclassify_tier (bloqueante): ${verifyReport.blockFailures.join('; ')}`
-              );
-            }
-
+            // 6. Insertar controles de verificación ya verificados
             if (verifyReport.checks && verifyReport.checks.length > 0) {
               const checkRows = verifyReport.checks.map((c) => ({
                 entity_type: 'questions',
@@ -1486,6 +1544,193 @@ export async function applyVerdict(
             throw new Error(`${(stepErr as Error).message}.${rollbackMsg}`);
           }
         }
+      } else if (item.action === 'restore_superseded') {
+        const changes = item.changes || {};
+
+        if (re.entityType === 'questions') {
+          const { data: oldQ, error: fetchQErr } = await supabase
+            .from('questions')
+            .select('*')
+            .eq('id', re.id)
+            .single();
+          if (fetchQErr || !oldQ) {
+            throw new Error(`Error obteniendo pregunta superseded ${re.id}: ${fetchQErr?.message}`);
+          }
+
+          const { data: oldOptions, error: fetchOptErr } = await supabase
+            .from('question_options')
+            .select('*')
+            .eq('question_id', re.id)
+            .order('letter');
+          if (fetchOptErr || !oldOptions || oldOptions.length === 0) {
+            throw new Error(`Error obteniendo opciones de pregunta superseded ${re.id}: ${fetchOptErr?.message}`);
+          }
+
+          const { data: oldTrials } = await supabase
+            .from('question_trials')
+            .select('*')
+            .eq('question_id', re.id);
+
+          const { data: oldDrugs } = await supabase
+            .from('question_drugs')
+            .select('*')
+            .eq('question_id', re.id);
+
+          const newId = crypto.randomUUID();
+          const newVersion = (oldQ.version || 1) + 1;
+          const targetTier = item.target_tier ?? changes.target_tier ?? changes.tier ?? oldQ.tier;
+
+          // 1. Preparar en memoria la nueva versión y opciones
+          const newQuestionPayload = {
+            id: newId,
+            kind: oldQ.kind,
+            scenario_id: oldQ.scenario_id,
+            chapter_id: oldQ.chapter_id,
+            tier: targetTier,
+            competency: oldQ.competency,
+            difficulty: oldQ.difficulty,
+            title: changes.title !== undefined ? changes.title : oldQ.title,
+            vignette: changes.vignette !== undefined ? changes.vignette : oldQ.vignette,
+            vignette_data: oldQ.vignette_data,
+            stem: changes.stem !== undefined ? changes.stem : oldQ.stem,
+            rationale: changes.rationale !== undefined ? changes.rationale : oldQ.rationale,
+            guideline_ref: changes.guideline_ref !== undefined ? changes.guideline_ref : oldQ.guideline_ref,
+            source_key: oldQ.source_key,
+            version: newVersion,
+            status: 'draft_ai',
+            publication_mode: 'ai_coordinator',
+            generation_job_id: oldQ.generation_job_id,
+            molecular_subtypes: oldQ.molecular_subtypes
+          };
+
+          const newOptionsPayload = oldOptions.map((o: Record<string, unknown>) => {
+            let body = String(o.body || '');
+            let is_correct = Boolean(o.is_correct);
+            let explanation = String(o.explanation || '');
+
+            if (changes.options) {
+              for (const optChange of changes.options) {
+                const normBody = normalizeOptionBody(body);
+                const normMatch = normalizeOptionBody(optChange.match_body);
+                const isMatch =
+                  (normMatch && (normBody.includes(normMatch) || normMatch.includes(normBody))) ||
+                  (optChange.body &&
+                    (normBody.includes(normalizeOptionBody(optChange.body)) ||
+                     normalizeOptionBody(optChange.body).includes(normBody)));
+
+                if (isMatch) {
+                  if (optChange.body !== undefined) body = optChange.body;
+                  if (optChange.is_correct !== undefined) is_correct = optChange.is_correct;
+                  if (optChange.explanation !== undefined) explanation = optChange.explanation;
+                }
+              }
+            }
+
+            return {
+              question_id: newId,
+              letter: o.letter,
+              body,
+              hint: o.hint,
+              is_correct,
+              explanation,
+              drugs_used: o.drugs_used
+            };
+          });
+
+          // 2. Ejecutar verificación automática sobre la nueva versión EN MEMORIA antes de tocar la base de datos
+          const newQuestion = {
+            ...newQuestionPayload,
+            question_options: newOptionsPayload,
+            trial_ids: (oldTrials || []).map((t: Record<string, unknown>) => t.trial_id)
+          };
+
+          const crossref = new CrossrefClient();
+          const pubmed = new PubMedClient();
+          const verifyReport = await verifySingleQuestion(newQuestion, {
+            client: supabase,
+            crossrefClient: crossref,
+            pubmedClient: pubmed,
+            excludeQuestionIds: [re.id, oldQ.id]
+          });
+          if (verifyReport.blockFailures.length > 0) {
+            throw new Error(
+              `Fallo de verificación en restore_superseded (bloqueante): ${verifyReport.blockFailures.join('; ')}`
+            );
+          }
+
+          // 3. Insertar nueva versión en base de datos
+          const { error: insQErr } = await supabase.from('questions').insert(newQuestionPayload);
+          if (insQErr) throw new Error(`Error insertando nueva versión v${newVersion} de pregunta restaurada ${re.id}: ${insQErr.message}`);
+
+          const dbOptionsPayload = newOptionsPayload.map(({ drugs_used: _drugs_used, ...rest }: Record<string, unknown>) => rest);
+          const { error: insOptErr } = await supabase.from('question_options').insert(dbOptionsPayload);
+          if (insOptErr) throw new Error(`Error insertando opciones para v${newVersion} de pregunta restaurada ${re.id}: ${insOptErr.message}`);
+
+          if (oldTrials && oldTrials.length > 0) {
+            const newTrials = oldTrials.map((t: { trial_id: string }) => ({ question_id: newId, trial_id: t.trial_id }));
+            await supabase.from('question_trials').insert(newTrials);
+          }
+          if (oldDrugs && oldDrugs.length > 0) {
+            const newDrugs = oldDrugs.map((d: { drug_id: string }) => ({ question_id: newId, drug_id: d.drug_id }));
+            await supabase.from('question_drugs').insert(newDrugs);
+          }
+
+          if (verifyReport.checks && verifyReport.checks.length > 0) {
+            const checkRows = verifyReport.checks.map((c) => ({
+              entity_type: 'questions',
+              entity_id: newId,
+              version: newVersion,
+              check_name: c.check_name,
+              passed: c.passed,
+              severity: c.severity,
+              detail: c.detail,
+              checked_at: new Date().toISOString()
+            }));
+            await supabase.from('verification_checks').insert(checkRows);
+          }
+
+          // 4. Publicar versión restaurada con la firma del revisor
+          const { error: pubErr } = await supabase
+            .from('questions')
+            .update({
+              status: 'published',
+              publication_mode: 'ai_coordinator',
+              review_note: item.review_note,
+              reviewed_by: coordinatorId,
+              reviewed_at: new Date().toISOString(),
+              published_at: new Date().toISOString()
+            })
+            .eq('id', newId);
+          if (pubErr) throw new Error(`Error publicando nueva versión restaurada ${newId}: ${pubErr.message}`);
+
+          await supabase.from('review_events').insert({
+            entity_type: 'questions',
+            entity_id: newId,
+            version: newVersion,
+            from_status: 'draft_ai',
+            to_status: 'published',
+            note: item.review_note
+          });
+
+          await supabase.from('review_events').insert({
+            entity_type: 'questions',
+            entity_id: re.id,
+            version: oldQ.version || 1,
+            from_status: 'superseded',
+            to_status: 'superseded',
+            note: `Restaurada y reemplazada por v${newVersion} (${newId}) tras restore_superseded del coordinador.`
+          });
+
+          executionDetails.push({
+            id: newId,
+            shortId: newId.slice(0, 8),
+            entityType: re.entityType,
+            action: 'restore_superseded',
+            success: true,
+            finalStatus: 'published',
+            titleOrLabel: newQuestionPayload.title || re.titleOrLabel
+          });
+        }
       }
     } catch (err: unknown) {
       executionDetails.push({
@@ -1518,6 +1763,7 @@ export async function applyVerdict(
     regenCount: executionDetails.filter((d) => d.action === 'regen' && d.success).length,
     rejectedCount: executionDetails.filter((d) => d.action === 'reject' && d.success).length,
     reclassifiedCount: executionDetails.filter((d) => d.action === 'reclassify_tier' && d.success).length,
+    restoredCount: executionDetails.filter((d) => d.action === 'restore_superseded' && d.success).length,
     details: executionDetails
   };
 }
@@ -1553,6 +1799,7 @@ async function resolveEntity(
       version: q.version,
       status: q.status,
       titleOrLabel: q.title || q.stem.slice(0, 50),
+      sourceKey: q.source_key,
       item
     };
   }
@@ -1609,6 +1856,7 @@ async function resolveEntity(
       version: q.version,
       status: q.status,
       titleOrLabel: q.title || q.stem.slice(0, 50),
+      sourceKey: q.source_key,
       item
     };
   }
@@ -1671,11 +1919,11 @@ async function resolveEntity(
 async function findQuestion(
   supabase: SupabaseClient,
   cleanId: string
-): Promise<{ id: string; version: number; status: string; title: string | null; stem: string } | null> {
+): Promise<{ id: string; version: number; status: string; title: string | null; stem: string; source_key?: string | null } | null> {
   // 1. Buscar por source_key exacto
   const { data: byKey } = await supabase
     .from('questions')
-    .select('id, version, status, title, stem')
+    .select('id, version, status, title, stem, source_key')
     .eq('source_key', cleanId);
   if (byKey && byKey.length > 0) {
     if (byKey.length > 1) {
@@ -1685,7 +1933,7 @@ async function findQuestion(
   }
 
   // 2. Buscar por UUID o prefijo corto
-  let query = supabase.from('questions').select('id, version, status, title, stem');
+  let query = supabase.from('questions').select('id, version, status, title, stem, source_key');
 
   if (cleanId.length === 36) {
     query = query.eq('id', cleanId);

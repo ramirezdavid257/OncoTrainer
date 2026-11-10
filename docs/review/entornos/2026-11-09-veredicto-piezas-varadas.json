@@ -1,0 +1,30 @@
+{
+  "scenario": "her2-temprano",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-09",
+  "note": "Veredicto determinista de aplicación para piezas varadas fca0b05c y eb483bc1",
+  "items": [
+    {
+      "id": "fca0b05c-1e01-4eb5-8eb5-87b19df172bb",
+      "entity_type": "questions",
+      "action": "restore_superseded",
+      "review_note": "Restaurada y publicada en recursos óptimos tras veredicto de piezas varadas (2026-11-09)",
+      "target_tier": 1,
+      "changes": {
+        "title": "Cáncer HER2+ operado de entrada con ganglios positivos: adyuvancia con doble bloqueo en recursos óptimos",
+        "vignette": "Mujer de 51 años posmenopáusica sometida a cuadrantectomía y biopsia de ganglio centinela que requirió vaciamiento axilar por hallazgo de macrometástasis. El informe anatomopatológico definitivo informa carcinoma ductal invasivo de 2.4 cm, grado 3, con 3 de 12 ganglios comprometidos (pT2 pN1a M0). Biopsia: RE 75 %, RP 65 %, Ki-67 35 %, HER2 positivo (IHC 3+). La paciente no recibió neoadyuvancia. FEVI basal del 65 %. Contexto: Recursos óptimos."
+      }
+    },
+    {
+      "id": "eb483bc1-2968-4ce4-9c3d-de1b10481ec4",
+      "entity_type": "questions",
+      "action": "restore_superseded",
+      "review_note": "Restaurada y publicada en recursos óptimos tras veredicto de piezas varadas (2026-11-09)",
+      "target_tier": 1,
+      "changes": {
+        "title": "Enfermedad residual invasiva posneoadyuvancia (ypT1b ypN0): estándar con T-DM1 en recursos óptimos",
+        "vignette": "Mujer de 47 años premenopáusica con carcinoma ductal infiltrante de mama izquierda cT2 cN0 M0 (biopsia inicial: RE 0 %, RP 0 %, HER2 3+, Ki-67 50 %) completó 6 ciclos de TCHP neoadyuvante. Se realiza cuadrantectomía y biopsia de ganglio centinela. La anatomía patológica revela persistencia de carcinoma ductal infiltrante residual de 8 mm en la mama con márgenes libres y 0 de 3 ganglios centinelas con metástasis (ypT1b ypN0). La paciente presenta FEVI del 58 %. Contexto: Recursos óptimos."
+      }
+    }
+  ]
+}

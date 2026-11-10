@@ -42,7 +42,7 @@
         },
         "action": {
           "type": "string",
-          "enum": ["approve", "edit_and_approve", "regen", "reject", "reclassify_tier"]
+          "enum": ["approve", "edit_and_approve", "regen", "reject", "reclassify_tier", "restore_superseded"]
         },
         "review_note": {
           "type": "string",
@@ -81,6 +81,14 @@
         {
           "if": {
             "properties": { "action": { "const": "reclassify_tier" } }
+          },
+          "then": {
+            "required": ["changes"]
+          }
+        },
+        {
+          "if": {
+            "properties": { "action": { "const": "restore_superseded" } }
           },
           "then": {
             "required": ["changes"]
