@@ -9,7 +9,7 @@ const __dirname = path.dirname(__filename);
 
 const reviewOutDir = path.resolve(__dirname, '../docs/review/rh-her2neg-temprano');
 const repoHandoffDir = path.resolve(__dirname, '../docs/handoff/screenshots');
-const artifactOutDir = 'C:\\Users\\David Ramirez\\.gemini\\antigravity\\brain\\99f988d8-06ed-4a67-99d0-244cbba5457a\\screenshots';
+const artifactOutDir = 'C:\\Users\\David Ramirez\\.gemini\\antigravity\\brain\\b9aed9e8-7daa-4ad4-8c27-f7ca1b1adf87\\screenshots';
 
 for (const dir of [reviewOutDir, repoHandoffDir, artifactOutDir]) {
   if (!fs.existsSync(dir)) {
