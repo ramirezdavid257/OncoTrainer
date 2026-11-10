@@ -98,6 +98,10 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
     const insertedQuestionDrugs: Array<{ question_id: string; drug_id: string }> = [];
     const insertedContentVersions: Array<Record<string, unknown>> = [];
     const insertedReviewEvents: Array<Record<string, unknown>> = [];
+    const insertedNodes: Array<Record<string, unknown>> = [];
+    const insertedEdges: Array<Record<string, unknown>> = [];
+    const insertedChapterNodes: Array<Record<string, unknown>> = [];
+    const insertedNodeTrials: Array<Record<string, unknown>> = [];
 
     let qCounter = 0;
     let tCounter = 0;
@@ -124,7 +128,15 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
             eq: vi.fn().mockReturnThis(),
             order: vi.fn().mockReturnThis(),
             limit: vi.fn().mockReturnThis(),
-            maybeSingle: vi.fn().mockResolvedValue({ data: { id: 'chapter-1-uuid' }, error: null })
+            maybeSingle: vi.fn().mockResolvedValue({ data: { id: 'chapter-1-uuid' }, error: null }),
+            insert: vi.fn().mockReturnValue({
+              select: vi.fn().mockReturnValue({
+                single: vi.fn().mockResolvedValue({ data: { id: 'chapter-1-uuid' }, error: null })
+              })
+            }),
+            update: vi.fn().mockReturnValue({
+              eq: vi.fn().mockResolvedValue({ data: null, error: null })
+            })
           };
         }
 
@@ -334,6 +346,94 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
           };
         }
 
+        if (table === 'algorithm_nodes') {
+          const filters: Record<string, unknown> = {};
+          const queryObj = {
+            select: vi.fn().mockReturnThis(),
+            eq: vi.fn((col: string, val: unknown) => {
+              filters[col] = val;
+              return queryObj;
+            }),
+            maybeSingle: vi.fn().mockImplementation(() => {
+              const found = insertedNodes.find((n) => {
+                if (filters.scenario_id && n.scenario_id !== filters.scenario_id) return false;
+                if (filters.title && n.title !== filters.title) return false;
+                if (filters.id && n.id !== filters.id) return false;
+                return true;
+              });
+              return Promise.resolve({ data: found ? { ...found } : null, error: null });
+            }),
+            insert: vi.fn((payload: Record<string, unknown>) => {
+              const rec = { id: `node-${insertedNodes.length + 1}-uuid`, ...payload };
+              insertedNodes.push(rec);
+              return {
+                select: vi.fn().mockReturnValue({
+                  single: vi.fn().mockResolvedValue({ data: rec, error: null })
+                })
+              };
+            }),
+            update: vi.fn((patch: Record<string, unknown>) => ({
+              eq: vi.fn((col: string, val: unknown) => {
+                const item = insertedNodes.find((n) => n[col] === val);
+                if (item) Object.assign(item, patch);
+                return Promise.resolve({ data: item, error: null });
+              })
+            }))
+          };
+          return queryObj;
+        }
+
+        if (table === 'algorithm_edges') {
+          const filters: Record<string, unknown> = {};
+          const queryObj = {
+            select: vi.fn().mockReturnThis(),
+            eq: vi.fn((col: string, val: unknown) => {
+              filters[col] = val;
+              return queryObj;
+            }),
+            maybeSingle: vi.fn().mockImplementation(() => {
+              const found = insertedEdges.find((e) => {
+                if (filters.scenario_id && e.scenario_id !== filters.scenario_id) return false;
+                if (filters.from_node && e.from_node !== filters.from_node) return false;
+                if (filters.to_node && e.to_node !== filters.to_node) return false;
+                return true;
+              });
+              return Promise.resolve({ data: found ? { ...found } : null, error: null });
+            }),
+            insert: vi.fn((payload: Record<string, unknown>) => {
+              const rec = { id: `edge-${insertedEdges.length + 1}-uuid`, ...payload };
+              insertedEdges.push(rec);
+              return Promise.resolve({ data: rec, error: null });
+            }),
+            update: vi.fn((patch: Record<string, unknown>) => ({
+              eq: vi.fn((col: string, val: unknown) => {
+                const item = insertedEdges.find((e) => e[col] === val);
+                if (item) Object.assign(item, patch);
+                return Promise.resolve({ data: item, error: null });
+              })
+            }))
+          };
+          return queryObj;
+        }
+
+        if (table === 'chapter_nodes') {
+          return {
+            upsert: vi.fn((payload: Record<string, unknown>) => {
+              insertedChapterNodes.push(payload);
+              return Promise.resolve({ data: payload, error: null });
+            })
+          };
+        }
+
+        if (table === 'node_trials') {
+          return {
+            upsert: vi.fn((payload: Record<string, unknown>) => {
+              insertedNodeTrials.push(payload);
+              return Promise.resolve({ data: payload, error: null });
+            })
+          };
+        }
+
         return {
           select: vi.fn().mockReturnThis(),
           insert: vi.fn().mockResolvedValue({ data: null, error: null }),
@@ -352,7 +452,11 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
       insertedQuestionTrials,
       insertedQuestionDrugs,
       insertedContentVersions,
-      insertedReviewEvents
+      insertedReviewEvents,
+      insertedNodes,
+      insertedEdges,
+      insertedChapterNodes,
+      insertedNodeTrials
     };
   }
 
@@ -917,5 +1021,85 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
     expect(insertedReviewEvents).toHaveLength(1);
     expect(insertedReviewEvents[0].to_status).toBe('draft_ai');
     expect(insertedReviewEvents[0].review_note).toContain('Despublicada automáticamente por reimportación');
+  });
+
+  it('importa nodos de algoritmo, aristas y vincula chapter_nodes correctamente', async () => {
+    const nodeA = {
+      kind: 'start',
+      kicker: 'Evaluación Inicial',
+      title: 'Biopsia Mamaria y Estadificación: RH+/HER2−',
+      detail: 'Confirmación histológica',
+      regimen_name: '',
+      tiers: [1, 3],
+      tier_note: 'Aplica en todos los entornos.',
+      evidence_level: 'ESMO I, A',
+      trial_acronyms: ['BIG 1-98'],
+      sort: 1
+    };
+
+    const nodeB = {
+      kind: 'outcome',
+      kicker: 'Terapia Adyuvante',
+      title: 'Hormonoterapia Adyuvante Estándar',
+      detail: 'Tamoxifeno o Inhibidor de Aromatasa',
+      regimen_name: 'Hormonoterapia',
+      tiers: [1, 3],
+      tier_note: 'Disponible en ambos entornos.',
+      evidence_level: 'ESMO I, A',
+      trial_acronyms: [],
+      sort: 2
+    };
+
+    const edge = {
+      from_node_title: 'Biopsia Mamaria y Estadificación: RH+/HER2−',
+      to_node_title: 'Hormonoterapia Adyuvante Estándar',
+      label: 'Inicio de tratamiento',
+      tone: 'neutral',
+      sort: 1
+    };
+
+    const chapter = {
+      position: 1,
+      title: 'Capítulo 1: Fundamentos Endocrinos',
+      era: '2000–presente',
+      narrative: 'Narrativa de prueba para el capítulo de aprendizaje clínico.',
+      paradigm_shift: 'La hormonoterapia es el estándar indiscutido.',
+      reading_minutes: 5,
+      trial_acronyms: ['BIG 1-98'],
+      drug_names: ['Tamoxifeno'],
+      node_titles: ['Biopsia Mamaria y Estadificación: RH+/HER2−']
+    };
+
+    const testFile = path.join(tempDir, 'algo-test-batch.json');
+    fs.writeFileSync(testFile, JSON.stringify([chapter, nodeA, nodeB, edge]), 'utf8');
+
+    const {
+      mockClient,
+      insertedNodes,
+      insertedEdges,
+      insertedChapterNodes
+    } = createMockImporterSupabase();
+
+    const report = await importFromPath(testFile, {
+      scenarioSlug: 'her2-temprano',
+      client: mockClient
+    });
+
+    expect(report.invalidCount).toBe(0);
+    expect(report.createdCount).toBe(4); // 1 chapter + 2 nodes + 1 edge
+
+    expect(insertedNodes).toHaveLength(2);
+    expect(insertedNodes[0].title).toBe('Biopsia Mamaria y Estadificación: RH+/HER2−');
+    expect(insertedNodes[0].status).toBe('draft_ai');
+    expect(insertedNodes[1].title).toBe('Hormonoterapia Adyuvante Estándar');
+
+    expect(insertedEdges).toHaveLength(1);
+    expect(insertedEdges[0].from_node).toBe(insertedNodes[0].id);
+    expect(insertedEdges[0].to_node).toBe(insertedNodes[1].id);
+    expect(insertedEdges[0].label).toBe('Inicio de tratamiento');
+
+    expect(insertedChapterNodes).toHaveLength(1);
+    expect(insertedChapterNodes[0].chapter_id).toBe('chapter-1-uuid');
+    expect(insertedChapterNodes[0].node_id).toBe(insertedNodes[0].id);
   });
 });

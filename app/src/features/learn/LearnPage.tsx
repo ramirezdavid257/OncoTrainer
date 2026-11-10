@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { AppShell, ScreenHeader, Skeleton } from '../../design-system';
 import { useTabNavigation } from '../navigation/useTabNavigation';
 import { t } from '../../i18n';
@@ -7,7 +8,9 @@ import { ChapterReader } from './components/ChapterReader/ChapterReader';
 import { AlgorithmRenderer } from './components/AlgorithmRenderer/AlgorithmRenderer';
 import {
   FIXTURE_HER2_TEMPRANO_NODES,
-  FIXTURE_HER2_TEMPRANO_EDGES
+  FIXTURE_HER2_TEMPRANO_EDGES,
+  FIXTURE_RH_TEMPRANO_NODES,
+  FIXTURE_RH_TEMPRANO_EDGES
 } from '../../dev/fixtures/algorithmFixtures';
 import styles from './LearnPage.module.css';
 
@@ -15,8 +18,12 @@ type LearnViewMode = 'catalog' | 'chapter' | 'algorithm';
 
 export default function LearnPage(): React.ReactElement {
   const { handleTabChange } = useTabNavigation();
-  const [viewMode, setViewMode] = useState<LearnViewMode>('catalog');
-  const [selectedScenarioSlug, setSelectedScenarioSlug] = useState<string>('her2-temprano');
+  const [searchParams] = useSearchParams();
+  const initialMode = (searchParams.get('view') as LearnViewMode) || 'catalog';
+  const initialScenario = searchParams.get('scenario') || 'her2-temprano';
+
+  const [viewMode, setViewMode] = useState<LearnViewMode>(initialMode);
+  const [selectedScenarioSlug, setSelectedScenarioSlug] = useState<string>(initialScenario);
   const [scenarios, setScenarios] = useState<LearnScenarioSummary[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
 
@@ -106,12 +113,23 @@ export default function LearnPage(): React.ReactElement {
               </button>
             </div>
 
-            <AlgorithmRenderer
-              nodes={FIXTURE_HER2_TEMPRANO_NODES}
-              edges={FIXTURE_HER2_TEMPRANO_EDGES}
-              title="Algoritmo Global de Manejo: Cáncer de Mama Temprano HER2+"
-              showControls={true}
-            />
+            {(() => {
+              const isRh = selectedScenarioSlug === 'rh-adyuvante' || selectedScenarioSlug === 'rh-her2neg-temprano';
+              const algoNodes = isRh ? FIXTURE_RH_TEMPRANO_NODES : FIXTURE_HER2_TEMPRANO_NODES;
+              const algoEdges = isRh ? FIXTURE_RH_TEMPRANO_EDGES : FIXTURE_HER2_TEMPRANO_EDGES;
+              const algoTitle = isRh
+                ? 'Algoritmo Global de Manejo: Cáncer de Mama Temprano RH+/HER2− (Adyuvancia)'
+                : 'Algoritmo Global de Manejo: Cáncer de Mama Temprano HER2+';
+
+              return (
+                <AlgorithmRenderer
+                  nodes={algoNodes}
+                  edges={algoEdges}
+                  title={algoTitle}
+                  showControls={true}
+                />
+              );
+            })()}
           </div>
         )}
 
@@ -218,6 +236,17 @@ export default function LearnPage(): React.ReactElement {
                               <span className={styles.progressLabel} style={{ fontSize: '11px' }}>
                                 En desarrollo de contenido clínico
                               </span>
+                              {(scen.slug === 'rh-adyuvante' || scen.slug === 'rh-her2neg-temprano') && (
+                                <button
+                                  type="button"
+                                  className={styles.secondaryActionBtn}
+                                  onClick={() => handleOpenAlgorithm(scen.slug)}
+                                  data-testid={`view-algo-btn-${scen.slug}`}
+                                  style={{ marginTop: 'var(--space-2)' }}
+                                >
+                                  Ver Algoritmo (Borrador)
+                                </button>
+                              )}
                             </div>
                           )}
                         </div>

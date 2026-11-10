@@ -1,0 +1,149 @@
+[
+  {
+    "from_node_title": "Confirmación Histológica y Estadificación: RH+/HER2− (RE y/o RP ≥ 1%, HER2 negativo)",
+    "to_node_title": "¿Tumor resecable de muy bajo riesgo (pT1a-b pN0 ≤ 1 cm, G1-2) o tumor de mayor tamaño/ganglios positivos?",
+    "label": "(flujo directo)",
+    "tone": "neutral",
+    "sort": 1
+  },
+  {
+    "from_node_title": "¿Tumor resecable de muy bajo riesgo (pT1a-b pN0 ≤ 1 cm, G1-2) o tumor de mayor tamaño/ganglios positivos?",
+    "to_node_title": "Tumor pT1a-b pN0 de Muy Bajo Riesgo: Hormonoterapia Exclusiva × 5 Años",
+    "label": "pT1a-b pN0 (≤ 1 cm) G1-2",
+    "tone": "neutral",
+    "sort": 2
+  },
+  {
+    "from_node_title": "¿Tumor resecable de muy bajo riesgo (pT1a-b pN0 ≤ 1 cm, G1-2) o tumor de mayor tamaño/ganglios positivos?",
+    "to_node_title": "¿Disponibilidad de plataforma multigénica (Oncotype DX) en pN0/pN1 o estratificación clínico-patológica?",
+    "label": "≥ pT1c o pN+ axilar",
+    "tone": "yes",
+    "sort": 3
+  },
+  {
+    "from_node_title": "¿Disponibilidad de plataforma multigénica (Oncotype DX) en pN0/pN1 o estratificación clínico-patológica?",
+    "to_node_title": "Desescalamiento: Terapia Endocrina Exclusiva (RS ≤ 25 en pN0 o Posmenopáusica pN1)",
+    "label": "RS ≤ 25 (o bajo riesgo clínico)",
+    "tone": "yes",
+    "sort": 4
+  },
+  {
+    "from_node_title": "¿Disponibilidad de plataforma multigénica (Oncotype DX) en pN0/pN1 o estratificación clínico-patológica?",
+    "to_node_title": "Quimioterapia Adyuvante (Esquema Basado en Taxanos ± Antraciclinas)",
+    "label": "RS > 25 (o pN2-3 / alto riesgo clínico / premenopáusica pN1)",
+    "tone": "no",
+    "sort": 5
+  },
+  {
+    "from_node_title": "Tumor pT1a-b pN0 de Muy Bajo Riesgo: Hormonoterapia Exclusiva × 5 Años",
+    "to_node_title": "¿Estado menopáusico de la paciente: Posmenopáusica vs Premenopáusica?",
+    "label": "Iniciar terapia endocrina",
+    "tone": "neutral",
+    "sort": 6
+  },
+  {
+    "from_node_title": "Desescalamiento: Terapia Endocrina Exclusiva (RS ≤ 25 en pN0 o Posmenopáusica pN1)",
+    "to_node_title": "¿Estado menopáusico de la paciente: Posmenopáusica vs Premenopáusica?",
+    "label": "Iniciar terapia endocrina",
+    "tone": "neutral",
+    "sort": 7
+  },
+  {
+    "from_node_title": "Quimioterapia Adyuvante (Esquema Basado en Taxanos ± Antraciclinas)",
+    "to_node_title": "¿Estado menopáusico de la paciente: Posmenopáusica vs Premenopáusica?",
+    "label": "Tras finalizar quimioterapia",
+    "tone": "neutral",
+    "sort": 8
+  },
+  {
+    "from_node_title": "¿Estado menopáusico de la paciente: Posmenopáusica vs Premenopáusica?",
+    "to_node_title": "Posmenopáusicas: Inhibidor de Aromatasa × 5–10 Años + Ácido Zoledrónico Adyuvante",
+    "label": "Posmenopáusica",
+    "tone": "neutral",
+    "sort": 9
+  },
+  {
+    "from_node_title": "¿Estado menopáusico de la paciente: Posmenopáusica vs Premenopáusica?",
+    "to_node_title": "¿Riesgo Intermedio/Alto en Premenopáusicas (pN+, Quimio Previa, < 35–40 Años)?",
+    "label": "Premenopáusica",
+    "tone": "neutral",
+    "sort": 10
+  },
+  {
+    "from_node_title": "¿Riesgo Intermedio/Alto en Premenopáusicas (pN+, Quimio Previa, < 35–40 Años)?",
+    "to_node_title": "Premenopáusicas de Bajo Riesgo: Tamoxifeno Monoterapia × 5 Años",
+    "label": "Bajo riesgo (pT1 pN0, sin quimioterapia)",
+    "tone": "neutral",
+    "sort": 11
+  },
+  {
+    "from_node_title": "¿Riesgo Intermedio/Alto en Premenopáusicas (pN+, Quimio Previa, < 35–40 Años)?",
+    "to_node_title": "Premenopáusicas de Riesgo: Supresión Ovárica (OFS) + Exemestano o Tamoxifeno × 5 Años",
+    "label": "Riesgo intermedio/alto (pN+, quimio previa, < 35-40 a)",
+    "tone": "yes",
+    "sort": 12
+  },
+  {
+    "from_node_title": "Premenopáusicas de Bajo Riesgo: Tamoxifeno Monoterapia × 5 Años",
+    "to_node_title": "Consolidación y Adherencia a Terapia Endocrina Adyuvante (5 a 10 Años)",
+    "label": "Completar tamoxifeno 5 años",
+    "tone": "neutral",
+    "sort": 13
+  },
+  {
+    "from_node_title": "Posmenopáusicas: Inhibidor de Aromatasa × 5–10 Años + Ácido Zoledrónico Adyuvante",
+    "to_node_title": "¿Alto Riesgo Clínico-Patológico para Inhibidor de CDK4/6 (monarchE / NATALEE)?",
+    "label": "Evaluar intensificación",
+    "tone": "neutral",
+    "sort": 14
+  },
+  {
+    "from_node_title": "Premenopáusicas de Riesgo: Supresión Ovárica (OFS) + Exemestano o Tamoxifeno × 5 Años",
+    "to_node_title": "¿Alto Riesgo Clínico-Patológico para Inhibidor de CDK4/6 (monarchE / NATALEE)?",
+    "label": "Evaluar intensificación",
+    "tone": "neutral",
+    "sort": 15
+  },
+  {
+    "from_node_title": "¿Alto Riesgo Clínico-Patológico para Inhibidor de CDK4/6 (monarchE / NATALEE)?",
+    "to_node_title": "Inhibidor de CDK4/6 Adyuvante: Abemaciclib × 2 Años o Ribociclib × 3 Años + Terapia Endocrina",
+    "label": "SÍ: Criterios monarchE o NATALEE",
+    "tone": "yes",
+    "sort": 16
+  },
+  {
+    "from_node_title": "¿Alto Riesgo Clínico-Patológico para Inhibidor de CDK4/6 (monarchE / NATALEE)?",
+    "to_node_title": "¿Mutación Germinal Patogénica en BRCA1/2 de Alto Riesgo (Criterios OlympiA)?",
+    "label": "NO alto riesgo o Recursos limitados",
+    "tone": "no",
+    "sort": 17
+  },
+  {
+    "from_node_title": "Inhibidor de CDK4/6 Adyuvante: Abemaciclib × 2 Años o Ribociclib × 3 Años + Terapia Endocrina",
+    "to_node_title": "¿Mutación Germinal Patogénica en BRCA1/2 de Alto Riesgo (Criterios OlympiA)?",
+    "label": "Evaluar mutación germinal",
+    "tone": "neutral",
+    "sort": 18
+  },
+  {
+    "from_node_title": "¿Mutación Germinal Patogénica en BRCA1/2 de Alto Riesgo (Criterios OlympiA)?",
+    "to_node_title": "Olaparib Adyuvante 300 mg c/12h × 1 Año",
+    "label": "SÍ: Mutación patogénica gBRCA1/2",
+    "tone": "yes",
+    "sort": 19
+  },
+  {
+    "from_node_title": "¿Mutación Germinal Patogénica en BRCA1/2 de Alto Riesgo (Criterios OlympiA)?",
+    "to_node_title": "Consolidación y Adherencia a Terapia Endocrina Adyuvante (5 a 10 Años)",
+    "label": "NO mutación o prueba no disponible",
+    "tone": "no",
+    "sort": 20
+  },
+  {
+    "from_node_title": "Olaparib Adyuvante 300 mg c/12h × 1 Año",
+    "to_node_title": "Consolidación y Adherencia a Terapia Endocrina Adyuvante (5 a 10 Años)",
+    "label": "Al completar 1 año de olaparib",
+    "tone": "neutral",
+    "sort": 21
+  }
+]

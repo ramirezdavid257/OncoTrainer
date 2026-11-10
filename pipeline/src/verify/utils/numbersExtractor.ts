@@ -78,7 +78,7 @@ export function normalizeAbstractText(abstractText: string): string {
   if (!abstractText) return '';
   let a = decodeHtmlEntities(abstractText);
   a = a.replace(/·|&#xb7;|&middot;/g, '.');
-  a = a.replace(/[\u00a0\u2009\u202f]/g, ' ');
+  a = a.replace(/[\u00a0\u2000-\u200b\u202f]/g, ' ');
   // Separador de miles entre dígitos (ej. "1,550", "4,089" -> "1550", "4089")
   a = a.replace(/(?<=\d)[ ,](?=\d{3}\b)/g, '');
   // Cero inicial omitido en decimales (ej. ".0338" -> "0.0338", ".001" -> "0.001")
@@ -1053,7 +1053,7 @@ export function getAcronymTokens(acronym?: string): string[] {
 export function sentenceMentionsToken(sentence: string, token: string): boolean {
   if (!token || !token.trim()) return false;
   const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const pattern = new RegExp(`(^|[^a-zA-Z0-9_-])${escaped}([^a-zA-Z0-9_-]|$)`, 'i');
+  const pattern = new RegExp(`(^|[^a-zA-Z0-9_/-])${escaped}([^a-zA-Z0-9_/-]|$)`, 'i');
   return pattern.test(sentence);
 }
 
@@ -1092,6 +1092,24 @@ export function extractRationaleForDoi(
         tokens: Array.from(new Set([...existing.tokens, ...acronymTokens]))
       });
     }
+  }
+
+  // Limpiar colisiones entre ensayos: si el acrónimo completo de un ensayo T1 es idéntico a un subtoken de T2,
+  // remover ese subtoken de T2 para que las oraciones de T1 no se atribuyan erróneamente a T2 (ej. 'SOFT' vs 'SOFT/TEXT').
+  const allFullAcronyms = new Set(
+    Array.from(trialsMap.values())
+      .map((t) => t.acronym?.trim().toLowerCase())
+      .filter(Boolean) as string[]
+  );
+
+  for (const entry of trialsMap.values()) {
+    entry.tokens = entry.tokens.filter((tok) => {
+      const tokLower = tok.trim().toLowerCase();
+      if (entry.acronym && tokLower !== entry.acronym.trim().toLowerCase() && allFullAcronyms.has(tokLower)) {
+        return false;
+      }
+      return true;
+    });
   }
 
   if (trialsMap.size <= 1) return rationale;

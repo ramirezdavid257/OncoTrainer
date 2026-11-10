@@ -477,6 +477,8 @@ async function main(): Promise<void> {
       console.log(`  - Editadas y aprobadas:       ${result.editedAndApprovedCount}`);
       console.log(`  - Piden cambios (regen):      ${result.regenCount}`);
       console.log(`  - Rechazadas (reject):        ${result.rejectedCount}`);
+      console.log(`  - Reclasificadas (reclassify): ${result.reclassifiedCount}`);
+      console.log(`  - Restauradas (restore):      ${result.restoredCount}`);
       console.log(`\nArchivo de resultados:        ${result.resultMarkdownPath}`);
 
       const failures = result.details.filter((d) => !d.success);

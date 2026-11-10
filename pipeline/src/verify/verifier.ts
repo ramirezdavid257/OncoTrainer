@@ -537,6 +537,7 @@ export async function verifySingleQuestion(
     duplicateThreshold?: number;
     isNewPiece?: boolean;
     catalogTrials?: CatalogTrialEntry[];
+    excludeQuestionIds?: string[];
   }
 ): Promise<{ checks: VerificationCheckItem[]; blockFailures: string[]; warnings: string[] }> {
   const supabase = options.client;
@@ -877,17 +878,49 @@ export async function verifySingleQuestion(
   // 5. Extraer DOIs citados
   const citedDois = extractDoisInText(`${rationale} ${guidelineRef} ${stem} ` + questionOpts.map((o) => o.explanation).join(' '));
 
-  // Buscar también si está enlazado a trials en Supabase
-  const { data: linkedTrials } = await supabase
+  // Buscar también si está enlazado a trials en Supabase (por questionId o por IDs previos en excludeQuestionIds)
+  const lookupQuestionIds = [questionId, ...(options.excludeQuestionIds || [])];
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const qtQuery: any = supabase
     .from('question_trials')
-    .select('trial_id, trials(doi, title)')
-    .eq('question_id', questionId);
+    .select('trial_id, trials(doi, title)');
+
+  const { data: linkedTrials } = typeof qtQuery?.in === 'function'
+    ? await qtQuery.in('question_id', lookupQuestionIds)
+    : typeof qtQuery?.eq === 'function'
+      ? await qtQuery.eq('question_id', questionId)
+      : { data: [] };
 
   for (const lt of linkedTrials || []) {
     const rawD = (lt.trials as { doi?: string; title?: string })?.doi;
     if (rawD) {
       const d = normalizeDoi(rawD);
       if (d && !citedDois.includes(d)) citedDois.push(d);
+    }
+  }
+
+  // Si la pregunta en memoria incluye trial_ids (antes de insertar en question_trials)
+  const memoryTrialIds: string[] = Array.isArray(question.trial_ids)
+    ? (question.trial_ids as string[])
+    : Array.isArray((question as Record<string, unknown>).question_trials)
+      ? ((question as Record<string, unknown>).question_trials as Array<{ trial_id?: string; id?: string }>).map((t) => t.trial_id || t.id || '').filter(Boolean)
+      : [];
+
+  if (memoryTrialIds.length > 0) {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const memQuery: any = supabase
+      .from('trials')
+      .select('id, doi, title');
+    const { data: memTrials } = typeof memQuery?.in === 'function'
+      ? await memQuery.in('id', memoryTrialIds)
+      : typeof memQuery?.eq === 'function'
+        ? await memQuery.eq('id', memoryTrialIds[0])
+        : { data: [] };
+    for (const mt of memTrials || []) {
+      if (mt.doi) {
+        const d = normalizeDoi(mt.doi);
+        if (d && !citedDois.includes(d)) citedDois.push(d);
+      }
     }
   }
 
@@ -920,7 +953,7 @@ export async function verifySingleQuestion(
         // Verificar contra el título citado en rationale o en tabla trials si existe
         let titleToCompare = '';
         const matchingLinked = linkedTrials?.find(
-          (lt) => normalizeDoi((lt.trials as { doi?: string })?.doi || '') === doi
+          (lt: { trials?: unknown }) => normalizeDoi(((lt.trials as { doi?: string })?.doi) || '') === doi
         );
         if (matchingLinked) {
           titleToCompare = (matchingLinked.trials as { title?: string })?.title || '';
@@ -965,11 +998,12 @@ export async function verifySingleQuestion(
         blockFailures.push(`No se encontró registro o abstract en PubMed para el DOI '${doi}'.`);
       } else if (pubmedArticle.abstract) {
         // Actualizar abstract_snapshot en trials si el ensayo ya existe en la base de datos
-        const { data: dbTrial } = await supabase
+        // eslint-disable-next-line @typescript-eslint/no-explicit-any
+        const trialQ: any = supabase
           .from('trials')
           .select('id, abstract_snapshot, pmid, ci_level, n')
-          .eq('doi', doi)
-          .maybeSingle();
+          .eq('doi', doi);
+        const { data: dbTrial } = (typeof trialQ?.maybeSingle === 'function' ? await trialQ.maybeSingle() : await trialQ) || { data: null };
 
         if (dbTrial) {
           await supabase
@@ -984,11 +1018,12 @@ export async function verifySingleQuestion(
       }
 
       // 5d. Check: trial_registered (warn)
-      const { data: registeredTrial } = await supabase
+      // eslint-disable-next-line @typescript-eslint/no-explicit-any
+      const regQ: any = supabase
         .from('trials')
         .select('id')
-        .eq('doi', doi)
-        .maybeSingle();
+        .eq('doi', doi);
+      const { data: registeredTrial } = (typeof regQ?.maybeSingle === 'function' ? await regQ.maybeSingle() : await regQ) || { data: null };
 
       const isRegistered = Boolean(registeredTrial);
       checks.push({
@@ -1113,6 +1148,7 @@ export async function verifySingleQuestion(
   // 7. Check: near_duplicate (block)
   // Excluye la cadena de regeneración completa (en ambos sentidos) y las piezas en rejected o reemplazadas.
   const chainIds = await getRegenerationChainIds(supabase, questionId);
+  const excludeIds = new Set<string>([...(options.excludeQuestionIds || [])]);
 
   interface SiblingOption {
     letter?: string;
@@ -1160,8 +1196,8 @@ export async function verifySingleQuestion(
     .sort();
 
   for (const sibling of siblingQuestions || []) {
-    // Excluir si pertenece a la cadena de regeneración
-    if (chainIds.has(sibling.id)) continue;
+    // Excluir si pertenece a la cadena de regeneración o a IDs explícitamente excluidos (ej. versión previa que será reemplazada)
+    if (chainIds.has(sibling.id) || excludeIds.has(sibling.id)) continue;
     // Excluir piezas en rejected o superseded
     if (sibling.status === 'rejected' || sibling.status === 'superseded') continue;
 

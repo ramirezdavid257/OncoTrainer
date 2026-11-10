@@ -299,12 +299,17 @@ export async function importFromPath(
 
   const supabase = options.client || createPipelineSupabaseClient();
 
-  // Ordenar items para procesar ensayos antes que preguntas y casos
-  validItemsToInsert.sort((a, b) => {
-    if (a.type === 'ensayo' && b.type !== 'ensayo') return -1;
-    if (a.type !== 'ensayo' && b.type === 'ensayo') return 1;
-    return 0;
-  });
+  // Ordenar items para procesar: ensayos, capítulos, nodos, aristas, luego preguntas y flashcards
+  const typePriority: Record<string, number> = {
+    ensayo: 1,
+    capitulo_ruta: 2,
+    nodo_algoritmo: 3,
+    arista_algoritmo: 4,
+    flashcard: 5,
+    pregunta_control: 6,
+    caso_clinico: 7
+  };
+  validItemsToInsert.sort((a, b) => (typePriority[a.type] || 99) - (typePriority[b.type] || 99));
 
   // Validar escenario obligatorio si hay preguntas o casos clínicos
   const hasQuestions = validItemsToInsert.some(
@@ -314,11 +319,7 @@ export async function importFromPath(
   let defaultScenarioId: string | null = null;
   let defaultChapterId: string | null = null;
 
-  if (hasQuestions) {
-    if (!options.scenarioSlug) {
-      throw new Error('El parámetro --scenario <slug> es obligatorio para importar casos y preguntas.');
-    }
-
+  if (options.scenarioSlug) {
     const dbSlug = resolveDbScenarioSlug(options.scenarioSlug);
     const { data: scData, error: scErr } = await supabase
       .from('scenarios')
@@ -342,6 +343,8 @@ export async function importFromPath(
       .maybeSingle();
 
     defaultChapterId = chData?.id ?? null;
+  } else if (hasQuestions) {
+    throw new Error('El parámetro --scenario <slug> es obligatorio para importar casos y preguntas.');
   }
 
   // Pre-cargar catálogo de fármacos para vinculación rápida y advertencias
@@ -1143,6 +1146,234 @@ export async function importFromPath(
       }
 
       report.createdCount++;
+    }
+
+    // 5. Tipo: NODO_ALGORITMO
+    else if (item.type === 'nodo_algoritmo') {
+      const scenarioId = (item.data.scenario_id as string) || defaultScenarioId;
+      const title = String(item.data.title);
+      const kind = String(item.data.kind);
+      const sort = Number(item.data.sort || 0);
+
+      if (!scenarioId) {
+        report.errors.push({
+          file: item.file,
+          index: item.itemIndex,
+          type: item.type,
+          errors: ['scenario_id es obligatorio para importar nodo_algoritmo.']
+        });
+        report.invalidCount++;
+        continue;
+      }
+
+      // Comprobar si ya existe por (scenario_id, title)
+      const { data: existingNode } = await supabase
+        .from('algorithm_nodes')
+        .select('*')
+        .eq('scenario_id', scenarioId)
+        .eq('title', title)
+        .maybeSingle();
+
+      const rawTiers = Array.isArray(item.data.tiers) ? (item.data.tiers as number[]) : [1, 3];
+      const tiers = rawTiers.filter((t) => t === 1 || t === 3);
+
+      const nodePayload = {
+        scenario_id: scenarioId,
+        kind,
+        kicker: (item.data.kicker as string) || null,
+        title,
+        detail: (item.data.detail as string) || null,
+        regimen_id: null,
+        tiers,
+        tier_note: (item.data.tier_note as string) || null,
+        evidence_level: (item.data.evidence_level as string) || null,
+        sort,
+        status: 'draft_ai',
+        origin: 'ai',
+        generation_job_id: jobId
+      };
+
+      let nodeId: string | null = null;
+      if (existingNode) {
+        const isSame =
+          existingNode.kind === kind &&
+          (existingNode.kicker || null) === nodePayload.kicker &&
+          (existingNode.detail || null) === nodePayload.detail &&
+          (existingNode.tier_note || null) === nodePayload.tier_note &&
+          (existingNode.evidence_level || null) === nodePayload.evidence_level &&
+          existingNode.sort === sort &&
+          JSON.stringify(existingNode.tiers || []) === JSON.stringify(tiers);
+
+        if (isSame) {
+          report.skippedCount++;
+          nodeId = existingNode.id;
+        } else {
+          await supabase.from('algorithm_nodes').update(nodePayload).eq('id', existingNode.id);
+          nodeId = existingNode.id;
+          report.createdCount++;
+        }
+      } else {
+        const { data: newNode, error: nErr } = await supabase
+          .from('algorithm_nodes')
+          .insert(nodePayload)
+          .select('id')
+          .single();
+
+        if (nErr || !newNode) {
+          report.errors.push({
+            file: item.file,
+            index: item.itemIndex,
+            type: item.type,
+            errors: [`Error insertando nodo de algoritmo: ${nErr?.message || 'Fallo desconocido'}`]
+          });
+          report.invalidCount++;
+          continue;
+        }
+        nodeId = newNode.id;
+        report.createdCount++;
+      }
+
+      // Vincular node_trials si se proveyeron trial_acronyms
+      if (nodeId && Array.isArray(item.data.trial_acronyms)) {
+        for (const acr of item.data.trial_acronyms as string[]) {
+          const { data: tr } = await supabase.from('trials').select('id').eq('acronym', acr).maybeSingle();
+          if (tr) {
+            await supabase
+              .from('node_trials')
+              .upsert({ node_id: nodeId, trial_id: tr.id }, { onConflict: 'node_id,trial_id' });
+          }
+        }
+      }
+    }
+
+    // 6. Tipo: ARISTA_ALGORITMO
+    else if (item.type === 'arista_algoritmo') {
+      const scenarioId = (item.data.scenario_id as string) || defaultScenarioId;
+      const fromTitle = String(item.data.from_node_title);
+      const toTitle = String(item.data.to_node_title);
+      const label = (item.data.label as string) || null;
+      const tone = (item.data.tone as string) || 'neutral';
+      const sort = Number(item.data.sort || 0);
+
+      if (!scenarioId) {
+        report.errors.push({
+          file: item.file,
+          index: item.itemIndex,
+          type: item.type,
+          errors: ['scenario_id es obligatorio para importar arista_algoritmo.']
+        });
+        report.invalidCount++;
+        continue;
+      }
+
+      // Buscar nodos origen y destino por título y scenario_id
+      const { data: fromNode } = await supabase
+        .from('algorithm_nodes')
+        .select('id')
+        .eq('scenario_id', scenarioId)
+        .eq('title', fromTitle)
+        .maybeSingle();
+
+      const { data: toNode } = await supabase
+        .from('algorithm_nodes')
+        .select('id')
+        .eq('scenario_id', scenarioId)
+        .eq('title', toTitle)
+        .maybeSingle();
+
+      if (!fromNode || !toNode) {
+        report.errors.push({
+          file: item.file,
+          index: item.itemIndex,
+          type: item.type,
+          errors: [
+            `No se pudieron resolver los nodos para la arista: from='${fromTitle}' (${fromNode?.id}), to='${toTitle}' (${toNode?.id})`
+          ]
+        });
+        report.invalidCount++;
+        continue;
+      }
+
+      // Comprobar si ya existe la arista (scenario_id, from_node, to_node)
+      const { data: existingEdge } = await supabase
+        .from('algorithm_edges')
+        .select('id, label, tone, sort')
+        .eq('scenario_id', scenarioId)
+        .eq('from_node', fromNode.id)
+        .eq('to_node', toNode.id)
+        .maybeSingle();
+
+      if (existingEdge) {
+        const isSame =
+          (existingEdge.label || null) === label &&
+          existingEdge.tone === tone &&
+          existingEdge.sort === sort;
+
+        if (isSame) {
+          report.skippedCount++;
+        } else {
+          await supabase
+            .from('algorithm_edges')
+            .update({ label, tone, sort })
+            .eq('id', existingEdge.id);
+          report.createdCount++;
+        }
+      } else {
+        const { error: eErr } = await supabase.from('algorithm_edges').insert({
+          scenario_id: scenarioId,
+          from_node: fromNode.id,
+          to_node: toNode.id,
+          label,
+          tone,
+          sort
+        });
+
+        if (eErr) {
+          report.errors.push({
+            file: item.file,
+            index: item.itemIndex,
+            type: item.type,
+            errors: [`Error insertando arista en BD: ${eErr.message}`]
+          });
+          report.invalidCount++;
+          continue;
+        }
+        report.createdCount++;
+      }
+    }
+  }
+
+  // Post-proceso: vincular chapter_nodes si los capítulos importados especificaron node_titles
+  for (const item of validItemsToInsert.filter((i) => i.type === 'capitulo_ruta')) {
+    if (Array.isArray(item.data.node_titles) && item.data.node_titles.length > 0) {
+      const scenarioId = (item.data.scenario_id as string) || defaultScenarioId;
+      const position = Number(item.data.position || 1);
+      const { data: ch } = await supabase
+        .from('route_chapters')
+        .select('id')
+        .eq('scenario_id', scenarioId)
+        .eq('position', position)
+        .maybeSingle();
+
+      if (ch) {
+        for (const nTitle of item.data.node_titles as string[]) {
+          const { data: node } = await supabase
+            .from('algorithm_nodes')
+            .select('id')
+            .eq('scenario_id', scenarioId)
+            .eq('title', nTitle)
+            .maybeSingle();
+
+          if (node) {
+            await supabase
+              .from('chapter_nodes')
+              .upsert(
+                { chapter_id: ch.id, node_id: node.id },
+                { onConflict: 'chapter_id,node_id' }
+              );
+          }
+        }
+      }
     }
   }
 

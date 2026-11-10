@@ -49,8 +49,8 @@ export function detectEntityType(
   if (data.generic_name && (data.mechanism_of_action || data.administration_route)) return 'farmaco';
   if (data.cycle_length_days || data.cycle_days || (data.drugs && data.emetogenic_risk)) return 'esquema';
   if (data.category && (data.grades || data.severity)) return 'toxicidad';
-  if (data.node_type && data.label) return 'nodo_algoritmo';
-  if (data.from_node_id && data.to_node_id) return 'arista_algoritmo';
+  if ((data.node_type && data.label) || (data.kind && data.title && data.evidence_level)) return 'nodo_algoritmo';
+  if ((data.from_node_id && data.to_node_id) || (data.from_node_title && data.to_node_title)) return 'arista_algoritmo';
   if (data.reading_minutes && data.narrative) return 'capitulo_ruta';
   if (data.tnm_stage && data.biomarkers) return 'escenario';
   if (data.name && data.description && data.slug && data.mechanism) return 'familia';
