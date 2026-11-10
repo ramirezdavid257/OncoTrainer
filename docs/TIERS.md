@@ -40,6 +40,7 @@ En la interfaz siempre se muestra el nombre del entorno. En ningún texto visibl
 | Atezolizumab | No | Sí |
 | Nab-paclitaxel | No | Sí |
 | Doxorrubicina liposomal pegilada | No | Sí |
+| Denosumab | No | Sí |
 | Neratinib | No | Sí |
 | Pertuzumab | No | Sí |
 | Anticuerpos conjugados (T-DM1, T-DXd, sacituzumab) | No | Sí |
