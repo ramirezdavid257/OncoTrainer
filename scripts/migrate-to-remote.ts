@@ -27,9 +27,12 @@ const LOCAL_URL = localEnv.VITE_SUPABASE_URL || 'http://localhost:54321';
 const LOCAL_KEY = localEnv.E2E_SUPABASE_SERVICE_ROLE_KEY || 'mock-local-service-key';
 
 const REMOTE_URL = remoteEnv.VITE_SUPABASE_URL || 'https://zrkyigwdaubndlsmjcux.supabase.co';
-const REMOTE_KEY = remoteEnv.E2E_SUPABASE_SERVICE_ROLE_KEY || 'REDACTED_SUPABASE_SECRET';
+const REMOTE_KEY = remoteEnv.E2E_SUPABASE_SERVICE_ROLE_KEY;
 const PROJECT_REF = 'zrkyigwdaubndlsmjcux';
-const TOKEN = process.env.SUPABASE_ACCESS_TOKEN || 'REDACTED_SUPABASE_PAT';
+const TOKEN = process.env.SUPABASE_ACCESS_TOKEN || remoteEnv.SUPABASE_ACCESS_TOKEN;
+if (!TOKEN) {
+  throw new Error('SUPABASE_ACCESS_TOKEN no encontrado en variables de entorno ni en app/.env.remote');
+}
 
 const localClient: SupabaseClient = createClient(LOCAL_URL, LOCAL_KEY, {
   auth: { autoRefreshToken: false, persistSession: false }

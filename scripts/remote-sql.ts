@@ -18,7 +18,10 @@ function parseEnvFile(filePath: string): Record<string, string> {
 
 const remoteEnv = parseEnvFile(path.resolve(__dirname, '../app/.env.remote'));
 const PROJECT_REF = 'zrkyigwdaubndlsmjcux';
-const TOKEN = process.env.SUPABASE_ACCESS_TOKEN || 'REDACTED_SUPABASE_PAT';
+const TOKEN = process.env.SUPABASE_ACCESS_TOKEN || remoteEnv.SUPABASE_ACCESS_TOKEN;
+if (!TOKEN) {
+  throw new Error('SUPABASE_ACCESS_TOKEN no encontrado en variables de entorno ni en app/.env.remote');
+}
 
 export async function executeRemoteSql(query: string): Promise<any> {
   const res = await fetch(`https://api.supabase.com/v1/projects/${PROJECT_REF}/database/query`, {
