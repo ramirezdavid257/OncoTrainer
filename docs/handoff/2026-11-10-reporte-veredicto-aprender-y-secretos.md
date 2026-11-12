@@ -32,7 +32,7 @@ Siguiendo la instrucción obligatoria:
 #### 3. Auditoría exhaustiva del historial (`git log -p --all`)
 - **Comando:** `git log -p --all -S"sbp_"`
 - **Hallazgo crítico:** Se encontró un Personal Access Token (PAT) de Supabase en texto claro:
-  - **Token:** `REDACTED_SUPABASE_PAT`
+  - **Token:** `[REDACTED_SUPABASE_PAT]`
   - **Commits en el historial:**
     - `ac629efd6de76f97eac275aff8f5a68ecf48c91c` (*fix(remote): resolver tipos y dependencias para migracion a supabase remoto*)
     - `cdfd73f49ed521a5dcc2131ed516ebc51cce7f85` (*feat(remote): script para aplicar migraciones sobre proyecto remoto*)
@@ -195,7 +195,7 @@ Siguiendo la instrucción obligatoria:
 
 ### Preguntas para el coordinador y el Dr. Ramírez
 
-1. **Gestión del secreto en historial Git:** El token `REDACTED_SUPABASE_PAT` está presente en los commits `ac629efd` y `cdfd73f4` y en 3 scripts de `scripts/`. ¿Desean que:
+1. **Gestión del secreto en historial Git:** El token de Supabase Management API está presente en los commits `ac629efd` y `cdfd73f4` y en 3 scripts de `scripts/`. ¿Desean que:
    - a) Se roten las credenciales en Supabase y se limpie el historial local con `git filter-repo` antes de hacer push a `ramirezdavid257/OncoTrainer.git`?
    - b) Se elimine el token de los archivos en HEAD y se genere una rama limpia para el primer push?
 2. **Revisión clínica de Aprender:** Todos los archivos exportados están listos en `docs/review/rh-her2neg-temprano/` para la revisión y veredicto definitivo del Dr. David Ramírez.

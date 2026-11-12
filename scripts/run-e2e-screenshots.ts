@@ -3,8 +3,30 @@ import { createClient } from '@supabase/supabase-js';
 import path from 'node:path';
 import fs from 'node:fs';
 
-const REMOTE_URL = 'https://zrkyigwdaubndlsmjcux.supabase.co';
-const REMOTE_SERVICE = 'REDACTED_SUPABASE_SECRET';
+function parseEnvFile(filePath: string): Record<string, string> {
+  const result: Record<string, string> = {};
+  if (!fs.existsSync(filePath)) return result;
+  const content = fs.readFileSync(filePath, 'utf8');
+  for (const line of content.split('\n')) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith('#')) continue;
+    const eqIdx = trimmed.indexOf('=');
+    if (eqIdx !== -1) {
+      result[trimmed.slice(0, eqIdx).trim()] = trimmed.slice(eqIdx + 1).trim();
+    }
+  }
+  return result;
+}
+
+const pipelineEnv = parseEnvFile(path.resolve(__dirname, '../pipeline/.env.local'));
+const remoteEnv = parseEnvFile(path.resolve(__dirname, '../app/.env.remote'));
+
+const REMOTE_URL = process.env.VITE_SUPABASE_URL || remoteEnv.VITE_SUPABASE_URL || pipelineEnv.SUPABASE_URL || 'https://zrkyigwdaubndlsmjcux.supabase.co';
+const REMOTE_SERVICE = process.env.SUPABASE_SERVICE_ROLE_KEY || remoteEnv.E2E_SUPABASE_SERVICE_ROLE_KEY || pipelineEnv.SUPABASE_SERVICE_ROLE_KEY;
+
+if (!REMOTE_SERVICE) {
+  throw new Error('Clave service_role no encontrada en variables de entorno, app/.env.remote ni pipeline/.env.local');
+}
 const PROD_URL = 'https://oncotrainer.vercel.app';
 
 const supabaseAdmin = createClient(REMOTE_URL, REMOTE_SERVICE, {
