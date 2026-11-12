@@ -25,6 +25,7 @@ En la interfaz siempre se muestra el nombre del entorno. En ningún texto visibl
 | G-CSF (filgrastim) | Sí | Sí |
 | Vinorelbina | Sí | Sí |
 | Everolimus | Sí | Sí |
+| Fulvestrant | Sí | Sí |
 | Gemcitabina | Sí | Sí |
 | Radioterapia externa y radiocirugía estereotáctica (SRS) | Sí | Sí |
 | FISH/ISH HER2, Oncotype DX y otras pruebas genómicas | No | Sí |

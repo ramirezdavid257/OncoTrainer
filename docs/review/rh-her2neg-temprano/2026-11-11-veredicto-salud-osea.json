@@ -1,0 +1,100 @@
+{
+  "scenario": "rh-adyuvante",
+  "reviewer": "coordinador-ia@oncotrainer.local",
+  "date": "2026-11-11",
+  "note": "Casos de salud ósea (8) y fichas ABCSG-12, ABCSG-18 y D-CARE. Ver 2026-11-11-veredicto-salud-osea.md",
+  "items": [
+    {
+      "id": "d5d93860",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Ficha ABCSG-12 verificada: DOI y abstract correctos."
+    },
+    {
+      "id": "09602191",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Ficha ABCSG-18 verificada. Solo citar fracturas y subgrupos de T-score; la SLE no está en el abstract guardado."
+    },
+    {
+      "id": "d98b1914",
+      "entity_type": "trials",
+      "action": "approve",
+      "review_note": "Ficha D-CARE verificada: DOI y abstract correctos."
+    },
+    {
+      "id": "7e9aa094",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto."
+    },
+    {
+      "id": "144f2aee",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto."
+    },
+    {
+      "id": "3235f4a6",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto."
+    },
+    {
+      "id": "8f70431a",
+      "entity_type": "questions",
+      "action": "approve",
+      "review_note": "Revisión clínica del coordinador: correcto; cifras dentro del abstract de ABCSG-18 y D-CARE."
+    },
+    {
+      "id": "8a95ee34",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: se quita la afirmación mecanística sin respaldo ('efecto antineoplásico directo sobre el nicho metastásico').",
+      "changes": {
+        "rationale": "Existe una distinción conceptual fundamental entre el uso antitumoral de los bifosfonatos y la protección esquelética con denosumab en adyuvancia. En mujeres posmenopáusicas candidatas a adyuvancia (EBCTCG), los bifosfonatos adyuvantes como el ácido zoledrónico (4 mg IV cada 6 meses por 3 años) redujeron la recurrencia a distancia (RR 0.82; 2p=0.0003), la recurrencia ósea (RR 0.72; 2p=0.0002) y la mortalidad por cáncer de mama (RR 0.82; 2p=0.002). Por el contrario, denosumab 60 mg SC cada 6 meses se evaluó en ABCSG-18 para mitigar la pérdida ósea inducida por inhibidores de aromatasa, logrando retrasar significativamente la primera fractura clínica frente a placebo (HR 0.50; IC 95% 0.39-0.65; p<0.0001; 92 fracturas vs 176); sin embargo, denosumab no está aprobado como terapia antitumoral adyuvante, y el ensayo D-CARE con denosumab 120 mg fue negativo (HR 0.97; p=0.70). Por tanto, la elección de ácido zoledrónico persigue reducir la recurrencia y la mortalidad por cáncer de mama, mientras que denosumab 60 mg se circunscribe a la salud ósea."
+      }
+    },
+    {
+      "id": "8c50ec75",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: el HR 0.72 de SOFT/TEXT compara exemestano + supresión ovárica frente a tamoxifeno + supresión ovárica, no frente a tamoxifeno solo.",
+      "changes": {
+        "options": [
+          {
+            "match_body": "Sustituir el exemestano por tamoxifeno en monoterapia exclusiva",
+            "explanation": "En premenopáusicas jóvenes de alto riesgo tras quimioterapia, el análisis conjunto de SOFT/TEXT mostró que exemestano más supresión ovárica reduce la recurrencia frente a tamoxifeno más supresión ovárica (HR 0.72; p<0.001); pasar a tamoxifeno solo, sin supresión ovárica, sería todavía menos eficaz y aumentaría el riesgo de recaída."
+          }
+        ]
+      }
+    },
+    {
+      "id": "f845c10b",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: la definición de MRONJ exige más de 8 semanas de hueso expuesto; la viñeta decía 6 semanas.",
+      "changes": {
+        "vignette": "Mujer de 59 años, posmenopáusica, en tratamiento adyuvante por cáncer de mama RH+/HER2− de alto riesgo (pT2 pN1a) con letrozol 2.5 mg diarios y ácido zoledrónico 4 mg intravenoso cada 6 meses (ha completado 3 infusiones semestrales durante 18 meses). Consulta por dolor persistente, inflamación y molestia a la masticación en hemimandíbula derecha de 10 semanas de evolución. Al examen físico orofaríngeo se visualiza un área circunscrita de 7 mm de hueso mandibular expuesto, blanquecino y no vascularizado, con leve eritema perilesional en la cresta alveolar molar inferior derecha, sin antecedentes de radioterapia en cabeza y cuello. Los estudios analíticos muestran función renal y electrolitos normales. Se atiende en un centro oncológico de la red pública. Contexto: Recursos limitados.",
+        "rationale": "La paciente presenta los criterios diagnósticos consensuados de osteonecrosis de los maxilares relacionada con medicamentos (MRONJ): 1) hueso expuesto, o que puede sondarse a través de una fístula intraoral o extraoral, en la región maxilofacial que persiste por más de 8 semanas; 2) tratamiento actual o previo con agentes antirresortivos (ácido zoledrónico); y 3) ausencia de radioterapia en los maxilares y de enfermedad metastásica en los maxilares. Ante una MRONJ estadio 1-2, la conducta según los consensos de ESMO/MASCC/AAOMS comprende: suspender el ácido zoledrónico, interconsulta a cirugía maxilofacial, colutorios de clorhexidina al 0.12% dos a tres veces al día, antibioterapia oral (amoxicilina/clavulánico o clindamicina) si hay sobreinfección o dolor, y control sintomático, manteniendo el tratamiento hormonal adyuvante con letrozol."
+      }
+    },
+    {
+      "id": "9b8191ae",
+      "entity_type": "questions",
+      "action": "edit_and_approve",
+      "review_note": "Edición del coordinador: en ABCSG-18 el denosumab se mantiene mientras dura el inhibidor de aromatasa; T-score -1.4 no es 'normal'; la dosis de transición estudiada es zoledrónico 5 mg (osteoporosis), no 4 mg; denosumab es anticuerpo humano, no humanizado.",
+      "changes": {
+        "vignette": "Mujer de 64 años, posmenopáusica, diagnosticada hace 5 años de cáncer de mama luminal A temprano pT1c pN0. Ha completado 5 años de terapia adyuvante con anastrozol 1 mg/día junto con denosumab 60 mg subcutáneo cada 6 meses, indicado por osteoporosis inducida por inhibidores de aromatasa, conforme a la evidencia del ensayo ABCSG-18. La densitometría ósea de control muestra una mejoría significativa de la masa ósea (T-score en columna lumbar de -1.4, mejorado desde -2.7 basal), sin fracturas ni toxicidad relevante. Al terminar el anastrozol, se acuerda suspender también el denosumab. Se atiende en un centro hospitalario con cobertura integral de salud. Contexto: Recursos óptimos.",
+        "rationale": "Denosumab es un anticuerpo monoclonal completamente humano dirigido contra RANKL que no se incorpora a la matriz ósea (a diferencia de los bifosfonatos, que se fijan a la hidroxiapatita). En consecuencia, cuando cesa su administración semestral (evaluada en ABCSG-18 para la protección esquelética frente a inhibidores de aromatasa), se pierde rápidamente el bloqueo de la osteoclastogénesis y aparece un efecto rebote del recambio óseo a partir de los 6 a 9 meses de la última inyección, con elevación de los marcadores de resorción (CTX sérico), pérdida de la densidad mineral ósea ganada y aumento del riesgo de fracturas vertebrales múltiples. Para prevenirlo, las guías de osteoporosis y de oncología recomiendan la transición a un bifosfonato: habitualmente ácido zoledrónico 5 mg IV (dosis de osteoporosis) a los 6 meses de la última dosis de denosumab, o alendronato oral, con control de CTX y densitometría; puede ser necesario repetir el bifosfonato según esos controles.",
+        "options": [
+          {
+            "match_body": "Programar una transición a un bifosfonato",
+            "body": "Programar una transición a un bifosfonato (ácido zoledrónico 5 mg IV, dosis de osteoporosis, o alendronato oral) a los 6 meses de la última dosis de denosumab para evitar el rebote del recambio óseo y las fracturas vertebrales.",
+            "explanation": "Denosumab es un inhibidor reversible de RANKL que no se almacena en el hueso; al suspenderlo hay una activación osteoclástica de rebote con pérdida acelerada de densidad mineral ósea y riesgo de fracturas vertebrales múltiples. Las guías recomiendan un bifosfonato (por ejemplo, ácido zoledrónico 5 mg IV) a los 6 meses de la última inyección, con control de CTX y densitometría."
+          }
+        ]
+      }
+    }
+  ]
+}

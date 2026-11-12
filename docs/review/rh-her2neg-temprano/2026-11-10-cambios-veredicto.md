@@ -10,11 +10,10 @@
 
 - **Antes:** El algoritmo y el capítulo 3 agrupaban RS 0-25 de forma homogénea sin distinguir el umbral biológico y clínico diferencial entre mujeres ≤50 años y >50 años, omitiendo la pregunta abierta que responderá el ensayo OFSET.
 - **Después:** Se desglosó estrictamente el árbol de decisión en pN0:
-- **RS 0-15:** Terapia endocrina sola (ambas edades).
-- **RS 16-20:** En >50 años, HT sola; en ≤50 años, beneficio potencial de quimioterapia adyuvante (~1.6 puntos porcentuales) atribuible en gran parte a la castración química inducida por QT (OFS).
-- **RS 21-25:** En >50 años, HT sola; en ≤50 años, indicación formal de QT + HT (beneficio absoluto de hasta 6.5 puntos porcentuales en recurrencia a distancia).
-- **RS 26-100:** QT + HT mandatoria independiente de la edad.
-- **Nota explícita de OFSET:** Se incorporó en el Capítulo 3 la explicación del ensayo OFSET (NRG-BR009), que responderá si en premenopáusicas con RS 16-25 la adición de quimioterapia aporta beneficio intrínseco o si puede sustituirse por OFS más inhibidor de aromatasa.
+  - **RS 0-15:** Terapia endocrina sola (ambas edades).
+  - **RS 16-25:** En >50 años, terapia endocrina sola; en ≤50 años, se observó algún beneficio de la quimioterapia en el análisis exploratorio de TAILORx, cuya conducta actual es quimioterapia más endocrinoterapia o, como alternativa, supresión ovárica (OFS) más endocrinoterapia.
+  - **RS 26-100:** Quimioterapia más endocrinoterapia mandatoria independiente de la edad.
+  - **Nota explícita de OFSET:** Se incorporó en el Capítulo 3 la explicación del ensayo OFSET (NRG-BR009), que responderá si en premenopáusicas con RS 16-25 la adición de quimioterapia aporta beneficio intrínseco o si puede sustituirse por OFS más inhibidor de aromatasa.
 - **Impacto:** *Nodos 3, 4, 5 y Capítulo 3 actualizados.*
 
 ---
@@ -22,10 +21,10 @@
 ### Punto 2: Jerarquía biológica: gBRCA y Olaparib ANTES de la decisión de CDK4/6 en alto riesgo
 
 - **Antes:** El algoritmo evaluaba la indicación de CDK4/6 (monarchE / NATALEE) sin consultar previamente el estado de gBRCA1/2, postergando a olaparib a un outcome subsidiario o desvinculado.
-- **Después:** Se reordenó la arquitectura del algoritmo y del Capítulo 5: ante una paciente de alto riesgo (pN2-3 o pN1 con factores clínico-patológicos adversos), el primer paso es interrogar **¿Mutación germinal patogénica en BRCA1/2 demostrada?**.
-- Si es portadora gBRCA1/2: Se indica **Olaparib 300 mg c/12h por 1 año** según OlympiA (único régimen con beneficio demostrado en Supervivencia Global: HR 0.68, p=0.009).
-- Si es BRCA negativo o no testeado: Se procede a la indicación de **Inhibidor de CDK4/6 (Abemaciclib 2 años o Ribociclib 3 años)**.
-- Se explicitó que la combinación concomitante de Olaparib + CDK4/6 carece de datos de fase 3 y no está indicada.
+- **Después:** Se reordenó la arquitectura del algoritmo y del Capítulo 5: ante una paciente de alto riesgo con criterios de OlympiA (≥4 ganglios patológicos en adyuvancia o enfermedad residual con CPS+EG score ≥3 tras neoadyuvancia), el primer paso es interrogar **¿Mutación germinal patogénica en BRCA1/2 demostrada?**.
+  - Si es portadora gBRCA1/2: Se indica **Olaparib 300 mg c/12h por 1 año** según OlympiA (supervivencia libre de enfermedad invasiva HR 0.58; supervivencia global HR 0.68).
+  - Si es BRCA negativo o no testeado: Se procede a la indicación de **Inhibidor de CDK4/6 (Abemaciclib 2 años o Ribociclib 3 años)** según criterios de monarchE o NATALEE.
+  - Se explicitó que la combinación concomitante de Olaparib + CDK4/6 carece de datos de fase 3 y no está indicada.
 - **Impacto:** *Nodos 12, 13, 14, 15 y Capítulos 4 y 5 actualizados.*
 
 ---
@@ -44,7 +43,7 @@
 ### Punto 4: Precisión de regímenes de supresión ovárica en SOFT/TEXT
 
 - **Antes:** El Capítulo 2 mencionaba genéricamente la supresión ovárica con tamoxifeno sin destacar la superioridad del inhibidor de aromatasa exemestano en pacientes jóvenes de alto riesgo.
-- **Después:** Se precisó que en los análisis conjuntos de SOFT y TEXT, la combinación de **Exemestano + Supresión Ovárica (OFS)** redujo el riesgo de recurrencia frente a tamoxifeno solo (HR 0.72) y frente a tamoxifeno + OFS, especialmente en menores de 35 años o tras quimioterapia previa.
+- **Después:** Se precisó que en los análisis conjuntos de SOFT y TEXT, la combinación de **Exemestano + Supresión Ovárica (OFS)** redujo el riesgo de recurrencia frente a **tamoxifeno + OFS** (HR 0.72; p<0.001), especialmente en menores de 35 años o tras quimioterapia previa.
 - **Impacto:** *Capítulo 2 actualizado.*
 
 ---
@@ -69,9 +68,9 @@
 
 - **Antes:** Se confundía el efecto antitumoral de los bifosfonatos con denosumab adyuvante.
 - **Después:** Se incorporó la distinción estricta:
-- **Denosumab 60 mg SC cada 6 meses:** Indicado para preservar masa ósea y reducir fracturas clínicas en posmenopáusicas con inhibidores de aromatasa (ABCSG-18: HR 0.50, p<0.0001; 92 vs 176 fracturas). No tiene beneficio antitumoral ni de supervivencia.
-- **Denosumab 120 mg:** Ensayo D-CARE negativo para supervivencia libre de metástasis óseas (HR 0.97, p=0.70) con 5% de osteonecrosis mandibular.
-- **Efecto rebote:** Al suspender denosumab es obligatoria la transición a bifosfonatos (ácido zoledrónico 4 mg a los 6 meses) para prevenir fracturas vertebrales múltiples espontáneas.
+  - **Denosumab 60 mg SC cada 6 meses:** Indicado para preservar masa ósea y reducir fracturas clínicas en posmenopáusicas con inhibidores de aromatasa (ABCSG-18: HR 0.50, p<0.0001; 92 vs 176 fracturas). No tiene beneficio antitumoral ni de supervivencia.
+  - **Denosumab 120 mg:** Ensayo D-CARE negativo para supervivencia libre de metástasis óseas (HR 0.97, p=0.70) con 5% de osteonecrosis mandibular.
+  - **Efecto rebote:** Al suspender denosumab es obligatoria la transición a bifosfonatos (ácido zoledrónico 5 mg IV a los 6 meses de la última dosis, o alendronato) para prevenir fracturas vertebrales múltiples espontáneas.
 - **Impacto:** *Capítulo 5 y `docs/TIERS.md` actualizados.*
 
 ---
@@ -79,7 +78,7 @@
 ### Punto 8: Supresión ovárica en recursos limitados
 
 - **Antes:** Se asumía disponibilidad irrestricta de agonistas GnRH mensuales/trimestrales en recursos limitados.
-- **Después:** Se documentó en el Capítulo 2 y en los nodos del algoritmo que, ante barreras de acceso público continuo a análogos de GnRH o desabastecimiento prolongado, la **salpingooforectomía bilateral quirúrgica** constituye una alternativa curativa permanente, coste-efectiva y accesible.
+- **Después:** Se documentó en el Capítulo 2 y en los nodos del algoritmo que, ante barreras de acceso público continuo a análogos de GnRH o desabastecimiento prolongado, la **salpingooforectomía bilateral quirúrgica** constituye una alternativa de ablación ovárica permanente, coste-efectiva y accesible (teniendo en cuenta que es un procedimiento irreversible y requiere discusión previa sobre fertilidad).
 - **Impacto:** *Nodo 7 y Capítulo 2 actualizados.*
 
 ---

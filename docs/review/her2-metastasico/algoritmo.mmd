@@ -1,0 +1,67 @@
+flowchart TD
+classDef start fill:#e8f0fe,stroke:#1a56db,color:#111;
+classDef decision fill:#fff7e6,stroke:#b45309,color:#111;
+classDef outcome fill:#ecfdf3,stroke:#15803d,color:#111;
+classDef opt fill:#f3f4f6,stroke:#6b7280,color:#111,stroke-dasharray: 4 3;
+
+N1["Confirmación Diagnóstica: Cáncer de Mama Metastásico HER2+ (IHC 3+ o ISH amplificado)<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class N1 start;
+
+N2{"¿Presencia de Metástasis Cerebrales Sintomáticas o en Progresión en el SNC?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class N2 decision;
+
+N3["Manejo de Metástasis Cerebrales: Radiocirugía (SRS) + Terapia Sistémica con Actividad en SNC<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class N3 outcome;
+
+N4{"Primera Línea: ¿Estado de Receptores Hormonales (Triple Positivo vs RH negativo/HER2+)?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class N4 decision;
+
+N5["Primera Línea Anti-HER2: Trastuzumab + Pertuzumab + Docetaxel (o Paclitaxel)<br/><i>Recursos óptimos</i>"]
+class N5 opt;
+
+N6["Primera Línea en Recursos Limitados: Trastuzumab + Taxano<br/><i>Recursos limitados</i>"]
+class N6 outcome;
+
+N7{"¿Respuesta o Estabilidad tras Inducción con Taxano (6 a 8 ciclos) en Triple Positivo?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class N7 decision;
+
+N8["Mantenimiento en Triple Positivo: Terapia Anti-HER2 Continua + Hormonoterapia (IA o Fulvestrant ± OFS)<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class N8 outcome;
+
+N9{"¿Progresión a Primera Línea con Doble Bloqueo Anti-HER2 o Trastuzumab?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class N9 decision;
+
+N10["Segunda Línea Anti-HER2: Trastuzumab Deruxtecan (T-DXd) en Recursos Óptimos<br/><i>Recursos óptimos</i>"]
+class N10 opt;
+
+N11["Segunda Línea en Recursos Limitados: Trastuzumab + Quimioterapia Alternativa<br/><i>Recursos limitados</i>"]
+class N11 outcome;
+
+N12{"¿Progresión a Segunda Línea Anti-HER2 en Paciente con Buen Estado Funcional?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class N12 decision;
+
+N13["Tercera Línea Anti-HER2: Tucatinib + Trastuzumab + Capecitabina (o T-DM1)<br/><i>Recursos óptimos</i>"]
+class N13 opt;
+
+N14["Tercera Línea en Recursos Limitados: Capecitabina o Quimioterapia Alternativa + Trastuzumab<br/><i>Recursos limitados</i>"]
+class N14 outcome;
+
+N1 -->|"Estadificación inicial con RM cerebral"| N2
+N2 -->|"SÍ: Metástasis en SNC identificadas"| N3
+N2 -.->|"NO: Sin compromiso del SNC"| N4
+N3 -->|"Tras radiocirugía (SRS) o estabilización local"| N4
+N4 -->|"Recursos óptimos (ambos subtipos RH)"| N5
+N4 -.->|"Recursos limitados (ambos subtipos RH)"| N6
+N5 -->|"Subtipo RH+/HER2+ (Triple Positivo)"| N7
+N6 -->|"Subtipo RH+/HER2+ (Triple Positivo)"| N7
+N7 -->|"SÍ: Respuesta o estabilidad sin progresión"| N8
+N7 -.->|"Progresión durante inducción con taxano"| N9
+N5 -->|"Subtipo RH negativo/HER2+ (hasta progresión)"| N9
+N6 -.->|"Subtipo RH negativo/HER2+ (hasta progresión)"| N9
+N8 -->|"Progresión durante mantenimiento endocrino"| N9
+N9 -->|"SÍ: Progresión documentada (Recursos óptimos)"| N10
+N9 -.->|"SÍ: Progresión documentada (Recursos limitados)"| N11
+N10 -->|"Progresión a T-DXd"| N12
+N11 -.->|"Progresión a quimioterapia de 2ª línea"| N12
+N12 -->|"SÍ: Candidata a 3ª línea (Recursos óptimos)"| N13
+N12 -.->|"SÍ: Candidata a 3ª línea (Recursos limitados)"| N14

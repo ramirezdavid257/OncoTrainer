@@ -1,0 +1,135 @@
+[
+  {
+    "from_node_title": "Confirmación Diagnóstica: Cáncer de Mama Metastásico HER2+ (IHC 3+ o ISH amplificado)",
+    "to_node_title": "¿Presencia de Metástasis Cerebrales Sintomáticas o en Progresión en el SNC?",
+    "label": "Estadificación inicial con RM cerebral",
+    "tone": "neutral",
+    "sort": 1
+  },
+  {
+    "from_node_title": "¿Presencia de Metástasis Cerebrales Sintomáticas o en Progresión en el SNC?",
+    "to_node_title": "Manejo de Metástasis Cerebrales: Radiocirugía (SRS) + Terapia Sistémica con Actividad en SNC",
+    "label": "SÍ: Metástasis en SNC identificadas",
+    "tone": "yes",
+    "sort": 2
+  },
+  {
+    "from_node_title": "¿Presencia de Metástasis Cerebrales Sintomáticas o en Progresión en el SNC?",
+    "to_node_title": "Primera Línea: ¿Estado de Receptores Hormonales (Triple Positivo vs RH negativo/HER2+)?",
+    "label": "NO: Sin compromiso del SNC",
+    "tone": "no",
+    "sort": 3
+  },
+  {
+    "from_node_title": "Manejo de Metástasis Cerebrales: Radiocirugía (SRS) + Terapia Sistémica con Actividad en SNC",
+    "to_node_title": "Primera Línea: ¿Estado de Receptores Hormonales (Triple Positivo vs RH negativo/HER2+)?",
+    "label": "Tras radiocirugía (SRS) o estabilización local",
+    "tone": "neutral",
+    "sort": 4
+  },
+  {
+    "from_node_title": "Primera Línea: ¿Estado de Receptores Hormonales (Triple Positivo vs RH negativo/HER2+)?",
+    "to_node_title": "Primera Línea Anti-HER2: Trastuzumab + Pertuzumab + Docetaxel (o Paclitaxel)",
+    "label": "Recursos óptimos (ambos subtipos RH)",
+    "tone": "neutral",
+    "sort": 5
+  },
+  {
+    "from_node_title": "Primera Línea: ¿Estado de Receptores Hormonales (Triple Positivo vs RH negativo/HER2+)?",
+    "to_node_title": "Primera Línea en Recursos Limitados: Trastuzumab + Taxano",
+    "label": "Recursos limitados (ambos subtipos RH)",
+    "tone": "neutral",
+    "sort": 6
+  },
+  {
+    "from_node_title": "Primera Línea Anti-HER2: Trastuzumab + Pertuzumab + Docetaxel (o Paclitaxel)",
+    "to_node_title": "¿Respuesta o Estabilidad tras Inducción con Taxano (6 a 8 ciclos) en Triple Positivo?",
+    "label": "Subtipo RH+/HER2+ (Triple Positivo)",
+    "tone": "neutral",
+    "sort": 7
+  },
+  {
+    "from_node_title": "Primera Línea en Recursos Limitados: Trastuzumab + Taxano",
+    "to_node_title": "¿Respuesta o Estabilidad tras Inducción con Taxano (6 a 8 ciclos) en Triple Positivo?",
+    "label": "Subtipo RH+/HER2+ (Triple Positivo)",
+    "tone": "neutral",
+    "sort": 8
+  },
+  {
+    "from_node_title": "¿Respuesta o Estabilidad tras Inducción con Taxano (6 a 8 ciclos) en Triple Positivo?",
+    "to_node_title": "Mantenimiento en Triple Positivo: Terapia Anti-HER2 Continua + Hormonoterapia (IA o Fulvestrant ± OFS)",
+    "label": "SÍ: Respuesta o estabilidad sin progresión",
+    "tone": "yes",
+    "sort": 9
+  },
+  {
+    "from_node_title": "¿Respuesta o Estabilidad tras Inducción con Taxano (6 a 8 ciclos) en Triple Positivo?",
+    "to_node_title": "¿Progresión a Primera Línea con Doble Bloqueo Anti-HER2 o Trastuzumab?",
+    "label": "Progresión durante inducción con taxano",
+    "tone": "no",
+    "sort": 10
+  },
+  {
+    "from_node_title": "Primera Línea Anti-HER2: Trastuzumab + Pertuzumab + Docetaxel (o Paclitaxel)",
+    "to_node_title": "¿Progresión a Primera Línea con Doble Bloqueo Anti-HER2 o Trastuzumab?",
+    "label": "Subtipo RH negativo/HER2+ (hasta progresión)",
+    "tone": "neutral",
+    "sort": 11
+  },
+  {
+    "from_node_title": "Primera Línea en Recursos Limitados: Trastuzumab + Taxano",
+    "to_node_title": "¿Progresión a Primera Línea con Doble Bloqueo Anti-HER2 o Trastuzumab?",
+    "label": "Subtipo RH negativo/HER2+ (hasta progresión)",
+    "tone": "neutral",
+    "sort": 12
+  },
+  {
+    "from_node_title": "Mantenimiento en Triple Positivo: Terapia Anti-HER2 Continua + Hormonoterapia (IA o Fulvestrant ± OFS)",
+    "to_node_title": "¿Progresión a Primera Línea con Doble Bloqueo Anti-HER2 o Trastuzumab?",
+    "label": "Progresión durante mantenimiento endocrino",
+    "tone": "neutral",
+    "sort": 13
+  },
+  {
+    "from_node_title": "¿Progresión a Primera Línea con Doble Bloqueo Anti-HER2 o Trastuzumab?",
+    "to_node_title": "Segunda Línea Anti-HER2: Trastuzumab Deruxtecan (T-DXd) en Recursos Óptimos",
+    "label": "SÍ: Progresión documentada (Recursos óptimos)",
+    "tone": "yes",
+    "sort": 14
+  },
+  {
+    "from_node_title": "¿Progresión a Primera Línea con Doble Bloqueo Anti-HER2 o Trastuzumab?",
+    "to_node_title": "Segunda Línea en Recursos Limitados: Trastuzumab + Quimioterapia Alternativa",
+    "label": "SÍ: Progresión documentada (Recursos limitados)",
+    "tone": "yes",
+    "sort": 15
+  },
+  {
+    "from_node_title": "Segunda Línea Anti-HER2: Trastuzumab Deruxtecan (T-DXd) en Recursos Óptimos",
+    "to_node_title": "¿Progresión a Segunda Línea Anti-HER2 en Paciente con Buen Estado Funcional?",
+    "label": "Progresión a T-DXd",
+    "tone": "neutral",
+    "sort": 16
+  },
+  {
+    "from_node_title": "Segunda Línea en Recursos Limitados: Trastuzumab + Quimioterapia Alternativa",
+    "to_node_title": "¿Progresión a Segunda Línea Anti-HER2 en Paciente con Buen Estado Funcional?",
+    "label": "Progresión a quimioterapia de 2ª línea",
+    "tone": "neutral",
+    "sort": 17
+  },
+  {
+    "from_node_title": "¿Progresión a Segunda Línea Anti-HER2 en Paciente con Buen Estado Funcional?",
+    "to_node_title": "Tercera Línea Anti-HER2: Tucatinib + Trastuzumab + Capecitabina (o T-DM1)",
+    "label": "SÍ: Candidata a 3ª línea (Recursos óptimos)",
+    "tone": "yes",
+    "sort": 18
+  },
+  {
+    "from_node_title": "¿Progresión a Segunda Línea Anti-HER2 en Paciente con Buen Estado Funcional?",
+    "to_node_title": "Tercera Línea en Recursos Limitados: Capecitabina o Quimioterapia Alternativa + Trastuzumab",
+    "label": "SÍ: Candidata a 3ª línea (Recursos limitados)",
+    "tone": "yes",
+    "sort": 19
+  }
+]

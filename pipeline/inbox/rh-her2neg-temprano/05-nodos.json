@@ -159,7 +159,7 @@
     "kind": "decision",
     "kicker": "Criterios de Intensificación Biológica",
     "title": "¿Alto Riesgo Clínico-Patológico para Inhibidor de CDK4/6 (monarchE / NATALEE)?",
-    "detail": "Criterios monarchE (≥4 ganglios positivos, o 1-3 ganglios con tumor ≥5 cm, G3 o Ki-67 ≥20%) o NATALEE (Estadio anatómico II o III)",
+    "detail": "Criterios monarchE: ≥4 ganglios positivos, o 1–3 ganglios con tumor ≥5 cm o grado 3 (cohorte 1 de monarchE; el Ki-67 ≥20% aislado fue la cohorte 2 y ya no se usa como criterio). NATALEE: estadio II o III (en N0: tumor >5 cm, o 2–5 cm con grado 3, o grado 2 con Ki-67 ≥20% o alto riesgo genómico).",
     "regimen_name": "",
     "tiers": [1, 3],
     "tier_note": "En recursos óptimos: evaluación para adición de CDK4/6 adyuvante. En recursos limitados: los inhibidores de CDK4/6 no están disponibles; la paciente continúa con hormonoterapia estándar optimizada.",

@@ -1,0 +1,107 @@
+[
+  {
+    "from_node_title": "Confirmación Diagnóstica y Estadificación: Cáncer de Mama Triple Negativo Temprano",
+    "to_node_title": "¿Estadio Clínico Inicial: Tumor ≥ 2 cm (cT2-4) o Ganglios Positivos (cN+)?",
+    "label": "Estadificación clínica completa",
+    "tone": "neutral",
+    "sort": 1
+  },
+  {
+    "from_node_title": "¿Estadio Clínico Inicial: Tumor ≥ 2 cm (cT2-4) o Ganglios Positivos (cN+)?",
+    "to_node_title": "Neoadyuvancia con Pembrolizumab + Carboplatino + Paclitaxel -> AC (Recursos Óptimos) o Quimioterapia Secuencial (Recursos Limitados)",
+    "label": "SÍ: cT ≥ 2 cm o cN+ (Candidata a neoadyuvancia)",
+    "tone": "yes",
+    "sort": 2
+  },
+  {
+    "from_node_title": "¿Estadio Clínico Inicial: Tumor ≥ 2 cm (cT2-4) o Ganglios Positivos (cN+)?",
+    "to_node_title": "Tumor Pequeño Operado de Entrada (cT1a-b cN0 vs cT1c cN0): ¿Indicación de Quimioterapia Adyuvante?",
+    "label": "NO: Tumor < 2 cm cN0 (Cirugía inicial)",
+    "tone": "no",
+    "sort": 3
+  },
+  {
+    "from_node_title": "Neoadyuvancia con Pembrolizumab + Carboplatino + Paclitaxel -> AC (Recursos Óptimos) o Quimioterapia Secuencial (Recursos Limitados)",
+    "to_node_title": "Cirugía y Evaluación Patológica: ¿Respuesta Patológica Completa (ypT0/is ypN0)?",
+    "label": "Cirugía definitiva y biopsia axilar post-neoadyuvancia",
+    "tone": "neutral",
+    "sort": 4
+  },
+  {
+    "from_node_title": "Cirugía y Evaluación Patológica: ¿Respuesta Patológica Completa (ypT0/is ypN0)?",
+    "to_node_title": "Respuesta Patológica Completa (pCR): Completar Pembrolizumab Adyuvante (Recursos Óptimos) u Observación (Recursos Limitados)",
+    "label": "SÍ: pCR alcanzada (ypT0/is ypN0)",
+    "tone": "yes",
+    "sort": 5
+  },
+  {
+    "from_node_title": "Cirugía y Evaluación Patológica: ¿Respuesta Patológica Completa (ypT0/is ypN0)?",
+    "to_node_title": "Enfermedad Residual Invasiva (non-pCR): ¿Mutación Germinal Patogénica en BRCA1/2?",
+    "label": "NO: Enfermedad residual invasiva presente",
+    "tone": "no",
+    "sort": 6
+  },
+  {
+    "from_node_title": "Enfermedad Residual Invasiva (non-pCR): ¿Mutación Germinal Patogénica en BRCA1/2?",
+    "to_node_title": "Residual en Portadora gBRCA1/2: Olaparib Adyuvante 300 mg c/12h × 1 Año (Recursos Óptimos)",
+    "label": "SÍ: Mutación germinal patogénica en BRCA1/2 (Recursos óptimos)",
+    "tone": "yes",
+    "sort": 7
+  },
+  {
+    "from_node_title": "Enfermedad Residual Invasiva (non-pCR): ¿Mutación Germinal Patogénica en BRCA1/2?",
+    "to_node_title": "Residual sin gBRCA o Recursos Limitados: Capecitabina Adyuvante × 6–8 Ciclos (CREATE-X)",
+    "label": "NO mutación gBRCA, no testeada o Recursos limitados",
+    "tone": "no",
+    "sort": 8
+  },
+  {
+    "from_node_title": "Enfermedad Residual Invasiva (non-pCR): ¿Mutación Germinal Patogénica en BRCA1/2?",
+    "to_node_title": "¿Indicación de Platino Adyuvante en Enfermedad Residual?",
+    "label": "Evaluar adición de sales de platino en residual",
+    "tone": "neutral",
+    "sort": 9
+  },
+  {
+    "from_node_title": "¿Indicación de Platino Adyuvante en Enfermedad Residual?",
+    "to_node_title": "Futilidad de Platinos Adyuvantes: No Administrar Carboplatino/Cisplatino en Residual (EA1131)",
+    "label": "Futilidad demostrada en EA1131 (HR 1.06)",
+    "tone": "no",
+    "sort": 10
+  },
+  {
+    "from_node_title": "Futilidad de Platinos Adyuvantes: No Administrar Carboplatino/Cisplatino en Residual (EA1131)",
+    "to_node_title": "Residual sin gBRCA o Recursos Limitados: Capecitabina Adyuvante × 6–8 Ciclos (CREATE-X)",
+    "label": "Indicar capecitabina oral estándar",
+    "tone": "neutral",
+    "sort": 11
+  },
+  {
+    "from_node_title": "Tumor Pequeño Operado de Entrada (cT1a-b cN0 vs cT1c cN0): ¿Indicación de Quimioterapia Adyuvante?",
+    "to_node_title": "Quimioterapia Adyuvante en Dosis Densas (AC -> Paclitaxel cada 2 Semanas + G-CSF)",
+    "label": "pT1c cN0 o pN+ (Alto riesgo histológico)",
+    "tone": "yes",
+    "sort": 12
+  },
+  {
+    "from_node_title": "Tumor Pequeño Operado de Entrada (cT1a-b cN0 vs cT1c cN0): ¿Indicación de Quimioterapia Adyuvante?",
+    "to_node_title": "¿Finalización de Quimioterapia Adyuvante Estándar en Alto Riesgo?",
+    "label": "pT1a-b cN0 sin quimioterapia (Seguimiento)",
+    "tone": "no",
+    "sort": 13
+  },
+  {
+    "from_node_title": "Quimioterapia Adyuvante en Dosis Densas (AC -> Paclitaxel cada 2 Semanas + G-CSF)",
+    "to_node_title": "¿Finalización de Quimioterapia Adyuvante Estándar en Alto Riesgo?",
+    "label": "Completar ciclos de antraciclinas y taxanos",
+    "tone": "neutral",
+    "sort": 14
+  },
+  {
+    "from_node_title": "¿Finalización de Quimioterapia Adyuvante Estándar en Alto Riesgo?",
+    "to_node_title": "Consolidación: Capecitabina Metronómica 650 mg/m² c/12h Continuo × 1 Año (SYSUCC-001)",
+    "label": "SÍ: Considerar mantenimiento metronómico",
+    "tone": "yes",
+    "sort": 15
+  }
+]

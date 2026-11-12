@@ -118,7 +118,7 @@ Diferenciación según disponibilidad de recursos:
 - **Era / Cronología:** 2015–2021
 - **Tiempo de Lectura Estimado:** 5 min
 - **Estado:** `auto_verified` (Versión: v1)
-- **Ensayos Clínicos Clave:** **OlympiA** (2021) [DOI: 10.1056/nejmoa2105215], **EBCTCG bifosfonatos** (2015) [DOI: 10.1016/s0140-6736(15)60908-4]
+- **Ensayos Clínicos Clave:** **OlympiA** (2021) [DOI: 10.1056/nejmoa2105215], **EBCTCG bifosfonatos** (2015) [DOI: 10.1016/s0140-6736(15)60908-4], **ABCSG-18** (2015) [DOI: 10.1016/s0140-6736(15)60995-3], **D-CARE** (2020) [DOI: 10.1016/s1470-2045(19)30687-4]
 - **Nodos de Algoritmo Vinculados:** `¿Mutación Germinal Patogénica en BRCA1/2 de Alto Riesgo (Criterios OlympiA)?` (decision); `Olaparib Adyuvante 300 mg c/12h × 1 Año` (outcome); `Posmenopáusicas: Inhibidor de Aromatasa × 5–10 Años (± Ácido Zoledrónico)` (outcome)
 
 ### Cambio de Paradigma
@@ -133,8 +133,7 @@ En paralelo, el metaanálisis del Early Breast Cancer Trialists' Collaborative G
 
 En la práctica clínica, la indicación de ácido zoledrónico adyuvante se dirige a mujeres posmenopáusicas (natural o farmacológica por supresión ovárica) con riesgo intermedio o alto, a dosis de 4 mg intravenosos cada 6 meses durante 3 años (las guías aceptan de 3 a 5 años). Antes de iniciar el tratamiento es imperativa la evaluación odontológica reglada para minimizar el riesgo de osteonecrosis de mandíbula, así como la cuantificación basal de calcio sérico y función renal, asegurando la suplementación diaria con calcio y vitamina D.
 
-[Párrafo pendiente de aprobación formal de los ensayos ABCSG-18 y D-CARE por el coordinador: Denosumab y salud ósea adyuvante]
-En el marco de la preservación ósea frente a inhibidores de aromatasa en recursos óptimos, el ensayo ABCSG-18 evaluó denosumab 60 mg subcutáneo cada 6 meses, mientras que D-CARE exploró denosumab 120 mg con objetivo antitumoral. [Cifras y citas detalladas pendientes de aprobación de las fichas de ABCSG-18 y D-CARE por el coordinador]. Al suspender denosumab debe realizarse una transición programada a bifosfonatos para evitar el rebote de resorción y fracturas vertebrales.
+En recursos óptimos, denosumab 60 mg SC cada 6 meses es una opción para proteger el hueso durante el inhibidor de aromatasa: en ABCSG-18 retrasó la primera fractura clínica frente a placebo (HR 0.50; IC 95% 0.39–0.65; p<0.0001; 92 frente a 176 fracturas), con beneficio tanto con T-score ≥ −1 (HR 0.44) como < −1 (HR 0.57). No es un tratamiento antitumoral: D-CARE, con 120 mg en dosis intensivas, no mejoró la supervivencia libre de metástasis óseas (HR 0.97; IC 95% 0.82–1.14; p=0.70) y causó osteonecrosis de mandíbula en el 5% de las pacientes. Se mantiene mientras dure el inhibidor de aromatasa y, al suspenderlo, hay que pasar a un bifosfonato (por ejemplo, ácido zoledrónico 5 mg IV a los 6 meses de la última dosis) para evitar el rebote de resorción y las fracturas vertebrales.
 
 Integración según recursos hospitalarios:
 - **Recursos óptimos:** acceso a testeo germinal BRCA1/2 e indicación de olaparib por 1 año en portadoras de alto riesgo; infusión de ácido zoledrónico 4 mg cada 6 meses por 3 años en posmenopáusicas; opción de denosumab 60 mg cada 6 meses para salud ósea bajo inhibidores de aromatasa con transición a bifosfonato al suspender.

@@ -141,6 +141,16 @@
       ]
     },
     {
+      "name": "Fulvestrant",
+      "block": "mama",
+      "tier1": true,
+      "tier2": false,
+      "tier3": true,
+      "keywords": [
+        "fulvestrant"
+      ]
+    },
+    {
       "name": "Gemcitabina",
       "block": "mama",
       "tier1": true,
