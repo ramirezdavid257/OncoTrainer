@@ -93,7 +93,8 @@
   border: 1px solid var(--surface-border);
   border-radius: var(--radius-micro);
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s;
+  box-shadow: 0 2px 0 var(--surface-border-deep);
+  transition: background-color 0.15s, border-color 0.15s, transform 80ms ease, box-shadow 80ms ease;
   box-sizing: border-box;
   max-width: 100%;
 }
@@ -102,10 +103,16 @@
   background-color: var(--surface-border);
 }
 
+.subtypeChip:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
 .subtypeChipActive {
   background-color: var(--brand);
   color: var(--surface-white);
-  border-color: var(--brand);
+  border-color: var(--brand-dark);
+  box-shadow: 0 2px 0 var(--brand-dark);
   font-weight: 600;
 }
 
@@ -143,7 +150,8 @@
   border-radius: var(--radius-bubble, 16px);
   cursor: pointer;
   text-align: left;
-  transition: border-color 0.15s, background-color 0.15s;
+  box-shadow: 0 2px 0 var(--surface-border-deep);
+  transition: border-color 0.15s, background-color 0.15s, transform 80ms ease, box-shadow 80ms ease;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -154,9 +162,15 @@
   border-color: var(--ink-secondary);
 }
 
+.stageCard:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
 .stageCardActive {
   border-color: var(--brand);
   background-color: var(--brand-light);
+  box-shadow: 0 2px 0 var(--brand-dark);
 }
 
 .stageHeader {
@@ -271,16 +285,23 @@
   background-color: var(--surface-card-subtle);
   cursor: pointer;
   text-align: left;
-  transition: border-color 0.15s, background-color 0.15s;
+  box-shadow: 0 2px 0 var(--surface-border-deep);
+  transition: border-color 0.15s, background-color 0.15s, transform 80ms ease, box-shadow 80ms ease;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
   min-width: 0;
 }
 
+.modeOption:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
 .modeOptionActive {
   border-color: var(--brand);
   background-color: var(--brand-light);
+  box-shadow: 0 2px 0 var(--brand-dark);
 }
 
 .modeTitle {

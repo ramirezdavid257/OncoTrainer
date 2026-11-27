@@ -114,6 +114,88 @@ export function playFlipSound(): void {
 }
 
 /**
+ * Clic táctil corto y mate para botones y opciones interactivas (~25ms).
+ */
+export function playTapSound(): void {
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = 'triangle';
+    osc.frequency.setValueAtTime(320, now);
+    osc.frequency.exponentialRampToValueAtTime(180, now + 0.025);
+
+    gain.gain.setValueAtTime(0.001, now);
+    gain.gain.linearRampToValueAtTime(0.07, now + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.028);
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now);
+    osc.stop(now + 0.03);
+  } catch {
+    // Silencio seguro
+  }
+}
+
+function playNoteSequence(notes: Array<{ freq: number; dur: number; delay: number; vol: number }>): void {
+  try {
+    const ctx = getAudioContext();
+    if (!ctx) return;
+
+    const base = ctx.currentTime;
+    for (const n of notes) {
+      const t0 = base + n.delay;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(n.freq, t0);
+
+      gain.gain.setValueAtTime(0.001, t0);
+      gain.gain.linearRampToValueAtTime(n.vol, t0 + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.001, t0 + n.dur);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.start(t0);
+      osc.stop(t0 + n.dur + 0.01);
+    }
+  } catch {
+    // Silencio seguro
+  }
+}
+
+/**
+ * Arpegio corto y sobrio al ganar XP o completar un capítulo/hito (~220ms).
+ */
+export function playXpSound(): void {
+  playNoteSequence([
+    { freq: 523.25, dur: 0.09, delay: 0, vol: 0.08 },
+    { freq: 659.25, dur: 0.1, delay: 0.06, vol: 0.08 },
+    { freq: 783.99, dur: 0.2, delay: 0.12, vol: 0.09 }
+  ]);
+}
+
+/**
+ * Acorde breve de cierre de sesión (~280ms).
+ */
+export function playSessionCompleteSound(): void {
+  playNoteSequence([
+    { freq: 523.25, dur: 0.09, delay: 0, vol: 0.08 },
+    { freq: 659.25, dur: 0.09, delay: 0.06, vol: 0.08 },
+    { freq: 783.99, dur: 0.09, delay: 0.12, vol: 0.08 },
+    { freq: 1046.5, dur: 0.24, delay: 0.18, vol: 0.09 }
+  ]);
+}
+
+/**
  * Vibración háptica con navigator.vibrate si el dispositivo lo soporta.
  */
 export function triggerHaptic(type: 'success' | 'error' | 'subtle'): void {

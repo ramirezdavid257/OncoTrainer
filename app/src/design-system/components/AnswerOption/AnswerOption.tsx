@@ -1,5 +1,6 @@
 import React from 'react';
 import { Icon } from '../../icons/Icon';
+import { useSound } from '../../../lib/sound/SoundContext';
 import styles from './AnswerOption.module.css';
 
 export interface AnswerOptionProps {
@@ -23,10 +24,17 @@ export function AnswerOption({
   children,
   className = ''
 }: AnswerOptionProps): React.ReactElement {
+  const { playTap } = useSound();
   const interactive = state === 'default' || state === 'selected';
   const stateClass = state !== 'default' ? styles[state] : '';
   const classes = [styles.opt, stateClass, className].filter(Boolean).join(' ');
   const tagText = state !== 'default' ? OPTION_TAGS[state] : null;
+
+  const handleOptionClick = () => {
+    if (!onClick) return;
+    playTap();
+    onClick();
+  };
 
   const renderBadgeIcon = () => {
     if (state === 'correct') {
@@ -54,7 +62,7 @@ export function AnswerOption({
         type="button"
         className={classes}
         aria-pressed={state === 'selected'}
-        onClick={onClick}
+        onClick={onClick ? handleOptionClick : undefined}
       >
         <span className={styles.optLetter} aria-hidden="true">
           {renderCircleContent()}

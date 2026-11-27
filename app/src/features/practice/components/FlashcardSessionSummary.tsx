@@ -1,5 +1,6 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Button } from '../../../design-system';
+import { useSound } from '../../../lib/sound/SoundContext';
 import type { FlashcardSessionResult } from './FlashcardRunner';
 import styles from './FlashcardSessionSummary.module.css';
 
@@ -16,6 +17,16 @@ export default function FlashcardSessionSummary({
   onReviewAnother,
   onReturnToPractice
 }: FlashcardSessionSummaryProps): React.ReactElement {
+  const { playSessionComplete } = useSound();
+  const playedRef = useRef(false);
+
+  useEffect(() => {
+    if (!playedRef.current && result.totalReviewed > 0) {
+      playedRef.current = true;
+      playSessionComplete();
+    }
+  }, [result.totalReviewed, playSessionComplete]);
+
   return (
     <div className={styles.container}>
       <div className={styles.summaryCard}>

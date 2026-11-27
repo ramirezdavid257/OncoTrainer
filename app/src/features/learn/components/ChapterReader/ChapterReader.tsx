@@ -135,7 +135,7 @@ export function ChapterReader({
     Record<string, { selectedLetter: string; result: AnswerResult; feedback?: QuestionFeedback | null }>
   >({});
   const [chapterToast, setChapterToast] = useState<string | null>(null);
-  const { playSuccess, playError } = useSound();
+  const { playSuccess, playError, playXp } = useSound();
 
   useEffect(() => {
     let mounted = true;
@@ -226,7 +226,7 @@ export function ChapterReader({
             : prev
         );
         setJustCompleted(true);
-        playSuccess();
+        playXp();
         setChapterToast('Capítulo completado (+30 XP)');
       }
     } catch (e) {

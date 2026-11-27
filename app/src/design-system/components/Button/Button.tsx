@@ -1,5 +1,6 @@
 import React from 'react';
 import { Icon } from '../../icons/Icon';
+import { useSound } from '../../../lib/sound/SoundContext';
 import styles from './Button.module.css';
 
 export interface ButtonProps {
@@ -26,6 +27,7 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
   },
   ref
 ): React.ReactElement {
+  const { playTap } = useSound();
   const variantClass = styles[variant] || styles.primary;
   const classes = [
     styles.btn,
@@ -37,13 +39,19 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(function 
     .filter(Boolean)
     .join(' ');
 
+  const handleClick = () => {
+    if (disabled) return;
+    playTap();
+    onClick?.();
+  };
+
   return (
     <button
       ref={ref}
       type={type}
       className={classes}
       disabled={disabled}
-      onClick={disabled ? undefined : onClick}
+      onClick={disabled ? undefined : handleClick}
     >
       {icon ? <Icon name={icon} /> : null}
       {children}

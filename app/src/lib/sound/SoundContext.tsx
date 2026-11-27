@@ -3,6 +3,9 @@ import {
   playSuccessSound,
   playErrorSound,
   playFlipSound,
+  playTapSound,
+  playXpSound,
+  playSessionCompleteSound,
   triggerHaptic
 } from './soundEffects';
 
@@ -13,6 +16,9 @@ interface SoundContextValue {
   playSuccess: () => void;
   playError: () => void;
   playFlip: () => void;
+  playTap: () => void;
+  playXp: () => void;
+  playSessionComplete: () => void;
 }
 
 const SoundContext = createContext<SoundContextValue | undefined>(undefined);
@@ -64,6 +70,27 @@ export function SoundProvider({ children }: { children: React.ReactNode }): Reac
     }
   }, [soundEnabled]);
 
+  const playTap = useCallback(() => {
+    triggerHaptic('subtle');
+    if (soundEnabled) {
+      playTapSound();
+    }
+  }, [soundEnabled]);
+
+  const playXp = useCallback(() => {
+    triggerHaptic('success');
+    if (soundEnabled) {
+      playXpSound();
+    }
+  }, [soundEnabled]);
+
+  const playSessionComplete = useCallback(() => {
+    triggerHaptic('success');
+    if (soundEnabled) {
+      playSessionCompleteSound();
+    }
+  }, [soundEnabled]);
+
   const value = useMemo(
     () => ({
       soundEnabled,
@@ -71,9 +98,12 @@ export function SoundProvider({ children }: { children: React.ReactNode }): Reac
       toggleSound,
       playSuccess,
       playError,
-      playFlip
+      playFlip,
+      playTap,
+      playXp,
+      playSessionComplete
     }),
-    [soundEnabled, setSoundEnabled, toggleSound, playSuccess, playError, playFlip]
+    [soundEnabled, setSoundEnabled, toggleSound, playSuccess, playError, playFlip, playTap, playXp, playSessionComplete]
   );
 
   return <SoundContext.Provider value={value}>{children}</SoundContext.Provider>;
@@ -89,7 +119,10 @@ export function useSound(): SoundContextValue {
       toggleSound: () => {},
       playSuccess: () => {},
       playError: () => {},
-      playFlip: () => {}
+      playFlip: () => {},
+      playTap: () => {},
+      playXp: () => {},
+      playSessionComplete: () => {}
     };
   }
   return context;

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Icon } from '../../icons/Icon';
+import { useSound } from '../../../lib/sound/SoundContext';
 import styles from './TabBar.module.css';
 
 export interface TabBarProps {
@@ -25,6 +26,7 @@ export function TabBar({
   onChange,
   className = ''
 }: TabBarProps): React.ReactElement {
+  const { playTap } = useSound();
   const classes = [styles.tabs, className].filter(Boolean).join(' ');
 
   return (
@@ -38,7 +40,14 @@ export function TabBar({
             type="button"
             className={tabClasses}
             aria-current={on ? 'page' : undefined}
-            onClick={onChange ? () => onChange(t.key) : undefined}
+            onClick={
+              onChange
+                ? () => {
+                    playTap();
+                    onChange(t.key);
+                  }
+                : undefined
+            }
           >
             <Icon name={t.icon} size="md" strokeWidth={on ? 2 : 1.8} />
             <span className={styles.tabName}>{t.label}</span>

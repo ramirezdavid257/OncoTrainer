@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Button, StatusChip, FeedbackPanel, TrialCard, TierBadge, Toast } from '../../../design-system';
+import { useSound } from '../../../lib/sound/SoundContext';
 import { practiceService, type QuestionFeedback } from '../services/practiceService';
 import ReviewBadge from './ReviewBadge';
 import type { ExamSessionResult } from './QuestionRunner';
@@ -20,6 +21,15 @@ export default function ExamSummary({
   const [feedbacks, setFeedbacks] = useState<Record<string, QuestionFeedback>>({});
   const [loadingFbId, setLoadingFbId] = useState<string | null>(null);
   const [appealToast, setAppealToast] = useState<string | null>(null);
+  const { playSessionComplete } = useSound();
+  const playedSummaryRef = useRef(false);
+
+  useEffect(() => {
+    if (!playedSummaryRef.current && results.length > 0) {
+      playedSummaryRef.current = true;
+      playSessionComplete();
+    }
+  }, [results.length, playSessionComplete]);
 
   const totalQuestions = results.length;
   const unansweredCount = results.filter((r) => !r.selectedLetter || r.selectedLetter === 'unanswered').length;

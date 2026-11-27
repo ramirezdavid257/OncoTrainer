@@ -39,7 +39,7 @@ describe('SoundContext', () => {
     expect(localStorage.getItem('oncotrainer_sound')).toBe('true');
   });
 
-  it('executes playSuccess, playError and playFlip without crashing', () => {
+  it('executes playSuccess, playError, playFlip, playTap, playXp and playSessionComplete without crashing', () => {
     const { result } = renderHook(() => useSound(), { wrapper });
 
     expect(() => {
@@ -47,6 +47,9 @@ describe('SoundContext', () => {
         result.current.playSuccess();
         result.current.playError();
         result.current.playFlip();
+        result.current.playTap();
+        result.current.playXp();
+        result.current.playSessionComplete();
       });
     }).not.toThrow();
   });

@@ -89,6 +89,11 @@ Sistema de diseño de OncoTrainer: una app móvil para residentes y especialista
    - Pantalla de caso clínico en tableta y escritorio: división en 2 columnas (viñeta, datos y pregunta a la izquierda; opciones y feedback a la derecha).
    - Flashcards, selector de práctica y mesa de revisión: cuadrículas de 2 a 3 columnas.
 
+5. **Relieve táctil sobrio, paleta sonora y gamificación clínica (Aprobado Dr. David Ramírez):**
+   - **Botones y tarjetas interactivas con relieve sólido:** borde inferior de `3px` con tokens profundos (`brand-dark`, `surface-border-deep`, `tier-1-dark`, `tier-2-dark`, `tier-3-dark`, `accent-amber-dark`) y hundimiento físico de `2px` al presionar (`:active`), sin degradados ni sombras difusas. Suprimido bajo `prefers-reduced-motion: reduce`.
+   - **Paleta sonora Web Audio ampliada:** además de acierto, error y volteo, incorpora clic táctil corto (~25ms), tono discreto de XP/hito y cierre de sesión, siempre gobernados por el conmutador global de sonido.
+   - **Gamificación académica en `/inicio`:** tira semanal L–D de constancia, contador de Pase de Guardia, progreso hacia hitos reales del esquema y resumen de debilidades usando exclusivamente los colores institucionales (`brand`, `accent-amber`, `tier-1`), sin emojis ni estética infantil.
+
 ## Componentes
 
 Todos los componentes viven en `window.OncoTrainerDS` y leen sus valores de los tokens. Las piezas centrales del producto son `AnswerOption` y `FeedbackPanel` para los casos, `TrialCard` para la evidencia, `AlgorithmNode` con `BranchLabel` y `AlgorithmConnector` para los algoritmos, `Flashcard` para el repaso y `TierBadge` en todo escenario. La gamificación usa `StreakPill`, `XpPill` y `LevelBadge`; la navegación, `TabBar`.
