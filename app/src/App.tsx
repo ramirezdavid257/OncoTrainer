@@ -1,25 +1,36 @@
-import React from 'react';
+import React, { Suspense, lazy } from 'react';
 import { Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './features/auth/AuthContext';
 import { ThemeProvider } from './lib/theme/ThemeContext';
 import { SoundProvider } from './lib/sound/SoundContext';
 import { ProtectedRoute } from './features/auth/ProtectedRoute';
+import { Skeleton } from './design-system';
 import WelcomePage from './features/auth/WelcomePage';
-import OnboardingPage from './features/onboarding/OnboardingPage';
-import HomePage from './features/home/HomePage';
-import LearnPage from './features/learn/LearnPage';
-import PracticePage from './features/practice/PracticePage';
-import PharmacologyPage from './features/pharmacology/PharmacologyPage';
-import ProfilePage from './features/profile/ProfilePage';
-import AdminReviewPage from './features/admin/AdminReviewPage';
-import DevKitPage from './dev/kit/DevKitPage';
+
+const OnboardingPage = lazy(() => import('./features/onboarding/OnboardingPage'));
+const HomePage = lazy(() => import('./features/home/HomePage'));
+const LearnPage = lazy(() => import('./features/learn/LearnPage'));
+const PracticePage = lazy(() => import('./features/practice/PracticePage'));
+const PharmacologyPage = lazy(() => import('./features/pharmacology/PharmacologyPage'));
+const ProfilePage = lazy(() => import('./features/profile/ProfilePage'));
+const AdminReviewPage = lazy(() => import('./features/admin/AdminReviewPage'));
+const DevKitPage = lazy(() => import('./dev/kit/DevKitPage'));
+
+function RouteFallback(): React.ReactElement {
+  return (
+    <div style={{ padding: '24px', maxWidth: '720px', margin: '0 auto' }}>
+      <Skeleton variant="card" />
+    </div>
+  );
+}
 
 export default function App(): React.ReactElement {
   return (
     <ThemeProvider>
       <SoundProvider>
         <AuthProvider>
-          <Routes>
+          <Suspense fallback={<RouteFallback />}>
+            <Routes>
             {/* Pública */}
             <Route path="/" element={<WelcomePage />} />
 
@@ -95,7 +106,8 @@ export default function App(): React.ReactElement {
 
             {/* Entorno de desarrollo / Kit del sistema de diseño */}
             <Route path="/dev/kit" element={<DevKitPage />} />
-          </Routes>
+            </Routes>
+          </Suspense>
         </AuthProvider>
       </SoundProvider>
     </ThemeProvider>

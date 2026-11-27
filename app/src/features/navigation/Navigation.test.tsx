@@ -92,29 +92,29 @@ describe('F2.3 - Navegación de 5 pestañas y control de rol en /admin', () => {
     );
 
     // Initial /inicio loaded
-    expect(await screen.findByText(/Hola, Dra\. María González/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Hola, Dra\. María González/i, {}, { timeout: 5000 })).toBeInTheDocument();
 
     // Navigate to Aprender
     const aprenderTab = screen.getByRole('button', { name: /aprender/i });
     fireEvent.click(aprenderTab);
-    expect(await screen.findByText(/Rutas de Decisión Oncológica/i)).toBeInTheDocument();
+    expect(await screen.findByText(/Rutas de Decisión Oncológica/i, {}, { timeout: 5000 })).toBeInTheDocument();
 
     // Navigate to Practicar
     const practicarTab = screen.getByRole('button', { name: /practicar/i });
     fireEvent.click(practicarTab);
-    expect(await screen.findByText('Sin casos clínicos publicados')).toBeInTheDocument();
+    expect(await screen.findByText('Sin casos clínicos publicados', {}, { timeout: 5000 })).toBeInTheDocument();
 
     // Navigate to Fármacos (/farmacologia)
     const farmacosTab = screen.getByRole('button', { name: /fármacos/i });
     fireEvent.click(farmacosTab);
-    expect(await screen.findByText('Vademécum en construcción')).toBeInTheDocument();
+    expect(await screen.findByText('Vademécum en construcción', {}, { timeout: 5000 })).toBeInTheDocument();
 
     // Navigate to Perfil
     const perfilTab = screen.getByRole('button', { name: /perfil/i });
     fireEvent.click(perfilTab);
-    expect(await screen.findByText('Dra. María González')).toBeInTheDocument();
+    expect(await screen.findByText('Dra. María González', {}, { timeout: 5000 })).toBeInTheDocument();
     expect(screen.getByText(/Residente R2/i)).toBeInTheDocument();
-  });
+  }, 15000);
 
   it('prevents regular resident from accessing /admin and redirects to /inicio', async () => {
     vi.mocked(supabase.auth.getSession).mockResolvedValue({

@@ -52,7 +52,7 @@ export default function PracticePage(): React.ReactElement {
   const [fcSessionResult, setFcSessionResult] = useState<FlashcardSessionResult | null>(null);
 
   // --- Estado compartido ---
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Carga de taxonomía para casos
