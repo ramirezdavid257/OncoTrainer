@@ -1,0 +1,245 @@
+.loadingWrap,
+.emptyWrap {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.catalogWrap {
+  margin-top: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.segmentBar {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--space-2);
+}
+
+.segmentBtn {
+  min-height: 42px;
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-card);
+  background-color: var(--surface-white);
+  color: var(--ink-secondary);
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--surface-border-deep);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease;
+}
+
+.segmentBtn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.segmentBtn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.segmentBtnActive {
+  border-color: var(--brand);
+  background-color: var(--brand-soft);
+  color: var(--brand);
+  box-shadow: 0 2px 0 var(--brand-dark);
+}
+
+.filterRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.cardList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.drugCard {
+  text-align: left;
+  width: 100%;
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-card);
+  background-color: var(--surface-white);
+  padding: var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--surface-border-deep);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease;
+}
+
+.drugCard:hover {
+  border-color: var(--brand);
+}
+
+.drugCard:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.drugCard:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .segmentBtn,
+  .drugCard {
+    transition: none;
+  }
+  .segmentBtn:active,
+  .drugCard:active {
+    transform: none;
+  }
+}
+
+.drugCardTop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.drugName {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.drugFamily {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin: 2px 0 0 0;
+}
+
+.routeTag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-secondary);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-micro);
+  padding: 2px 6px;
+  background-color: var(--surface-card-subtle);
+  flex-shrink: 0;
+}
+
+.drugMeta {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink-secondary);
+  margin: 0;
+}
+
+.gradesCount {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--brand);
+  margin: 0;
+}
+
+.tierRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.sheetBody {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+.sheetChips {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.detailBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--surface-border);
+}
+
+.detailHeading {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink-muted);
+  margin: 0;
+}
+
+.detailText {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.aeList,
+.tierList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.aeItem,
+.gradeCard,
+.tierItem {
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-card);
+  background-color: var(--surface-card-subtle);
+  padding: var(--space-2) var(--space-3);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.aeMustKnow {
+  border-color: var(--tier-2);
+  background-color: var(--tier-2-bg);
+}
+
+.aeHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.aeTitle,
+.gradeTitle {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.aeFreq {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+}

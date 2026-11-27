@@ -1,0 +1,69 @@
+.diagramBox {
+  margin: 0;
+  padding: var(--space-3);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-card);
+  background-color: var(--surface-card-subtle);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.diagramCaption {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-secondary);
+}
+
+.svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.nodeDrug {
+  fill: var(--surface-white);
+  stroke: var(--brand);
+  stroke-width: 1.8px;
+}
+
+.nodeTarget {
+  fill: var(--surface-white);
+  stroke: var(--ink-secondary);
+  stroke-width: 1.8px;
+}
+
+.nodeEffect {
+  fill: var(--tier-1-bg);
+  stroke: var(--tier-1);
+  stroke-width: 1.8px;
+}
+
+.nodeTitle {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--ink-primary);
+}
+
+.nodeSub {
+  font-family: var(--font-sans);
+  font-size: 9px;
+  fill: var(--ink-secondary);
+}
+
+.arrow {
+  stroke: var(--ink-muted);
+  stroke-width: 1.8px;
+}
+
+.arrowHead {
+  fill: none;
+  stroke: var(--ink-muted);
+  stroke-width: 1.8px;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
