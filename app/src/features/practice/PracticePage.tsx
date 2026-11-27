@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { AppShell, ScreenHeader, Toast, EmptyState } from '../../design-system';
 import { useTabNavigation } from '../navigation/useTabNavigation';
 import { useOptionalAuth } from '../auth/AuthContext';
@@ -26,9 +27,11 @@ export default function PracticePage(): React.ReactElement {
   const { handleTabChange } = useTabNavigation();
   const auth = useOptionalAuth();
   const user = auth?.user ?? null;
+  const [searchParams] = useSearchParams();
+  const initialModeParam = searchParams.get('mode') === 'flashcards' ? 'flashcards' : 'cases';
 
   // Tipo de entrenamiento: Casos Clínicos o Flashcards
-  const [trainingType, setTrainingType] = useState<'cases' | 'flashcards'>('cases');
+  const [trainingType, setTrainingType] = useState<'cases' | 'flashcards'>(initialModeParam);
 
   // --- Estado de Casos Clínicos ---
   const [casesViewState, setCasesViewState] = useState<'select' | 'running' | 'summary'>('select');

@@ -67,6 +67,17 @@ export interface LearnScenarioSummary {
   chapters_total: number;
   chapters_completed: number;
   is_completed: boolean;
+  has_published_algorithm?: boolean;
+}
+
+export interface ScenarioAlgorithmData {
+  scenario: {
+    id: string;
+    slug: string;
+    name: string;
+  };
+  nodes: AlgorithmNodeItem[];
+  edges: AlgorithmEdgeItem[];
 }
 
 interface BlockNested {
@@ -114,15 +125,26 @@ export const learnService = {
       return [];
     }
 
-    // 2. Obtener conteo de capítulos publicados por escenario
-    const { data: chaptersCount } = await supabase
-      .from('route_chapters')
-      .select('scenario_id')
-      .eq('status', 'published');
+    // 2. Obtener conteo de capítulos y nodos de algoritmo publicados por escenario
+    const [{ data: chaptersCount }, { data: publishedNodesCount }] = await Promise.all([
+      supabase
+        .from('route_chapters')
+        .select('scenario_id')
+        .eq('status', 'published'),
+      supabase
+        .from('algorithm_nodes')
+        .select('scenario_id')
+        .eq('status', 'published')
+    ]);
 
     const totalMap = new Map<string, number>();
     for (const c of chaptersCount || []) {
       totalMap.set(c.scenario_id, (totalMap.get(c.scenario_id) || 0) + 1);
+    }
+
+    const algoSet = new Set<string>();
+    for (const n of publishedNodesCount || []) {
+      algoSet.add(n.scenario_id);
     }
 
     // 3. Obtener progreso de capítulos del usuario actual
@@ -164,7 +186,8 @@ export const learnService = {
         block_name: blockData?.name || 'Mama',
         chapters_total: total,
         chapters_completed: completed,
-        is_completed: total > 0 && completed >= total
+        is_completed: total > 0 && completed >= total,
+        has_published_algorithm: algoSet.has(s.id)
       };
     });
   },
@@ -297,14 +320,18 @@ export const learnService = {
   },
 
   /**
-   * Obtiene los nodos y aristas de un algoritmo clínico.
+   * Obtiene los nodos y aristas publicados de un algoritmo clínico.
    */
   async getAlgorithm(scenarioId: string): Promise<{ nodes: AlgorithmNodeItem[]; edges: AlgorithmEdgeItem[] }> {
     const { data: nodes } = await supabase
       .from('algorithm_nodes')
       .select('*')
       .eq('scenario_id', scenarioId)
+      .eq('status', 'published')
       .order('sort');
+
+    const publishedNodes = (nodes as unknown as AlgorithmNodeItem[]) || [];
+    const publishedNodeIds = new Set(publishedNodes.map(n => n.id));
 
     const { data: edges } = await supabase
       .from('algorithm_edges')
@@ -312,9 +339,42 @@ export const learnService = {
       .eq('scenario_id', scenarioId)
       .order('sort');
 
+    const publishedEdges = ((edges as unknown as AlgorithmEdgeItem[]) || []).filter(
+      e => publishedNodeIds.has(e.from_node) && publishedNodeIds.has(e.to_node)
+    );
+
     return {
-      nodes: (nodes as unknown as AlgorithmNodeItem[]) || [],
-      edges: (edges as unknown as AlgorithmEdgeItem[]) || []
+      nodes: publishedNodes,
+      edges: publishedEdges
+    };
+  },
+
+  /**
+   * Obtiene el algoritmo clínico publicado buscando por slug o ID del escenario.
+   */
+  async getAlgorithmBySlug(scenarioSlugOrId: string): Promise<ScenarioAlgorithmData | null> {
+    let query = supabase.from('scenarios').select('id, slug, name');
+    if (scenarioSlugOrId.includes('-') && scenarioSlugOrId.length < 32) {
+      query = query.eq('slug', scenarioSlugOrId);
+    } else {
+      query = query.or(`id.eq.${scenarioSlugOrId},slug.eq.${scenarioSlugOrId}`);
+    }
+
+    const { data: scenario, error } = await query.maybeSingle();
+    if (error || !scenario) {
+      console.error('Error fetching scenario for algorithm:', error);
+      return null;
+    }
+
+    const algorithm = await this.getAlgorithm(scenario.id);
+    return {
+      scenario: {
+        id: scenario.id,
+        slug: scenario.slug,
+        name: scenario.name
+      },
+      nodes: algorithm.nodes,
+      edges: algorithm.edges
     };
   },
 

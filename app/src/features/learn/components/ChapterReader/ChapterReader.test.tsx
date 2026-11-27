@@ -121,4 +121,101 @@ describe('ChapterReader (F5.3)', () => {
       expect(screen.getByTestId('chapter-completed-badge')).toBeInTheDocument();
     });
   });
+
+  it('calcula dinámicamente los nodos parciales del algoritmo según la posición del capítulo', async () => {
+    const dynamicRoute = {
+      scenario: {
+        id: 'scen-tn-temprano',
+        slug: 'tn-temprano',
+        name: 'Triple Negativo Temprano',
+        pathology_name: 'Cáncer de Mama',
+        block_name: 'Mama'
+      },
+      chapters: [
+        {
+          ...MOCK_ROUTE_DATA.chapters[0],
+          id: 'tn-cap-1',
+          scenario_id: 'scen-tn-temprano',
+          node_ids: ['tn-n1']
+        },
+        {
+          ...MOCK_ROUTE_DATA.chapters[1],
+          id: 'tn-cap-2',
+          scenario_id: 'scen-tn-temprano',
+          node_ids: ['tn-n2']
+        }
+      ],
+      nodes: [
+        { id: 'tn-n1', kind: 'start', kicker: 'Inicio', title: 'TN estadio I-III', detail: 'Biopsia', tiers: [1, 3], sort: 1 },
+        { id: 'tn-n2', kind: 'outcome', kicker: 'Neoadyuvancia', title: 'KEYNOTE-522', detail: 'Pembrolizumab + QT', tiers: [1], sort: 2 },
+        { id: 'tn-n3', kind: 'outcome', kicker: 'Posterior', title: 'Nodo futuro cap 3', detail: 'Olaparib', tiers: [1], sort: 3 }
+      ],
+      edges: [
+        { id: 'e1', from_node: 'tn-n1', to_node: 'tn-n2', label: 'Estadio II-III', tone: 'yes', sort: 1 },
+        { id: 'e2', from_node: 'tn-n2', to_node: 'tn-n3', label: 'Residual', tone: 'no', sort: 2 }
+      ],
+      progress: { total: 2, completed: 0, percentage: 0, is_route_completed: false }
+    };
+
+    vi.mocked(learnService.getScenarioRoute).mockResolvedValueOnce(dynamicRoute as unknown as ScenarioRouteData);
+
+    render(<ChapterReader scenarioSlugOrId="tn-temprano" initialChapterPosition={1} />);
+
+    await waitFor(() => {
+      expect(screen.getByText('TN estadio I-III')).toBeInTheDocument();
+    });
+
+    expect(screen.queryByText('KEYNOTE-522')).not.toBeInTheDocument();
+    expect(screen.queryByText('Nodo futuro cap 3')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByTestId('stepper-step-2'));
+
+    await waitFor(() => {
+      expect(screen.getByText('KEYNOTE-522')).toBeInTheDocument();
+    });
+    expect(screen.queryByText('Nodo futuro cap 3')).not.toBeInTheDocument();
+  });
+
+  it('abre el Sheet lateral al pulsar un fármaco y muestra Cierre de Ruta al completar todos los capítulos', async () => {
+    const oneChapterRoute = {
+      scenario: MOCK_ROUTE_DATA.scenario,
+      chapters: [
+        {
+          ...MOCK_ROUTE_DATA.chapters[0],
+          drugs: [
+            {
+              id: 'd-1',
+              generic_name: 'Trastuzumab',
+              brand_name_ref: 'Herceptin',
+              mechanism_action: 'Anticuerpo monoclonal anti-HER2 (dominio IV)',
+              tier_primary: 3,
+              emphasis: true
+            }
+          ],
+          is_completed: true
+        }
+      ],
+      progress: { total: 1, completed: 1, percentage: 100, is_route_completed: true }
+    };
+
+    vi.mocked(learnService.getScenarioRoute).mockResolvedValueOnce(oneChapterRoute as unknown as ScenarioRouteData);
+
+    const onPracticeCases = vi.fn();
+    render(<ChapterReader scenarioSlugOrId="her2-temprano" onPracticeCases={onPracticeCases} />);
+
+    await waitFor(() => {
+      expect(screen.getByText('Trastuzumab')).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByText('Trastuzumab'));
+    await waitFor(() => {
+      expect(screen.getByTestId('drug-detail-sheet')).toBeInTheDocument();
+      expect(screen.getByText(/Anticuerpo monoclonal anti-HER2/i)).toBeInTheDocument();
+    });
+
+    const closure = screen.getByTestId('route-closure-card');
+    expect(closure).toBeInTheDocument();
+    fireEvent.click(screen.getByText('Practicar casos de este escenario'));
+    expect(onPracticeCases).toHaveBeenCalledTimes(1);
+  });
 });

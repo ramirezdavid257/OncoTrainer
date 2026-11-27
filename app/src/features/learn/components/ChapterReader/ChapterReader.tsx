@@ -2,14 +2,13 @@ import React, { useState, useEffect } from 'react';
 import {
   TrialCard,
   DrugChip,
-  Skeleton
+  Skeleton,
+  Sheet,
+  Button,
+  TierBadge
 } from '../../../../design-system';
 import { AlgorithmRenderer } from '../AlgorithmRenderer/AlgorithmRenderer';
-import { learnService, type ScenarioRouteData } from '../../services/learnService';
-import {
-  FIXTURE_HER2_TEMPRANO_NODES,
-  FIXTURE_HER2_TEMPRANO_EDGES
-} from '../../../../dev/fixtures/algorithmFixtures';
+import { learnService, type ScenarioRouteData, type ChapterDrug } from '../../services/learnService';
 import styles from './ChapterReader.module.css';
 
 // UUIDs canónicos del algoritmo clínico HER2+ temprano
@@ -103,19 +102,24 @@ export interface ChapterReaderProps {
   initialChapterPosition?: number;
   onBackToCatalog?: () => void;
   onOpenFullAlgorithm?: () => void;
+  onPracticeCases?: () => void;
+  onPracticeFlashcards?: () => void;
 }
 
 export function ChapterReader({
   scenarioSlugOrId = 'her2-temprano',
   initialChapterPosition = 1,
   onBackToCatalog,
-  onOpenFullAlgorithm
+  onOpenFullAlgorithm,
+  onPracticeCases,
+  onPracticeFlashcards
 }: ChapterReaderProps): React.ReactElement {
   const [loading, setLoading] = useState(true);
   const [routeData, setRouteData] = useState<ScenarioRouteData | null>(null);
   const [currentPosition, setCurrentPosition] = useState(initialChapterPosition);
   const [completing, setCompleting] = useState(false);
   const [justCompleted, setJustCompleted] = useState(false);
+  const [selectedDrug, setSelectedDrug] = useState<ChapterDrug | null>(null);
 
   useEffect(() => {
     let mounted = true;
@@ -205,17 +209,40 @@ export function ChapterReader({
     }
   };
 
-  // Nodos parciales para este capítulo (usando node_ids de la BD o el mapa pedagógico)
-  const defaultMapping = CHAPTER_PARTIAL_NODES_MAP[currentChapter.position] || {
-    partialIds: FIXTURE_HER2_TEMPRANO_NODES.map(n => n.id),
-    highlightId: FIXTURE_HER2_TEMPRANO_NODES[0].id
-  };
+  // Nodos parciales dinámicos acumulados hasta el capítulo actual (position <= currentChapter.position)
+  const previousNodeIds = new Set<string>();
+  const cumulativeNodeIds = new Set<string>();
+  for (const ch of chapters) {
+    if (ch.position < currentChapter.position) {
+      (ch.node_ids || []).forEach(id => {
+        previousNodeIds.add(id);
+        cumulativeNodeIds.add(id);
+      });
+    } else if (ch.position === currentChapter.position) {
+      (ch.node_ids || []).forEach(id => cumulativeNodeIds.add(id));
+    }
+  }
+
+  const isLegacyHer2 = routeData.scenario.slug === 'her2-temprano';
+  const defaultMapping = isLegacyHer2
+    ? CHAPTER_PARTIAL_NODES_MAP[currentChapter.position]
+    : undefined;
+
+  const currentChapterNodeIds = currentChapter.node_ids || [];
+  const newlyIntroducedNodeId =
+    currentChapterNodeIds.find(id => !previousNodeIds.has(id)) || currentChapterNodeIds[0];
+
+  const partialIds =
+    cumulativeNodeIds.size > 0
+      ? Array.from(cumulativeNodeIds)
+      : defaultMapping?.partialIds || [];
+
+  const highlightId =
+    newlyIntroducedNodeId || defaultMapping?.highlightId || partialIds[0];
 
   const partialConfig = {
-    partialIds: currentChapter.node_ids && currentChapter.node_ids.length > 0
-      ? Array.from(new Set([...defaultMapping.partialIds, ...currentChapter.node_ids]))
-      : defaultMapping.partialIds,
-    highlightId: defaultMapping.highlightId || (currentChapter.node_ids?.[0] ?? FIXTURE_HER2_TEMPRANO_NODES[0].id)
+    partialIds,
+    highlightId
   };
 
   return (
@@ -372,13 +399,19 @@ export function ChapterReader({
           </span>
         </div>
 
-        <AlgorithmRenderer
-          nodes={routeData?.nodes && routeData.nodes.length > 0 ? routeData.nodes : FIXTURE_HER2_TEMPRANO_NODES}
-          edges={routeData?.edges && routeData.edges.length > 0 ? routeData.edges : FIXTURE_HER2_TEMPRANO_EDGES}
-          partialNodeIds={partialConfig.partialIds}
-          highlightNodeId={partialConfig.highlightId}
-          title={`Algoritmo hasta el Capítulo ${currentChapter.position}`}
-        />
+        {routeData?.nodes && routeData.nodes.length > 0 ? (
+          <AlgorithmRenderer
+            nodes={routeData.nodes}
+            edges={routeData.edges || []}
+            partialNodeIds={partialConfig.partialIds.length > 0 ? partialConfig.partialIds : undefined}
+            highlightNodeId={partialConfig.highlightId}
+            title={`Algoritmo hasta el Capítulo ${currentChapter.position}`}
+          />
+        ) : (
+          <p style={{ color: 'var(--ink-secondary)', fontSize: '13px', margin: 0 }}>
+            El algoritmo clínico de este escenario se encuentra en revisión editorial.
+          </p>
+        )}
       </section>
 
       {/* 5. Fármacos Clave del Capítulo */}
@@ -395,6 +428,7 @@ export function ChapterReader({
                 key={drug.id}
                 name={drug.generic_name}
                 emphasis={drug.emphasis}
+                onClick={() => setSelectedDrug(drug)}
               />
             ))}
           </div>
@@ -442,6 +476,70 @@ export function ChapterReader({
           </button>
         </div>
       </div>
+      {/* 7. Cierre de Ruta (F5.4) cuando toda la Ruta está completada */}
+      {chapters.length > 0 && chapters.every(ch => ch.is_completed) && (
+        <section className={styles.routeClosureCard} data-testid="route-closure-card">
+          <div className={styles.sectionHeader}>
+            <h3 className={styles.sectionTitle}>Ruta Completada · {routeData.scenario.name}</h3>
+            <span className={styles.completedBadge}>
+              {chapters.length}/{chapters.length} Capítulos
+            </span>
+          </div>
+          <p className={styles.routeClosureText}>
+            Has revisado la evolución histórica y los ensayos pivotales de este escenario. Consolida el algoritmo
+            practicando casos clínicos en ambos entornos de recursos o repasando las flashcards.
+          </p>
+          <div className={styles.routeClosureActions}>
+            {onOpenFullAlgorithm && (
+              <Button variant="secondary" onClick={onOpenFullAlgorithm}>
+                Ver algoritmo completo
+              </Button>
+            )}
+            {onPracticeCases && (
+              <Button variant="primary" onClick={onPracticeCases}>
+                Practicar casos de este escenario
+              </Button>
+            )}
+            {onPracticeFlashcards && (
+              <Button variant="secondary" onClick={onPracticeFlashcards}>
+                Repasar flashcards
+              </Button>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* Sheet lateral de detalle de fármaco (F5.3) */}
+      <Sheet
+        isOpen={Boolean(selectedDrug)}
+        onClose={() => setSelectedDrug(null)}
+        title={selectedDrug?.generic_name || 'Detalle farmacológico'}
+      >
+        {selectedDrug && (
+          <div className={styles.drugSheetBody} data-testid="drug-detail-sheet">
+            <div className={styles.drugSheetMeta}>
+              <TierBadge tier={selectedDrug.tier_primary === 3 ? 3 : 1} />
+              {selectedDrug.brand_name_ref && (
+                <span className={styles.drugBrandRef}>Ref.: {selectedDrug.brand_name_ref}</span>
+              )}
+            </div>
+            <div className={styles.drugSheetField}>
+              <span className={styles.drugSheetLabel}>Mecanismo de acción</span>
+              <p className={styles.drugSheetValue}>
+                {selectedDrug.mechanism_action || 'Descripción mecanística en catálogo farmacológico.'}
+              </p>
+            </div>
+            <div className={styles.drugSheetField}>
+              <span className={styles.drugSheetLabel}>Entorno clínico</span>
+              <p className={styles.drugSheetValue}>
+                {selectedDrug.tier_primary === 3
+                  ? 'Disponible en Recursos limitados y Recursos óptimos.'
+                  : 'Disponible en Recursos óptimos.'}
+              </p>
+            </div>
+          </div>
+        )}
+      </Sheet>
     </div>
   );
 }

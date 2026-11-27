@@ -1,23 +1,22 @@
 import React, { useState, useEffect } from 'react';
-import { useSearchParams } from 'react-router-dom';
-import { AppShell, ScreenHeader, Skeleton } from '../../design-system';
+import { useSearchParams, useNavigate } from 'react-router-dom';
+import { AppShell, ScreenHeader, Skeleton, EmptyState } from '../../design-system';
 import { useTabNavigation } from '../navigation/useTabNavigation';
 import { t } from '../../i18n';
-import { learnService, type LearnScenarioSummary } from './services/learnService';
+import {
+  learnService,
+  type LearnScenarioSummary,
+  type ScenarioAlgorithmData
+} from './services/learnService';
 import { ChapterReader } from './components/ChapterReader/ChapterReader';
 import { AlgorithmRenderer } from './components/AlgorithmRenderer/AlgorithmRenderer';
-import {
-  FIXTURE_HER2_TEMPRANO_NODES,
-  FIXTURE_HER2_TEMPRANO_EDGES,
-  FIXTURE_RH_TEMPRANO_NODES,
-  FIXTURE_RH_TEMPRANO_EDGES
-} from '../../dev/fixtures/algorithmFixtures';
 import styles from './LearnPage.module.css';
 
 type LearnViewMode = 'catalog' | 'chapter' | 'algorithm';
 
 export default function LearnPage(): React.ReactElement {
   const { handleTabChange } = useTabNavigation();
+  const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const initialMode = (searchParams.get('view') as LearnViewMode) || 'catalog';
   const initialScenario = searchParams.get('scenario') || 'her2-temprano';
@@ -26,6 +25,8 @@ export default function LearnPage(): React.ReactElement {
   const [selectedScenarioSlug, setSelectedScenarioSlug] = useState<string>(initialScenario);
   const [scenarios, setScenarios] = useState<LearnScenarioSummary[]>([]);
   const [loading, setLoading] = useState<boolean>(true);
+  const [algoData, setAlgoData] = useState<ScenarioAlgorithmData | null>(null);
+  const [algoLoading, setAlgoLoading] = useState<boolean>(false);
 
   useEffect(() => {
     let mounted = true;
@@ -46,6 +47,28 @@ export default function LearnPage(): React.ReactElement {
       mounted = false;
     };
   }, []);
+
+  useEffect(() => {
+    if (viewMode !== 'algorithm') return;
+    let mounted = true;
+    async function loadAlgorithm() {
+      setAlgoLoading(true);
+      try {
+        const data = await learnService.getAlgorithmBySlug(selectedScenarioSlug);
+        if (mounted) setAlgoData(data);
+      } catch (err) {
+        console.error('Error fetching scenario algorithm:', err);
+        if (mounted) setAlgoData(null);
+      } finally {
+        if (mounted) setAlgoLoading(false);
+      }
+    }
+
+    loadAlgorithm();
+    return () => {
+      mounted = false;
+    };
+  }, [viewMode, selectedScenarioSlug]);
 
   const scrollToTop = () => {
     if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
@@ -88,6 +111,8 @@ export default function LearnPage(): React.ReactElement {
             scenarioSlugOrId={selectedScenarioSlug}
             onBackToCatalog={handleBackToCatalog}
             onOpenFullAlgorithm={() => handleOpenAlgorithm(selectedScenarioSlug)}
+            onPracticeCases={() => navigate('/practicar')}
+            onPracticeFlashcards={() => navigate('/practicar?mode=flashcards')}
           />
         )}
 
@@ -113,23 +138,26 @@ export default function LearnPage(): React.ReactElement {
               </button>
             </div>
 
-            {(() => {
-              const isRh = selectedScenarioSlug === 'rh-adyuvante' || selectedScenarioSlug === 'rh-her2neg-temprano';
-              const algoNodes = isRh ? FIXTURE_RH_TEMPRANO_NODES : FIXTURE_HER2_TEMPRANO_NODES;
-              const algoEdges = isRh ? FIXTURE_RH_TEMPRANO_EDGES : FIXTURE_HER2_TEMPRANO_EDGES;
-              const algoTitle = isRh
-                ? 'Algoritmo Global de Manejo: Cáncer de Mama Temprano RH+/HER2− (Adyuvancia)'
-                : 'Algoritmo Global de Manejo: Cáncer de Mama Temprano HER2+';
-
-              return (
-                <AlgorithmRenderer
-                  nodes={algoNodes}
-                  edges={algoEdges}
-                  title={algoTitle}
-                  showControls={true}
-                />
-              );
-            })()}
+            {algoLoading ? (
+              <div data-testid="algorithm-loading">
+                <Skeleton variant="card" height={320} width="100%" />
+              </div>
+            ) : algoData && algoData.nodes.length > 0 ? (
+              <AlgorithmRenderer
+                nodes={algoData.nodes}
+                edges={algoData.edges}
+                title={`Algoritmo Global de Manejo: ${algoData.scenario.name}`}
+                showControls={true}
+              />
+            ) : (
+              <EmptyState
+                icon="book"
+                title="Algoritmo en preparación"
+                body="Este escenario aún no cuenta con un árbol de decisión publicado tras revisión clínica."
+                actionLabel="Volver al Catálogo"
+                onAction={handleBackToCatalog}
+              />
+            )}
           </div>
         )}
 
@@ -236,7 +264,7 @@ export default function LearnPage(): React.ReactElement {
                               <span className={styles.progressLabel} style={{ fontSize: '11px' }}>
                                 En desarrollo de contenido clínico
                               </span>
-                              {(scen.slug === 'rh-adyuvante' || scen.slug === 'rh-her2neg-temprano') && (
+                              {scen.has_published_algorithm && (
                                 <button
                                   type="button"
                                   className={styles.secondaryActionBtn}
@@ -244,7 +272,7 @@ export default function LearnPage(): React.ReactElement {
                                   data-testid={`view-algo-btn-${scen.slug}`}
                                   style={{ marginTop: 'var(--space-2)' }}
                                 >
-                                  Ver Algoritmo (Borrador)
+                                  Ver Algoritmo
                                 </button>
                               )}
                             </div>
