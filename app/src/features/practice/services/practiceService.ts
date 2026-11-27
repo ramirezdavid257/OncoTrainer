@@ -218,7 +218,7 @@ export const practiceService = {
   async submitAnswer(
     questionId: string,
     letter: string,
-    mode: 'study' | 'exam',
+    mode: 'study' | 'exam' | 'chapter',
     sessionId?: string,
     timeMs?: number
   ): Promise<AnswerResult> {

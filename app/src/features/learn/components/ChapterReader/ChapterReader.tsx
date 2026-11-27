@@ -5,10 +5,19 @@ import {
   Skeleton,
   Sheet,
   Button,
-  TierBadge
+  TierBadge,
+  AnswerOption,
+  FeedbackPanel,
+  Toast
 } from '../../../../design-system';
+import { useSound } from '../../../../lib/sound/SoundContext';
 import { AlgorithmRenderer } from '../AlgorithmRenderer/AlgorithmRenderer';
 import { learnService, type ScenarioRouteData, type ChapterDrug } from '../../services/learnService';
+import {
+  practiceService,
+  type AnswerResult,
+  type QuestionFeedback
+} from '../../../practice/services/practiceService';
 import styles from './ChapterReader.module.css';
 
 // UUIDs canónicos del algoritmo clínico HER2+ temprano
@@ -120,6 +129,13 @@ export function ChapterReader({
   const [completing, setCompleting] = useState(false);
   const [justCompleted, setJustCompleted] = useState(false);
   const [selectedDrug, setSelectedDrug] = useState<ChapterDrug | null>(null);
+  const [draftLetters, setDraftLetters] = useState<Record<string, string>>({});
+  const [submittingQId, setSubmittingQId] = useState<string | null>(null);
+  const [answeredChecks, setAnsweredChecks] = useState<
+    Record<string, { selectedLetter: string; result: AnswerResult; feedback?: QuestionFeedback | null }>
+  >({});
+  const [chapterToast, setChapterToast] = useState<string | null>(null);
+  const { playSuccess, playError } = useSound();
 
   useEffect(() => {
     let mounted = true;
@@ -199,8 +215,19 @@ export function ChapterReader({
     try {
       const ok = await learnService.completeChapter(currentChapter.id);
       if (ok) {
-        currentChapter.is_completed = true;
+        setRouteData(prev =>
+          prev
+            ? {
+                ...prev,
+                chapters: prev.chapters.map(ch =>
+                  ch.id === currentChapter.id ? { ...ch, is_completed: true } : ch
+                )
+              }
+            : prev
+        );
         setJustCompleted(true);
+        playSuccess();
+        setChapterToast('Capítulo completado (+30 XP)');
       }
     } catch (e) {
       console.error(e);
@@ -208,6 +235,38 @@ export function ChapterReader({
       setCompleting(false);
     }
   };
+
+  const handleAnswerCheckQuestion = async (questionId: string) => {
+    const selectedLetter = draftLetters[questionId];
+    if (!selectedLetter || submittingQId) return;
+    setSubmittingQId(questionId);
+    try {
+      const res = await practiceService.submitAnswer(questionId, selectedLetter, 'chapter');
+      if (res.is_correct) {
+        playSuccess();
+      } else {
+        playError();
+      }
+      let fb: QuestionFeedback | null = null;
+      try {
+        fb = await practiceService.fetchQuestionFeedback(questionId);
+      } catch {
+        fb = null;
+      }
+      setAnsweredChecks(prev => ({
+        ...prev,
+        [questionId]: { selectedLetter, result: res, feedback: fb }
+      }));
+    } catch (e) {
+      console.error('Error answering chapter check:', e);
+    } finally {
+      setSubmittingQId(null);
+    }
+  };
+
+  const checkQuestions = currentChapter.check_questions || [];
+  const answeredCheckCount = checkQuestions.filter(cq => cq.question.id && answeredChecks[cq.question.id]).length;
+  const allChecksAnswered = checkQuestions.length === 0 || answeredCheckCount === checkQuestions.length;
 
   // Nodos parciales dinámicos acumulados hasta el capítulo actual (position <= currentChapter.position)
   const previousNodeIds = new Set<string>();
@@ -435,7 +494,86 @@ export function ChapterReader({
         </section>
       )}
 
-      {/* 6. Acciones de Cierre de Capítulo y Navegación */}
+      {/* 6. Preguntas de Control del Capítulo (F5.3) */}
+      {checkQuestions.length > 0 && (
+        <section className={styles.cardSection} data-testid="chapter-check-section">
+          <div className={styles.sectionHeader}>
+            <h3 className={styles.sectionTitle}>Preguntas de Control</h3>
+            <span className={styles.stepperProgressText}>
+              {answeredCheckCount} / {checkQuestions.length} respondidas
+            </span>
+          </div>
+          <div className={styles.checkQuestionsList}>
+            {checkQuestions.map((cq, qIdx) => {
+              const q = cq.question;
+              const qId = q.id || `chk-${qIdx}`;
+              const answered = answeredChecks[qId];
+              const draft = draftLetters[qId];
+
+              return (
+                <div key={qId} className={styles.checkQuestionBlock} data-testid={`chapter-check-${qIdx + 1}`}>
+                  <p className={styles.checkQuestionStem}>
+                    {qIdx + 1}. {q.stem}
+                  </p>
+                  <div className={styles.checkOptionsList}>
+                    {cq.options.map(opt => {
+                      const letter = opt.letter || '';
+                      let optState: 'default' | 'selected' | 'correct' | 'incorrect' = 'default';
+                      if (answered) {
+                        if (letter === answered.result.correct_letter) {
+                          optState = 'correct';
+                        } else if (letter === answered.selectedLetter) {
+                          optState = 'incorrect';
+                        }
+                      } else if (draft === letter) {
+                        optState = 'selected';
+                      }
+
+                      return (
+                        <AnswerOption
+                          key={letter}
+                          letter={letter}
+                          state={optState}
+                          onClick={!answered ? () => setDraftLetters(prev => ({ ...prev, [qId]: letter })) : undefined}
+                        >
+                          {opt.body}
+                        </AnswerOption>
+                      );
+                    })}
+                  </div>
+                  {!answered && (
+                    <div className={styles.checkSubmitRow}>
+                      <Button
+                        variant="primary"
+                        onClick={() => handleAnswerCheckQuestion(qId)}
+                        disabled={!draft || submittingQId === qId}
+                      >
+                        {submittingQId === qId ? 'Comprobando...' : 'Comprobar respuesta'}
+                      </Button>
+                    </div>
+                  )}
+                  {answered && answered.feedback && (
+                    <div style={{ marginTop: 'var(--space-2)' }}>
+                      <FeedbackPanel
+                        correct={answered.result.is_correct}
+                        verdict={answered.result.is_correct ? 'Respuesta correcta' : 'Revisa el concepto'}
+                        xp={answered.result.xp_awarded}
+                        guideline={q.guideline_ref || answered.feedback.guideline_ref || undefined}
+                        rationale={answered.feedback.rationale}
+                        others={answered.feedback.options
+                          .filter(o => !o.is_correct)
+                          .map(o => ({ letter: o.letter, text: o.explanation }))}
+                      />
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* 7. Acciones de Cierre de Capítulo y Navegación */}
       <div className={styles.footerActions}>
         <div>
           {currentChapter.is_completed || justCompleted ? (
@@ -447,10 +585,14 @@ export function ChapterReader({
               type="button"
               className={styles.completeBtn}
               onClick={handleCompleteChapter}
-              disabled={completing}
+              disabled={completing || !allChecksAnswered}
               data-testid="complete-chapter-btn"
             >
-              {completing ? 'Guardando progreso...' : 'Completar Capítulo (+30 XP)'}
+              {completing
+                ? 'Guardando progreso...'
+                : !allChecksAnswered
+                ? `Responde las preguntas de control (${answeredCheckCount}/${checkQuestions.length})`
+                : 'Completar Capítulo (+30 XP)'}
             </button>
           )}
         </div>
@@ -540,6 +682,14 @@ export function ChapterReader({
           </div>
         )}
       </Sheet>
+
+      {chapterToast && (
+        <div style={{ position: 'fixed', bottom: '24px', right: '24px', zIndex: 100 }}>
+          <Toast tone="success" actionLabel="Cerrar" onAction={() => setChapterToast(null)}>
+            {chapterToast}
+          </Toast>
+        </div>
+      )}
     </div>
   );
 }

@@ -389,3 +389,42 @@
   color: var(--ink-primary);
   margin: 0;
 }
+
+.checkQuestionsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.checkQuestionBlock {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--surface-border);
+}
+
+.checkQuestionBlock:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.checkQuestionStem {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--ink-primary);
+  margin: 0;
+}
+
+.checkOptionsList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.checkSubmitRow {
+  display: flex;
+  justify-content: flex-end;
+}

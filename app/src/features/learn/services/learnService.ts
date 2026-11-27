@@ -1,6 +1,7 @@
 import { supabase } from '../../../lib/supabase';
 import type { Database } from '../../../lib/database.types';
 import type { AlgorithmNodeItem, AlgorithmEdgeItem } from '../../../dev/fixtures/algorithmFixtures';
+import type { QuestionWithPublicOptions, QuestionOptionPublicRow } from '../../practice/services/practiceService';
 
 export type RouteChapterRow = Database['public']['Tables']['route_chapters']['Row'];
 
@@ -34,6 +35,7 @@ export interface RouteChapterDetail extends RouteChapterRow {
   trials: ChapterTrial[];
   drugs: ChapterDrug[];
   node_ids?: string[];
+  check_questions?: QuestionWithPublicOptions[];
   is_completed?: boolean;
 }
 
@@ -268,6 +270,44 @@ export const learnService = {
       (userProgress || []).forEach(p => completedSet.add(p.chapter_id));
     }
 
+    // 3.5. Preguntas de control publicadas (solo vía vistas públicas, sin respuestas)
+    const chapterIds = chapters.map(c => c.id);
+    const checkQuestionsByChapter = new Map<string, QuestionWithPublicOptions[]>();
+    if (chapterIds.length > 0) {
+      const { data: pubCheckQuestions } = await supabase
+        .from('questions_public')
+        .select('*')
+        .eq('kind', 'chapter_check')
+        .in('chapter_id', chapterIds);
+
+      if (pubCheckQuestions && pubCheckQuestions.length > 0) {
+        const qIds = pubCheckQuestions.map(q => q.id).filter(Boolean) as string[];
+        const { data: pubOptions } = await supabase
+          .from('question_options_public')
+          .select('*')
+          .in('question_id', qIds);
+
+        const optionsByQ = new Map<string, QuestionOptionPublicRow[]>();
+        for (const opt of pubOptions || []) {
+          if (opt.question_id) {
+            const list = optionsByQ.get(opt.question_id) || [];
+            list.push(opt);
+            optionsByQ.set(opt.question_id, list);
+          }
+        }
+
+        for (const q of pubCheckQuestions) {
+          if (!q.chapter_id || !q.id) continue;
+          const opts = (optionsByQ.get(q.id) || []).sort((a, b) =>
+            (a.letter || '').localeCompare(b.letter || '')
+          );
+          const list = checkQuestionsByChapter.get(q.chapter_id) || [];
+          list.push({ question: q, options: opts });
+          checkQuestionsByChapter.set(q.chapter_id, list);
+        }
+      }
+    }
+
     const detailedChapters: RouteChapterDetail[] = chapters.map(c => {
       const trials: ChapterTrial[] = (c.chapter_trials || [])
         .map(ct => (ct as unknown as { trials: ChapterTrial }).trials)
@@ -290,6 +330,7 @@ export const learnService = {
         trials,
         drugs,
         node_ids,
+        check_questions: checkQuestionsByChapter.get(c.id) || [],
         is_completed: completedSet.has(c.id)
       };
     });

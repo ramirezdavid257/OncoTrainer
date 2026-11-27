@@ -2,11 +2,19 @@ import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import ChapterReader from './ChapterReader';
 import { learnService, type ScenarioRouteData } from '../../services/learnService';
+import { practiceService } from '../../../practice/services/practiceService';
 
 vi.mock('../../services/learnService', () => ({
   learnService: {
     getScenarioRoute: vi.fn(),
     completeChapter: vi.fn()
+  }
+}));
+
+vi.mock('../../../practice/services/practiceService', () => ({
+  practiceService: {
+    submitAnswer: vi.fn(),
+    fetchQuestionFeedback: vi.fn()
   }
 }));
 
@@ -217,5 +225,90 @@ describe('ChapterReader (F5.3)', () => {
     expect(closure).toBeInTheDocument();
     fireEvent.click(screen.getByText('Practicar casos de este escenario'));
     expect(onPracticeCases).toHaveBeenCalledTimes(1);
+  });
+
+  it('requiere responder las preguntas de control (chapter_check) antes de completar el capítulo y muestra Toast +30 XP', async () => {
+    const routeWithCheck = {
+      scenario: MOCK_ROUTE_DATA.scenario,
+      chapters: [
+        {
+          ...MOCK_ROUTE_DATA.chapters[0],
+          is_completed: false,
+          check_questions: [
+            {
+              question: {
+                id: 'chk-q1',
+                kind: 'chapter_check',
+                scenario_id: 'scen-her2-temprano',
+                chapter_id: 'chap-1',
+                tier: 1,
+                competency: 'treatment_selection',
+                difficulty: 1,
+                title: 'Control cap 1',
+                vignette: null,
+                vignette_data: [],
+                stem: '¿Cuál fue el hallazgo central de Slamon en 1987?',
+                guideline_ref: 'ASCO/CAP HER2',
+                is_real_case: false,
+                disputed: false,
+                version: 1,
+                molecular_subtypes: [],
+                publication_mode: 'human_approved'
+              },
+              options: [
+                { question_id: 'chk-q1', letter: 'A', body: 'Amplificación de HER2 asociada a peor pronóstico', hint: null },
+                { question_id: 'chk-q1', letter: 'B', body: 'Mutación de BRAF en mama', hint: null }
+              ]
+            }
+          ]
+        }
+      ],
+      progress: { total: 1, completed: 0, percentage: 0, is_route_completed: false }
+    };
+
+    vi.mocked(learnService.getScenarioRoute).mockResolvedValueOnce(routeWithCheck as unknown as ScenarioRouteData);
+    vi.mocked(practiceService.submitAnswer).mockResolvedValueOnce({
+      is_correct: true,
+      correct_letter: 'A',
+      xp_awarded: 5,
+      real_outcome: null
+    });
+    vi.mocked(practiceService.fetchQuestionFeedback).mockResolvedValueOnce({
+      question_id: 'chk-q1',
+      version: 1,
+      rationale: 'La amplificación de ERBB2 predice agresividad y respuesta a terapia dirigida.',
+      guideline_ref: 'ASCO/CAP HER2',
+      real_outcome: null,
+      options: [
+        { letter: 'A', body: 'Amplificación de HER2 asociada a peor pronóstico', is_correct: true, explanation: 'Correcto.' },
+        { letter: 'B', body: 'Mutación de BRAF en mama', is_correct: false, explanation: 'Incorrecto.' }
+      ],
+      trials: []
+    });
+
+    render(<ChapterReader scenarioSlugOrId="her2-temprano" />);
+
+    await waitFor(() => {
+      expect(screen.getByTestId('chapter-check-section')).toBeInTheDocument();
+    });
+
+    const completeBtn = screen.getByTestId('complete-chapter-btn');
+    expect(completeBtn).toBeDisabled();
+
+    fireEvent.click(screen.getByText('Amplificación de HER2 asociada a peor pronóstico'));
+    fireEvent.click(screen.getByRole('button', { name: 'Comprobar respuesta' }));
+
+    await waitFor(() => {
+      expect(practiceService.submitAnswer).toHaveBeenCalledWith('chk-q1', 'A', 'chapter');
+      expect(screen.getByText(/La amplificación de ERBB2 predice agresividad/i)).toBeInTheDocument();
+    });
+
+    expect(completeBtn).not.toBeDisabled();
+    fireEvent.click(completeBtn);
+
+    await waitFor(() => {
+      expect(learnService.completeChapter).toHaveBeenCalledWith('chap-1');
+      expect(screen.getByText('Capítulo completado (+30 XP)')).toBeInTheDocument();
+    });
   });
 });
