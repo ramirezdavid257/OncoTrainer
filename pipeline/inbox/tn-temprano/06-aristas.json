@@ -1,22 +1,22 @@
 [
   {
     "from_node_title": "Confirmación Diagnóstica y Estadificación: Cáncer de Mama Triple Negativo Temprano",
-    "to_node_title": "¿Estadio Clínico Inicial: Tumor ≥ 2 cm (cT2-4) o Ganglios Positivos (cN+)?",
+    "to_node_title": "¿Estadio II–III (cT1c cN1-2 o cT2-4 cN0-2)?",
     "label": "Estadificación clínica completa",
     "tone": "neutral",
     "sort": 1
   },
   {
-    "from_node_title": "¿Estadio Clínico Inicial: Tumor ≥ 2 cm (cT2-4) o Ganglios Positivos (cN+)?",
+    "from_node_title": "¿Estadio II–III (cT1c cN1-2 o cT2-4 cN0-2)?",
     "to_node_title": "Neoadyuvancia con Pembrolizumab + Carboplatino + Paclitaxel -> AC (Recursos Óptimos) o Quimioterapia Secuencial (Recursos Limitados)",
-    "label": "SÍ: cT ≥ 2 cm o cN+ (Candidata a neoadyuvancia)",
+    "label": "SÍ: estadio II–III (neoadyuvancia)",
     "tone": "yes",
     "sort": 2
   },
   {
-    "from_node_title": "¿Estadio Clínico Inicial: Tumor ≥ 2 cm (cT2-4) o Ganglios Positivos (cN+)?",
+    "from_node_title": "¿Estadio II–III (cT1c cN1-2 o cT2-4 cN0-2)?",
     "to_node_title": "Tumor Pequeño Operado de Entrada (cT1a-b cN0 vs cT1c cN0): ¿Indicación de Quimioterapia Adyuvante?",
-    "label": "NO: Tumor < 2 cm cN0 (Cirugía inicial)",
+    "label": "NO: cT1 cN0 (cirugía inicial)",
     "tone": "no",
     "sort": 3
   },
@@ -65,7 +65,7 @@
   {
     "from_node_title": "¿Indicación de Platino Adyuvante en Enfermedad Residual?",
     "to_node_title": "Futilidad de Platinos Adyuvantes: No Administrar Carboplatino/Cisplatino en Residual (EA1131)",
-    "label": "Futilidad demostrada en EA1131 (HR 1.06)",
+    "label": "EA1131: el platino no mejoró la evolución y fue más tóxico",
     "tone": "no",
     "sort": 10
   },
@@ -78,16 +78,16 @@
   },
   {
     "from_node_title": "Tumor Pequeño Operado de Entrada (cT1a-b cN0 vs cT1c cN0): ¿Indicación de Quimioterapia Adyuvante?",
-    "to_node_title": "Quimioterapia Adyuvante en Dosis Densas (AC -> Paclitaxel cada 2 Semanas + G-CSF)",
-    "label": "pT1c cN0 o pN+ (Alto riesgo histológico)",
-    "tone": "yes",
+    "to_node_title": "pT1a pN0: Seguimiento sin Quimioterapia; pT1b pN0: Individualizar",
+    "label": "pT1a-b pN0",
+    "tone": "no",
     "sort": 12
   },
   {
     "from_node_title": "Tumor Pequeño Operado de Entrada (cT1a-b cN0 vs cT1c cN0): ¿Indicación de Quimioterapia Adyuvante?",
-    "to_node_title": "¿Finalización de Quimioterapia Adyuvante Estándar en Alto Riesgo?",
-    "label": "pT1a-b cN0 sin quimioterapia (Seguimiento)",
-    "tone": "no",
+    "to_node_title": "Quimioterapia Adyuvante en Dosis Densas (AC -> Paclitaxel cada 2 Semanas + G-CSF)",
+    "label": "pT1c cN0 o pN+ (Alto riesgo histológico)",
+    "tone": "yes",
     "sort": 13
   },
   {

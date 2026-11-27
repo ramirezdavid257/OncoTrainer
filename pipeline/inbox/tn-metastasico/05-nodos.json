@@ -1,0 +1,175 @@
+[
+  {
+    "kind": "start",
+    "kicker": "Evaluación inicial",
+    "title": "Cáncer de mama triple negativo metastásico: biopsia de la metástasis y biomarcadores",
+    "detail": "Confirmar en la metástasis RE y RP negativos y HER2 0 o HER2-low; solicitar PD-L1 (CPS con el anticuerpo 22C3) y la prueba germinal de BRCA1/2 antes de iniciar la primera línea",
+    "regimen_name": "",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "En recursos óptimos: inmunohistoquímica, PD-L1 (22C3) y prueba germinal de BRCA1/2. En recursos limitados: solo inmunohistoquímica (RE, RP, HER2); PD-L1 y BRCA1/2 no están disponibles.",
+    "evidence_level": "ESMO I, A / NCCN",
+    "trial_acronyms": [
+      "KEYNOTE-355"
+    ],
+    "sort": 1
+  },
+  {
+    "kind": "decision",
+    "kicker": "Inmunoterapia en primera línea",
+    "title": "¿PD-L1 con CPS ≥ 10 en enfermedad no tratada en el contexto metastásico?",
+    "detail": "KEYNOTE-355 incluyó recaídas al menos 6 meses después de terminar el tratamiento con intención curativa; el beneficio en supervivencia global se limitó a CPS ≥ 10",
+    "regimen_name": "",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "En recursos óptimos: define el uso de pembrolizumab. En recursos limitados: no hay prueba de PD-L1 ni pembrolizumab; se sigue la rama NO.",
+    "evidence_level": "ESMO I, A / NCCN 1",
+    "trial_acronyms": [
+      "KEYNOTE-355",
+      "KEYNOTE-355 (OS)"
+    ],
+    "sort": 2
+  },
+  {
+    "kind": "outcome",
+    "kicker": "PD-L1 CPS ≥ 10",
+    "title": "Pembrolizumab + quimioterapia (nab-paclitaxel, paclitaxel o gemcitabina-carboplatino)",
+    "detail": "Pembrolizumab 200 mg cada 3 semanas con la quimioterapia elegida, hasta progresión o toxicidad inaceptable; vigilar eventos adversos inmunomediados",
+    "regimen_name": "Pembrolizumab + nab-paclitaxel, paclitaxel o gemcitabina-carboplatino",
+    "tiers": [
+      1
+    ],
+    "tier_note": "Solo en recursos óptimos: pembrolizumab y nab-paclitaxel no están disponibles en recursos limitados.",
+    "evidence_level": "ESMO I, A / NCCN 1",
+    "trial_acronyms": [
+      "KEYNOTE-355",
+      "KEYNOTE-355 (OS)"
+    ],
+    "sort": 3
+  },
+  {
+    "kind": "decision",
+    "kicker": "BRCA1/2 germinal",
+    "title": "¿Mutación germinal patogénica en BRCA1/2?",
+    "detail": "Las portadoras de BRCA1/2 germinal responden mejor al platino y son candidatas a inhibidores de PARP",
+    "regimen_name": "",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "En recursos óptimos: prueba germinal de BRCA1/2. En recursos limitados: la prueba no está disponible; se sigue la rama NO.",
+    "evidence_level": "ESMO I, A",
+    "trial_acronyms": [
+      "TNT",
+      "OlympiAD",
+      "EMBRACA"
+    ],
+    "sort": 4
+  },
+  {
+    "kind": "outcome",
+    "kicker": "BRCA1/2 germinal",
+    "title": "BRCA1/2 germinal: carboplatino o inhibidor de PARP (olaparib o talazoparib)",
+    "detail": "Carboplatino duplica la respuesta frente a docetaxel en portadoras (TNT); olaparib o talazoparib superan a la quimioterapia de un solo agente (OlympiAD, EMBRACA)",
+    "regimen_name": "Carboplatino, olaparib o talazoparib",
+    "tiers": [
+      1
+    ],
+    "tier_note": "Solo en recursos óptimos, porque requiere la prueba germinal. En recursos limitados, el carboplatino está disponible y es una opción razonable en primera línea aunque no se conozca el estado de BRCA1/2.",
+    "evidence_level": "ESMO I, A / NCCN 1",
+    "trial_acronyms": [
+      "TNT",
+      "OlympiAD",
+      "EMBRACA"
+    ],
+    "sort": 5
+  },
+  {
+    "kind": "outcome",
+    "kicker": "Primera línea sin biomarcador",
+    "title": "Quimioterapia de primera línea: taxano o carboplatino (antraciclina si no la recibió)",
+    "detail": "Paclitaxel semanal, docetaxel o carboplatino en monoterapia; combinaciones (por ejemplo, gemcitabina-carboplatino) cuando se necesita respuesta rápida",
+    "regimen_name": "Paclitaxel, docetaxel o carboplatino",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "Aplica en ambos entornos: taxanos, platinos, antraciclinas, gemcitabina y capecitabina están disponibles en recursos limitados.",
+    "evidence_level": "ESMO I, A / NCCN 1",
+    "trial_acronyms": [
+      "TNT"
+    ],
+    "sort": 6
+  },
+  {
+    "kind": "outcome",
+    "kicker": "Segunda línea",
+    "title": "Segunda línea o posteriores: sacituzumab govitecan",
+    "detail": "Tras al menos dos líneas de quimioterapia (una puede ser la neoadyuvante o adyuvante si la recaída ocurrió en los 12 meses siguientes); vigilar neutropenia y diarrea",
+    "regimen_name": "Sacituzumab govitecan",
+    "tiers": [
+      1
+    ],
+    "tier_note": "Solo en recursos óptimos: sacituzumab govitecan no está disponible en recursos limitados.",
+    "evidence_level": "ESMO I, A / NCCN 1",
+    "trial_acronyms": [
+      "ASCENT"
+    ],
+    "sort": 7
+  },
+  {
+    "kind": "decision",
+    "kicker": "HER2-low",
+    "title": "¿HER2-low (IHC 1+ o 2+ con ISH negativa)?",
+    "detail": "Revisar la inmunohistoquímica de HER2 del tumor primario y de la metástasis",
+    "regimen_name": "",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "En recursos óptimos: define el uso de trastuzumab deruxtecan. En recursos limitados: los anticuerpos conjugados no están disponibles.",
+    "evidence_level": "ESMO I, A",
+    "trial_acronyms": [
+      "DESTINY-Breast04"
+    ],
+    "sort": 8
+  },
+  {
+    "kind": "outcome",
+    "kicker": "HER2-low",
+    "title": "HER2-low: trastuzumab deruxtecan",
+    "detail": "Tras una o dos líneas de quimioterapia; la cohorte con receptores hormonales negativos de DESTINY-Breast04 fue pequeña, pero el beneficio fue consistente. Vigilar enfermedad pulmonar intersticial",
+    "regimen_name": "Trastuzumab deruxtecan",
+    "tiers": [
+      1
+    ],
+    "tier_note": "Solo en recursos óptimos: trastuzumab deruxtecan no está disponible en recursos limitados.",
+    "evidence_level": "ESMO I, A / NCCN 1",
+    "trial_acronyms": [
+      "DESTINY-Breast04"
+    ],
+    "sort": 9
+  },
+  {
+    "kind": "outcome",
+    "kicker": "Quimioterapia secuencial",
+    "title": "Quimioterapia secuencial en monoterapia (capecitabina, vinorelbina, gemcitabina; eribulina en recursos óptimos)",
+    "detail": "Un agente a la vez hasta progresión o toxicidad, con cuidados paliativos desde el inicio. Ácido zoledrónico si hay metástasis óseas; radioterapia o radiocirugía para metástasis sintomáticas o cerebrales",
+    "regimen_name": "Capecitabina, vinorelbina o gemcitabina",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "Aplica en ambos entornos: capecitabina, vinorelbina, gemcitabina, taxanos y platinos están disponibles en recursos limitados; la eribulina solo en recursos óptimos.",
+    "evidence_level": "ESMO I, A / NCCN",
+    "trial_acronyms": [
+      "ASCENT",
+      "OlympiAD"
+    ],
+    "sort": 10
+  }
+]

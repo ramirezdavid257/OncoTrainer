@@ -1,0 +1,393 @@
+[
+  {
+    "tier": 3,
+    "competency": "treatment_selection",
+    "difficulty": 2,
+    "title": "Triple negativo metastásico con alta sospecha de BRCA1/2 sin prueba germinal disponible: carboplatino de primera línea",
+    "vignette": "Mujer de 34 años, premenopáusica, que a los 31 recibió doxorrubicina-ciclofosfamida seguida de paclitaxel adyuvantes por un carcinoma ductal triple negativo pT2 pN1. Terminó la quimioterapia hace 24 meses y ahora presenta metástasis pulmonares múltiples y adenopatías mediastínicas, con tos leve. La biopsia confirma RE 0%, RP 0%, HER2 0 y Ki-67 del 70%. Su madre tuvo cáncer de ovario a los 45 años y una tía materna, cáncer de mama a los 38. ECOG 0, neuropatía residual grado 1. El hospital no dispone de prueba germinal de BRCA1/2, PD-L1 ni inmunoterapia. Contexto: Recursos limitados.",
+    "vignette_data": [
+      {
+        "label": "Edad",
+        "value": "34 años (premenopáusica)"
+      },
+      {
+        "label": "Biomarcadores",
+        "value": "RE 0%, RP 0%, HER2 0, Ki-67 70%"
+      },
+      {
+        "label": "Intervalo libre de quimioterapia",
+        "value": "24 meses tras AC → paclitaxel adyuvante"
+      },
+      {
+        "label": "Antecedentes familiares",
+        "value": "Madre: ovario a los 45; tía materna: mama a los 38"
+      },
+      {
+        "label": "Pruebas no disponibles",
+        "value": "BRCA1/2 germinal, PD-L1"
+      }
+    ],
+    "stem": "¿Cuál es la primera línea más adecuada para esta paciente?",
+    "options": [
+      {
+        "letter": "A",
+        "body": "Docetaxel 75 mg/m² cada 21 días.",
+        "hint": "En la población no seleccionada es equivalente, pero esta paciente tiene un perfil particular.",
+        "is_correct": false,
+        "explanation": "En TNT, docetaxel y carboplatino fueron equivalentes en la población no seleccionada (34.0% frente a 31.4% de respuesta), pero en las portadoras de BRCA1/2 el carboplatino duplicó la respuesta. Esta paciente tiene alta probabilidad de ser portadora.",
+        "drugs_used": [
+          "docetaxel"
+        ]
+      },
+      {
+        "letter": "B",
+        "body": "Pembrolizumab más paclitaxel.",
+        "hint": "Verifica la disponibilidad de la inmunoterapia y del biomarcador.",
+        "is_correct": false,
+        "explanation": "Pembrolizumab requiere PD-L1 con CPS ≥ 10 (KEYNOTE-355) y no está disponible en recursos limitados.",
+        "drugs_used": [
+          "pembrolizumab",
+          "paclitaxel"
+        ]
+      },
+      {
+        "letter": "C",
+        "body": "Olaparib 300 mg cada 12 horas.",
+        "hint": "Requiere confirmar la mutación y no está disponible.",
+        "is_correct": false,
+        "explanation": "Olaparib exige una mutación germinal confirmada (OlympiAD) y no está disponible en recursos limitados.",
+        "drugs_used": [
+          "olaparib"
+        ]
+      },
+      {
+        "letter": "D",
+        "body": "Doxorrubicina 60 mg/m² más ciclofosfamida 600 mg/m² cada 21 días.",
+        "hint": "Recuerda la exposición previa a antraciclinas.",
+        "is_correct": false,
+        "explanation": "Ya recibió antraciclina adyuvante; repetirla aumenta la dosis acumulada y el riesgo cardíaco, con menor probabilidad de respuesta.",
+        "drugs_used": [
+          "doxorrubicina",
+          "ciclofosfamida"
+        ]
+      },
+      {
+        "letter": "E",
+        "body": "Carboplatino AUC 6 cada 21 días y referencia a asesoría genética cuando sea posible.",
+        "hint": "Los antecedentes familiares sugieren una mutación de BRCA1/2.",
+        "is_correct": true,
+        "explanation": "Con cáncer de mama triple negativo a los 31 años, madre con cáncer de ovario y tía con cáncer de mama joven, la probabilidad de BRCA1/2 germinal es alta. En TNT, en portadoras, el carboplatino logró una respuesta del 68% frente al 33% con docetaxel; en la población general fueron equivalentes, así que elegir carboplatino no la perjudica si no fuera portadora.",
+        "drugs_used": [
+          "carboplatino"
+        ]
+      }
+    ],
+    "rationale": "Mujer de 34 años con cáncer de mama triple negativo metastásico, recaída 24 meses después de antraciclina y taxano adyuvantes, y antecedentes familiares de ovario y mama joven, sin acceso a prueba germinal. TNT mostró que, en la población no seleccionada, carboplatino y docetaxel son equivalentes (31.4% frente a 34.0%; p=0.66), mientras que en las portadoras de BRCA1/2 el carboplatino duplica la respuesta (68% frente a 33%; interacción p=0.01). Ante una alta sospecha clínica, el carboplatino es la elección racional y la paciente debe referirse a asesoría genética.",
+    "guideline_ref": "ESMO Metastatic Breast Cancer Clinical Practice Guideline 2021: triple negativo, primera línea y BRCA1/2 germinal",
+    "drug_names": [
+      "carboplatino",
+      "docetaxel",
+      "pembrolizumab",
+      "paclitaxel",
+      "olaparib",
+      "doxorrubicina",
+      "ciclofosfamida"
+    ],
+    "notes_for_reviewer": "Dato decisivo: alta sospecha clínica de BRCA1/2 (TN a los 31 años, madre con ovario, tía con mama joven) sin prueba germinal disponible → carboplatino (TNT).",
+    "molecular_subtypes": [
+      "triple_negativo"
+    ],
+    "trial_dois": [
+      "10.1038/s41591-018-0009-7",
+      "10.1016/s0140-6736(20)32531-9",
+      "10.1056/nejmoa1706450"
+    ]
+  },
+  {
+    "tier": 3,
+    "competency": "pharmacology",
+    "difficulty": 2,
+    "title": "Cálculo de la dosis de carboplatino por la fórmula de Calvert en triple negativo metastásico",
+    "vignette": "Mujer de 59 años, posmenopáusica, con cáncer de mama triple negativo metastásico hepático y ganglionar (RE 0%, RP 0%, HER2 1+, Ki-67 del 60%), que iniciará carboplatino en monoterapia a AUC 6 cada 21 días. Pesa 70 kg, mide 160 cm y su creatinina sérica es estable. El aclaramiento de creatinina estimado por Cockcroft-Gault es de 80 mL/min. Bilirrubina normal, neutrófilos de 4 200/µL y plaquetas de 260 000/µL. ECOG 1. El hospital no dispone de inmunoterapia ni de anticuerpos conjugados. Contexto: Recursos limitados.",
+    "vignette_data": [
+      {
+        "label": "Edad",
+        "value": "59 años (posmenopáusica)"
+      },
+      {
+        "label": "Biomarcadores",
+        "value": "RE 0%, RP 0%, HER2 1+, Ki-67 60%"
+      },
+      {
+        "label": "Aclaramiento de creatinina",
+        "value": "80 mL/min (Cockcroft-Gault)"
+      },
+      {
+        "label": "AUC objetivo",
+        "value": "6 mg/mL·min cada 21 días"
+      }
+    ],
+    "stem": "Según la fórmula de Calvert, ¿cuál es la dosis de carboplatino por ciclo?",
+    "options": [
+      {
+        "letter": "A",
+        "body": "480 mg.",
+        "hint": "Revisa qué constante se suma al filtrado glomerular.",
+        "is_correct": false,
+        "explanation": "Resulta de multiplicar AUC × aclaramiento (6 × 80) sin sumar 25, que representa el aclaramiento no renal del carboplatino.",
+        "drugs_used": [
+          "carboplatino"
+        ]
+      },
+      {
+        "letter": "B",
+        "body": "630 mg.",
+        "hint": "Dosis (mg) = AUC × (filtrado glomerular + 25).",
+        "is_correct": true,
+        "explanation": "Fórmula de Calvert: 6 × (80 + 25) = 630 mg. El filtrado se limita a 125 mL/min para no sobredosificar.",
+        "drugs_used": [
+          "carboplatino"
+        ]
+      },
+      {
+        "letter": "C",
+        "body": "900 mg.",
+        "hint": "El carboplatino no se dosifica por superficie corporal.",
+        "is_correct": false,
+        "explanation": "Corresponde a dosificar por superficie corporal o por peso, lo que no refleja la eliminación renal del carboplatino y produce sobredosis y mielotoxicidad.",
+        "drugs_used": [
+          "carboplatino"
+        ]
+      },
+      {
+        "letter": "D",
+        "body": "150 mg.",
+        "hint": "Solo usaste la constante.",
+        "is_correct": false,
+        "explanation": "Es AUC × 25: omite el filtrado glomerular, que es el principal determinante de la eliminación, y produce una dosis subterapéutica.",
+        "drugs_used": [
+          "carboplatino"
+        ]
+      },
+      {
+        "letter": "E",
+        "body": "1050 mg.",
+        "hint": "El filtrado se limita a 125 mL/min.",
+        "is_correct": false,
+        "explanation": "Equivale a usar un filtrado de 150 mL/min (6 × 175): sobrestima la eliminación y causa sobredosis. Por eso el filtrado usado en la fórmula se limita a 125 mL/min.",
+        "drugs_used": [
+          "carboplatino"
+        ]
+      }
+    ],
+    "rationale": "Mujer de 59 años con triple negativo metastásico que inicia carboplatino AUC 6. El carboplatino se elimina sobre todo por vía renal, por lo que se dosifica por área bajo la curva con la fórmula de Calvert: dosis (mg) = AUC × (filtrado glomerular + 25) = 6 × (80 + 25) = 630 mg. El filtrado usado se limita a 125 mL/min. En TNT, el carboplatino en monoterapia fue equivalente a docetaxel en la población no seleccionada (31.4% frente a 34.0% de respuesta).",
+    "guideline_ref": "Fórmula de Calvert (J Clin Oncol 1989) y ficha técnica de carboplatino; ESMO Metastatic Breast Cancer 2021: triple negativo",
+    "drug_names": [
+      "carboplatino"
+    ],
+    "notes_for_reviewer": "Dato decisivo: cálculo de Calvert 6 × (80 + 25) = 630 mg; distractores con los errores habituales.",
+    "molecular_subtypes": [
+      "triple_negativo"
+    ],
+    "trial_dois": [
+      "10.1038/s41591-018-0009-7"
+    ]
+  },
+  {
+    "tier": 3,
+    "competency": "adverse_event_management",
+    "difficulty": 3,
+    "title": "Toxicidad grave y precoz por capecitabina en triple negativo metastásico: sospecha de déficit de dihidropirimidina deshidrogenasa",
+    "vignette": "Mujer de 48 años, premenopáusica, con cáncer de mama triple negativo metastásico óseo y hepático (RE 0%, RP 0%, HER2 0, Ki-67 del 55%), en segunda línea con capecitabina 1000 mg/m² cada 12 horas, días 1 a 14, tras progresar a paclitaxel. El día 10 del primer ciclo ingresa con mucositis grado 4 que impide la ingesta, diarrea grado 3, fiebre de 38.7 °C, neutrófilos de 200/µL y plaquetas de 40 000/µL. Función renal normal antes de iniciar. No recibe warfarina. El hospital no dispone de genotipado de DPYD ni de uridina triacetato. Contexto: Recursos limitados.",
+    "vignette_data": [
+      {
+        "label": "Edad",
+        "value": "48 años (premenopáusica)"
+      },
+      {
+        "label": "Biomarcadores",
+        "value": "RE 0%, RP 0%, HER2 0, Ki-67 55%"
+      },
+      {
+        "label": "Tratamiento",
+        "value": "Capecitabina 1000 mg/m² c/12 h, días 1–14 (ciclo 1, día 10)"
+      },
+      {
+        "label": "Toxicidad",
+        "value": "Mucositis G4, diarrea G3, neutropenia febril, plaquetas 40 000/µL"
+      },
+      {
+        "label": "Pruebas no disponibles",
+        "value": "Genotipado de DPYD"
+      }
+    ],
+    "stem": "¿Cuál es la conducta más adecuada?",
+    "options": [
+      {
+        "letter": "A",
+        "body": "Completar el ciclo y reducir la dosis un 25% en el siguiente.",
+        "hint": "La gravedad y la precocidad sugieren una causa farmacogenética.",
+        "is_correct": false,
+        "explanation": "Una toxicidad grado 4 multiorgánica en el primer ciclo sugiere déficit de DPD; reducir la dosis no protege de forma fiable y puede ser mortal.",
+        "drugs_used": [
+          "capecitabina"
+        ]
+      },
+      {
+        "letter": "B",
+        "body": "Mantener capecitabina con loperamida y enjuagues orales.",
+        "hint": "Hay neutropenia febril y mucositis grado 4.",
+        "is_correct": false,
+        "explanation": "Continuar la fluoropirimidina con toxicidad grado 4 y neutropenia febril empeora el cuadro y aumenta el riesgo de muerte.",
+        "drugs_used": [
+          "capecitabina",
+          "loperamida"
+        ]
+      },
+      {
+        "letter": "C",
+        "body": "Suspender capecitabina y pasar a 5-fluorouracilo en infusión continua.",
+        "hint": "Ambos fármacos comparten la vía de degradación.",
+        "is_correct": false,
+        "explanation": "El 5-fluorouracilo también se degrada por la DPD: con déficit, la toxicidad sería igual o mayor.",
+        "drugs_used": [
+          "fluorouracilo"
+        ]
+      },
+      {
+        "letter": "D",
+        "body": "Suspender capecitabina de forma definitiva, hospitalizar con antibióticos de amplio espectro, hidratación, filgrastim, antidiarreicos y soporte nutricional, no reintroducir fluoropirimidinas y planificar la siguiente línea con otro agente (vinorelbina o gemcitabina).",
+        "hint": "Piensa en el déficit de dihidropirimidina deshidrogenasa.",
+        "is_correct": true,
+        "explanation": "La toxicidad grave y precoz obliga a suspender la fluoropirimidina y a dar soporte intensivo de la neutropenia febril y la mucositis. Sin genotipado disponible, la sospecha clínica basta para no volver a usar capecitabina ni 5-fluorouracilo.",
+        "drugs_used": [
+          "filgrastim",
+          "loperamida"
+        ]
+      },
+      {
+        "letter": "E",
+        "body": "Reiniciar capecitabina a dosis plena tras la recuperación hematológica.",
+        "hint": "La causa probable persiste.",
+        "is_correct": false,
+        "explanation": "Si existe déficit de DPD, la reexposición a dosis plena reproduciría la toxicidad grave.",
+        "drugs_used": [
+          "capecitabina"
+        ]
+      }
+    ],
+    "rationale": "Mujer de 48 años con mucositis grado 4, diarrea grado 3 y neutropenia febril el día 10 del primer ciclo de capecitabina. La toxicidad grave y precoz con dosis estándar sugiere déficit de dihidropirimidina deshidrogenasa, enzima que degrada la capecitabina y el 5-fluorouracilo. La conducta es suspender definitivamente la fluoropirimidina, tratar la neutropenia febril y dar soporte intensivo. Ninguna fluoropirimidina debe reintroducirse. Donde esté disponible, el genotipado de DPYD antes de iniciar capecitabina previene este evento. La capecitabina es una de las quimioterapias de un solo agente del brazo control de ASCENT; aquí debe sustituirse por otra, como vinorelbina o gemcitabina.",
+    "guideline_ref": "EMA 2020: recomendación de estudio de DPD antes de fluoropirimidinas; ficha técnica de capecitabina; ESMO Metastatic Breast Cancer 2021",
+    "drug_names": [
+      "capecitabina",
+      "fluorouracilo",
+      "filgrastim",
+      "loperamida",
+      "vinorelbina",
+      "gemcitabina"
+    ],
+    "notes_for_reviewer": "Dato decisivo: toxicidad grado 4 multiorgánica en el primer ciclo → sospecha de déficit de DPD; suspender y no reintroducir fluoropirimidinas.",
+    "molecular_subtypes": [
+      "triple_negativo"
+    ],
+    "trial_dois": [
+      "10.1056/nejmoa2028485"
+    ]
+  },
+  {
+    "tier": 3,
+    "competency": "treatment_selection",
+    "difficulty": 2,
+    "title": "Triple negativo metastásico tras tres líneas con ECOG 3 y disfunción hepática: cuidados paliativos exclusivos",
+    "vignette": "Mujer de 61 años, posmenopáusica, con cáncer de mama triple negativo metastásico (RE 0%, RP 0%, HER2 0, Ki-67 del 80%) que progresó a paclitaxel, carboplatino y capecitabina. Desde hace 3 semanas pasa más de la mitad del día en cama (ECOG 3), con hiporexia, pérdida de 8 kg en 2 meses y dolor en hipocondrio derecho. La tomografía muestra progresión hepática difusa. Bilirrubina total de 2.8 mg/dL, albúmina de 2.6 g/dL y ascitis leve. La paciente dice que prefiere estar cómoda y en casa con su familia. El hospital dispone de vinorelbina y gemcitabina, pero no de anticuerpos conjugados. Contexto: Recursos limitados.",
+    "vignette_data": [
+      {
+        "label": "Edad",
+        "value": "61 años (posmenopáusica)"
+      },
+      {
+        "label": "Biomarcadores",
+        "value": "RE 0%, RP 0%, HER2 0, Ki-67 80%"
+      },
+      {
+        "label": "Líneas previas",
+        "value": "Paclitaxel → carboplatino → capecitabina"
+      },
+      {
+        "label": "Estado funcional",
+        "value": "ECOG 3; pérdida de 8 kg en 2 meses"
+      },
+      {
+        "label": "Función hepática",
+        "value": "Bilirrubina 2.8 mg/dL; albúmina 2.6 g/dL; ascitis leve"
+      }
+    ],
+    "stem": "¿Cuál es la conducta más adecuada?",
+    "options": [
+      {
+        "letter": "A",
+        "body": "Gemcitabina 1000 mg/m² los días 1, 8 y 15 cada 28 días.",
+        "hint": "Considera el estado funcional y la función hepática.",
+        "is_correct": false,
+        "explanation": "Con ECOG 3, disfunción hepática y tres líneas previas, la probabilidad de respuesta a una cuarta línea es muy baja y la toxicidad, alta.",
+        "drugs_used": [
+          "gemcitabina"
+        ]
+      },
+      {
+        "letter": "B",
+        "body": "Vinorelbina 25 mg/m² semanal con ajuste por bilirrubina.",
+        "hint": "El ajuste de dosis no resuelve el problema de fondo.",
+        "is_correct": false,
+        "explanation": "Ajustar la dosis no cambia el pronóstico: con ECOG 3 la quimioterapia no prolonga la vida y deteriora la calidad del tiempo que queda.",
+        "drugs_used": [
+          "vinorelbina"
+        ]
+      },
+      {
+        "letter": "C",
+        "body": "Sacituzumab govitecan 10 mg/kg los días 1 y 8 cada 21 días.",
+        "hint": "Verifica la disponibilidad y la población de ASCENT.",
+        "is_correct": false,
+        "explanation": "No está disponible en recursos limitados, y ASCENT incluyó pacientes con buen estado funcional (ECOG 0 o 1), no con ECOG 3 y disfunción hepática.",
+        "drugs_used": [
+          "sacituzumab govitecan"
+        ]
+      },
+      {
+        "letter": "D",
+        "body": "Gemcitabina más carboplatino para lograr una respuesta rápida.",
+        "hint": "La combinación aumenta la toxicidad.",
+        "is_correct": false,
+        "explanation": "La poliquimioterapia en una paciente con ECOG 3 y disfunción hepática multiplica el riesgo de muerte tóxica sin beneficio esperable.",
+        "drugs_used": [
+          "gemcitabina",
+          "carboplatino"
+        ]
+      },
+      {
+        "letter": "E",
+        "body": "Suspender el tratamiento antineoplásico y ofrecer cuidados paliativos exclusivos: control del dolor y de los síntomas, manejo de la ascitis, apoyo a la familia y planificación anticipada de cuidados en casa.",
+        "hint": "Escucha la preferencia de la paciente.",
+        "is_correct": true,
+        "explanation": "Con ECOG 3, disfunción hepática progresiva, tres líneas agotadas y la preferencia expresa de la paciente, la mejor conducta es el cuidado paliativo exclusivo. Suspender la quimioterapia es una decisión terapéutica activa.",
+        "drugs_used": []
+      }
+    ],
+    "rationale": "Mujer de 61 años con triple negativo metastásico tras tres líneas, ECOG 3, pérdida de peso, bilirrubina de 2.8 mg/dL y ascitis, que expresa preferir el confort. La quimioterapia en pacientes con mal estado funcional y disfunción hepática no prolonga la supervivencia y aumenta la toxicidad y la muerte en el hospital. Incluso los fármacos más eficaces de segunda línea se probaron en buen estado funcional: en ASCENT, sacituzumab govitecan prolongó la supervivencia global (12.1 frente a 6.7 meses) en pacientes con ECOG 0 o 1. La conducta es suspender el tratamiento antineoplásico y ofrecer cuidados paliativos exclusivos, alineados con los objetivos de la paciente.",
+    "guideline_ref": "ASCO 2017: Integration of Palliative Care into Standard Oncology Care; ESMO ABC 5 (2020): enfermedad avanzada con mal estado funcional",
+    "drug_names": [
+      "gemcitabina",
+      "vinorelbina",
+      "sacituzumab govitecan",
+      "carboplatino"
+    ],
+    "notes_for_reviewer": "Dato decisivo: ECOG 3 + disfunción hepática tras tres líneas + preferencia de la paciente → cuidados paliativos exclusivos.",
+    "molecular_subtypes": [
+      "triple_negativo"
+    ],
+    "trial_dois": [
+      "10.1056/nejmoa2028485"
+    ]
+  }
+]

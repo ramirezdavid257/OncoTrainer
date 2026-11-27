@@ -593,20 +593,37 @@ export async function importFromPath(
         .select('*')
         .eq('scenario_id', scenarioId)
         .eq('source_key', item.sourceKey)
+        .neq('status', 'superseded')
         .maybeSingle();
 
       let matchedQ = existingQ;
       if (!matchedQ) {
-        const { data: byStem } = await supabase
-          .from('questions')
-          .select('*')
-          .eq('scenario_id', scenarioId)
-          .eq('stem', stemText)
-          .eq('tier', itemTier)
-          .maybeSingle();
-        if (byStem) {
-          matchedQ = byStem;
-          if (!matchedQ.source_key) {
+        if (isCase && item.data.title) {
+          const { data: byTitle } = await supabase
+            .from('questions')
+            .select('*')
+            .eq('scenario_id', scenarioId)
+            .eq('title', String(item.data.title))
+            .is('source_key', null)
+            .neq('status', 'superseded')
+            .maybeSingle();
+          if (byTitle) {
+            matchedQ = byTitle;
+            await supabase.from('questions').update({ source_key: item.sourceKey }).eq('id', matchedQ.id);
+            matchedQ.source_key = item.sourceKey;
+          }
+        } else {
+          const { data: byStem } = await supabase
+            .from('questions')
+            .select('*')
+            .eq('scenario_id', scenarioId)
+            .eq('stem', stemText)
+            .eq('tier', itemTier)
+            .is('source_key', null)
+            .neq('status', 'superseded')
+            .maybeSingle();
+          if (byStem) {
+            matchedQ = byStem;
             await supabase.from('questions').update({ source_key: item.sourceKey }).eq('id', matchedQ.id);
             matchedQ.source_key = item.sourceKey;
           }
@@ -1199,6 +1216,7 @@ export async function importFromPath(
         .select('*')
         .eq('scenario_id', scenarioId)
         .eq('title', title)
+        .neq('status', 'superseded')
         .maybeSingle();
       existingNode = byTitle;
 
@@ -1318,6 +1336,7 @@ export async function importFromPath(
         .select('id')
         .eq('scenario_id', scenarioId)
         .eq('title', fromTitle)
+        .neq('status', 'superseded')
         .maybeSingle();
 
       const { data: toNode } = await supabase
@@ -1325,6 +1344,7 @@ export async function importFromPath(
         .select('id')
         .eq('scenario_id', scenarioId)
         .eq('title', toTitle)
+        .neq('status', 'superseded')
         .maybeSingle();
 
       if (!fromNode || !toNode) {
@@ -1411,6 +1431,7 @@ export async function importFromPath(
             .select('id')
             .eq('scenario_id', scenarioId)
             .eq('title', nTitle)
+            .neq('status', 'superseded')
             .maybeSingle();
 
           if (node) {

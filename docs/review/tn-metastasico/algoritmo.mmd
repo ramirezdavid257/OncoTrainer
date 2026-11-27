@@ -1,0 +1,38 @@
+flowchart TD
+classDef start fill:#e8f0fe,stroke:#1a56db,color:#111;
+classDef decision fill:#fff7e6,stroke:#b45309,color:#111;
+classDef outcome fill:#ecfdf3,stroke:#15803d,color:#111;
+classDef opt fill:#f3f4f6,stroke:#6b7280,color:#111,stroke-dasharray: 4 3;
+T1["Cáncer de mama triple negativo metastásico: biopsia de la metástasis y biomarcadores<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class T1 start;
+T2{"¿PD-L1 con CPS ≥ 10 en enfermedad no tratada en el contexto metastásico?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class T2 decision;
+T3["Pembrolizumab + quimioterapia (nab-paclitaxel, paclitaxel o gemcitabina-carboplatino)<br/><i>Recursos óptimos</i>"]
+class T3 opt;
+T4{"¿Mutación germinal patogénica en BRCA1/2?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class T4 decision;
+T5["BRCA1/2 germinal: carboplatino o inhibidor de PARP (olaparib o talazoparib)<br/><i>Recursos óptimos</i>"]
+class T5 opt;
+T6["Quimioterapia de primera línea: taxano o carboplatino (antraciclina si no la recibió)<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class T6 outcome;
+T7["Segunda línea o posteriores: sacituzumab govitecan<br/><i>Recursos óptimos</i>"]
+class T7 opt;
+T8{"¿HER2-low (IHC 1+ o 2+ con ISH negativa)?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class T8 decision;
+T9["HER2-low: trastuzumab deruxtecan<br/><i>Recursos óptimos</i>"]
+class T9 opt;
+T10["Quimioterapia secuencial en monoterapia (capecitabina, vinorelbina, gemcitabina; eribulina en recursos óptimos)<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class T10 outcome;
+T1 -->|"(flujo directo)"| T2
+T2 -->|"SÍ: CPS ≥ 10 (recursos óptimos)"| T3
+T2 -.->|"NO, CPS < 10 o prueba no disponible"| T4
+T4 -->|"SÍ: portadora (recursos óptimos)"| T5
+T4 -.->|"NO o prueba no disponible"| T6
+T3 -->|"Progresión"| T7
+T5 -->|"Progresión"| T7
+T6 -->|"Progresión (recursos óptimos)"| T7
+T6 -->|"Progresión (recursos limitados)"| T10
+T7 -->|"Progresión"| T8
+T8 -->|"SÍ"| T9
+T8 -.->|"NO: HER2-0"| T10
+T9 -->|"Progresión"| T10

@@ -1,0 +1,93 @@
+[
+  {
+    "from_node_title": "Cáncer de mama triple negativo metastásico: biopsia de la metástasis y biomarcadores",
+    "to_node_title": "¿PD-L1 con CPS ≥ 10 en enfermedad no tratada en el contexto metastásico?",
+    "label": "(flujo directo)",
+    "tone": "neutral",
+    "sort": 1
+  },
+  {
+    "from_node_title": "¿PD-L1 con CPS ≥ 10 en enfermedad no tratada en el contexto metastásico?",
+    "to_node_title": "Pembrolizumab + quimioterapia (nab-paclitaxel, paclitaxel o gemcitabina-carboplatino)",
+    "label": "SÍ: CPS ≥ 10 (recursos óptimos)",
+    "tone": "yes",
+    "sort": 2
+  },
+  {
+    "from_node_title": "¿PD-L1 con CPS ≥ 10 en enfermedad no tratada en el contexto metastásico?",
+    "to_node_title": "¿Mutación germinal patogénica en BRCA1/2?",
+    "label": "NO, CPS < 10 o prueba no disponible",
+    "tone": "no",
+    "sort": 3
+  },
+  {
+    "from_node_title": "¿Mutación germinal patogénica en BRCA1/2?",
+    "to_node_title": "BRCA1/2 germinal: carboplatino o inhibidor de PARP (olaparib o talazoparib)",
+    "label": "SÍ: portadora (recursos óptimos)",
+    "tone": "yes",
+    "sort": 4
+  },
+  {
+    "from_node_title": "¿Mutación germinal patogénica en BRCA1/2?",
+    "to_node_title": "Quimioterapia de primera línea: taxano o carboplatino (antraciclina si no la recibió)",
+    "label": "NO o prueba no disponible",
+    "tone": "no",
+    "sort": 5
+  },
+  {
+    "from_node_title": "Pembrolizumab + quimioterapia (nab-paclitaxel, paclitaxel o gemcitabina-carboplatino)",
+    "to_node_title": "Segunda línea o posteriores: sacituzumab govitecan",
+    "label": "Progresión",
+    "tone": "neutral",
+    "sort": 6
+  },
+  {
+    "from_node_title": "BRCA1/2 germinal: carboplatino o inhibidor de PARP (olaparib o talazoparib)",
+    "to_node_title": "Segunda línea o posteriores: sacituzumab govitecan",
+    "label": "Progresión",
+    "tone": "neutral",
+    "sort": 7
+  },
+  {
+    "from_node_title": "Quimioterapia de primera línea: taxano o carboplatino (antraciclina si no la recibió)",
+    "to_node_title": "Segunda línea o posteriores: sacituzumab govitecan",
+    "label": "Progresión (recursos óptimos)",
+    "tone": "neutral",
+    "sort": 8
+  },
+  {
+    "from_node_title": "Quimioterapia de primera línea: taxano o carboplatino (antraciclina si no la recibió)",
+    "to_node_title": "Quimioterapia secuencial en monoterapia (capecitabina, vinorelbina, gemcitabina; eribulina en recursos óptimos)",
+    "label": "Progresión (recursos limitados)",
+    "tone": "neutral",
+    "sort": 9
+  },
+  {
+    "from_node_title": "Segunda línea o posteriores: sacituzumab govitecan",
+    "to_node_title": "¿HER2-low (IHC 1+ o 2+ con ISH negativa)?",
+    "label": "Progresión",
+    "tone": "neutral",
+    "sort": 10
+  },
+  {
+    "from_node_title": "¿HER2-low (IHC 1+ o 2+ con ISH negativa)?",
+    "to_node_title": "HER2-low: trastuzumab deruxtecan",
+    "label": "SÍ",
+    "tone": "yes",
+    "sort": 11
+  },
+  {
+    "from_node_title": "¿HER2-low (IHC 1+ o 2+ con ISH negativa)?",
+    "to_node_title": "Quimioterapia secuencial en monoterapia (capecitabina, vinorelbina, gemcitabina; eribulina en recursos óptimos)",
+    "label": "NO: HER2-0",
+    "tone": "no",
+    "sort": 12
+  },
+  {
+    "from_node_title": "HER2-low: trastuzumab deruxtecan",
+    "to_node_title": "Quimioterapia secuencial en monoterapia (capecitabina, vinorelbina, gemcitabina; eribulina en recursos óptimos)",
+    "label": "Progresión",
+    "tone": "neutral",
+    "sort": 13
+  }
+]

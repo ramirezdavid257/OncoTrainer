@@ -1,0 +1,305 @@
+[
+  {
+    "kind": "start",
+    "kicker": "Evaluación inicial",
+    "title": "Cáncer de mama metastásico RH+/HER2−: biopsia de la metástasis y estadificación completa",
+    "detail": "Biopsiar una lesión metastásica accesible para confirmar RE, RP y HER2 (incluida la categoría HER2-low), y estadificar con TC de tórax, abdomen y pelvis y gammagrafía ósea o PET-TC",
+    "regimen_name": "",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "Aplica en ambos entornos: la inmunohistoquímica y la estadificación por imagen están disponibles en recursos limitados y en recursos óptimos.",
+    "evidence_level": "ESMO I, A / NCCN",
+    "trial_acronyms": [],
+    "sort": 1
+  },
+  {
+    "kind": "decision",
+    "kicker": "Ritmo de la enfermedad",
+    "title": "¿Crisis visceral con disfunción orgánica grave de rápida progresión?",
+    "detail": "Crisis visceral: disfunción orgánica grave (signos, síntomas y laboratorio) con progresión rápida. La enfermedad visceral sintomática o agresiva sin ese grado de disfunción no es crisis visceral",
+    "regimen_name": "",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "Aplica en ambos entornos.",
+    "evidence_level": "ESMO ABC 5",
+    "trial_acronyms": [
+      "RIGHT Choice"
+    ],
+    "sort": 2
+  },
+  {
+    "kind": "outcome",
+    "kicker": "Crisis visceral",
+    "title": "Crisis visceral: quimioterapia de respuesta rápida",
+    "detail": "Quimioterapia (taxano semanal o combinación) hasta controlar la disfunción orgánica; al estabilizarse, valorar mantenimiento endocrino",
+    "regimen_name": "Taxano o combinación de quimioterapia",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "Aplica en ambos entornos: taxanos, antraciclinas, capecitabina, gemcitabina y vinorelbina están disponibles en recursos limitados. Fuera de la crisis visceral verdadera, la primera línea es hormonoterapia + inhibidor de CDK4/6 (RIGHT Choice).",
+    "evidence_level": "ESMO ABC 5 / NCCN",
+    "trial_acronyms": [
+      "RIGHT Choice"
+    ],
+    "sort": 3
+  },
+  {
+    "kind": "decision",
+    "kicker": "Sensibilidad endocrina",
+    "title": "¿Enfermedad endocrinosensible: metastásica de novo o recaída más de 12 meses después de terminar la hormonoterapia adyuvante?",
+    "detail": "La recaída durante la hormonoterapia adyuvante o dentro de los 12 meses posteriores a terminarla define resistencia endocrina y cambia la pareja endocrina (fulvestrant en lugar de inhibidor de aromatasa)",
+    "regimen_name": "",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "Aplica en ambos entornos.",
+    "evidence_level": "ESMO I, A",
+    "trial_acronyms": [
+      "PALOMA-2",
+      "MONARCH 2",
+      "INAVO120"
+    ],
+    "sort": 4
+  },
+  {
+    "kind": "outcome",
+    "kicker": "Primera línea endocrinosensible",
+    "title": "Primera línea endocrinosensible: inhibidor de aromatasa + inhibidor de CDK4/6",
+    "detail": "Ribociclib (beneficio en supervivencia global en MONALEESA-2 y MONALEESA-7), abemaciclib o palbociclib con letrozol o anastrozol; en premenopáusicas, siempre con supresión ovárica (goserelina)",
+    "regimen_name": "Letrozol o anastrozol + ribociclib, abemaciclib o palbociclib",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "En recursos óptimos: inhibidor de aromatasa + inhibidor de CDK4/6 (ribociclib de preferencia). En recursos limitados: los inhibidores de CDK4/6 no están disponibles; se indica hormonoterapia sola: inhibidor de aromatasa (con goserelina en premenopáusicas), fulvestrant (superior a anastrozol en FALCON) o tamoxifeno, y quimioterapia si la enfermedad es agresiva.",
+    "evidence_level": "ESMO I, A / NCCN 1",
+    "trial_acronyms": [
+      "MONALEESA-2",
+      "MONALEESA-2 (OS)",
+      "MONALEESA-7 (OS)",
+      "MONARCH 3",
+      "PALOMA-2",
+      "FALCON"
+    ],
+    "sort": 5
+  },
+  {
+    "kind": "decision",
+    "kicker": "Biomarcador en resistencia endocrina",
+    "title": "¿Mutación de PIK3CA en recaída durante o hasta 12 meses después de la hormonoterapia adyuvante?",
+    "detail": "Estudio de PIK3CA en tejido o ADN tumoral circulante al diagnosticar la enfermedad metastásica endocrinorresistente",
+    "regimen_name": "",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "En recursos óptimos: estudio de PIK3CA. En recursos limitados: la prueba no está disponible; se sigue la rama NO.",
+    "evidence_level": "ESMO I, A",
+    "trial_acronyms": [
+      "INAVO120"
+    ],
+    "sort": 6
+  },
+  {
+    "kind": "outcome",
+    "kicker": "PIK3CA mutado y resistencia endocrina",
+    "title": "Inavolisib + palbociclib + fulvestrant",
+    "detail": "Inavolisib 9 mg diarios con palbociclib y fulvestrant en primera línea; vigilar glucemia, estomatitis y diarrea",
+    "regimen_name": "Inavolisib + palbociclib + fulvestrant",
+    "tiers": [
+      1
+    ],
+    "tier_note": "Solo en recursos óptimos: inavolisib y palbociclib no están disponibles en recursos limitados (el fulvestrant sí; ver la rama NO).",
+    "evidence_level": "ESMO I, A / NCCN 1",
+    "trial_acronyms": [
+      "INAVO120"
+    ],
+    "sort": 7
+  },
+  {
+    "kind": "outcome",
+    "kicker": "Primera línea endocrinorresistente",
+    "title": "Primera línea endocrinorresistente: fulvestrant + inhibidor de CDK4/6",
+    "detail": "Fulvestrant 500 mg con ribociclib, abemaciclib o palbociclib; en premenopáusicas, con goserelina",
+    "regimen_name": "Fulvestrant + ribociclib, abemaciclib o palbociclib",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "En recursos óptimos: fulvestrant + inhibidor de CDK4/6. En recursos limitados: fulvestrant en monoterapia o exemestano + everolimus si progresó a un inhibidor de aromatasa no esteroideo; tamoxifeno como alternativa; quimioterapia si la enfermedad es agresiva.",
+    "evidence_level": "ESMO I, A / NCCN 1",
+    "trial_acronyms": [
+      "MONALEESA-3 (OS)",
+      "MONARCH 2",
+      "PALOMA-3",
+      "BOLERO-2"
+    ],
+    "sort": 8
+  },
+  {
+    "kind": "decision",
+    "kicker": "Progresión tras inhibidor de CDK4/6",
+    "title": "Progresión tras inhibidor de CDK4/6: ¿alteración accionable (ESR1, PIK3CA/AKT1/PTEN o BRCA1/2 germinal)?",
+    "detail": "Repetir el estudio en ADN tumoral circulante al progresar: las mutaciones de ESR1 se adquieren bajo inhibidores de aromatasa. La prueba germinal de BRCA1/2 se ofrece a todas las candidatas a inhibidor de PARP",
+    "regimen_name": "",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "En recursos óptimos: ADN tumoral circulante (ESR1, PIK3CA, AKT1, PTEN) y prueba germinal de BRCA1/2. En recursos limitados: las pruebas no están disponibles; se sigue la rama sin alteración.",
+    "evidence_level": "ESMO I, A",
+    "trial_acronyms": [
+      "EMERALD",
+      "EMBER-3",
+      "CAPItello-291",
+      "SOLAR-1",
+      "OlympiAD",
+      "EMBRACA"
+    ],
+    "sort": 9
+  },
+  {
+    "kind": "outcome",
+    "kicker": "ESR1 mutado",
+    "title": "ESR1 mutado: degradador oral del receptor de estrógeno (elacestrant, o imlunestrant con o sin abemaciclib)",
+    "detail": "Elacestrant tras inhibidor de CDK4/6 (EMERALD) o imlunestrant (EMBER-3); la combinación imlunestrant + abemaciclib fue superior a imlunestrant solo con o sin mutación de ESR1",
+    "regimen_name": "Elacestrant o imlunestrant ± abemaciclib",
+    "tiers": [
+      1
+    ],
+    "tier_note": "Solo en recursos óptimos: elacestrant, imlunestrant y abemaciclib no están disponibles en recursos limitados.",
+    "evidence_level": "ESMO I, A / NCCN 1",
+    "trial_acronyms": [
+      "EMERALD",
+      "EMBER-3"
+    ],
+    "sort": 10
+  },
+  {
+    "kind": "outcome",
+    "kicker": "Vía PI3K/AKT alterada",
+    "title": "PIK3CA, AKT1 o PTEN alterados: capivasertib + fulvestrant (o alpelisib + fulvestrant si hay mutación de PIK3CA)",
+    "detail": "Capivasertib + fulvestrant con o sin inhibidor de CDK4/6 previo; alpelisib + fulvestrant como alternativa en PIK3CA mutado, con control estricto de la glucemia",
+    "regimen_name": "Capivasertib + fulvestrant o alpelisib + fulvestrant",
+    "tiers": [
+      1
+    ],
+    "tier_note": "Solo en recursos óptimos: capivasertib y alpelisib no están disponibles en recursos limitados (el fulvestrant sí).",
+    "evidence_level": "ESMO I, A / NCCN 1",
+    "trial_acronyms": [
+      "CAPItello-291",
+      "SOLAR-1"
+    ],
+    "sort": 11
+  },
+  {
+    "kind": "outcome",
+    "kicker": "BRCA1/2 germinal",
+    "title": "BRCA1/2 germinal: inhibidor de PARP (olaparib o talazoparib)",
+    "detail": "Olaparib 300 mg cada 12 horas o talazoparib 1 mg diario en monoterapia, frente a quimioterapia de un solo agente",
+    "regimen_name": "Olaparib o talazoparib",
+    "tiers": [
+      1
+    ],
+    "tier_note": "Solo en recursos óptimos: la prueba germinal de BRCA1/2 y los inhibidores de PARP no están disponibles en recursos limitados.",
+    "evidence_level": "ESMO I, A / NCCN 1",
+    "trial_acronyms": [
+      "OlympiAD",
+      "EMBRACA"
+    ],
+    "sort": 12
+  },
+  {
+    "kind": "outcome",
+    "kicker": "Sin alteración accionable",
+    "title": "Sin alteración accionable: everolimus + exemestano u otra línea endocrina",
+    "detail": "Everolimus + exemestano (con profilaxis de estomatitis) o una hormonoterapia no usada previamente, mientras la enfermedad conserve sensibilidad endocrina",
+    "regimen_name": "Everolimus + exemestano",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "Aplica en ambos entornos: everolimus, exemestano, fulvestrant y tamoxifeno están disponibles en recursos limitados y en recursos óptimos.",
+    "evidence_level": "ESMO I, B / NCCN",
+    "trial_acronyms": [
+      "BOLERO-2"
+    ],
+    "sort": 13
+  },
+  {
+    "kind": "decision",
+    "kicker": "Resistencia endocrina establecida",
+    "title": "Resistencia endocrina establecida: ¿HER2-low (IHC 1+ o 2+ con ISH negativa) o HER2-ultralow?",
+    "detail": "Revisar la inmunohistoquímica de HER2 (de la metástasis más reciente, si está disponible) para definir HER2-low o HER2-ultralow (IHC 0 con tinción de membrana)",
+    "regimen_name": "",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "En recursos óptimos: define el uso de trastuzumab deruxtecan. En recursos limitados: los anticuerpos conjugados no están disponibles; se pasa a quimioterapia secuencial en monoterapia.",
+    "evidence_level": "ESMO I, A",
+    "trial_acronyms": [
+      "DESTINY-Breast06",
+      "DESTINY-Breast04"
+    ],
+    "sort": 14
+  },
+  {
+    "kind": "outcome",
+    "kicker": "HER2-low o HER2-ultralow",
+    "title": "HER2-low o HER2-ultralow: trastuzumab deruxtecan",
+    "detail": "Tras una o más líneas endocrinas y sin quimioterapia previa (DESTINY-Breast06), o tras una o dos líneas de quimioterapia (DESTINY-Breast04); vigilar enfermedad pulmonar intersticial",
+    "regimen_name": "Trastuzumab deruxtecan",
+    "tiers": [
+      1
+    ],
+    "tier_note": "Solo en recursos óptimos: trastuzumab deruxtecan no está disponible en recursos limitados.",
+    "evidence_level": "ESMO I, A / NCCN 1",
+    "trial_acronyms": [
+      "DESTINY-Breast06",
+      "DESTINY-Breast04"
+    ],
+    "sort": 15
+  },
+  {
+    "kind": "outcome",
+    "kicker": "Anticuerpos conjugados anti-TROP2",
+    "title": "Anticuerpo conjugado anti-TROP2: sacituzumab govitecan o datopotamab deruxtecan",
+    "detail": "Sacituzumab govitecan tras hormonoterapia, inhibidor de CDK4/6 y quimioterapia previa (TROPiCS-02); datopotamab deruxtecan tras una o dos líneas de quimioterapia (TROPION-Breast01)",
+    "regimen_name": "Sacituzumab govitecan o datopotamab deruxtecan",
+    "tiers": [
+      1
+    ],
+    "tier_note": "Solo en recursos óptimos: los anticuerpos conjugados no están disponibles en recursos limitados.",
+    "evidence_level": "ESMO I, A / NCCN 1",
+    "trial_acronyms": [
+      "TROPiCS-02",
+      "TROPION-Breast01"
+    ],
+    "sort": 16
+  },
+  {
+    "kind": "outcome",
+    "kicker": "Quimioterapia",
+    "title": "Quimioterapia secuencial en monoterapia (capecitabina, taxano, vinorelbina o gemcitabina)",
+    "detail": "Un agente a la vez hasta progresión o toxicidad; las combinaciones se reservan para cuando se necesita respuesta rápida. Ácido zoledrónico si hay metástasis óseas",
+    "regimen_name": "Capecitabina, paclitaxel, vinorelbina o gemcitabina",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "Aplica en ambos entornos: capecitabina, taxanos, antraciclinas, vinorelbina y gemcitabina están disponibles en recursos limitados; en recursos óptimos también eribulina.",
+    "evidence_level": "ESMO I, A / NCCN",
+    "trial_acronyms": [
+      "TROPiCS-02",
+      "TROPION-Breast01"
+    ],
+    "sort": 17
+  }
+]

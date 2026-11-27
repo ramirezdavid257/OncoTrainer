@@ -1,11 +1,19 @@
-# Vinculación Capítulo-Nodos · HER2+ Metastásico
+# Vinculación capítulos ↔ nodos · Cáncer de mama HER2+ metastásico
 
-- **Escenario:** Cáncer de mama metastásico HER2+ (`her2-metastasico`)
-
-| Capítulo | Título del Capítulo | Ensayos Clínicos Clave | Nodos de Algoritmo Vinculados | Tipo de Vinculación |
-|---|---|---|---|---|
-| **1** | La era del doble bloqueo anti-HER2: Estándar de primera línea | `Slamon 2001`, `CLEOPATRA`, `CLEOPATRA (OS)` | - `Confirmación Diagnóstica: Cáncer de Mama Metastásico HER2+ (IHC 3+ o ISH amplificado)`<br/>- `Primera Línea Anti-HER2: Trastuzumab + Pertuzumab + Docetaxel (o Paclitaxel)`<br/>- `Primera Línea en Recursos Limitados: Trastuzumab + Taxano` | Fundamenta la biopsia confirmatoria, el beneficio de trastuzumab en ambos entornos y el estándar de doble bloqueo en recursos óptimos. |
-| **2** | Evolución de la segunda línea: De T-DM1 a la era de los conjugados anticuerpo-fármaco de nueva generación | `EMILIA`, `DESTINY-Breast03`, `DESTINY-Breast03 (OS)` | - `Segunda Línea Anti-HER2: Trastuzumab Deruxtecan (T-DXd) en Recursos Óptimos`<br/>- `Segunda Línea en Recursos Limitados: Trastuzumab + Quimioterapia Alternativa` | Sustenta la superioridad de T-DXd sobre T-DM1 y la regla de no suspender trastuzumab en recursos limitados cambiando de citotóxico. |
-| **3** | Tercera línea y líneas posteriores: Inhibidores de tirosina cinasa y secuencias terapéuticas | `HER2CLIMB`, `Lapatinib + capecitabina`, `NALA` | - `Tercera Línea Anti-HER2: Tucatinib + Trastuzumab + Capecitabina (o T-DM1)`<br/>- `Tercera Línea en Recursos Limitados: Capecitabina o Quimioterapia Alternativa + Trastuzumab` | Justifica el uso del triplete tucatinib + trastuzumab + capecitabina en recursos óptimos y el rescate quimioterápico secuencial en recursos limitados. |
-| **4** | Manejo integral de metástasis cerebrales en cáncer de mama HER2+ | `HER2CLIMB`, `DESTINY-Breast12` | - `¿Presencia de Metástasis Cerebrales Sintomáticas o en Progresión en el SNC?`<br/>- `Manejo de Metástasis Cerebrales: Radiocirugía (SRS) + Terapia Sistémica con Actividad en SNC` | Fundamenta la indicación de SRS local frente a WBRT y el empleo de fármacos con demostrada actividad intracraneal (tucatinib, T-DXd, capecitabina). |
-| **5** | Enfermedad triple positiva (RH+/HER2+) y terapia endocrina de mantenimiento | `CLEOPATRA`, `Slamon 2001` | - `Primera Línea: ¿Estado de Receptores Hormonales (Triple Positivo vs RH negativo/HER2+)?`<br/>- `¿Respuesta o Estabilidad tras Inducción con Taxano (6 a 8 ciclos) en Triple Positivo?`<br/>- `Mantenimiento en Triple Positivo: Terapia Anti-HER2 Continua + Hormonoterapia (IA o Fulvestrant ± OFS)` | Establece la desescalada de quimioterapia tras 6 a 8 ciclos de taxano y el mantenimiento con bloqueo anti-HER2 + terapia endocrina según recursos. |
+| Nodo | Capítulos |
+|---|---|
+| Confirmación Diagnóstica: Cáncer de Mama Metastásico HER2+ (IHC 3+ o ISH amplificado) | 1 |
+| ¿Presencia de Metástasis Cerebrales Sintomáticas o en Progresión en el SNC? | 4 |
+| Manejo de Metástasis Cerebrales: Radiocirugía (SRS) + Terapia Sistémica con Actividad en SNC | 4 |
+| Primera Línea: ¿Estado de Receptores Hormonales (Triple Positivo vs RH negativo/HER2+)? | 5 |
+| Primera Línea Anti-HER2: Trastuzumab + Pertuzumab + Docetaxel (o Paclitaxel) | 1 |
+| Primera Línea en Recursos Limitados: Trastuzumab + Taxano | 1 |
+| ¿Respuesta o Estabilidad tras Inducción con Taxano (6 a 8 Ciclos)? | 5 |
+| Mantenimiento en Triple Positivo: Terapia Anti-HER2 Continua + Hormonoterapia (IA o Fulvestrant ± OFS) | 5 |
+| Mantenimiento en RH−/HER2+: Bloqueo Anti-HER2 sin Quimioterapia | 1 |
+| ¿Progresión a Primera Línea con Doble Bloqueo Anti-HER2 o Trastuzumab? | 2 |
+| Segunda Línea Anti-HER2: Trastuzumab Deruxtecan (T-DXd) en Recursos Óptimos | 2 |
+| Segunda Línea en Recursos Limitados: Trastuzumab + Quimioterapia Alternativa | 2 |
+| ¿Progresión a Segunda Línea Anti-HER2 en Paciente con Buen Estado Funcional? | 3 |
+| Tercera Línea Anti-HER2: Tucatinib + Trastuzumab + Capecitabina (o T-DM1) | 3 |
+| Tercera Línea en Recursos Limitados: Capecitabina o Quimioterapia Alternativa + Trastuzumab | 3 |

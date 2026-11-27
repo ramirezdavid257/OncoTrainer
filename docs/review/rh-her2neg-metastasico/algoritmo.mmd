@@ -1,0 +1,63 @@
+flowchart TD
+classDef start fill:#e8f0fe,stroke:#1a56db,color:#111;
+classDef decision fill:#fff7e6,stroke:#b45309,color:#111;
+classDef outcome fill:#ecfdf3,stroke:#15803d,color:#111;
+classDef opt fill:#f3f4f6,stroke:#6b7280,color:#111,stroke-dasharray: 4 3;
+N1["Cáncer de mama metastásico RH+/HER2−: biopsia de la metástasis y estadificación completa<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class N1 start;
+N2{"¿Crisis visceral con disfunción orgánica grave de rápida progresión?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class N2 decision;
+N3["Crisis visceral: quimioterapia de respuesta rápida<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class N3 outcome;
+N4{"¿Enfermedad endocrinosensible: metastásica de novo o recaída más de 12 meses después de terminar la hormonoterapia adyuvante?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class N4 decision;
+N5["Primera línea endocrinosensible: inhibidor de aromatasa + inhibidor de CDK4/6<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class N5 outcome;
+N6{"¿Mutación de PIK3CA en recaída durante o hasta 12 meses después de la hormonoterapia adyuvante?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class N6 decision;
+N7["Inavolisib + palbociclib + fulvestrant<br/><i>Recursos óptimos</i>"]
+class N7 opt;
+N8["Primera línea endocrinorresistente: fulvestrant + inhibidor de CDK4/6<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class N8 outcome;
+N9{"Progresión tras inhibidor de CDK4/6: ¿alteración accionable (ESR1, PIK3CA/AKT1/PTEN o BRCA1/2 germinal)?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class N9 decision;
+N10["ESR1 mutado: degradador oral del receptor de estrógeno (elacestrant, o imlunestrant con o sin abemaciclib)<br/><i>Recursos óptimos</i>"]
+class N10 opt;
+N11["PIK3CA, AKT1 o PTEN alterados: capivasertib + fulvestrant (o alpelisib + fulvestrant si hay mutación de PIK3CA)<br/><i>Recursos óptimos</i>"]
+class N11 opt;
+N12["BRCA1/2 germinal: inhibidor de PARP (olaparib o talazoparib)<br/><i>Recursos óptimos</i>"]
+class N12 opt;
+N13["Sin alteración accionable: everolimus + exemestano u otra línea endocrina<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class N13 outcome;
+N15{"Resistencia endocrina establecida: ¿HER2-low (IHC 1+ o 2+ con ISH negativa) o HER2-ultralow?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class N15 decision;
+N16["HER2-low o HER2-ultralow: trastuzumab deruxtecan<br/><i>Recursos óptimos</i>"]
+class N16 opt;
+N17["Anticuerpo conjugado anti-TROP2: sacituzumab govitecan o datopotamab deruxtecan<br/><i>Recursos óptimos</i>"]
+class N17 opt;
+N18["Quimioterapia secuencial en monoterapia (capecitabina, taxano, vinorelbina o gemcitabina)<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class N18 outcome;
+N1 -->|"(flujo directo)"| N2
+N2 -->|"SÍ: disfunción orgánica grave"| N3
+N2 -.->|"NO (incluida enfermedad visceral sintomática o agresiva)"| N4
+N4 -->|"SÍ: de novo o recaída > 12 meses"| N5
+N4 -.->|"NO: recaída durante o ≤ 12 meses tras la adyuvancia"| N6
+N6 -->|"SÍ: PIK3CA mutado (recursos óptimos)"| N7
+N6 -.->|"NO o prueba no disponible"| N8
+N5 -->|"Progresión"| N9
+N7 -->|"Progresión"| N9
+N8 -->|"Progresión"| N9
+N9 -->|"ESR1 mutado"| N10
+N9 -->|"PIK3CA, AKT1 o PTEN alterado"| N11
+N9 -->|"BRCA1/2 germinal patogénica"| N12
+N9 -.->|"Sin alteración o prueba no disponible"| N13
+N10 -->|"Progresión"| N15
+N11 -->|"Progresión"| N15
+N12 -->|"Progresión"| N15
+N13 -->|"Progresión o resistencia endocrina"| N15
+N3 -->|"Progresión tras la quimioterapia inicial"| N15
+N15 -->|"SÍ (recursos óptimos)"| N16
+N15 -.->|"NO: HER2-0"| N17
+N15 -->|"Recursos limitados"| N18
+N16 -->|"Progresión"| N17
+N17 -->|"Progresión"| N18

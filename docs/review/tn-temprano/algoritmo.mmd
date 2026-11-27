@@ -3,61 +3,48 @@ classDef start fill:#e8f0fe,stroke:#1a56db,color:#111;
 classDef decision fill:#fff7e6,stroke:#b45309,color:#111;
 classDef outcome fill:#ecfdf3,stroke:#15803d,color:#111;
 classDef opt fill:#f3f4f6,stroke:#6b7280,color:#111,stroke-dasharray: 4 3;
-
-N1["Confirmación Diagnóstica y Estadificación: Cáncer de Mama Triple Negativo Temprano<br/><i>Recursos óptimos · Recursos limitados</i>"]
-class N1 start;
-
-N2{"¿Estadio Clínico Inicial: Tumor ≥ 2 cm (cT2-4) o Ganglios Positivos (cN+)?<br/><i>Recursos óptimos · Recursos limitados</i>"}
-class N2 decision;
-
-N3["Neoadyuvancia con Pembrolizumab + Carboplatino + Paclitaxel -> AC (Recursos Óptimos) o Quimioterapia Secuencial (Recursos Limitados)<br/><i>Recursos óptimos · Recursos limitados</i>"]
-class N3 outcome;
-
-N4{"Cirugía y Evaluación Patológica: ¿Respuesta Patológica Completa (ypT0/is ypN0)?<br/><i>Recursos óptimos · Recursos limitados</i>"}
-class N4 decision;
-
-N5["Respuesta Patológica Completa (pCR): Completar Pembrolizumab Adyuvante (Recursos Óptimos) u Observación (Recursos Limitados)<br/><i>Recursos óptimos · Recursos limitados</i>"]
-class N5 outcome;
-
-N6{"Enfermedad Residual Invasiva (non-pCR): ¿Mutación Germinal Patogénica en BRCA1/2?<br/><i>Recursos óptimos · Recursos limitados</i>"}
-class N6 decision;
-
-N7["Residual en Portadora gBRCA1/2: Olaparib Adyuvante 300 mg c/12h × 1 Año (Recursos Óptimos)<br/><i>Recursos óptimos</i>"]
-class N7 opt;
-
-N8["Residual sin gBRCA o Recursos Limitados: Capecitabina Adyuvante × 6–8 Ciclos (CREATE-X)<br/><i>Recursos óptimos · Recursos limitados</i>"]
-class N8 outcome;
-
-N9{"¿Indicación de Platino Adyuvante en Enfermedad Residual?<br/><i>Recursos óptimos · Recursos limitados</i>"}
-class N9 decision;
-
-N10["Futilidad de Platinos Adyuvantes: No Administrar Carboplatino/Cisplatino en Residual (EA1131)<br/><i>Recursos óptimos · Recursos limitados</i>"]
-class N10 outcome;
-
-N11{"Tumor Pequeño Operado de Entrada (cT1a-b cN0 vs cT1c cN0): ¿Indicación de Quimioterapia Adyuvante?<br/><i>Recursos óptimos · Recursos limitados</i>"}
-class N11 decision;
-
-N12["Quimioterapia Adyuvante en Dosis Densas (AC -> Paclitaxel cada 2 Semanas + G-CSF)<br/><i>Recursos óptimos · Recursos limitados</i>"]
-class N12 outcome;
-
-N13{"¿Finalización de Quimioterapia Adyuvante Estándar en Alto Riesgo?<br/><i>Recursos óptimos · Recursos limitados</i>"}
-class N13 decision;
-
-N14["Consolidación: Capecitabina Metronómica 650 mg/m² c/12h Continuo × 1 Año (SYSUCC-001)<br/><i>Recursos óptimos · Recursos limitados</i>"]
-class N14 outcome;
-
-N1 -->|"Estadificación clínica completa"| N2
-N2 -->|"SÍ: cT ≥ 2 cm o cN+ (Candidata a neoadyuvancia)"| N3
-N2 -.->|"NO: Tumor < 2 cm cN0 (Cirugía inicial)"| N11
-N3 -->|"Cirugía definitiva y biopsia axilar post-neoadyuvancia"| N4
-N4 -->|"SÍ: pCR alcanzada (ypT0/is ypN0)"| N5
-N4 -.->|"NO: Enfermedad residual invasiva presente"| N6
-N6 -->|"SÍ: Mutación germinal patogénica en BRCA1/2 (Recursos óptimos)"| N7
-N6 -.->|"NO mutación gBRCA, no testeada o Recursos limitados"| N8
-N6 -->|"Evaluar adición de sales de platino en residual"| N9
-N9 -.->|"Futilidad demostrada en EA1131 (HR 1.06)"| N10
-N10 -->|"Indicar capecitabina oral estándar"| N8
-N11 -->|"pT1c cN0 o pN+ (Alto riesgo histológico)"| N12
-N11 -.->|"pT1a-b cN0 sin quimioterapia (Seguimiento)"| N13
-N12 -->|"Completar ciclos de antraciclinas y taxanos"| N13
-N13 -->|"SÍ: Considerar mantenimiento metronómico"| N14
+K1["Confirmación Diagnóstica y Estadificación: Cáncer de Mama Triple Negativo Temprano<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class K1 start;
+K2{"¿Estadio II–III (cT1c cN1-2 o cT2-4 cN0-2)?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class K2 decision;
+K3["Neoadyuvancia con Pembrolizumab + Carboplatino + Paclitaxel -> AC (Recursos Óptimos) o Quimioterapia Secuencial (Recursos Limitados)<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class K3 outcome;
+K4{"Cirugía y Evaluación Patológica: ¿Respuesta Patológica Completa (ypT0/is ypN0)?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class K4 decision;
+K5["Respuesta Patológica Completa (pCR): Completar Pembrolizumab Adyuvante (Recursos Óptimos) u Observación (Recursos Limitados)<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class K5 outcome;
+K6{"Enfermedad Residual Invasiva (non-pCR): ¿Mutación Germinal Patogénica en BRCA1/2?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class K6 decision;
+K7["Residual en Portadora gBRCA1/2: Olaparib Adyuvante 300 mg c/12h × 1 Año (Recursos Óptimos)<br/><i>Recursos óptimos</i>"]
+class K7 opt;
+K8["Residual sin gBRCA o Recursos Limitados: Capecitabina Adyuvante × 6–8 Ciclos (CREATE-X)<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class K8 outcome;
+K9{"¿Indicación de Platino Adyuvante en Enfermedad Residual?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class K9 decision;
+K10["Futilidad de Platinos Adyuvantes: No Administrar Carboplatino/Cisplatino en Residual (EA1131)<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class K10 outcome;
+K11{"Tumor Pequeño Operado de Entrada (cT1a-b cN0 vs cT1c cN0): ¿Indicación de Quimioterapia Adyuvante?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class K11 decision;
+K12["pT1a pN0: Seguimiento sin Quimioterapia; pT1b pN0: Individualizar<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class K12 outcome;
+K13["Quimioterapia Adyuvante en Dosis Densas (AC -> Paclitaxel cada 2 Semanas + G-CSF)<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class K13 outcome;
+K14{"¿Finalización de Quimioterapia Adyuvante Estándar en Alto Riesgo?<br/><i>Recursos óptimos · Recursos limitados</i>"}
+class K14 decision;
+K15["Consolidación: Capecitabina Metronómica 650 mg/m² c/12h Continuo × 1 Año (SYSUCC-001)<br/><i>Recursos óptimos · Recursos limitados</i>"]
+class K15 outcome;
+K1 -->|"Estadificación clínica completa"| K2
+K2 -->|"SÍ: estadio II–III (neoadyuvancia)"| K3
+K2 -.->|"NO: cT1 cN0 (cirugía inicial)"| K11
+K3 -->|"Cirugía definitiva y biopsia axilar post-neoadyuvancia"| K4
+K4 -->|"SÍ: pCR alcanzada (ypT0/is ypN0)"| K5
+K4 -.->|"NO: Enfermedad residual invasiva presente"| K6
+K6 -->|"SÍ: Mutación germinal patogénica en BRCA1/2 (Recursos óptimos)"| K7
+K6 -.->|"NO mutación gBRCA, no testeada o Recursos limitados"| K8
+K6 -->|"Evaluar adición de sales de platino en residual"| K9
+K9 -.->|"EA1131: el platino no mejoró la evolución y fue más tóxico"| K10
+K10 -->|"Indicar capecitabina oral estándar"| K8
+K11 -.->|"pT1a-b pN0"| K12
+K11 -->|"pT1c cN0 o pN+ (Alto riesgo histológico)"| K13
+K13 -->|"Completar ciclos de antraciclinas y taxanos"| K14
+K14 -->|"SÍ: Considerar mantenimiento metronómico"| K15

@@ -1,0 +1,170 @@
+[
+  {
+    "from_node_title": "Cáncer de mama metastásico RH+/HER2−: biopsia de la metástasis y estadificación completa",
+    "to_node_title": "¿Crisis visceral con disfunción orgánica grave de rápida progresión?",
+    "label": "(flujo directo)",
+    "tone": "neutral",
+    "sort": 1
+  },
+  {
+    "from_node_title": "¿Crisis visceral con disfunción orgánica grave de rápida progresión?",
+    "to_node_title": "Crisis visceral: quimioterapia de respuesta rápida",
+    "label": "SÍ: disfunción orgánica grave",
+    "tone": "yes",
+    "sort": 2
+  },
+  {
+    "from_node_title": "¿Crisis visceral con disfunción orgánica grave de rápida progresión?",
+    "to_node_title": "¿Enfermedad endocrinosensible: metastásica de novo o recaída más de 12 meses después de terminar la hormonoterapia adyuvante?",
+    "label": "NO (incluida enfermedad visceral sintomática o agresiva)",
+    "tone": "no",
+    "sort": 3
+  },
+  {
+    "from_node_title": "¿Enfermedad endocrinosensible: metastásica de novo o recaída más de 12 meses después de terminar la hormonoterapia adyuvante?",
+    "to_node_title": "Primera línea endocrinosensible: inhibidor de aromatasa + inhibidor de CDK4/6",
+    "label": "SÍ: de novo o recaída > 12 meses",
+    "tone": "yes",
+    "sort": 4
+  },
+  {
+    "from_node_title": "¿Enfermedad endocrinosensible: metastásica de novo o recaída más de 12 meses después de terminar la hormonoterapia adyuvante?",
+    "to_node_title": "¿Mutación de PIK3CA en recaída durante o hasta 12 meses después de la hormonoterapia adyuvante?",
+    "label": "NO: recaída durante o ≤ 12 meses tras la adyuvancia",
+    "tone": "no",
+    "sort": 5
+  },
+  {
+    "from_node_title": "¿Mutación de PIK3CA en recaída durante o hasta 12 meses después de la hormonoterapia adyuvante?",
+    "to_node_title": "Inavolisib + palbociclib + fulvestrant",
+    "label": "SÍ: PIK3CA mutado (recursos óptimos)",
+    "tone": "yes",
+    "sort": 6
+  },
+  {
+    "from_node_title": "¿Mutación de PIK3CA en recaída durante o hasta 12 meses después de la hormonoterapia adyuvante?",
+    "to_node_title": "Primera línea endocrinorresistente: fulvestrant + inhibidor de CDK4/6",
+    "label": "NO o prueba no disponible",
+    "tone": "no",
+    "sort": 7
+  },
+  {
+    "from_node_title": "Primera línea endocrinosensible: inhibidor de aromatasa + inhibidor de CDK4/6",
+    "to_node_title": "Progresión tras inhibidor de CDK4/6: ¿alteración accionable (ESR1, PIK3CA/AKT1/PTEN o BRCA1/2 germinal)?",
+    "label": "Progresión",
+    "tone": "neutral",
+    "sort": 8
+  },
+  {
+    "from_node_title": "Inavolisib + palbociclib + fulvestrant",
+    "to_node_title": "Progresión tras inhibidor de CDK4/6: ¿alteración accionable (ESR1, PIK3CA/AKT1/PTEN o BRCA1/2 germinal)?",
+    "label": "Progresión",
+    "tone": "neutral",
+    "sort": 9
+  },
+  {
+    "from_node_title": "Primera línea endocrinorresistente: fulvestrant + inhibidor de CDK4/6",
+    "to_node_title": "Progresión tras inhibidor de CDK4/6: ¿alteración accionable (ESR1, PIK3CA/AKT1/PTEN o BRCA1/2 germinal)?",
+    "label": "Progresión",
+    "tone": "neutral",
+    "sort": 10
+  },
+  {
+    "from_node_title": "Progresión tras inhibidor de CDK4/6: ¿alteración accionable (ESR1, PIK3CA/AKT1/PTEN o BRCA1/2 germinal)?",
+    "to_node_title": "ESR1 mutado: degradador oral del receptor de estrógeno (elacestrant, o imlunestrant con o sin abemaciclib)",
+    "label": "ESR1 mutado",
+    "tone": "yes",
+    "sort": 11
+  },
+  {
+    "from_node_title": "Progresión tras inhibidor de CDK4/6: ¿alteración accionable (ESR1, PIK3CA/AKT1/PTEN o BRCA1/2 germinal)?",
+    "to_node_title": "PIK3CA, AKT1 o PTEN alterados: capivasertib + fulvestrant (o alpelisib + fulvestrant si hay mutación de PIK3CA)",
+    "label": "PIK3CA, AKT1 o PTEN alterado",
+    "tone": "yes",
+    "sort": 12
+  },
+  {
+    "from_node_title": "Progresión tras inhibidor de CDK4/6: ¿alteración accionable (ESR1, PIK3CA/AKT1/PTEN o BRCA1/2 germinal)?",
+    "to_node_title": "BRCA1/2 germinal: inhibidor de PARP (olaparib o talazoparib)",
+    "label": "BRCA1/2 germinal patogénica",
+    "tone": "yes",
+    "sort": 13
+  },
+  {
+    "from_node_title": "Progresión tras inhibidor de CDK4/6: ¿alteración accionable (ESR1, PIK3CA/AKT1/PTEN o BRCA1/2 germinal)?",
+    "to_node_title": "Sin alteración accionable: everolimus + exemestano u otra línea endocrina",
+    "label": "Sin alteración o prueba no disponible",
+    "tone": "no",
+    "sort": 14
+  },
+  {
+    "from_node_title": "ESR1 mutado: degradador oral del receptor de estrógeno (elacestrant, o imlunestrant con o sin abemaciclib)",
+    "to_node_title": "Resistencia endocrina establecida: ¿HER2-low (IHC 1+ o 2+ con ISH negativa) o HER2-ultralow?",
+    "label": "Progresión",
+    "tone": "neutral",
+    "sort": 15
+  },
+  {
+    "from_node_title": "PIK3CA, AKT1 o PTEN alterados: capivasertib + fulvestrant (o alpelisib + fulvestrant si hay mutación de PIK3CA)",
+    "to_node_title": "Resistencia endocrina establecida: ¿HER2-low (IHC 1+ o 2+ con ISH negativa) o HER2-ultralow?",
+    "label": "Progresión",
+    "tone": "neutral",
+    "sort": 16
+  },
+  {
+    "from_node_title": "BRCA1/2 germinal: inhibidor de PARP (olaparib o talazoparib)",
+    "to_node_title": "Resistencia endocrina establecida: ¿HER2-low (IHC 1+ o 2+ con ISH negativa) o HER2-ultralow?",
+    "label": "Progresión",
+    "tone": "neutral",
+    "sort": 17
+  },
+  {
+    "from_node_title": "Sin alteración accionable: everolimus + exemestano u otra línea endocrina",
+    "to_node_title": "Resistencia endocrina establecida: ¿HER2-low (IHC 1+ o 2+ con ISH negativa) o HER2-ultralow?",
+    "label": "Progresión o resistencia endocrina",
+    "tone": "neutral",
+    "sort": 18
+  },
+  {
+    "from_node_title": "Crisis visceral: quimioterapia de respuesta rápida",
+    "to_node_title": "Resistencia endocrina establecida: ¿HER2-low (IHC 1+ o 2+ con ISH negativa) o HER2-ultralow?",
+    "label": "Progresión tras la quimioterapia inicial",
+    "tone": "neutral",
+    "sort": 19
+  },
+  {
+    "from_node_title": "Resistencia endocrina establecida: ¿HER2-low (IHC 1+ o 2+ con ISH negativa) o HER2-ultralow?",
+    "to_node_title": "HER2-low o HER2-ultralow: trastuzumab deruxtecan",
+    "label": "SÍ (recursos óptimos)",
+    "tone": "yes",
+    "sort": 20
+  },
+  {
+    "from_node_title": "Resistencia endocrina establecida: ¿HER2-low (IHC 1+ o 2+ con ISH negativa) o HER2-ultralow?",
+    "to_node_title": "Anticuerpo conjugado anti-TROP2: sacituzumab govitecan o datopotamab deruxtecan",
+    "label": "NO: HER2-0",
+    "tone": "no",
+    "sort": 21
+  },
+  {
+    "from_node_title": "Resistencia endocrina establecida: ¿HER2-low (IHC 1+ o 2+ con ISH negativa) o HER2-ultralow?",
+    "to_node_title": "Quimioterapia secuencial en monoterapia (capecitabina, taxano, vinorelbina o gemcitabina)",
+    "label": "Recursos limitados",
+    "tone": "neutral",
+    "sort": 22
+  },
+  {
+    "from_node_title": "HER2-low o HER2-ultralow: trastuzumab deruxtecan",
+    "to_node_title": "Anticuerpo conjugado anti-TROP2: sacituzumab govitecan o datopotamab deruxtecan",
+    "label": "Progresión",
+    "tone": "neutral",
+    "sort": 23
+  },
+  {
+    "from_node_title": "Anticuerpo conjugado anti-TROP2: sacituzumab govitecan o datopotamab deruxtecan",
+    "to_node_title": "Quimioterapia secuencial en monoterapia (capecitabina, taxano, vinorelbina o gemcitabina)",
+    "label": "Progresión",
+    "tone": "neutral",
+    "sort": 24
+  }
+]

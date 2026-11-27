@@ -5,22 +5,33 @@
     "title": "Confirmación Diagnóstica y Estadificación: Cáncer de Mama Triple Negativo Temprano",
     "detail": "Biopsia con aguja gruesa que confirma RE < 1%, RP < 1% y HER2 negativo (IHC 0 o 1+, o IHC 2+ con ISH negativo). Estadificación clínica locorregional mediante mamografía, ecografía mamaria y axilar (con biopsia de ganglios sospechosos) y resonancia magnética mamaria si aplica.",
     "regimen_name": "",
-    "tiers": [1, 3],
+    "tiers": [
+      1,
+      3
+    ],
     "tier_note": "Aplica en ambos entornos: la confirmación por inmunohistoquímica y ecografía axilar con biopsia ganglionar está disponible en recursos limitados y óptimos.",
     "evidence_level": "ESMO I, A / NCCN 1",
-    "trial_acronyms": ["KEYNOTE-522 (pCR)"],
+    "trial_acronyms": [
+      "KEYNOTE-522 (pCR)"
+    ],
     "sort": 1
   },
   {
     "kind": "decision",
     "kicker": "Criterios de Neoadyuvancia",
-    "title": "¿Estadio Clínico Inicial: Tumor ≥ 2 cm (cT2-4) o Ganglios Positivos (cN+)?",
-    "detail": "Pacientes con tumores de 2 cm o más (estadio cT2-4) o afectación ganglionar clínica/citológica (cN1-3), candidatas a terapia sistémica primaria preoperatoria (criterios de elegibilidad KEYNOTE-522 / BrighTNess).",
+    "title": "¿Estadio II–III (cT1c cN1-2 o cT2-4 cN0-2)?",
+    "detail": "Candidatas a terapia sistémica preoperatoria con los criterios de KEYNOTE-522. En cT1c cN0 puede considerarse neoadyuvancia con quimioterapia; el régimen KEYNOTE-522 con pembrolizumab se indica en cT1c cN1-2 o cT2-4 cN0-2.",
     "regimen_name": "",
-    "tiers": [1, 3],
-    "tier_note": "En recursos óptimos y limitados: todo tumor triple negativo ≥ 2 cm o con ganglios positivos debe recibir quimioterapia neoadyuvante de entrada.",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "En recursos óptimos y limitados: los estadios II–III reciben quimioterapia neoadyuvante de entrada.",
     "evidence_level": "ESMO I, A / NCCN 1",
-    "trial_acronyms": ["KEYNOTE-522 (pCR)", "BrighTNess"],
+    "trial_acronyms": [
+      "KEYNOTE-522 (pCR)",
+      "BrighTNess"
+    ],
     "sort": 2
   },
   {
@@ -29,10 +40,19 @@
     "title": "Neoadyuvancia con Pembrolizumab + Carboplatino + Paclitaxel -> AC (Recursos Óptimos) o Quimioterapia Secuencial (Recursos Limitados)",
     "detail": "En recursos óptimos: Pembrolizumab 200 mg c/3sem + Carboplatino (AUC 5 c/3sem o AUC 1.5 semanal) + Paclitaxel 80 mg/m² semanal × 12 semanas, seguido de Pembrolizumab + Doxorrubicina 60 mg/m² (o Epirrubicina 90 mg/m²) + Ciclofosfamida 600 mg/m² c/3sem × 4 ciclos (KEYNOTE-522: pCR 64.8% vs 51.2%, EFS HR 0.63, OS HR 0.66). En recursos limitados: Paclitaxel semanal (± Carboplatino) × 12 sem seguido de AC/EC × 4 ciclos.",
     "regimen_name": "Régimen Neoadyuvante Intensificado (KEYNOTE-522 / Carboplatino)",
-    "tiers": [1, 3],
+    "tiers": [
+      1,
+      3
+    ],
     "tier_note": "En recursos óptimos: quimioinmunoterapia completa con pembrolizumab. En recursos limitados: pembrolizumab no disponible en canasta básica; se utiliza quimioterapia neoadyuvante intensificada con taxano y carboplatino seguido de antraciclinas y ciclofosfamida (BrighTNess / CALGB 40603).",
     "evidence_level": "ESMO I, A / NCCN 1",
-    "trial_acronyms": ["KEYNOTE-522 (pCR)", "KEYNOTE-522 (EFS)", "KEYNOTE-522 (OS)", "BrighTNess", "CALGB 40603"],
+    "trial_acronyms": [
+      "KEYNOTE-522 (pCR)",
+      "KEYNOTE-522 (EFS)",
+      "KEYNOTE-522 (OS)",
+      "BrighTNess",
+      "CALGB 40603"
+    ],
     "sort": 3
   },
   {
@@ -41,10 +61,16 @@
     "title": "Cirugía y Evaluación Patológica: ¿Respuesta Patológica Completa (ypT0/is ypN0)?",
     "detail": "Cirugía definitiva (conservadora o mastectomía más biopsia de ganglio centinela o vaciamiento axilar) con estudio anatomopatológico estandarizado evaluando carcinoma invasivo residual en mama y ganglios linfáticos axilares.",
     "regimen_name": "",
-    "tiers": [1, 3],
+    "tiers": [
+      1,
+      3
+    ],
     "tier_note": "Aplica en todos los entornos: la pCR define la desescalada o intensificación adyuvante.",
     "evidence_level": "ESMO I, A",
-    "trial_acronyms": ["KEYNOTE-522 (pCR)", "CREATE-X"],
+    "trial_acronyms": [
+      "KEYNOTE-522 (pCR)",
+      "CREATE-X"
+    ],
     "sort": 4
   },
   {
@@ -53,10 +79,16 @@
     "title": "Respuesta Patológica Completa (pCR): Completar Pembrolizumab Adyuvante (Recursos Óptimos) u Observación (Recursos Limitados)",
     "detail": "En recursos óptimos: completar pembrolizumab 200 mg IV cada 3 semanas (o 400 mg cada 6 semanas) por hasta 9 ciclos adyuvantes según el protocolo KEYNOTE-522. En recursos limitados: no se indica quimioterapia adyuvante adicional; se procede a radioterapia locorregional si tiene indicación y seguimiento clínico.",
     "regimen_name": "Pembrolizumab Adyuvante (o Seguimiento)",
-    "tiers": [1, 3],
+    "tiers": [
+      1,
+      3
+    ],
     "tier_note": "En recursos óptimos: pembrolizumab adyuvante por 9 ciclos. En recursos limitados: no se dispone de pembrolizumab; tras pCR confirmada la paciente queda en observación y radioterapia sin citotóxicos adicionales.",
     "evidence_level": "ESMO I, A / NCCN 1",
-    "trial_acronyms": ["KEYNOTE-522 (EFS)", "KEYNOTE-522 (OS)"],
+    "trial_acronyms": [
+      "KEYNOTE-522 (EFS)",
+      "KEYNOTE-522 (OS)"
+    ],
     "sort": 5
   },
   {
@@ -65,34 +97,49 @@
     "title": "Enfermedad Residual Invasiva (non-pCR): ¿Mutación Germinal Patogénica en BRCA1/2?",
     "detail": "En pacientes con enfermedad residual invasiva (ypT > 0 y/o ypN > 0), interrogar el estado de mutación germinal en BRCA1 o BRCA2 para guiar la selección entre olaparib y capecitabina.",
     "regimen_name": "",
-    "tiers": [1, 3],
+    "tiers": [
+      1,
+      3
+    ],
     "tier_note": "En recursos óptimos: secuenciación germinal BRCA1/2 indicada para definir olaparib (OlympiA). En recursos limitados: la prueba germinal no está disponible en la canasta básica; toda paciente con enfermedad residual se trata con capecitabina.",
     "evidence_level": "ESMO I, A",
-    "trial_acronyms": ["OlympiA", "CREATE-X"],
+    "trial_acronyms": [
+      "OlympiA",
+      "CREATE-X"
+    ],
     "sort": 6
   },
   {
     "kind": "outcome",
     "kicker": "Inhibidor de PARP en Residual gBRCA",
     "title": "Residual en Portadora gBRCA1/2: Olaparib Adyuvante 300 mg c/12h × 1 Año (Recursos Óptimos)",
-    "detail": "Olaparib 300 mg vía oral cada 12 horas durante 1 año continuo (OlympiA: 3y IDFS 85.9% vs 77.1%, HR 0.58, P<0.001; 3y DDFS 87.5% vs 80.4%, HR 0.57). En pacientes tratadas con KEYNOTE-522, puede secuenciarse o combinarse con pembrolizumab adyuvante según criterio clínico.",
+    "detail": "Olaparib 300 mg vía oral cada 12 horas durante 1 año continuo (OlympiA: 3y IDFS 85.9% vs 77.1%, HR 0.58, P<0.001; 3y DDFS 87.5% vs 80.4%, HR 0.57). En pacientes tratadas con el régimen KEYNOTE-522 puede administrarse junto con pembrolizumab o después; no hay datos de fase 3 de la combinación.",
     "regimen_name": "Olaparib Adyuvante (OlympiA)",
-    "tiers": [1],
+    "tiers": [
+      1
+    ],
     "tier_note": "Disponible exclusivamente en recursos óptimos: olaparib oral por 1 año en portadoras de mutación germinal patogénica en BRCA1/2 de alto riesgo tras neoadyuvancia. En recursos limitados, olaparib no está cubierto en la red pública.",
     "evidence_level": "ESMO I, A / NCCN 1",
-    "trial_acronyms": ["OlympiA"],
+    "trial_acronyms": [
+      "OlympiA"
+    ],
     "sort": 7
   },
   {
     "kind": "outcome",
     "kicker": "Estándar de Rescate en Enfermedad Residual",
     "title": "Residual sin gBRCA o Recursos Limitados: Capecitabina Adyuvante × 6–8 Ciclos (CREATE-X)",
-    "detail": "Capecitabina 1250 mg/m² (o 1000 mg/m² ajustado por tolerancia) vía oral cada 12 horas, días 1 a 14 cada 21 días por 6 a 8 ciclos (CREATE-X: 5y DFS 69.8% vs 56.1%, HR 0.58; 5y OS 78.8% vs 70.3%, HR 0.52 en subgrupo CMTN). En recursos óptimos post-KEYNOTE-522, puede administrarse en combinación o secuencial con pembrolizumab.",
+    "detail": "Capecitabina 1250 mg/m² (o 1000 mg/m² ajustado por tolerancia) vía oral cada 12 horas, días 1 a 14 cada 21 días por 6 a 8 ciclos (CREATE-X: 5y DFS 69.8% vs 56.1%, HR 0.58; 5y OS 78.8% vs 70.3%, HR 0.52 en subgrupo CMTN). Tras el régimen KEYNOTE-522 puede considerarse junto con pembrolizumab, sin evidencia aleatorizada de la combinación.",
     "regimen_name": "Capecitabina Adyuvante (CREATE-X)",
-    "tiers": [1, 3],
-    "tier_note": "Aplica en todos los entornos: capecitabina está plenamente disponible en la canasta básica pública en recursos limitados y reduce un 48% la mortalidad en el subgrupo CMTN. En recursos óptimos se asocia a pembrolizumab adyuvante si la paciente no tiene mutación germinal en BRCA1/2.",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "Aplica en todos los entornos: capecitabina está plenamente disponible en la canasta básica pública en recursos limitados y redujo el riesgo de muerte (HR 0.52) en el subgrupo triple negativo de CREATE-X. En recursos óptimos puede asociarse a pembrolizumab adyuvante en pacientes sin mutación germinal de BRCA1/2.",
     "evidence_level": "ESMO I, A / NCCN 1",
-    "trial_acronyms": ["CREATE-X"],
+    "trial_acronyms": [
+      "CREATE-X"
+    ],
     "sort": 8
   },
   {
@@ -101,22 +148,32 @@
     "title": "¿Indicación de Platino Adyuvante en Enfermedad Residual?",
     "detail": "Consulta sobre si se debe incorporar carboplatino o cisplatino adyuvante en pacientes con carcinoma invasivo residual tras quimioterapia neoadyuvante.",
     "regimen_name": "",
-    "tiers": [1, 3],
+    "tiers": [
+      1,
+      3
+    ],
     "tier_note": "Aplica en ambos entornos asistenciales: la evidencia científica no respalda el uso de platinos adyuvantes en enfermedad residual.",
     "evidence_level": "ESMO I, A",
-    "trial_acronyms": ["EA1131"],
+    "trial_acronyms": [
+      "EA1131"
+    ],
     "sort": 9
   },
   {
     "kind": "outcome",
     "kicker": "Evidencia Negativa y Futilidad",
     "title": "Futilidad de Platinos Adyuvantes: No Administrar Carboplatino/Cisplatino en Residual (EA1131)",
-    "detail": "El ensayo fase 3 EA1131 comparó platinos frente a capecitabina en enfermedad residual y se detuvo por futilidad (3y DFS 42% platino vs 49% capecitabina, HR 1.06; 95% CI 0.72 to 1.56; toxicidad grado 3-4 superior con platino). El platino no es superior a capecitabina y no debe prescribirse en la adyuvancia de la enfermedad residual.",
+    "detail": "EA1131 comparó platino frente a capecitabina en enfermedad residual de al menos 1 cm en la mama (análisis principal en el subtipo basal): la supervivencia libre de enfermedad invasiva a 3 años fue de 42% con platino frente a 49% con capecitabina, con más toxicidad grado 3 y 4 con platino, y se detuvo porque era improbable demostrar no inferioridad o superioridad. El platino no debe prescribirse en la adyuvancia de la enfermedad residual.",
     "regimen_name": "Contraindicación de Platino Adyuvante",
-    "tiers": [1, 3],
-    "tier_note": "Aplica en todos los entornos: tanto en recursos óptimos como limitados, la capecitabina es superior en eficacia y tolerabilidad respecto al platino adyuvante en residual.",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "Aplica en todos los entornos: el platino no mejoró la supervivencia libre de enfermedad invasiva y fue más tóxico que la capecitabina.",
     "evidence_level": "ESMO I, A / NCCN 1",
-    "trial_acronyms": ["EA1131"],
+    "trial_acronyms": [
+      "EA1131"
+    ],
     "sort": 10
   },
   {
@@ -125,11 +182,31 @@
     "title": "Tumor Pequeño Operado de Entrada (cT1a-b cN0 vs cT1c cN0): ¿Indicación de Quimioterapia Adyuvante?",
     "detail": "Pacientes sometidas a resección quirúrgica inicial de entrada sin neoadyuvancia. Se estratifica según tamaño patológico: tumores pT1a (≤ 0.5 cm) pN0 pueden no requerir quimioterapia sistémica; tumores pT1b (> 0.5 a 1.0 cm) se individualizan; tumores pT1c (> 1 a 2 cm) o pN+ tienen indicación formal de quimioterapia adyuvante.",
     "regimen_name": "",
-    "tiers": [1, 3],
+    "tiers": [
+      1,
+      3
+    ],
     "tier_note": "Aplica en todos los entornos: el tamaño tumoral patológico guía la decisión de omitir o administrar quimioterapia en tumores milimétricos.",
     "evidence_level": "ESMO I, A / NCCN 2A",
-    "trial_acronyms": ["EBCTCG dosis densas"],
+    "trial_acronyms": [
+      "EBCTCG dosis densas"
+    ],
     "sort": 11
+  },
+  {
+    "kind": "outcome",
+    "kicker": "Tumor milimétrico",
+    "title": "pT1a pN0: Seguimiento sin Quimioterapia; pT1b pN0: Individualizar",
+    "detail": "En pT1a pN0 el beneficio absoluto de la quimioterapia es mínimo y se omite; en pT1b pN0 se individualiza según edad, grado, invasión linfovascular y preferencia de la paciente. Radioterapia según la cirugía realizada y seguimiento clínico.",
+    "regimen_name": "",
+    "tiers": [
+      1,
+      3
+    ],
+    "tier_note": "Aplica en ambos entornos.",
+    "evidence_level": "NCCN 2A / ESMO",
+    "trial_acronyms": [],
+    "sort": 12
   },
   {
     "kind": "outcome",
@@ -137,11 +214,16 @@
     "title": "Quimioterapia Adyuvante en Dosis Densas (AC -> Paclitaxel cada 2 Semanas + G-CSF)",
     "detail": "Doxorrubicina 60 mg/m² + Ciclofosfamida 600 mg/m² cada 2 semanas × 4 ciclos con soporte de filgrastim (G-CSF), seguido de Paclitaxel 175 mg/m² cada 2 semanas × 4 ciclos con G-CSF (EBCTCG dosis densas: 10y recurrencia RR 0.86, p<0.0001; 10y mortalidad RR 0.87, p<0.0001).",
     "regimen_name": "Dosis Densas ddAC -> ddPaclitaxel",
-    "tiers": [1, 3],
+    "tiers": [
+      1,
+      3
+    ],
     "tier_note": "Aplica en ambos entornos: el esquema en dosis densas cada 2 semanas con filgrastim genérico está disponible y cubierto en la red pública hospitalaria en recursos limitados y óptimos.",
     "evidence_level": "ESMO I, A / NCCN 1",
-    "trial_acronyms": ["EBCTCG dosis densas"],
-    "sort": 12
+    "trial_acronyms": [
+      "EBCTCG dosis densas"
+    ],
+    "sort": 13
   },
   {
     "kind": "decision",
@@ -149,11 +231,16 @@
     "title": "¿Finalización de Quimioterapia Adyuvante Estándar en Alto Riesgo?",
     "detail": "Pacientes que han completado la quimioterapia adyuvante primaria basada en antraciclinas y taxanos y presentan factores de riesgo para considerar consolidación oral prolongada.",
     "regimen_name": "",
-    "tiers": [1, 3],
+    "tiers": [
+      1,
+      3
+    ],
     "tier_note": "Aplica en recursos óptimos y limitados: evaluación de mantenimiento metronómico para prevención de recurrencia a distancia.",
     "evidence_level": "ESMO I, B",
-    "trial_acronyms": ["SYSUCC-001"],
-    "sort": 13
+    "trial_acronyms": [
+      "SYSUCC-001"
+    ],
+    "sort": 14
   },
   {
     "kind": "outcome",
@@ -161,10 +248,15 @@
     "title": "Consolidación: Capecitabina Metronómica 650 mg/m² c/12h Continuo × 1 Año (SYSUCC-001)",
     "detail": "Capecitabina oral a dosis bajas de 650 mg/m² dos veces al día de forma continua durante 1 año tras finalizar la quimioterapia curativa estándar (SYSUCC-001: 5y DFS 82.8% vs 73.0%, HR 0.64, P=0.03; 5y DDFS 85.8% vs 75.8%, HR 0.60, P=0.02).",
     "regimen_name": "Capecitabina Metronómica 1 Año (SYSUCC-001)",
-    "tiers": [1, 3],
+    "tiers": [
+      1,
+      3
+    ],
     "tier_note": "Aplica en ambos entornos: la capecitabina genérica a dosis metronómicas continuas es una estrategia de muy bajo coste y baja toxicidad, viable en el hospital público y en centros de altos recursos.",
     "evidence_level": "ESMO I, B / NCCN 2B",
-    "trial_acronyms": ["SYSUCC-001"],
-    "sort": 14
+    "trial_acronyms": [
+      "SYSUCC-001"
+    ],
+    "sort": 15
   }
 ]

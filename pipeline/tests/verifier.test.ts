@@ -1,6 +1,13 @@
 import { describe, it, expect, vi } from 'vitest';
-import { verifySingleQuestion, verifySingleTrial, verifyDraftAi } from '../src/verify/verifier';
-import { extractRationaleForDoi, verifyStatisticsInAbstract } from '../src/verify/utils/numbersExtractor';
+import { verifySingleQuestion, verifySingleTrial, verifyDraftAi, verifySingleAlgorithmNode } from '../src/verify/verifier';
+import {
+  extractRationaleForDoi,
+  verifyStatisticsInAbstract,
+  buildTrialAliasMap,
+  findTrialsMentionedInSentence,
+  verifyTextEfficacySentenceBySentence,
+  type CatalogTrialEntry
+} from '../src/verify/utils/numbersExtractor';
 import { CrossrefClient } from '../src/verify/clients/crossrefClient';
 import { PubMedClient } from '../src/verify/clients/pubmedClient';
 import { SupabaseClient } from '@supabase/supabase-js';
@@ -2043,6 +2050,219 @@ describe('F3.3 - Verificador Automático (pipeline verify)', () => {
         expect(cSameConduct?.severity).toBe('warn');
         expect(res.warnings.some((w) => w.includes('Misma conducta farmacológica correcta'))).toBe(true);
       });
+    });
+  });
+
+  describe('Verificación de nodos de algoritmo (algorithm_nodes): detail y tier_note', () => {
+    const mockCatalog: CatalogTrialEntry[] = [
+      {
+        id: 'trial-ea1131',
+        acronym: 'EA1131',
+        doi: '10.1200/jco.21.00976',
+        abstract_snapshot:
+          'After median follow-up of 20 months and 120 iDFS events in the 308 (78%) patients with basal subtype TNBC, the 3-year iDFS for platinum was 42% (95% CI, 30 to 53) versus 49% (95% CI, 39 to 59) for capecitabine. Grade 3 and 4 toxicities were more common with platinum agents.',
+        ci_level: 95
+      },
+      {
+        id: 'trial-ebctcg-dd',
+        acronym: 'EBCTCG dosis densas',
+        doi: '10.1016/s0140-6736(18)33137-4',
+        abstract_snapshot:
+          'Combining data from all 26 trials, fewer breast cancer recurrences were seen with dose-intense than with standard-schedule chemotherapy (10-year recurrence risk 28.0% vs 31.4%; RR 0.86, 95% CI 0.82-0.89; p<0.0001). 10-year breast cancer mortality was similarly reduced (18.9% vs 21.3%; RR 0.87, 95% CI 0.83-0.92; p<0.0001).',
+        ci_level: 95
+      },
+      {
+        id: 'trial-cleopatra',
+        acronym: 'CLEOPATRA (OS)',
+        doi: '10.1056/nejmoa1413513',
+        abstract_snapshot:
+          'The median overall survival was 56.5 months in the pertuzumab group, as compared with 40.8 months in the placebo group (hazard ratio, 0.68; 95% CI, 0.56 to 0.84; P<0.001), a difference of 15.7 months.',
+        ci_level: 95
+      }
+    ];
+
+    function createMockSbForNode(linkedTrialIds: string[] = []): SupabaseClient {
+      return {
+        from: vi.fn((table: string) => {
+          if (table === 'node_trials') {
+            return {
+              select: vi.fn().mockReturnThis(),
+              eq: vi.fn().mockResolvedValue({
+                data: linkedTrialIds.map((id) => ({ trial_id: id })),
+                error: null
+              })
+            };
+          }
+          if (table === 'trials') {
+            return {
+              select: vi.fn().mockReturnThis(),
+              not: vi.fn().mockResolvedValue({ data: mockCatalog, error: null })
+            };
+          }
+          return {
+            select: vi.fn().mockReturnThis(),
+            eq: vi.fn().mockReturnThis(),
+            maybeSingle: vi.fn().mockResolvedValue({ data: null, error: null })
+          };
+        })
+      } as unknown as SupabaseClient;
+    }
+
+    it('pasa numbers_match_abstract cuando detail contiene cifras exactas de EA1131 (42% vs 49%)', async () => {
+      const node = {
+        id: 'node-1',
+        title: 'Futilidad de Platinos Adyuvantes: No Administrar Carboplatino/Cisplatino en Residual (EA1131)',
+        kicker: 'Manejo en Residual',
+        detail:
+          'EA1131 comparó platino frente a capecitabina en enfermedad residual: la iDFS a 3 años fue de 42% con platino frente a 49% con capecitabina.',
+        tier_note: 'Aplica en todos los recursos.',
+        status: 'draft_ai'
+      };
+
+      const res = await verifySingleAlgorithmNode(node, {
+        client: createMockSbForNode(['trial-ea1131']),
+        catalogTrials: mockCatalog
+      });
+
+      const numCheck = res.checks.find((c) => c.check_name === 'numbers_match_abstract');
+      expect(numCheck?.passed).toBe(true);
+      expect(res.blockFailures).toHaveLength(0);
+    });
+
+    it('falla numbers_match_abstract (block) cuando detail contiene cifras incorrectas para EA1131 (ej. 35% vs 60%)', async () => {
+      const node = {
+        id: 'node-2',
+        title: 'Futilidad de Platinos Adyuvantes: No Administrar Carboplatino/Cisplatino en Residual (EA1131)',
+        kicker: 'Manejo en Residual',
+        detail:
+          'EA1131 comparó platino frente a capecitabina: la iDFS a 3 años fue de 35% con platino frente a 60% con capecitabina.',
+        tier_note: 'Aplica en todos los recursos.',
+        status: 'draft_ai'
+      };
+
+      const res = await verifySingleAlgorithmNode(node, {
+        client: createMockSbForNode(['trial-ea1131']),
+        catalogTrials: mockCatalog
+      });
+
+      const numCheck = res.checks.find((c) => c.check_name === 'numbers_match_abstract');
+      expect(numCheck?.passed).toBe(false);
+      expect(res.blockFailures.some((b) => b.includes('numbers_match_abstract'))).toBe(true);
+    });
+
+    it('pasa numbers_match_abstract cuando tier_note contiene diferencia exacta de CLEOPATRA (15.7 meses)', async () => {
+      const node = {
+        id: 'node-3',
+        title: 'Primera Línea Anti-HER2: Trastuzumab + Pertuzumab + Docetaxel',
+        kicker: 'Primera Línea',
+        detail: 'Doble bloqueo anti-HER2 combinado con taxano.',
+        tier_note:
+          'Disponible exclusivamente en recursos óptimos: en CLEOPATRA (OS) el doble bloqueo prolonga la mediana en 15.7 meses frente a control.',
+        status: 'draft_ai'
+      };
+
+      const res = await verifySingleAlgorithmNode(node, {
+        client: createMockSbForNode(['trial-cleopatra']),
+        catalogTrials: mockCatalog
+      });
+
+      const numCheck = res.checks.find((c) => c.check_name === 'numbers_match_abstract');
+      expect(numCheck?.passed).toBe(true);
+      expect(res.blockFailures).toHaveLength(0);
+    });
+
+    it('falla numbers_match_abstract (block) cuando tier_note inventa una cifra no existente en el abstract (ej. 22.5 meses)', async () => {
+      const node = {
+        id: 'node-4',
+        title: 'Primera Línea Anti-HER2: Trastuzumab + Pertuzumab + Docetaxel',
+        kicker: 'Primera Línea',
+        detail: 'Doble bloqueo anti-HER2 combinado con taxano.',
+        tier_note:
+          'Disponible exclusivamente en recursos óptimos: en CLEOPATRA (OS) el doble bloqueo prolonga la mediana en 22.5 meses frente a control.',
+        status: 'draft_ai'
+      };
+
+      const res = await verifySingleAlgorithmNode(node, {
+        client: createMockSbForNode(['trial-cleopatra']),
+        catalogTrials: mockCatalog
+      });
+
+      const numCheck = res.checks.find((c) => c.check_name === 'numbers_match_abstract');
+      expect(numCheck?.passed).toBe(false);
+      expect(res.blockFailures.some((b) => b.includes('numbers_match_abstract'))).toBe(true);
+    });
+  });
+
+  describe('Resolución de alias de ensayos sin DOI en el texto (Requisito 5)', () => {
+    const trials: CatalogTrialEntry[] = [
+      {
+        id: 't-lapa',
+        acronym: 'Lapatinib + capecitabina',
+        doi: '10.1056/nejmoa064320',
+        abstract_snapshot:
+          'The hazard ratio for time to progression was 0.49 (95% CI, 0.34 to 0.71; P<0.001). The median time to progression was 8.4 months as compared with 4.4 months.'
+      },
+      {
+        id: 't-ea1131',
+        acronym: 'EA1131',
+        doi: '10.1200/jco.21.00976',
+        abstract_snapshot:
+          'The 3-year iDFS for platinum was 42% (95% CI, 30 to 53) versus 49% (95% CI, 39 to 59) for capecitabine.'
+      },
+      {
+        id: 't-ebctcg-dd',
+        acronym: 'EBCTCG dosis densas',
+        doi: '10.1016/s0140-6736(18)33137-4',
+        abstract_snapshot:
+          'Combining data from all 26 trials, fewer breast cancer recurrences were seen (10-year recurrence risk 28.0% vs 31.4%; RR 0.86, 95% CI 0.82-0.89; p<0.0001).'
+      }
+    ];
+
+    it("reconoce 'Lapatinib + capecitabina', 'lapatinib más capecitabina' y 'Geyer' sin requerir DOI en el texto", () => {
+      const aliasMap = buildTrialAliasMap(trials);
+
+      const s1 = 'En el ensayo Lapatinib + capecitabina, la mediana de tiempo hasta progresión fue de 8.4 vs 4.4 meses (HR 0.49).';
+      const r1 = findTrialsMentionedInSentence(s1, aliasMap);
+      expect(r1.namedTrials.some((t) => t.acronym === 'Lapatinib + capecitabina')).toBe(true);
+      expect(r1.unmatchedTrialNames).toHaveLength(0);
+
+      const s2 = 'En el ensayo de Geyer, la combinación de lapatinib más capecitabina prolongó la mediana a 8.4 meses frente a 4.4 meses.';
+      const r2 = findTrialsMentionedInSentence(s2, aliasMap);
+      expect(r2.namedTrials.some((t) => t.acronym === 'Lapatinib + capecitabina')).toBe(true);
+      expect(r2.unmatchedTrialNames).toHaveLength(0);
+
+      const checkRes = verifyTextEfficacySentenceBySentence(s1, {
+        catalogTrials: trials
+      });
+      expect(checkRes.passed).toBe(true);
+    });
+
+    it("reconoce 'EA1131' y 'ensayo EA1131' sin requerir DOI en el texto", () => {
+      const aliasMap = buildTrialAliasMap(trials);
+
+      const s1 = 'El ensayo EA1131 evaluó sales de platino frente a capecitabina: iDFS a 3 años de 42% vs 49%.';
+      const r1 = findTrialsMentionedInSentence(s1, aliasMap);
+      expect(r1.namedTrials.some((t) => t.acronym === 'EA1131')).toBe(true);
+      expect(r1.unmatchedTrialNames).toHaveLength(0);
+
+      const checkRes = verifyTextEfficacySentenceBySentence(s1, {
+        catalogTrials: trials
+      });
+      expect(checkRes.passed).toBe(true);
+    });
+
+    it("reconoce 'EBCTCG dosis densas' y 'metaanálisis EBCTCG dosis densas' sin requerir DOI en el texto", () => {
+      const aliasMap = buildTrialAliasMap(trials);
+
+      const s1 = 'En el metaanálisis EBCTCG dosis densas, se redujo el riesgo de recurrencia (RR 0.86, p<0.0001).';
+      const r1 = findTrialsMentionedInSentence(s1, aliasMap);
+      expect(r1.namedTrials.some((t) => t.acronym === 'EBCTCG dosis densas')).toBe(true);
+      expect(r1.unmatchedTrialNames).toHaveLength(0);
+
+      const checkRes = verifyTextEfficacySentenceBySentence(s1, {
+        catalogTrials: trials
+      });
+      expect(checkRes.passed).toBe(true);
     });
   });
 

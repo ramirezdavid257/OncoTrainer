@@ -601,6 +601,14 @@ export function buildTrialAliasMap(catalogTrials: CatalogTrialEntry[]): Map<stri
           }
         }
       }
+      // Si el acrónimo incluye "+", registrar variantes léxicas y combinadas
+      if (t.acronym.includes('+')) {
+        addAlias(t.acronym.replace(/\+/g, 'más'), t);
+        addAlias(t.acronym.replace(/\+/g, 'y'), t);
+        addAlias(t.acronym.replace(/\+/g, '-'), t);
+        addAlias(t.acronym.replace(/\+/g, '/'), t);
+        addAlias(t.acronym.replace(/\s*\+\s*/g, ' plus '), t);
+      }
     }
   }
 
@@ -617,7 +625,41 @@ export function buildTrialAliasMap(catalogTrials: CatalogTrialEntry[]): Map<stri
     'gbg 26': ['gbg-26', 'gbg26'],
     'calgb 40603': ['calgb'],
     'usor 9735': ['usor'],
-    'ebctcg': ['early breast cancer trialists']
+    'ebctcg dosis densas': [
+      'ebctcg dose-dense',
+      'ebctcg dose dense',
+      'dosis densas ebctcg',
+      'ebctcg (dosis densas)',
+      'early breast cancer trialists dosis densas',
+      'early breast cancer trialists',
+      'ebctcg'
+    ],
+    'ebctcg bifosfonatos': [
+      'ebctcg bisfosfonatos',
+      'ebctcg bisphosphonates',
+      'ebctcg'
+    ],
+    'ea1131': [
+      'ea-1131',
+      'ea 1131',
+      'ecog-acrin ea1131',
+      'ecog ea1131',
+      'mayer',
+      'mayer 2021',
+      'ensayo ea1131',
+      'estudio ea1131'
+    ],
+    'lapatinib + capecitabina': [
+      'lapatinib plus capecitabine',
+      'lapatinib más capecitabina',
+      'lapatinib y capecitabina',
+      'lapatinib-capecitabina',
+      'lapatinib/capecitabina',
+      'geyer',
+      'geyer 2006',
+      'ensayo de geyer',
+      'estudio de geyer'
+    ]
   };
 
   for (const [canon, aliases] of Object.entries(aliasLookup)) {
@@ -664,7 +706,7 @@ export function findTrialsMentionedInSentence(
   for (const key of sortedKeys) {
     if (key.startsWith('10.')) continue;
     if (key.length < 3) continue;
-    const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
     const pattern = new RegExp(`(?<![a-zA-Z0-9_-])${escaped}(?![a-zA-Z0-9_-])`, 'i');
     if (pattern.test(sentence)) {
       const trials = aliasMap.get(key) || [];
@@ -1053,12 +1095,19 @@ export function getAcronymTokens(acronym?: string): string[] {
     }
   }
 
+  if (trimmed.includes('+')) {
+    tokens.add(trimmed.replace(/\+/g, 'más'));
+    tokens.add(trimmed.replace(/\+/g, 'y'));
+    tokens.add(trimmed.replace(/\+/g, '-'));
+    tokens.add(trimmed.replace(/\s*\+\s*/g, ' plus '));
+  }
+
   return Array.from(tokens);
 }
 
 export function sentenceMentionsToken(sentence: string, token: string): boolean {
   if (!token || !token.trim()) return false;
-  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/\s+/g, '\\s+');
   const pattern = new RegExp(`(^|[^a-zA-Z0-9_/-])${escaped}([^a-zA-Z0-9_/-]|$)`, 'i');
   return pattern.test(sentence);
 }

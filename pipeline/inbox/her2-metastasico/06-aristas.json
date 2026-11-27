@@ -43,50 +43,50 @@
   },
   {
     "from_node_title": "Primera Línea Anti-HER2: Trastuzumab + Pertuzumab + Docetaxel (o Paclitaxel)",
-    "to_node_title": "¿Respuesta o Estabilidad tras Inducción con Taxano (6 a 8 ciclos) en Triple Positivo?",
-    "label": "Subtipo RH+/HER2+ (Triple Positivo)",
+    "to_node_title": "¿Respuesta o Estabilidad tras Inducción con Taxano (6 a 8 Ciclos)?",
+    "label": "Tras 6 a 8 ciclos de taxano",
     "tone": "neutral",
     "sort": 7
   },
   {
     "from_node_title": "Primera Línea en Recursos Limitados: Trastuzumab + Taxano",
-    "to_node_title": "¿Respuesta o Estabilidad tras Inducción con Taxano (6 a 8 ciclos) en Triple Positivo?",
-    "label": "Subtipo RH+/HER2+ (Triple Positivo)",
+    "to_node_title": "¿Respuesta o Estabilidad tras Inducción con Taxano (6 a 8 Ciclos)?",
+    "label": "Tras 6 a 8 ciclos de taxano",
     "tone": "neutral",
     "sort": 8
   },
   {
-    "from_node_title": "¿Respuesta o Estabilidad tras Inducción con Taxano (6 a 8 ciclos) en Triple Positivo?",
+    "from_node_title": "¿Respuesta o Estabilidad tras Inducción con Taxano (6 a 8 Ciclos)?",
     "to_node_title": "Mantenimiento en Triple Positivo: Terapia Anti-HER2 Continua + Hormonoterapia (IA o Fulvestrant ± OFS)",
-    "label": "SÍ: Respuesta o estabilidad sin progresión",
+    "label": "SÍ y RH+: respuesta o estabilidad",
     "tone": "yes",
     "sort": 9
   },
   {
-    "from_node_title": "¿Respuesta o Estabilidad tras Inducción con Taxano (6 a 8 ciclos) en Triple Positivo?",
-    "to_node_title": "¿Progresión a Primera Línea con Doble Bloqueo Anti-HER2 o Trastuzumab?",
-    "label": "Progresión durante inducción con taxano",
-    "tone": "no",
+    "from_node_title": "¿Respuesta o Estabilidad tras Inducción con Taxano (6 a 8 Ciclos)?",
+    "to_node_title": "Mantenimiento en RH−/HER2+: Bloqueo Anti-HER2 sin Quimioterapia",
+    "label": "SÍ y RH−: respuesta o estabilidad",
+    "tone": "yes",
     "sort": 10
   },
   {
-    "from_node_title": "Primera Línea Anti-HER2: Trastuzumab + Pertuzumab + Docetaxel (o Paclitaxel)",
+    "from_node_title": "¿Respuesta o Estabilidad tras Inducción con Taxano (6 a 8 Ciclos)?",
     "to_node_title": "¿Progresión a Primera Línea con Doble Bloqueo Anti-HER2 o Trastuzumab?",
-    "label": "Subtipo RH negativo/HER2+ (hasta progresión)",
-    "tone": "neutral",
+    "label": "Progresión durante inducción con taxano",
+    "tone": "no",
     "sort": 11
-  },
-  {
-    "from_node_title": "Primera Línea en Recursos Limitados: Trastuzumab + Taxano",
-    "to_node_title": "¿Progresión a Primera Línea con Doble Bloqueo Anti-HER2 o Trastuzumab?",
-    "label": "Subtipo RH negativo/HER2+ (hasta progresión)",
-    "tone": "neutral",
-    "sort": 12
   },
   {
     "from_node_title": "Mantenimiento en Triple Positivo: Terapia Anti-HER2 Continua + Hormonoterapia (IA o Fulvestrant ± OFS)",
     "to_node_title": "¿Progresión a Primera Línea con Doble Bloqueo Anti-HER2 o Trastuzumab?",
     "label": "Progresión durante mantenimiento endocrino",
+    "tone": "neutral",
+    "sort": 12
+  },
+  {
+    "from_node_title": "Mantenimiento en RH−/HER2+: Bloqueo Anti-HER2 sin Quimioterapia",
+    "to_node_title": "¿Progresión a Primera Línea con Doble Bloqueo Anti-HER2 o Trastuzumab?",
+    "label": "Progresión durante el mantenimiento",
     "tone": "neutral",
     "sort": 13
   },

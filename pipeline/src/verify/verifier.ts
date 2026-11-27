@@ -1673,6 +1673,155 @@ export async function verifySingleRouteChapter(
   return { checks, blockFailures, warnings: [] };
 }
 
+export async function verifySingleAlgorithmNode(
+  node: Record<string, unknown>,
+  options: {
+    client: SupabaseClient;
+    catalogTrials?: Array<{
+      id: string;
+      acronym: string;
+      doi: string;
+      abstract_snapshot?: string | null;
+      n?: number | null;
+      ci_level?: number | null;
+    }>;
+  }
+): Promise<{ checks: VerificationCheckItem[]; blockFailures: string[]; warnings: string[] }> {
+  const supabase = options.client;
+  let catalogTrials = options.catalogTrials;
+  if (!catalogTrials) {
+    const { data: dbTrials } = await supabase
+      .from('trials')
+      .select('id, acronym, doi, abstract_snapshot, n, ci_level')
+      .not('abstract_snapshot', 'is', null);
+    catalogTrials = dbTrials || [];
+  }
+
+  const nodeText = `${node.title || ''}\n\n${node.kicker || ''}\n\n${node.detail || ''}\n\n${node.tier_note || ''}`;
+  const referencedTrials: Array<{
+    id: string;
+    acronym: string;
+    doi: string;
+    abstract_snapshot?: string | null;
+    n?: number | null;
+    ci_level?: number | null;
+  }> = [];
+
+  try {
+    const { data: linkedNts } = await supabase
+      .from('node_trials')
+      .select('trial_id')
+      .eq('node_id', node.id as string);
+    if (linkedNts && linkedNts.length > 0) {
+      for (const nt of linkedNts) {
+        const found = catalogTrials.find((t) => t.id === nt.trial_id);
+        if (found && !referencedTrials.some((rt) => rt.id === found.id)) {
+          referencedTrials.push(found);
+        }
+      }
+    }
+  } catch {
+    // ignore
+  }
+
+  for (const t of catalogTrials) {
+    if (referencedTrials.some((rt) => rt.id === t.id)) continue;
+    const tokens = getAcronymTokens(t.acronym);
+    if (tokens.some((tok) => sentenceMentionsToken(nodeText, tok))) {
+      referencedTrials.push(t);
+    }
+  }
+
+  const nodeNumbersFailures: string[] = [];
+
+  if (node.detail) {
+    const detailRes = verifyTextEfficacySentenceBySentence(String(node.detail), {
+      linkedDois: referencedTrials.map((t) => t.doi),
+      catalogTrials: catalogTrials as CatalogTrialEntry[],
+      parentText: `${node.kicker || ''} ${node.title || ''}`,
+      fieldLabel: 'detalle del nodo (detail)'
+    });
+    if (!detailRes.passed) {
+      nodeNumbersFailures.push(...detailRes.errorMessages);
+    }
+  }
+
+  if (node.tier_note) {
+    const tierNoteRes = verifyTextEfficacySentenceBySentence(String(node.tier_note), {
+      linkedDois: referencedTrials.map((t) => t.doi),
+      catalogTrials: catalogTrials as CatalogTrialEntry[],
+      parentText: `${node.kicker || ''} ${node.title || ''}`,
+      fieldLabel: 'nota de adaptación por recursos (tier_note)'
+    });
+    if (!tierNoteRes.passed) {
+      nodeNumbersFailures.push(...tierNoteRes.errorMessages);
+    }
+  }
+
+  if (referencedTrials.length > 0) {
+    const trialsInfo = referencedTrials.map((rt) => ({ doi: rt.doi, acronym: rt.acronym }));
+    const textToCheck = `${node.detail || ''}\n\n${node.tier_note || ''}`;
+    for (const t of referencedTrials) {
+      if (!t.abstract_snapshot) continue;
+      const relevantText = extractRationaleForDoi(textToCheck, t.doi, trialsInfo);
+      const numRes = verifyStatisticsInAbstract(relevantText, t.abstract_snapshot, t.ci_level || 95, t.n || undefined);
+      if (!numRes.passed) {
+        for (const m of numRes.missingNumbers) {
+          const formatted = `[${t.acronym}] ${m}`;
+          if (!nodeNumbersFailures.includes(formatted)) {
+            nodeNumbersFailures.push(formatted);
+          }
+        }
+      }
+    }
+  }
+
+  const numbersPassed = nodeNumbersFailures.length === 0;
+  const blockFailures: string[] = [];
+  if (!numbersPassed) {
+    blockFailures.push(`numbers_match_abstract: ${nodeNumbersFailures.join(', ')}`);
+  }
+
+  const nodeIntegrity = checkTextIntegrity([
+    node.title as string,
+    node.kicker as string,
+    node.detail as string,
+    node.tier_note as string
+  ]);
+  if (!nodeIntegrity.passed) {
+    blockFailures.push(...nodeIntegrity.failures);
+  }
+
+  const nodeLegacyMatches = Array.from(new Set(nodeText.match(/\b(tier\s*[123]|tiers|nivel\s*[123]|pago\s*parcial|acceso\s*completo)\b/gi) || []));
+  const noLegacyTierPassed = nodeLegacyMatches.length === 0;
+  if (!noLegacyTierPassed) {
+    blockFailures.push(`no_legacy_tier_mentions: Se detectó mención obsoleta o prohibida (${nodeLegacyMatches.join(', ')}).`);
+  }
+
+  const checks: VerificationCheckItem[] = [
+    {
+      check_name: 'numbers_match_abstract',
+      passed: numbersPassed,
+      severity: 'block',
+      detail: numbersPassed ? {} : { failures: nodeNumbersFailures }
+    },
+    {
+      check_name: 'text_integrity',
+      passed: nodeIntegrity.passed,
+      severity: 'block',
+      detail: nodeIntegrity.passed ? {} : { failures: nodeIntegrity.failures }
+    },
+    {
+      check_name: 'no_legacy_tier_mentions',
+      passed: noLegacyTierPassed,
+      severity: 'block',
+      detail: { matches: nodeLegacyMatches }
+    }
+  ];
+
+  return { checks, blockFailures, warnings: [] };
+}
+
 /**
  * Orquestador principal: recorre piezas en draft_ai (trials y questions), ejecuta verificaciones,
  * escribe verification_checks y gestiona reintentos de regeneración.
@@ -2307,6 +2456,85 @@ export async function verifyDraftAi(options: VerifyOptions = {}): Promise<Verify
     }
   } catch {
     // Graceful fallback if route_chapters table or mock not found
+  }
+
+  // ---------------------------------------------------------------------------
+  // 5. Verificación de nodos de algoritmo (algorithm_nodes) en draft_ai, auto_verified y changes_requested
+  // ---------------------------------------------------------------------------
+  try {
+    const anTable = supabase.from('algorithm_nodes');
+    if (anTable && typeof anTable.select === 'function') {
+      let anQuery = anTable
+        .select('id, scenario_id, kind, kicker, title, detail, tier_note, tiers, evidence_level, sort, status, version, generation_job_id')
+        .in('status', ['draft_ai', 'auto_verified', 'changes_requested']);
+
+      if (typeof (anQuery as unknown as { order: unknown }).order === 'function') {
+        anQuery = anQuery.order('sort', { ascending: true });
+      }
+
+      if (targetScenarioId && typeof (anQuery as unknown as { eq: unknown }).eq === 'function') {
+        anQuery = anQuery.eq('scenario_id', targetScenarioId);
+      }
+      if (options.jobId && typeof (anQuery as unknown as { eq: unknown }).eq === 'function') {
+        anQuery = anQuery.eq('generation_job_id', options.jobId);
+      }
+
+      const { data: draftNodes } = await anQuery;
+      for (const an of draftNodes || []) {
+        report.totalProcessed++;
+        const { checks, blockFailures } = await verifySingleAlgorithmNode(an, {
+          client: supabase,
+          catalogTrials: allCatalogTrials
+        });
+
+        const checkRows = checks.map((c) => ({
+          entity_type: 'algorithm_nodes',
+          entity_id: an.id,
+          version: an.version || 1,
+          check_name: c.check_name,
+          passed: c.passed,
+          severity: c.severity,
+          detail: c.detail,
+          checked_at: new Date().toISOString()
+        }));
+        await supabase.from('verification_checks').insert(checkRows);
+
+        if (blockFailures.length === 0) {
+          await supabase.from('algorithm_nodes').update({ status: 'auto_verified' }).eq('id', an.id);
+          if (an.status !== 'auto_verified') {
+            await supabase.from('review_events').insert({
+              entity_type: 'algorithm_nodes',
+              entity_id: an.id,
+              version: an.version || 1,
+              from_status: an.status,
+              to_status: 'auto_verified',
+              note: 'Verificación automática de nodo de algoritmo superada.'
+            });
+          }
+          report.autoVerified++;
+          console.log(`[pipeline verify] Nodo #${an.sort} '${an.title}' -> auto_verified`);
+        } else {
+          await supabase
+            .from('algorithm_nodes')
+            .update({ status: 'changes_requested', review_note: blockFailures.join('\n') })
+            .eq('id', an.id);
+          if (an.status !== 'changes_requested') {
+            await supabase.from('review_events').insert({
+              entity_type: 'algorithm_nodes',
+              entity_id: an.id,
+              version: an.version || 1,
+              from_status: an.status,
+              to_status: 'changes_requested',
+              note: `Verificación automática fallida: ${blockFailures.join('; ')}`
+            });
+          }
+          report.changesRequested++;
+          console.log(`[pipeline verify] Nodo #${an.sort} '${an.title}' -> changes_requested (${blockFailures.length} fallos)`);
+        }
+      }
+    }
+  } catch {
+    // Graceful fallback if algorithm_nodes table or mock not found
   }
 
   return report;

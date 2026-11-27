@@ -226,6 +226,8 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
               filters[col] = val;
               return queryObj;
             }),
+            neq: vi.fn((_col: string, _val: unknown) => queryObj),
+            is: vi.fn((_col: string, _val: unknown) => queryObj),
             maybeSingle: vi.fn().mockImplementation(() => {
               if (!filters.source_key) {
                 return Promise.resolve({ data: null, error: null });
@@ -355,6 +357,9 @@ describe('F3.2 / fix/importer-ensayos-vinculos - Importer (pipeline import)', ()
             select: vi.fn().mockReturnThis(),
             eq: vi.fn((col: string, val: unknown) => {
               filters[col] = val;
+              return queryObj;
+            }),
+            neq: vi.fn((_col: string, _val: unknown) => {
               return queryObj;
             }),
             maybeSingle: vi.fn().mockImplementation(() => {

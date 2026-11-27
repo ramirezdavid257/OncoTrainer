@@ -1,11 +1,19 @@
-# Vinculación Capítulo-Nodos · Triple Negativo Temprano
+# Vinculación capítulos ↔ nodos · Cáncer de mama triple negativo temprano
 
-- **Escenario:** Cáncer de mama triple negativo temprano (`tn-temprano`)
-
-| Capítulo | Título del Capítulo | Ensayos Clínicos Clave | Nodos de Algoritmo Vinculados | Tipo de Vinculación |
-|---|---|---|---|---|
-| **1** | Neoadyuvancia intensificada con inmunoterapia: El régimen KEYNOTE-522 | `KEYNOTE-522 (pCR)`, `KEYNOTE-522 (EFS)`, `KEYNOTE-522 (OS)` | - `Confirmación Diagnóstica y Estadificación: Cáncer de Mama Triple Negativo Temprano`<br/>- `¿Estadio Clínico Inicial: Tumor ≥ 2 cm (cT2-4) o Ganglios Positivos (cN+)?`<br/>- `Neoadyuvancia con Pembrolizumab + Carboplatino + Paclitaxel -> AC (Recursos Óptimos) o Quimioterapia Secuencial (Recursos Limitados)` | Fundamenta la biopsia confirmatoria, la indicación de neoadyuvancia en cT ≥ 2 cm o cN+ y la ganancia en pCR, EFS y OS con pembrolizumab. |
-| **2** | El rol del carboplatino en la quimioterapia neoadyuvante del cáncer de mama triple negativo | `BrighTNess`, `CALGB 40603` | - `Neoadyuvancia con Pembrolizumab + Carboplatino + Paclitaxel -> AC (Recursos Óptimos) o Quimioterapia Secuencial (Recursos Limitados)` | Sustenta el incremento sustancial de la tasa de pCR con carboplatino asociado al taxano en ambos entornos de recursos. |
-| **3** | Manejo adyuvante post-neoadyuvancia: Desescalada en pCR y capecitabina en enfermedad residual | `CREATE-X`, `KEYNOTE-522 (EFS)` | - `Cirugía y Evaluación Patológica: ¿Respuesta Patológica Completa (ypT0/is ypN0)?`<br/>- `Respuesta Patológica Completa (pCR): Completar Pembrolizumab Adyuvante (Recursos Óptimos) u Observación (Recursos Limitados)`<br/>- `Residual sin gBRCA o Recursos Limitados: Capecitabina Adyuvante × 6–8 Ciclos (CREATE-X)` | Justifica la continuidad de pembrolizumab adyuvante en pCR y el rescate imperativo con capecitabina adyuvante en enfermedad residual invasiva. |
-| **4** | Biología molecular en enfermedad residual: Mutaciones gBRCA1/2 (OlympiA) y la evidencia contra el platino (EA1131) | `OlympiA`, `EA1131` | - `Enfermedad Residual Invasiva (non-pCR): ¿Mutación Germinal Patogénica en BRCA1/2?`<br/>- `Residual en Portadora gBRCA1/2: Olaparib Adyuvante 300 mg c/12h × 1 Año (Recursos Óptimos)`<br/>- `¿Indicación de Platino Adyuvante en Enfermedad Residual?`<br/>- `Futilidad de Platinos Adyuvantes: No Administrar Carboplatino/Cisplatino en Residual (EA1131)` | Demuestra la superioridad de olaparib en gBRCA mutadas en recursos óptimos y la futilidad clínica formal de usar platinos adyuvantes en residual (EA1131). |
-| **5** | Estrategias de adyuvancia primaria y mantenimiento: Dosis densas y capecitabina metronómica | `EBCTCG dosis densas`, `SYSUCC-001` | - `Tumor Pequeño Operado de Entrada (cT1a-b cN0 vs cT1c cN0): ¿Indicación de Quimioterapia Adyuvante?`<br/>- `Quimioterapia Adyuvante en Dosis Densas (AC -> Paclitaxel cada 2 Semanas + G-CSF)`<br/>- `¿Finalización de Quimioterapia Adyuvante Estándar en Alto Riesgo?`<br/>- `Consolidación: Capecitabina Metronómica 650 mg/m² c/12h Continuo × 1 Año (SYSUCC-001)` | Establece el estándar de dosis densas cada 2 semanas para adyuvancia primaria y el beneficio de la capecitabina metronómica continua por 1 año en ambos entornos. |
+| Nodo | Capítulos |
+|---|---|
+| Confirmación Diagnóstica y Estadificación: Cáncer de Mama Triple Negativo Temprano | 1 |
+| ¿Estadio II–III (cT1c cN1-2 o cT2-4 cN0-2)? | 1 |
+| Neoadyuvancia con Pembrolizumab + Carboplatino + Paclitaxel -> AC (Recursos Óptimos) o Quimioterapia Secuencial (Recursos Limitados) | 1, 2 |
+| Cirugía y Evaluación Patológica: ¿Respuesta Patológica Completa (ypT0/is ypN0)? | 3 |
+| Respuesta Patológica Completa (pCR): Completar Pembrolizumab Adyuvante (Recursos Óptimos) u Observación (Recursos Limitados) | 3 |
+| Enfermedad Residual Invasiva (non-pCR): ¿Mutación Germinal Patogénica en BRCA1/2? | 4 |
+| Residual en Portadora gBRCA1/2: Olaparib Adyuvante 300 mg c/12h × 1 Año (Recursos Óptimos) | 4 |
+| Residual sin gBRCA o Recursos Limitados: Capecitabina Adyuvante × 6–8 Ciclos (CREATE-X) | 3 |
+| ¿Indicación de Platino Adyuvante en Enfermedad Residual? | 4 |
+| Futilidad de Platinos Adyuvantes: No Administrar Carboplatino/Cisplatino en Residual (EA1131) | 4 |
+| Tumor Pequeño Operado de Entrada (cT1a-b cN0 vs cT1c cN0): ¿Indicación de Quimioterapia Adyuvante? | 5 |
+| pT1a pN0: Seguimiento sin Quimioterapia; pT1b pN0: Individualizar | 5 |
+| Quimioterapia Adyuvante en Dosis Densas (AC -> Paclitaxel cada 2 Semanas + G-CSF) | 5 |
+| ¿Finalización de Quimioterapia Adyuvante Estándar en Alto Riesgo? | 5 |
+| Consolidación: Capecitabina Metronómica 650 mg/m² c/12h Continuo × 1 Año (SYSUCC-001) | 5 |
