@@ -37,7 +37,7 @@
 }
 
 .nodeEffect {
-  fill: var(--tier-1-bg);
+  fill: var(--tier-1-tint);
   stroke: var(--tier-1);
   stroke-width: 1.8px;
 }

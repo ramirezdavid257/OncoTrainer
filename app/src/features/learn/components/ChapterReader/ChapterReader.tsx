@@ -181,7 +181,7 @@ export function ChapterReader({
             ← Volver a la Ruta
           </button>
         </div>
-        <div className={styles.cardSection} style={{ textAlign: 'center', padding: 'var(--space-8)' }}>
+        <div className={styles.cardSection} style={{ textAlign: 'center', padding: 'var(--space-6)' }}>
           <h3>No se encontraron capítulos publicados para esta ruta</h3>
           <p style={{ color: 'var(--ink-secondary)' }}>
             Este escenario clínico aún no tiene capítulos disponibles.

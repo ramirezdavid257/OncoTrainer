@@ -33,10 +33,10 @@
 
 /* Hero Navy en Aprender coherente con Inicio */
 .learnHero {
-  border-radius: var(--space-2);
+  border-radius: var(--radius-control);
   background: linear-gradient(135deg, var(--hero-navy) 0%, var(--hero-navy-end) 100%);
   color: var(--hero-ink);
-  padding: var(--space-5);
+  padding: var(--space-6);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -207,7 +207,7 @@
   background-color: var(--surface-subtle);
   border: none;
   border-radius: var(--radius-control);
-  padding: var(--space-4) var(--space-5);
+  padding: var(--space-4) var(--space-6);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -340,7 +340,7 @@
 .progressBarTrack {
   width: 100%;
   height: 6px;
-  background-color: var(--surface-white);
+  background-color: var(--surface-border);
   border-radius: var(--radius-pill);
   overflow: hidden;
 }

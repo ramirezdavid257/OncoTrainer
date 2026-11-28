@@ -16,8 +16,8 @@
   background-color: var(--hero-navy);
   color: var(--hero-ink);
   border: none;
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-card);
+  padding: var(--space-4) var(--space-6);
+  border-radius: var(--radius-control);
   width: 100%;
   box-sizing: border-box;
   min-width: 0;
@@ -171,7 +171,7 @@
 
 @media (min-width: 768px) {
   .caseCard {
-    padding: var(--space-5);
+    padding: var(--space-6);
   }
 }
 

@@ -215,7 +215,7 @@
 
 .aeMustKnow {
   border-color: var(--tier-2);
-  background-color: var(--tier-2-bg);
+  background-color: var(--tier-2-tint);
 }
 
 .aeHead {
