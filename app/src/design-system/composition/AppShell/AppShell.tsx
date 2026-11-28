@@ -78,6 +78,35 @@ export function AppShell({
       ) : null}
 
       <div className={styles.contentWrap}>
+        {!hideTabBar ? (
+          <div className={styles.mobileTopBar}>
+            <div className={styles.mobileBrandGroup}>
+              <span className={styles.brandTitle}>OncoTrainer</span>
+              <span className={styles.brandTag}>{roleTag}</span>
+            </div>
+            <div className={styles.mobileQuickActions}>
+              <button
+                type="button"
+                className={styles.mobileIconBtn}
+                onClick={handleThemeToggle}
+                title={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+                aria-label={isDark ? 'Cambiar a tema claro' : 'Cambiar a tema oscuro'}
+              >
+                <Icon name={isDark ? 'sun' : 'moon'} size="sm" />
+              </button>
+              <button
+                type="button"
+                className={styles.mobileIconBtn}
+                onClick={toggleSound}
+                title={soundEnabled ? 'Silenciar sonidos de feedback' : 'Activar sonidos de feedback'}
+                aria-label={soundEnabled ? 'Silenciar sonidos de feedback' : 'Activar sonidos de feedback'}
+              >
+                <Icon name={soundEnabled ? 'volume' : 'volumeMute'} size="sm" />
+              </button>
+            </div>
+          </div>
+        ) : null}
+
         <div
           className={`${styles.container} ${
             maxWidth === 'wide'

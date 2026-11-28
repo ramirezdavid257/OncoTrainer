@@ -22,7 +22,7 @@ describe('AppShell', () => {
     );
     expect(screen.getByText('Contenido Principal')).toBeInTheDocument();
     expect(screen.getByRole('navigation', { name: 'Navegación principal' })).toBeInTheDocument();
-    expect(screen.getByText('OncoTrainer')).toBeInTheDocument();
+    expect(screen.getAllByText('OncoTrainer').length).toBeGreaterThanOrEqual(1);
   });
 
   it('renders with header and bottom action button', () => {

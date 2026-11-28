@@ -17,6 +17,7 @@
   display: flex;
   justify-content: center;
   background-color: var(--surface-white);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 
 .sidebarHeader {
@@ -29,7 +30,7 @@
 
 .tabBarInner {
   width: 100%;
-  max-width: 480px;
+  max-width: 720px;
 }
 
 .contentWrap {
@@ -41,9 +42,97 @@
   box-sizing: border-box;
 }
 
+/* Cabecera superior compacta para móvil y tableta (< 1200px) */
+.mobileTopBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  width: 100%;
+  max-width: 720px;
+  margin: 0 auto;
+  padding: var(--space-2) var(--space-4);
+  border-bottom: 1px solid var(--surface-border);
+  background-color: var(--surface-white);
+}
+
+.mobileBrandGroup {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mobileQuickActions {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.mobileIconBtn {
+  width: 34px;
+  height: 34px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--surface-white);
+  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-card);
+  color: var(--ink-primary);
+  cursor: pointer;
+  box-shadow: 0 2px 0 var(--surface-border-deep);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease;
+}
+
+.mobileIconBtn:hover {
+  border-color: var(--brand);
+}
+
+.mobileIconBtn:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.mobileIconBtn:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.brandRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
+.brandTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-primary);
+  letter-spacing: -0.02em;
+}
+
+.brandTag {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  background-color: var(--surface-card-subtle);
+  color: var(--brand);
+  padding: 2px 6px;
+  border-radius: var(--radius-micro);
+  border: 1px solid var(--surface-border);
+  letter-spacing: 0.05em;
+}
+
+.brandSubtitle {
+  font-size: 11px;
+  color: var(--ink-secondary);
+  margin: 0;
+  line-height: 1.35;
+}
+
 .container {
   width: 100%;
-  max-width: 480px;
+  max-width: 720px;
   margin: 0 auto;
   min-height: 100vh;
   background-color: var(--surface-white);
@@ -66,18 +155,18 @@
 .main {
   flex: 1;
   padding: var(--space-4);
-  padding-bottom: 80px;
+  padding-bottom: 84px;
   box-sizing: border-box;
   width: 100%;
 }
 
 .hasBottomAction {
-  padding-bottom: 130px;
+  padding-bottom: 136px;
 }
 
 .bottomAction {
   position: fixed;
-  bottom: 56px;
+  bottom: 60px;
   left: 0;
   right: 0;
   z-index: 20;
@@ -89,21 +178,38 @@
 
 .bottomActionInner {
   width: 100%;
-  max-width: 480px;
+  max-width: 720px;
   pointer-events: auto;
 }
 
-/* Adaptación a tableta (768–1199px) y escritorio (≥ 1200px) */
 @media (min-width: 768px) {
+  .mobileTopBar {
+    padding: var(--space-3) var(--space-6);
+    border-left: 1px solid var(--surface-border);
+    border-right: 1px solid var(--surface-border);
+  }
+
+  .main {
+    padding: var(--space-5) var(--space-6);
+    padding-bottom: 88px;
+  }
+}
+
+/* Barra lateral únicamente en escritorio ancho (>= 1200px) */
+@media (min-width: 1200px) {
   .shell {
     flex-direction: row;
+  }
+
+  .mobileTopBar {
+    display: none;
   }
 
   .sidebar {
     position: sticky;
     top: 0;
     height: 100vh;
-    width: 204px;
+    width: 240px;
     flex-shrink: 0;
     border-right: 1px solid var(--surface-border);
     border-top: none;
@@ -124,37 +230,8 @@
     border-bottom: 1px solid var(--surface-border);
   }
 
-  .brandRow {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: var(--space-2);
-  }
-
   .brandTitle {
     font-size: 18px;
-    font-weight: 700;
-    color: var(--ink-primary);
-    letter-spacing: -0.02em;
-  }
-
-  .brandTag {
-    font-family: var(--font-mono);
-    font-size: 9px;
-    font-weight: 700;
-    background-color: var(--surface-card-subtle);
-    color: var(--brand);
-    padding: 2px 6px;
-    border-radius: var(--radius-micro);
-    border: 1px solid var(--surface-border);
-    letter-spacing: 0.05em;
-  }
-
-  .brandSubtitle {
-    font-size: 11px;
-    color: var(--ink-secondary);
-    margin: 0;
-    line-height: 1.35;
   }
 
   .tabBarInner {
@@ -167,7 +244,7 @@
     display: flex;
     flex-direction: column;
     gap: var(--space-2);
-    padding: var(--space-3) var(--space-3);
+    padding: var(--space-3);
     border-top: 1px solid var(--surface-border);
     background-color: var(--surface-subtle);
   }
@@ -211,7 +288,7 @@
     margin: 0;
     border-left: none;
     border-right: none;
-    padding: 0 var(--space-4);
+    padding: 0 var(--space-6);
   }
 
   .containerWide {
@@ -229,20 +306,21 @@
 
   .bottomAction {
     bottom: 24px;
-    left: 204px;
+    left: 240px;
+  }
+
+  .bottomActionInner {
+    max-width: 480px;
   }
 }
 
-@media (min-width: 1024px) {
-  .sidebar {
-    width: 240px;
+@media (prefers-reduced-motion: reduce) {
+  .mobileIconBtn,
+  .quickToolBtn {
+    transition: none;
   }
-
-  .container {
-    padding: 0 var(--space-6);
-  }
-
-  .bottomAction {
-    left: 240px;
+  .mobileIconBtn:active,
+  .quickToolBtn:active {
+    transform: none;
   }
 }

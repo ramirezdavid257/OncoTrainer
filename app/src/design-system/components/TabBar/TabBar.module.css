@@ -58,8 +58,8 @@
   border-radius: var(--radius-micro);
 }
 
-/* En tableta y escritorio (≥ 768px), se adapta a navegación vertical en barra lateral */
-@media (min-width: 768px) {
+/* En escritorio ancho (>= 1200px), se adapta a navegación vertical en barra lateral */
+@media (min-width: 1200px) {
   .tabs {
     display: flex;
     flex-direction: column;
