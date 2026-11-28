@@ -1,5 +1,6 @@
 import React from 'react';
 import { TabBar } from '../../components/TabBar/TabBar';
+import { OncoLogo } from '../../components/OncoLogo/OncoLogo';
 import { Icon } from '../../icons/Icon';
 import { useTheme } from '../../../lib/theme/ThemeContext';
 import { useSound } from '../../../lib/sound/SoundContext';
@@ -41,7 +42,7 @@ export function AppShell({
         <aside className={styles.sidebar} aria-label="Navegación principal lateral">
           <div className={styles.sidebarHeader}>
             <div className={styles.brandRow}>
-              <span className={styles.brandTitle}>OncoTrainer</span>
+              <OncoLogo variant="wordmark" height={20} />
               <span className={styles.brandTag}>{roleTag}</span>
             </div>
             <p className={styles.brandSubtitle}>Oncología Médica Basada en Evidencia</p>
@@ -81,7 +82,7 @@ export function AppShell({
         {!hideTabBar ? (
           <div className={styles.mobileTopBar}>
             <div className={styles.mobileBrandGroup}>
-              <span className={styles.brandTitle}>OncoTrainer</span>
+              <OncoLogo variant="wordmark" height={20} />
               <span className={styles.brandTag}>{roleTag}</span>
             </div>
             <div className={styles.mobileQuickActions}>

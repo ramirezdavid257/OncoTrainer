@@ -1,5 +1,6 @@
 // Icons
 export * from './icons/Icon';
+export * from './components/OncoLogo/OncoLogo';
 
 // 24 Reference Components
 export * from './components/Button/Button';

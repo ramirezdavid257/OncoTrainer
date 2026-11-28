@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { useAuth } from './AuthContext';
-import { Button, Toast, ErrorState } from '../../design-system';
+import { Button, Toast, ErrorState, OncoLogo } from '../../design-system';
 import { t } from '../../i18n';
 import { parseOAuthError } from './oauthErrors';
 import styles from './WelcomePage.module.css';
@@ -86,8 +86,9 @@ export default function WelcomePage(): React.ReactElement {
     <div className={styles.welcomeContainer}>
       <div className={styles.contentWrap}>
         <div className={styles.brandHeader}>
-          <div className={styles.logoBadge}>OT</div>
-          <h1 className={styles.title}>{t('app.name')}</h1>
+          <h1 className={styles.title} aria-label={t('app.name')}>
+            <OncoLogo variant="wordmark" height={34} />
+          </h1>
           <p className={styles.tagline}>{t('app.tagline')}</p>
           <p className={styles.subtitle}>{t('app.subtitle')}</p>
         </div>
