@@ -162,15 +162,68 @@ export default function LearnPage(): React.ReactElement {
         )}
 
         {/* VISTA 3: CATÁLOGO Y MAPA DE RUTAS */}
-        {viewMode === 'catalog' && (
-          <div className={styles.container} data-testid="learn-catalog">
-            <div className={styles.headerIntro}>
-              <h2 className={styles.introTitle}>Rutas de Decisión Oncológica</h2>
-              <p className={styles.introSubtitle}>
-                Aprende la evolución histórica y el estándar actual de cada patología
-                a través de capítulos cronológicos, ensayos clínicos pivotales y algoritmos guiados por recursos.
-              </p>
-            </div>
+        {viewMode === 'catalog' && (() => {
+          const totalChapters = scenarios.reduce((acc, s) => acc + s.chapters_total, 0);
+          const completedChapters = scenarios.reduce((acc, s) => acc + s.chapters_completed, 0);
+          const overallPct = totalChapters > 0 ? Math.round((completedChapters / totalChapters) * 100) : 0;
+          const heroScenario =
+            scenarios.find((s) => s.chapters_total > 0 && s.chapters_completed < s.chapters_total) ||
+            scenarios.find((s) => s.chapters_total > 0) ||
+            null;
+          const ringRadius = 34;
+          const ringCircumference = 2 * Math.PI * ringRadius;
+          const ringDashOffset = ringCircumference * (1 - Math.max(8, overallPct) / 100);
+
+          return (
+            <div className={styles.container} data-testid="learn-catalog">
+              <div className={styles.headerIntro}>
+                <h2 className={styles.introTitle}>Rutas de Decisión Oncológica</h2>
+                <p className={styles.introSubtitle}>
+                  Aprende la evolución histórica y el estándar actual de cada patología
+                  a través de capítulos cronológicos, ensayos clínicos pivotales y algoritmos guiados por recursos.
+                </p>
+              </div>
+
+              {!loading && heroScenario && (
+                <article className={styles.learnHero}>
+                  <div className={styles.learnHeroCopy}>
+                    <span className={styles.learnHeroKicker}>
+                      {heroScenario.chapters_completed > 0 ? 'En curso · Retomar lectura' : 'Ruta sugerida'}
+                    </span>
+                    <h3 className={styles.learnHeroTitle}>
+                      {heroScenario.chapters_completed > 0
+                        ? `Retoma: ${heroScenario.name}`
+                        : `Siguiente: ${heroScenario.name}`}
+                    </h3>
+                    <p className={`${styles.learnHeroBody} ot-tnum`}>
+                      {heroScenario.chapters_completed} de {heroScenario.chapters_total} capítulos completados en este escenario · {completedChapters}/{totalChapters} globales
+                    </p>
+                    <button
+                      type="button"
+                      className={styles.learnHeroCta}
+                      onClick={() => handleOpenRoute(heroScenario.slug)}
+                    >
+                      {heroScenario.chapters_completed > 0 ? 'Continuar Ruta →' : 'Iniciar Ruta →'}
+                    </button>
+                  </div>
+                  <div className={styles.learnHeroRing} aria-hidden="true">
+                    <svg className={styles.heroRingSvg} viewBox="0 0 88 88">
+                      <circle cx="44" cy="44" r={ringRadius} className={styles.heroRingTrack} />
+                      <circle
+                        cx="44"
+                        cy="44"
+                        r={ringRadius}
+                        className={styles.heroRingProgress}
+                        strokeDasharray={ringCircumference}
+                        strokeDashoffset={ringDashOffset}
+                        transform="rotate(-90 44 44)"
+                      />
+                      <circle cx="44" cy="44" r="7" className={styles.heroRingCore} />
+                    </svg>
+                    <span className={`${styles.heroRingCaption} ot-tnum`}>{overallPct}% global</span>
+                  </div>
+                </article>
+              )}
 
             {loading ? (
               <div className={styles.scenariosGrid}>
@@ -284,8 +337,9 @@ export default function LearnPage(): React.ReactElement {
                 </div>
               </div>
             )}
-          </div>
-        )}
+            </div>
+          );
+        })()}
       </div>
     </AppShell>
   );

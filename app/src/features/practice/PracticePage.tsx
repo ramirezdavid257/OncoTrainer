@@ -182,12 +182,29 @@ export default function PracticePage(): React.ReactElement {
     (trainingType === 'cases' && casesViewState === 'running') ||
     (trainingType === 'flashcards' && fcViewState === 'running');
 
+  const activeScenarioIdForContext =
+    questions[0]?.question?.scenario_id || selectedScenarioId;
+  const activeScenarioContext = taxonomy
+    .flatMap((b) =>
+      b.pathologies.flatMap((p) =>
+        p.scenarios.map((s) => ({
+          id: s.id,
+          blockName: b.name,
+          pathologyName: p.name,
+          scenarioName: s.name
+        }))
+      )
+    )
+    .find((s) => s.id === activeScenarioIdForContext);
+
   return (
     <AppShell activeTab="practicar" onTabChange={handleTabChange}>
-      <ScreenHeader
-        title={t('tabs.practicar')}
-        kicker={trainingType === 'cases' ? 'Casos Clínicos de Decisión Terapéutica' : 'Repaso Espaciado SM-2'}
-      />
+      {!isRunnerActive && (
+        <ScreenHeader
+          title={t('tabs.practicar')}
+          kicker={trainingType === 'cases' ? 'Casos Clínicos de Decisión Terapéutica' : 'Repaso Espaciado SM-2'}
+        />
+      )}
 
       {toastMessage && (
         <div style={{ margin: 'var(--space-3) 0' }}>
@@ -259,6 +276,8 @@ export default function PracticePage(): React.ReactElement {
             <QuestionRunner
               questions={questions}
               mode={selectedMode}
+              blockName={activeScenarioContext?.blockName}
+              scenarioName={activeScenarioContext?.scenarioName}
               onFinishSession={handleFinishCasesSession}
               onExit={handleRestartCases}
             />

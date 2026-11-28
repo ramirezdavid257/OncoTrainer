@@ -3,18 +3,18 @@
   align-items: center;
   gap: 6px;
   padding: var(--space-1) 10px;
-  border-radius: var(--radius-micro);
+  border-radius: var(--radius-pill);
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 600;
-  border: 1px solid;
+  border: none;
   box-sizing: border-box;
 }
 
 .dot {
   width: 6px;
   height: 6px;
-  border-radius: var(--radius-micro);
+  border-radius: var(--radius-pill);
   flex-shrink: 0;
 }
 

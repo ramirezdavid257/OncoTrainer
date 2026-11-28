@@ -13,13 +13,14 @@
 }
 
 .exitBtn {
-  font-family: var(--font-body);
-  font-size: var(--text-xs);
-  color: var(--ink-secondary);
-  background: transparent;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-sm);
-  padding: 4px 8px;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-primary);
+  background-color: var(--surface-subtle);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 6px 12px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
@@ -27,8 +28,8 @@
 }
 
 .exitBtn:hover {
-  border-color: var(--border-focus);
-  color: var(--ink-primary);
+  background-color: var(--accent-teal-tint);
+  color: var(--accent-teal);
 }
 
 .deckTitle {
@@ -67,15 +68,16 @@
 
 .progressBarBg {
   width: 100%;
-  height: 4px;
-  background-color: var(--border-subtle);
-  border-radius: 2px;
+  height: 6px;
+  background-color: var(--surface-subtle);
+  border-radius: var(--radius-pill);
   overflow: hidden;
 }
 
 .progressBarFill {
   height: 100%;
-  background-color: var(--color-interactive-primary);
+  background-color: var(--accent-teal);
+  border-radius: var(--radius-pill);
   transition: width 0.2s ease;
 }
 
@@ -86,12 +88,12 @@
 }
 
 .requeuedBanner {
-  background-color: var(--color-alert-subtle);
-  border: 1px solid var(--color-alert-border);
-  color: var(--color-alert-text);
+  background-color: var(--accent-teal-tint);
+  border: none;
+  color: var(--ink-primary);
   font-size: var(--text-xs);
   padding: var(--space-2) var(--space-3);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-control);
   margin-bottom: var(--space-2);
   display: flex;
   align-items: center;

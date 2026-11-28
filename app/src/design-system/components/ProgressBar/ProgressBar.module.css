@@ -48,3 +48,16 @@
   color: var(--brand);
   font-weight: 700;
 }
+
+.hero .progLabel,
+.hero .pct {
+  color: var(--hero-ink-muted);
+}
+
+.hero .track {
+  background-color: var(--accent-teal-dark);
+}
+
+.hero .fill {
+  background-color: var(--accent-teal-bright);
+}

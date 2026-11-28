@@ -15,11 +15,11 @@
 
 .introTitle {
   font-family: var(--font-sans);
-  font-size: 24px;
+  font-size: 25px;
   font-weight: 700;
   color: var(--ink-primary);
   margin: 0;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.025em;
 }
 
 .introSubtitle {
@@ -29,6 +29,119 @@
   line-height: 1.5;
   margin: 0;
   max-width: 640px;
+}
+
+/* Hero Navy en Aprender coherente con Inicio */
+.learnHero {
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, var(--hero-navy) 0%, var(--hero-navy-end) 100%);
+  color: var(--hero-ink);
+  padding: var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.learnHeroCopy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--space-2);
+}
+
+.learnHeroKicker {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-teal-bright);
+}
+
+.learnHeroTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--hero-ink);
+}
+
+.learnHeroBody {
+  margin: 0 0 var(--space-2) 0;
+  font-size: 13px;
+  color: var(--hero-ink-muted);
+}
+
+.learnHeroCta {
+  display: inline-flex;
+  align-items: center;
+  border: none;
+  border-radius: var(--radius-control);
+  background-color: var(--accent-teal-bright);
+  color: var(--hero-navy);
+  padding: 11px 18px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--accent-teal-dark);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+}
+
+.learnHeroCta:hover {
+  filter: brightness(1.05);
+}
+
+.learnHeroCta:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.learnHeroRing {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 520px) {
+  .learnHeroRing {
+    display: flex;
+  }
+}
+
+.heroRingSvg {
+  width: 82px;
+  height: 82px;
+}
+
+.heroRingTrack {
+  fill: none;
+  stroke: var(--hero-ink);
+  stroke-opacity: 0.16;
+  stroke-width: 7px;
+}
+
+.heroRingProgress {
+  fill: none;
+  stroke: var(--accent-teal-bright);
+  stroke-width: 7px;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s ease;
+}
+
+.heroRingCore {
+  fill: var(--accent-teal-bright);
+}
+
+.heroRingCaption {
+  font-family: var(--font-data);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--hero-ink-muted);
 }
 
 .blockSection {
@@ -41,8 +154,8 @@
   display: flex;
   align-items: center;
   gap: var(--space-2);
-  padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--surface-border);
+  padding-bottom: 0;
+  border-bottom: none;
 }
 
 .blockTitle {
@@ -54,13 +167,13 @@
 }
 
 .blockBadge {
-  font-family: var(--font-data);
+  font-family: var(--font-sans);
   font-size: 11px;
   font-weight: 600;
-  padding: 2px 8px;
-  border-radius: 9999px;
-  background-color: var(--surface-subtle);
-  color: var(--brand);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--accent-teal-tint);
+  color: var(--accent-teal);
 }
 
 .scenariosGrid {
@@ -175,8 +288,8 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--surface-border);
+  padding-top: var(--space-2);
+  border-top: none;
 }
 
 .progressLabelRow {
@@ -193,21 +306,21 @@
 
 .progressPct {
   font-weight: 600;
-  color: var(--brand);
+  color: var(--accent-teal);
 }
 
 .progressBarTrack {
   width: 100%;
   height: 6px;
-  background-color: var(--surface-border);
-  border-radius: 9999px;
+  background-color: var(--surface-white);
+  border-radius: var(--radius-pill);
   overflow: hidden;
 }
 
 .progressBarFill {
   height: 100%;
-  background-color: var(--brand);
-  border-radius: 9999px;
+  background-color: var(--accent-teal);
+  border-radius: var(--radius-pill);
   transition: width 0.3s ease;
 }
 
@@ -221,35 +334,39 @@
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
-  padding: 8px 14px;
-  border-radius: var(--radius-micro, 2px);
-  background-color: var(--brand);
-  color: var(--surface-white);
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  background-color: var(--hero-navy);
+  color: var(--hero-ink);
   border: none;
   cursor: pointer;
   text-align: center;
-  transition: opacity 0.15s ease;
+  transition: transform 0.08s ease, opacity 0.15s ease;
 }
 
 .primaryActionBtn:hover {
-  opacity: 0.9;
+  opacity: 0.92;
+}
+
+.primaryActionBtn:active {
+  transform: translateY(1px);
 }
 
 .secondaryActionBtn {
   font-family: var(--font-sans);
   font-size: 13px;
-  font-weight: 500;
-  padding: 8px 12px;
-  border-radius: var(--radius-micro, 2px);
-  background-color: transparent;
+  font-weight: 600;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-white);
   color: var(--ink-primary);
-  border: 1px solid var(--surface-border);
+  border: none;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, transform 0.08s ease;
 }
 
 .secondaryActionBtn:hover {
-  background-color: var(--surface-subtle);
+  background-color: var(--brand-light);
 }
 
 .algorithmModalHeader {

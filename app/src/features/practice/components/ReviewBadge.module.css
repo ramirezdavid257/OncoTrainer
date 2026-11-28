@@ -10,11 +10,11 @@
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
-  padding: 2px 6px;
+  padding: 3px 10px;
   font-size: 11px;
   font-weight: 600;
-  border-radius: var(--radius-micro);
-  border: 1px solid var(--surface-border);
+  border-radius: var(--radius-pill);
+  border: none;
   background-color: var(--surface-white);
   color: var(--ink-secondary);
   text-transform: uppercase;

@@ -10,6 +10,7 @@ export interface ProgressBarProps {
   label?: string;
   value: number;
   marks?: ProgressMark[];
+  variant?: 'default' | 'hero';
   className?: string;
 }
 
@@ -17,10 +18,17 @@ export function ProgressBar({
   label,
   value,
   marks = [],
+  variant = 'default',
   className = ''
 }: ProgressBarProps): React.ReactElement {
   const clampedValue = Math.max(0, Math.min(100, value || 0));
-  const classes = [styles.prog, className].filter(Boolean).join(' ');
+  const classes = [
+    styles.prog,
+    variant === 'hero' ? styles.hero : '',
+    className
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   return (
     <div className={classes}>

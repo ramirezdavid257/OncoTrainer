@@ -50,10 +50,10 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-3);
+  padding: var(--space-4);
   background-color: var(--surface-white);
   border: none;
-  border-radius: var(--radius-bubble);
+  border-radius: var(--radius-card);
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -84,35 +84,33 @@
 }
 
 .subtypeChip {
-  padding: 6px 12px;
+  padding: 8px 14px;
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 500;
-  background-color: var(--surface-white);
+  background-color: var(--surface-subtle);
   color: var(--ink-primary);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
+  border: none;
+  border-radius: var(--radius-pill);
   cursor: pointer;
-  box-shadow: 0 2px 0 var(--surface-border-deep);
-  transition: background-color 0.15s, border-color 0.15s, transform 80ms ease, box-shadow 80ms ease;
+  box-shadow: none;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 80ms ease;
   box-sizing: border-box;
   max-width: 100%;
 }
 
 .subtypeChip:hover {
-  background-color: var(--surface-border);
+  background-color: var(--accent-teal-tint);
 }
 
 .subtypeChip:active {
-  transform: translateY(2px);
-  box-shadow: none;
+  transform: scale(0.97);
 }
 
 .subtypeChipActive {
-  background-color: var(--brand);
-  color: var(--surface-white);
-  border-color: var(--brand-dark);
-  box-shadow: 0 2px 0 var(--brand-dark);
+  background-color: var(--hero-navy);
+  color: var(--hero-ink);
+  box-shadow: none;
   font-weight: 600;
 }
 
@@ -144,14 +142,14 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  background-color: var(--surface-card-subtle);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-bubble, 16px);
+  padding: var(--space-4);
+  background-color: var(--surface-subtle);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-card);
   cursor: pointer;
   text-align: left;
-  box-shadow: 0 2px 0 var(--surface-border-deep);
-  transition: border-color 0.15s, background-color 0.15s, transform 80ms ease, box-shadow 80ms ease;
+  box-shadow: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 80ms ease;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -159,18 +157,17 @@
 }
 
 .stageCard:hover {
-  border-color: var(--ink-secondary);
+  background-color: var(--accent-teal-tint);
 }
 
 .stageCard:active {
-  transform: translateY(2px);
-  box-shadow: none;
+  transform: scale(0.99);
 }
 
 .stageCardActive {
-  border-color: var(--brand);
-  background-color: var(--brand-light);
-  box-shadow: 0 2px 0 var(--brand-dark);
+  border-color: var(--accent-teal);
+  background-color: var(--accent-teal-tint);
+  box-shadow: none;
 }
 
 .stageHeader {
@@ -237,12 +234,12 @@
   max-width: 100%;
   box-sizing: border-box;
   min-width: 0;
-  padding: var(--space-2) var(--space-3);
+  padding: 10px 12px;
   font-size: 14px;
   color: var(--ink-primary);
   background-color: var(--surface-white);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
+  border: none;
+  border-radius: var(--radius-control);
   outline: none;
   text-overflow: ellipsis;
   overflow: hidden;
@@ -250,7 +247,7 @@
 }
 
 .select:focus-visible {
-  border-color: var(--brand);
+  outline: 2px solid var(--accent-teal);
 }
 
 .modeSelection {
@@ -279,14 +276,14 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-1);
-  padding: var(--space-3) var(--space-4);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-bubble, 16px);
-  background-color: var(--surface-card-subtle);
+  padding: var(--space-4);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-card);
+  background-color: var(--surface-white);
   cursor: pointer;
   text-align: left;
-  box-shadow: 0 2px 0 var(--surface-border-deep);
-  transition: border-color 0.15s, background-color 0.15s, transform 80ms ease, box-shadow 80ms ease;
+  box-shadow: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, transform 80ms ease;
   width: 100%;
   max-width: 100%;
   box-sizing: border-box;
@@ -294,14 +291,13 @@
 }
 
 .modeOption:active {
-  transform: translateY(2px);
-  box-shadow: none;
+  transform: scale(0.99);
 }
 
 .modeOptionActive {
-  border-color: var(--brand);
-  background-color: var(--brand-light);
-  box-shadow: 0 2px 0 var(--brand-dark);
+  border-color: var(--accent-teal);
+  background-color: var(--accent-teal-tint);
+  box-shadow: none;
 }
 
 .modeTitle {
@@ -329,10 +325,10 @@
   display: flex;
   align-items: flex-start;
   gap: var(--space-2);
-  padding: var(--space-3);
-  background-color: var(--surface-subtle);
-  border-left: 3px solid var(--brand);
-  border-radius: var(--radius-micro);
+  padding: var(--space-3) var(--space-4);
+  background-color: var(--accent-teal-tint);
+  border-left: 3px solid var(--accent-teal);
+  border-radius: var(--radius-control);
   font-size: 12px;
   color: var(--ink-secondary);
   line-height: 1.5;
@@ -374,16 +370,15 @@
   align-items: center;
   justify-content: space-between;
   padding: var(--space-3) var(--space-4);
-  background-color: var(--surface-card-subtle);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-bubble, 16px);
+  background-color: var(--surface-white);
+  border: none;
+  border-radius: var(--radius-card);
   cursor: pointer;
-  transition: background-color 0.15s, border-color 0.15s;
+  transition: background-color 0.15s ease;
 }
 
 .scenarioItem:hover {
-  background-color: var(--surface-subtle);
-  border-color: var(--brand-edge);
+  background-color: var(--accent-teal-tint);
 }
 
 .scenarioName {

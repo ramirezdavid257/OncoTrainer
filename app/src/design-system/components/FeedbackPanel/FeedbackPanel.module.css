@@ -1,7 +1,7 @@
 .fb {
-  background-color: var(--surface-white);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
+  background-color: var(--surface-subtle);
+  border: none;
+  border-radius: var(--radius-card);
   overflow: hidden;
   box-sizing: border-box;
 }
@@ -42,7 +42,7 @@
   padding: 2px var(--space-2);
   background-color: var(--surface-white);
   border: 1px solid var(--tier-1-edge);
-  border-radius: var(--radius-micro);
+  border-radius: var(--radius-pill);
 }
 
 .fbBad .guide {

@@ -198,7 +198,7 @@ export default function PracticeSelector({
             </div>
 
             {/* Descripción biológica y clínica del subtipo seleccionado */}
-            <div style={{ padding: '8px 12px', backgroundColor: 'var(--surface-white)', border: '1px solid var(--surface-border)', borderRadius: 'var(--radius-micro)', maxWidth: '100%', boxSizing: 'border-box' }}>
+            <div style={{ padding: '12px 14px', backgroundColor: 'var(--accent-teal-tint)', borderRadius: 'var(--radius-control)', maxWidth: '100%', boxSizing: 'border-box' }}>
               <div style={{ fontSize: '12px', fontWeight: 600, color: 'var(--ink-primary)', marginBottom: '2px' }}>
                 Perfil biológico: {activeSubtypeConfig.biomarkers}
               </div>

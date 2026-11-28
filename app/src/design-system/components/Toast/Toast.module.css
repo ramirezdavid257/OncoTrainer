@@ -5,7 +5,7 @@
   gap: var(--space-3);
   padding: var(--space-3);
   border: 1px solid;
-  border-radius: var(--radius-micro);
+  border-radius: var(--radius-control);
   box-sizing: border-box;
 }
 

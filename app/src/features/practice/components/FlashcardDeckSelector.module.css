@@ -6,9 +6,9 @@
 }
 
 .overviewCard {
-  background-color: var(--surface-card-subtle);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-bubble, 16px);
+  background-color: var(--surface-subtle);
+  border: none;
+  border-radius: var(--radius-card);
   padding: var(--space-4);
   display: flex;
   flex-direction: column;
@@ -93,9 +93,9 @@
 }
 
 .deckCard {
-  background-color: var(--surface-card-subtle);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-bubble, 16px);
+  background-color: var(--surface-subtle);
+  border: none;
+  border-radius: var(--radius-card);
   padding: var(--space-4);
   display: flex;
   flex-direction: column;

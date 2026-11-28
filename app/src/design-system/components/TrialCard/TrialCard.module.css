@@ -1,7 +1,7 @@
 .card {
   background-color: var(--surface-white);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
+  border: none;
+  border-radius: var(--radius-card);
   padding: var(--space-4);
   box-sizing: border-box;
 }
@@ -50,8 +50,8 @@
   font-weight: 500;
   padding: 2px var(--space-2);
   background-color: var(--surface-subtle);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
+  border: none;
+  border-radius: var(--radius-pill);
   color: var(--ink-primary);
   max-width: 100%;
   white-space: normal;
@@ -74,8 +74,8 @@
   font-weight: 500;
   padding: 2px var(--space-2);
   background-color: var(--surface-subtle);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
+  border: none;
+  border-radius: var(--radius-pill);
   color: var(--ink-primary);
   white-space: nowrap;
 }
@@ -89,8 +89,8 @@
 .cell {
   padding: var(--space-2);
   background-color: var(--surface-subtle);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
+  border: none;
+  border-radius: var(--radius-control);
   font-size: 12px;
 }
 

@@ -6,51 +6,53 @@
 }
 
 .typeSwitcher {
-  display: flex;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-2);
-  border-bottom: 1px solid var(--surface-border);
-  padding-bottom: var(--space-2);
+  border-bottom: none;
+  padding-bottom: 0;
   margin-bottom: var(--space-2);
 }
 
 .typeBtn {
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
-  font-weight: 500;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  min-height: 44px;
   padding: var(--space-2) var(--space-3);
-  background: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--radius-micro);
+  background: var(--surface-subtle);
+  border: none;
+  border-radius: var(--radius-control);
   color: var(--ink-secondary);
   cursor: pointer;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
   transition: all 0.15s ease;
 }
 
 .typeBtn:hover {
   color: var(--ink-primary);
-  background-color: var(--surface-subtle);
+  background-color: var(--accent-teal-tint);
 }
 
 .typeBtnActive {
-  background-color: var(--surface-white);
-  border-color: var(--surface-border);
-  color: var(--color-brand);
-  font-weight: 600;
+  background-color: var(--hero-navy);
+  color: var(--hero-ink);
+  font-weight: 700;
 }
 
 .duePill {
-  font-family: var(--font-mono);
+  font-family: var(--font-data);
   font-size: 11px;
   font-weight: 700;
-  padding: 1px 6px;
-  border-radius: var(--radius-micro);
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
   font-variant-numeric: tabular-nums;
-  background-color: var(--color-alert-subtle);
-  color: var(--color-alert-text);
-  border: 1px solid var(--color-alert-border);
+  background-color: var(--accent-teal-bright);
+  color: var(--hero-navy);
+  border: none;
 }
 
 .loadingBox {
@@ -58,9 +60,9 @@
   align-items: center;
   justify-content: center;
   padding: var(--space-10);
-  background-color: var(--surface-white);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
+  background-color: var(--surface-subtle);
+  border: none;
+  border-radius: var(--radius-card);
   color: var(--ink-secondary);
   font-size: 14px;
 }

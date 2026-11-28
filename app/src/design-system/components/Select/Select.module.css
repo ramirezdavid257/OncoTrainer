@@ -20,12 +20,12 @@
   -webkit-appearance: none;
   width: 100%;
   font-family: var(--font-sans);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ink-primary);
-  background-color: var(--surface-white);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
-  padding: 6px 28px 6px var(--space-2);
+  background-color: var(--surface-subtle);
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
+  padding: 9px 30px 9px 12px;
   outline: none;
   cursor: pointer;
   box-sizing: border-box;
