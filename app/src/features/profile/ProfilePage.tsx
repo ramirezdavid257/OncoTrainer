@@ -144,8 +144,17 @@ export default function ProfilePage(): React.ReactElement {
     }
   };
 
+  const roleTag =
+    profile?.role === 'editor'
+      ? 'EDITOR'
+      : profile?.role === 'validator'
+      ? 'VALIDADOR'
+      : profile?.role === 'specialist'
+      ? 'ESPECIALISTA'
+      : 'RESIDENCIA';
+
   return (
-    <AppShell activeTab="perfil" onTabChange={handleTabChange}>
+    <AppShell activeTab="perfil" onTabChange={handleTabChange} roleTag={roleTag}>
       <ScreenHeader title={t('tabs.perfil')} kicker="Identidad Médica" />
 
       <div className={styles.profileWrap}>

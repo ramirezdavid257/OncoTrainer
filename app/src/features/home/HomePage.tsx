@@ -73,9 +73,17 @@ export default function HomePage(): React.ReactElement {
     Math.round((stats.currentStreak / nextStreakMilestone) * 100),
   );
   const earnedCount = dashboard?.achievements.filter((a) => a.earned).length ?? 0;
+  const roleTag =
+    profile?.role === 'editor'
+      ? 'EDITOR'
+      : profile?.role === 'validator'
+      ? 'VALIDADOR'
+      : profile?.role === 'specialist'
+      ? 'ESPECIALISTA'
+      : 'RESIDENCIA';
 
   return (
-    <AppShell activeTab="inicio" onTabChange={handleTabChange}>
+    <AppShell activeTab="inicio" onTabChange={handleTabChange} roleTag={roleTag}>
       <header className={styles.greetingHeader}>
         <div className={styles.greetingTop}>
           <div>
@@ -105,6 +113,7 @@ export default function HomePage(): React.ReactElement {
                 <div
                   key={day.dateStr}
                   role="listitem"
+                  aria-label={`${day.label}: ${day.active ? 'con actividad' : 'sin actividad'}`}
                   className={`${styles.weekCell} ${day.active ? styles.weekCellActive : ''} ${
                     day.isToday ? styles.weekCellToday : ''
                   }`}
@@ -112,9 +121,6 @@ export default function HomePage(): React.ReactElement {
                   <span className={styles.weekDayLabel}>{day.label}</span>
                   <span className={styles.weekDayMark} aria-hidden="true">
                     {day.active ? '✓' : '·'}
-                  </span>
-                  <span className="sr-only">
-                    {day.label}: {day.active ? 'con actividad' : 'sin actividad'}
                   </span>
                 </div>
               ))}
@@ -166,7 +172,7 @@ export default function HomePage(): React.ReactElement {
                   Consolida dosis, criterios de estadificación y puntos clave de ensayos pivotales.
                 </p>
                 <div className={styles.panelFooter}>
-                  <Button variant="primary" onClick={() => navigate('/practicar')}>
+                  <Button variant="primary" onClick={() => navigate('/practicar?mode=flashcards')}>
                     Ir a Practicar
                   </Button>
                 </div>
@@ -196,7 +202,9 @@ export default function HomePage(): React.ReactElement {
                   <div className={styles.panelFooter}>
                     <Button
                       variant="secondary"
-                      onClick={() => navigate(`/aprender/${dashboard.continueScenario?.scenarioSlug}`)}
+                      onClick={() =>
+                        navigate(`/aprender?view=chapter&scenario=${dashboard.continueScenario?.scenarioSlug}`)
+                      }
                     >
                       Continuar capítulo
                     </Button>

@@ -124,7 +124,8 @@ function toDateKey(date: Date): string {
 export function buildWeekConsistencyStrip(
   activeDates: Set<string>,
   lastActiveDate: string | null,
-  referenceDate = new Date()
+  referenceDate = new Date(),
+  currentStreak = 0
 ): WeekDayStatus[] {
   const labels = ['L', 'M', 'X', 'J', 'V', 'S', 'D'];
   const dayOfWeek = referenceDate.getDay(); // 0=Dom..6=Sab
@@ -136,6 +137,17 @@ export function buildWeekConsistencyStrip(
   const todayKey = toDateKey(referenceDate);
   if (lastActiveDate) {
     activeDates.add(lastActiveDate);
+    if (currentStreak > 1) {
+      const [y, m, d] = lastActiveDate.split('-').map(Number);
+      if (y && m && d) {
+        const base = new Date(y, m - 1, d);
+        for (let i = 1; i < Math.min(currentStreak, 7); i++) {
+          const prev = new Date(base);
+          prev.setDate(base.getDate() - i);
+          activeDates.add(toDateKey(prev));
+        }
+      }
+    }
   }
 
   return labels.map((label, idx) => {
@@ -285,7 +297,7 @@ export const gamificationService = {
       fetchScenarioProgressList()
     ]);
 
-    const weekDays = buildWeekConsistencyStrip(activeDates, stats.lastActiveDate);
+    const weekDays = buildWeekConsistencyStrip(activeDates, stats.lastActiveDate, new Date(), stats.currentStreak);
 
     // Repasos de flashcards vencidos hoy
     let dueFlashcardsCount = 0;

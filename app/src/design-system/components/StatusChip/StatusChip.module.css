@@ -10,6 +10,8 @@
   font-size: 12px;
   font-weight: 500;
   color: var(--ink-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
   box-sizing: border-box;
 }
 

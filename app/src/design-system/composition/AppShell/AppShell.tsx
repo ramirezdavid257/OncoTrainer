@@ -14,6 +14,7 @@ export interface AppShellProps {
   hideTabBar?: boolean;
   className?: string;
   maxWidth?: 'mobile' | 'wide' | 'full';
+  roleTag?: string;
 }
 
 export function AppShell({
@@ -24,7 +25,8 @@ export function AppShell({
   bottomAction,
   hideTabBar = false,
   className = '',
-  maxWidth = 'mobile'
+  maxWidth = 'mobile',
+  roleTag = 'RESIDENCIA'
 }: AppShellProps): React.ReactElement {
   const { isDark, setTheme } = useTheme();
   const { soundEnabled, toggleSound } = useSound();
@@ -40,7 +42,7 @@ export function AppShell({
           <div className={styles.sidebarHeader}>
             <div className={styles.brandRow}>
               <span className={styles.brandTitle}>OncoTrainer</span>
-              <span className={styles.brandTag}>RESIDENCIA</span>
+              <span className={styles.brandTag}>{roleTag}</span>
             </div>
             <p className={styles.brandSubtitle}>Oncología Médica Basada en Evidencia</p>
           </div>
