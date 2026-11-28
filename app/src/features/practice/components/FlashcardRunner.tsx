@@ -35,7 +35,7 @@ export default function FlashcardRunner({
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [requeuedCount, setRequeuedCount] = useState(0);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
-  const { playFlip, playSuccess, playError } = useSound();
+  const { playFlip, playSuccess, playError, playTap, playXp, playSessionComplete } = useSound();
 
   const [ratings, setRatings] = useState<{
     again: number;
@@ -58,8 +58,12 @@ export default function FlashcardRunner({
 
     try {
       setIsSubmitting(true);
-      if (rating === 'good' || rating === 'easy') {
+      if (rating === 'easy') {
+        playXp();
+      } else if (rating === 'good') {
         playSuccess();
+      } else if (rating === 'hard') {
+        playTap();
       } else {
         playError();
       }
@@ -91,6 +95,7 @@ export default function FlashcardRunner({
           [rating]: ratings[rating] + 1
         };
         const totalReviewed = Object.values(finalRatings).reduce((a, b) => a + b, 0);
+        playSessionComplete();
         onFinish({
           totalReviewed,
           xpEarned: totalReviewed * 2,

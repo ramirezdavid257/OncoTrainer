@@ -135,7 +135,7 @@ export function ChapterReader({
     Record<string, { selectedLetter: string; result: AnswerResult; feedback?: QuestionFeedback | null }>
   >({});
   const [chapterToast, setChapterToast] = useState<string | null>(null);
-  const { playSuccess, playError, playXp } = useSound();
+  const { playSuccess, playError, playXp, playTap, playSessionComplete } = useSound();
 
   useEffect(() => {
     let mounted = true;
@@ -194,10 +194,13 @@ export function ChapterReader({
   const chapters = routeData.chapters;
   const currentChapter = chapters.find(c => c.position === currentPosition) || chapters[0];
   const currentIndex = chapters.findIndex(c => c.id === currentChapter.id);
+  const completedCount = chapters.filter(c => c.is_completed).length;
   const hasPrevious = currentIndex > 0;
   const hasNext = currentIndex < chapters.length - 1;
+  const nextChapter = hasNext ? chapters[currentIndex + 1] : null;
 
   const handleStepClick = (position: number) => {
+    playTap();
     setCurrentPosition(position);
     setJustCompleted(false);
     if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
@@ -212,21 +215,29 @@ export function ChapterReader({
   const handleCompleteChapter = async () => {
     if (currentChapter.is_completed || completing) return;
     setCompleting(true);
+    playTap();
     try {
       const ok = await learnService.completeChapter(currentChapter.id);
       if (ok) {
+        const updatedChapters = chapters.map(ch =>
+          ch.id === currentChapter.id ? { ...ch, is_completed: true } : ch
+        );
+        const allFinished = updatedChapters.every(ch => ch.is_completed);
+
         setRouteData(prev =>
           prev
             ? {
                 ...prev,
-                chapters: prev.chapters.map(ch =>
-                  ch.id === currentChapter.id ? { ...ch, is_completed: true } : ch
-                )
+                chapters: updatedChapters
               }
             : prev
         );
         setJustCompleted(true);
-        playXp();
+        if (allFinished) {
+          playSessionComplete();
+        } else {
+          playXp();
+        }
         setChapterToast('Capítulo completado (+30 XP)');
       }
     } catch (e) {
@@ -236,9 +247,52 @@ export function ChapterReader({
     }
   };
 
+  const handleAdvanceNextSection = async () => {
+    if (!nextChapter) return;
+    // Si ya respondió las preguntas de control y pasa al siguiente nivel, iluminar el capítulo completado
+    if (!currentChapter.is_completed && allChecksAnswered && !completing) {
+      try {
+        const ok = await learnService.completeChapter(currentChapter.id);
+        if (ok) {
+          setRouteData(prev =>
+            prev
+              ? {
+                  ...prev,
+                  chapters: prev.chapters.map(ch =>
+                    ch.id === currentChapter.id ? { ...ch, is_completed: true } : ch
+                  )
+                }
+              : prev
+          );
+          playXp();
+          setChapterToast(
+            `¡Capítulo ${currentChapter.position} superado (+30 XP)! Pasaste al Nivel ${nextChapter.position}.`
+          );
+        } else {
+          playTap();
+        }
+      } catch {
+        playTap();
+      }
+    } else {
+      playTap();
+    }
+
+    setCurrentPosition(nextChapter.position);
+    setJustCompleted(false);
+    if (typeof window !== 'undefined' && typeof window.scrollTo === 'function') {
+      try {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } catch {
+        // Fallback para entornos de prueba como jsdom
+      }
+    }
+  };
+
   const handleAnswerCheckQuestion = async (questionId: string) => {
     const selectedLetter = draftLetters[questionId];
     if (!selectedLetter || submittingQId) return;
+    playTap();
     setSubmittingQId(questionId);
     try {
       const res = await practiceService.submitAnswer(questionId, selectedLetter, 'chapter');
@@ -328,14 +382,17 @@ export function ChapterReader({
         )}
       </div>
 
-      {/* 1. Header con Stepper clínico y progreso */}
+      {/* 1. Título del tema y botones numerados de capítulos desde el 1 */}
       <section className={styles.stepperSection} aria-label="Progreso de la Ruta">
         <div className={styles.stepperHeader}>
-          <span className={styles.stepperKicker}>
-            Ruta: {routeData.scenario.name}
-          </span>
-          <span className={styles.stepperProgressText}>
-            Capítulo {currentChapter.position} de {chapters.length}
+          <div className={styles.stepperTitleWrap}>
+            <span className={styles.stepperKicker}>
+              {routeData.scenario.pathology_name || 'Mama'} · Ruta Clínica
+            </span>
+            <h2 className={styles.routeTopicTitle}>{routeData.scenario.name}</h2>
+          </div>
+          <span className={`${styles.stepperProgressText} ot-tnum`}>
+            Nivel {currentChapter.position} de {chapters.length} ({completedCount}/{chapters.length})
           </span>
         </div>
 
@@ -346,14 +403,14 @@ export function ChapterReader({
           />
         </div>
 
-        <div className={styles.stepsRow} role="tablist">
+        <div className={styles.stepsRow} role="tablist" aria-label="Niveles de capítulos">
           {chapters.map(ch => {
             const isActive = ch.position === currentChapter.position;
             const isDone = ch.is_completed;
             const classes = [
               styles.stepItem,
-              isActive ? styles.stepActive : '',
-              isDone ? styles.stepDone : ''
+              isDone ? styles.stepDone : '',
+              isActive ? styles.stepActive : ''
             ].filter(Boolean).join(' ');
 
             return (
@@ -364,12 +421,13 @@ export function ChapterReader({
                 onClick={() => handleStepClick(ch.position)}
                 role="tab"
                 aria-selected={isActive}
+                title={ch.title}
                 data-testid={`stepper-step-${ch.position}`}
               >
-                <div className={styles.stepCircle}>
-                  {isDone ? '✓' : ch.position}
-                </div>
-                <span className={styles.stepLabel} title={ch.title}>
+                <span className={`${styles.stepNumber} ot-tnum`}>
+                  {isDone ? `✓ ${ch.position}` : ch.position}
+                </span>
+                <span className={styles.stepLabel}>
                   Cap. {ch.position}
                 </span>
               </button>
@@ -534,7 +592,7 @@ export function ChapterReader({
                           key={letter}
                           letter={letter}
                           state={optState}
-                          onClick={!answered ? () => setDraftLetters(prev => ({ ...prev, [qId]: letter })) : undefined}
+                          onClick={!answered ? () => { playTap(); setDraftLetters(prev => ({ ...prev, [qId]: letter })); } : undefined}
                         >
                           {opt.body}
                         </AnswerOption>
@@ -575,10 +633,21 @@ export function ChapterReader({
 
       {/* 7. Acciones de Cierre de Capítulo y Navegación */}
       <div className={styles.footerActions}>
-        <div>
+        <div className={styles.completionCol}>
           {currentChapter.is_completed || justCompleted ? (
-            <div className={styles.completedBadge} data-testid="chapter-completed-badge">
-              <span>✓</span> Capítulo Completado (+30 XP)
+            <div className={styles.completionCelebration} data-testid="chapter-completed-badge">
+              <div className={styles.completedBadge}>
+                <span>✓</span> Capítulo Completado (+30 XP)
+              </div>
+              {nextChapter ? (
+                <p className={styles.completionMessage}>
+                  Excelente avance. Desbloqueaste el <strong>Nivel {nextChapter.position}</strong>: {nextChapter.title}.
+                </p>
+              ) : (
+                <p className={styles.completionMessage}>
+                  ¡Felicidades! Completaste todos los capítulos de esta ruta.
+                </p>
+              )}
             </div>
           ) : (
             <button
@@ -609,12 +678,12 @@ export function ChapterReader({
           </button>
           <button
             type="button"
-            className={styles.navArrowBtn}
-            onClick={() => handleStepClick(chapters[currentIndex + 1].position)}
+            className={`${styles.navArrowBtn} ${hasNext ? styles.navArrowPrimary : ''}`}
+            onClick={handleAdvanceNextSection}
             disabled={!hasNext}
             data-testid="next-chapter-btn"
           >
-            Siguiente →
+            {currentChapter.is_completed || justCompleted ? 'Pasar al siguiente nivel →' : 'Siguiente →'}
           </button>
         </div>
       </div>

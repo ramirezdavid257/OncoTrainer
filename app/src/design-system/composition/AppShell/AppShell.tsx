@@ -122,6 +122,20 @@ export function AppShell({
             className={`${styles.main} ${bottomAction ? styles.hasBottomAction : ''}`}
           >
             {children}
+            {!hideTabBar ? (
+              <div className={styles.audioFooter}>
+                <button
+                  type="button"
+                  className={styles.audioFooterBtn}
+                  onClick={toggleSound}
+                  data-testid="global-mute-btn"
+                  aria-pressed={!soundEnabled}
+                >
+                  <Icon name={soundEnabled ? 'volume' : 'volumeMute'} size="sm" />
+                  <span>{soundEnabled ? 'Sonido activo · Silenciar' : 'Sonido silenciado · Activar'}</span>
+                </button>
+              </div>
+            ) : null}
           </main>
           {bottomAction ? (
             <aside className={styles.bottomAction}>

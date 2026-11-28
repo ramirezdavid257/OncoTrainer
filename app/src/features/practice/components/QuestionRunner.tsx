@@ -54,7 +54,7 @@ export default function QuestionRunner({
   const [sessionResults, setSessionResults] = useState<ExamSessionResult[]>([]);
   const [appealToast, setAppealToast] = useState<string | null>(null);
 
-  const { soundEnabled, toggleSound, playSuccess, playError } = useSound();
+  const { soundEnabled, toggleSound, playSuccess, playError, playTap, playSessionComplete } = useSound();
   const { isDark, setTheme } = useTheme();
 
   // Temporizador para Modo Examen (90s por pregunta)
@@ -83,6 +83,7 @@ export default function QuestionRunner({
   const handleSubmit = useCallback(async () => {
     if (!selectedLetter || !q?.id || isSubmitting) return;
 
+    playTap();
     try {
       setIsSubmitting(true);
       const timeSpent = Date.now() - startTimeRef.current;
@@ -125,6 +126,7 @@ export default function QuestionRunner({
           setTimeLeft(90);
           startTimeRef.current = Date.now();
         } else {
+          playSessionComplete();
           onFinishSession(updatedResults);
         }
       }
@@ -133,7 +135,7 @@ export default function QuestionRunner({
     } finally {
       setIsSubmitting(false);
     }
-  }, [selectedLetter, q, isSubmitting, mode, sessionResults, currentIndex, questions.length, onFinishSession, playSuccess, playError]);
+  }, [selectedLetter, q, isSubmitting, mode, sessionResults, currentIndex, questions.length, onFinishSession, playSuccess, playError, playTap, playSessionComplete]);
 
   useEffect(() => {
     if (mode === 'exam' && !currentResult) {
@@ -200,12 +202,14 @@ export default function QuestionRunner({
     setSessionResults(updatedResults);
 
     if (currentIndex + 1 < questions.length) {
+      playTap();
       setCurrentIndex((prev) => prev + 1);
       setSelectedLetter(null);
       setCurrentResult(null);
       setCurrentFeedback(null);
       startTimeRef.current = Date.now();
     } else {
+      playSessionComplete();
       onFinishSession(updatedResults);
     }
   };
@@ -335,7 +339,7 @@ export default function QuestionRunner({
                 key={letter}
                 letter={letter}
                 state={optState}
-                onClick={!currentResult ? () => setSelectedLetter(letter) : undefined}
+                onClick={!currentResult ? () => { playTap(); setSelectedLetter(letter); } : undefined}
               >
                 {opt.body}
               </AnswerOption>

@@ -240,11 +240,13 @@ export default function LearnPage(): React.ReactElement {
               <div className={styles.blockSection}>
                 <div className={styles.blockHeader}>
                   <h3 className={styles.blockTitle}>Bloque Mama</h3>
-                  <span className={styles.blockBadge}>Patología Principal</span>
+                  <span className={styles.blockBadge}>
+                    {scenarios.length} {scenarios.length === 1 ? 'variante' : 'variantes'}
+                  </span>
                 </div>
 
                 <div className={styles.scenariosGrid}>
-                  {scenarios.map(scen => {
+                  {scenarios.map((scen, idx) => {
                     const hasChapters = scen.chapters_total > 0;
                     const pct =
                       scen.chapters_total > 0
@@ -259,14 +261,22 @@ export default function LearnPage(): React.ReactElement {
                       >
                         <div className={styles.cardTop}>
                           <div className={styles.cardMetaRow}>
-                            <span className={styles.pathologyPill}>{scen.pathology_name}</span>
-                            <span
-                              className={`${styles.statusPill} ${hasChapters ? styles.statusPillAvailable : styles.statusPillComingSoon}`}
-                            >
-                              {hasChapters
-                                ? `${scen.chapters_total} Capítulos`
-                                : 'Próximamente'}
+                            <span className={styles.variantMeta}>
+                              <span className={`${styles.variantIndex} ot-tnum`}>
+                                {idx + 1}
+                              </span>
+                              <span className={styles.pathologyPill}>{scen.pathology_name}</span>
                             </span>
+                            {hasChapters ? (
+                              <span className={`${styles.statusPill} ${styles.statusPillAvailable}`}>
+                                {scen.chapters_total} Capítulos
+                              </span>
+                            ) : (
+                              <span className={`${styles.statusPill} ${styles.statusPillComingSoon}`}>
+                                <span aria-hidden="true">🚧</span>
+                                <span>Próximamente</span>
+                              </span>
+                            )}
                           </div>
 
                           <h4 className={styles.scenarioName}>{scen.name}</h4>
@@ -313,9 +323,9 @@ export default function LearnPage(): React.ReactElement {
                               </div>
                             </>
                           ) : (
-                            <div className={styles.progressLabelRow}>
-                              <span className={styles.progressLabel} style={{ fontSize: '11px' }}>
-                                En desarrollo de contenido clínico
+                            <div className={styles.constructionRow}>
+                              <span className={styles.constructionLabel}>
+                                <span aria-hidden="true">🔨</span> En desarrollo de contenido clínico
                               </span>
                               {scen.has_published_algorithm && (
                                 <button
@@ -323,7 +333,6 @@ export default function LearnPage(): React.ReactElement {
                                   className={styles.secondaryActionBtn}
                                   onClick={() => handleOpenAlgorithm(scen.slug)}
                                   data-testid={`view-algo-btn-${scen.slug}`}
-                                  style={{ marginTop: 'var(--space-2)' }}
                                 >
                                   Ver Algoritmo
                                 </button>

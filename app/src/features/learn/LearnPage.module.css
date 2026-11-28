@@ -33,7 +33,7 @@
 
 /* Hero Navy en Aprender coherente con Inicio */
 .learnHero {
-  border-radius: var(--radius-card);
+  border-radius: var(--space-2);
   background: linear-gradient(135deg, var(--hero-navy) 0%, var(--hero-navy-end) 100%);
   color: var(--hero-ink);
   padding: var(--space-5);
@@ -177,40 +177,49 @@
 }
 
 .scenariosGrid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  width: 100%;
 }
 
-@media (min-width: 768px) {
-  .scenariosGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
+.variantMeta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
 }
 
-@media (min-width: 1200px) {
-  .scenariosGrid {
-    grid-template-columns: repeat(3, 1fr);
-  }
+.variantIndex {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-pill);
+  background-color: var(--hero-navy);
+  color: var(--hero-ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  font-weight: 700;
+  flex-shrink: 0;
 }
 
 .scenarioCard {
   background-color: var(--surface-subtle);
   border: none;
-  border-radius: var(--radius-card);
-  padding: var(--space-5);
+  border-radius: var(--radius-control);
+  padding: var(--space-4) var(--space-5);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: var(--space-4);
+  gap: var(--space-3);
   transition: transform 0.12s ease, background-color 0.15s ease;
-  cursor: pointer;
   text-align: left;
+  width: 100%;
+  box-sizing: border-box;
 }
 
 .scenarioCard:hover {
   background-color: var(--accent-teal-tint);
-  transform: translateY(-1px);
 }
 
 .scenarioCardActive {
@@ -218,13 +227,29 @@
 }
 
 .scenarioCardDisabled {
-  opacity: 0.65;
+  opacity: 0.78;
   cursor: default;
 }
 
 .scenarioCardDisabled:hover {
-  border-color: var(--surface-border);
-  background-color: var(--surface-white);
+  background-color: var(--surface-subtle);
+}
+
+.constructionRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.constructionLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-secondary);
 }
 
 .cardTop {
@@ -250,11 +275,14 @@
 }
 
 .statusPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   font-family: var(--font-data);
   font-size: 11px;
   font-weight: 600;
-  padding: 3px 8px;
-  border-radius: 9999px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
 }
 
 .statusPillAvailable {

@@ -37,17 +37,26 @@
 }
 
 .stepperSection {
-  background-color: var(--surface-subtle);
+  background: linear-gradient(135deg, var(--hero-navy) 0%, var(--hero-navy-end) 100%);
+  color: var(--hero-ink);
   border: none;
-  border-radius: var(--radius-card);
-  padding: var(--space-4);
+  border-radius: var(--space-2);
+  padding: var(--space-4) var(--space-5);
 }
 
 .stepperHeader {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: space-between;
+  flex-wrap: wrap;
+  gap: var(--space-2);
   margin-bottom: var(--space-3);
+}
+
+.stepperTitleWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
 }
 
 .stepperKicker {
@@ -56,89 +65,102 @@
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.05em;
-  color: var(--ink-secondary);
+  color: var(--accent-teal-bright);
+}
+
+.routeTopicTitle {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--hero-ink);
+  line-height: 1.25;
 }
 
 .stepperProgressText {
   font-family: var(--font-data);
   font-size: 12px;
   font-weight: 600;
-  color: var(--brand);
+  color: var(--hero-ink-muted);
 }
 
 .progressBarTrack {
   width: 100%;
   height: 6px;
-  background-color: var(--surface-border);
-  border-radius: 9999px;
+  background-color: var(--accent-teal-dark);
+  border-radius: var(--radius-pill);
   overflow: hidden;
   margin-bottom: var(--space-4);
 }
 
 .progressBarFill {
   height: 100%;
-  background-color: var(--brand);
-  border-radius: 9999px;
+  background-color: var(--accent-teal-bright);
+  border-radius: var(--radius-pill);
   transition: width 0.3s ease;
 }
 
 .stepsRow {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(60px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
-  text-align: center;
 }
 
 .stepItem {
+  flex: 1 1 56px;
+  min-width: 56px;
   display: flex;
   flex-direction: column;
   align-items: center;
-  cursor: pointer;
-  background: transparent;
-  border: none;
-  padding: 4px;
-}
-
-.stepCircle {
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
   justify-content: center;
+  gap: 2px;
+  cursor: pointer;
+  background-color: var(--accent-teal-dark);
+  color: var(--hero-ink-muted);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-control);
+  padding: 8px 6px;
+  transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.1s ease;
+}
+
+.stepItem:hover {
+  border-color: var(--accent-teal-bright);
+}
+
+.stepItem:active {
+  transform: scale(0.97);
+}
+
+.stepNumber {
   font-family: var(--font-data);
-  font-size: 11px;
+  font-size: 14px;
   font-weight: 700;
-  margin-bottom: 4px;
-  background-color: var(--surface-subtle);
-  border: 1px solid var(--surface-border);
-  color: var(--ink-secondary);
-  transition: all 0.2s ease;
-}
-
-.stepActive .stepCircle {
-  background-color: var(--brand);
-  border-color: var(--brand);
-  color: var(--surface-white);
-}
-
-.stepDone .stepCircle {
-  background-color: var(--tier-1);
-  border-color: var(--tier-1);
-  color: var(--surface-white);
+  line-height: 1.1;
 }
 
 .stepLabel {
   font-family: var(--font-sans);
   font-size: 10px;
-  font-weight: 500;
-  color: var(--ink-secondary);
+  font-weight: 600;
+  opacity: 0.9;
   line-height: 1.2;
 }
 
-.stepActive .stepLabel {
-  color: var(--brand);
-  font-weight: 700;
+.stepDone {
+  background-color: var(--tier-1);
+  color: var(--hero-ink);
+}
+
+.stepActive {
+  background-color: var(--accent-teal);
+  border-color: var(--accent-teal-bright);
+  color: var(--hero-ink);
+}
+
+.stepDone.stepActive {
+  background-color: var(--tier-1);
+  border-color: var(--hero-ink);
+  color: var(--hero-ink);
 }
 
 .cardSection {
@@ -285,13 +307,45 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 8px 16px;
-  border-radius: var(--radius-micro, 2px);
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
   background-color: var(--tier-1-tint);
   color: var(--tier-1);
   font-family: var(--font-data);
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 700;
+}
+
+.completionCol {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex: 1 1 260px;
+}
+
+.completionCelebration {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.completionMessage {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+}
+
+.navArrowPrimary {
+  background-color: var(--hero-navy);
+  color: var(--hero-ink);
+  font-weight: 700;
+}
+
+.navArrowPrimary:hover:not(:disabled) {
+  background-color: var(--hero-navy-end);
 }
 
 .navArrowsGroup {

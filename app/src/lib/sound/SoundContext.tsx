@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useCallback, useMemo } from 'react';
+import React, { createContext, useContext, useState, useCallback, useMemo, useEffect } from 'react';
 import {
   playSuccessSound,
   playErrorSound,
@@ -6,7 +6,8 @@ import {
   playTapSound,
   playXpSound,
   playSessionCompleteSound,
-  triggerHaptic
+  triggerHaptic,
+  unlockAudio
 } from './soundEffects';
 
 interface SoundContextValue {
@@ -37,6 +38,9 @@ export function SoundProvider({ children }: { children: React.ReactNode }): Reac
   });
 
   const setSoundEnabled = useCallback((enabled: boolean) => {
+    if (enabled) {
+      unlockAudio();
+    }
     setSoundEnabledState(enabled);
     try {
       localStorage.setItem(SOUND_STORAGE_KEY, enabled ? 'true' : 'false');
@@ -44,6 +48,19 @@ export function SoundProvider({ children }: { children: React.ReactNode }): Reac
       // Ignorar
     }
   }, []);
+
+  useEffect(() => {
+    if (!soundEnabled || typeof window === 'undefined') return;
+    const handleUnlock = () => {
+      unlockAudio();
+    };
+    window.addEventListener('pointerdown', handleUnlock, { capture: true, passive: true });
+    window.addEventListener('keydown', handleUnlock, { capture: true, passive: true });
+    return () => {
+      window.removeEventListener('pointerdown', handleUnlock, { capture: true });
+      window.removeEventListener('keydown', handleUnlock, { capture: true });
+    };
+  }, [soundEnabled]);
 
   const toggleSound = useCallback(() => {
     setSoundEnabled(!soundEnabled);
