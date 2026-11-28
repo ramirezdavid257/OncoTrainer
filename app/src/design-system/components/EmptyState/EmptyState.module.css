@@ -1,7 +1,7 @@
 .card {
-  background-color: var(--surface-white);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
+  background-color: var(--surface-subtle);
+  border: none;
+  border-radius: var(--radius-card);
   box-sizing: border-box;
 }
 
@@ -15,15 +15,15 @@
 }
 
 .emptyIco {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   display: flex;
   align-items: center;
   justify-content: center;
-  border: 1px solid var(--surface-border);
-  background-color: var(--surface-subtle);
-  border-radius: var(--radius-micro);
-  color: var(--ink-secondary);
+  border: none;
+  background-color: var(--surface-white);
+  border-radius: var(--radius-pill);
+  color: var(--accent-teal);
 }
 
 .emptyTitle {

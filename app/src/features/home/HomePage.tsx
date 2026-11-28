@@ -82,102 +82,169 @@ export default function HomePage(): React.ReactElement {
       ? 'ESPECIALISTA'
       : 'RESIDENCIA';
 
+  const ringRadius = 34;
+  const ringCircumference = 2 * Math.PI * ringRadius;
+  const ringProgress = Math.max(8, stats.levelProgressPct || 0);
+  const ringDashOffset = ringCircumference * (1 - ringProgress / 100);
+
   return (
     <AppShell activeTab="inicio" onTabChange={handleTabChange} roleTag={roleTag}>
       <header className={styles.greetingHeader}>
         <div className={styles.greetingTop}>
           <div>
-            <p className={styles.academicKicker}>{stats.academicLevel}</p>
+            <p className={styles.academicKicker}>
+              {stats.academicLevel} · {hospital}
+            </p>
             <h1 className={styles.greetingTitle}>Hola, {displayName}</h1>
-            <p className={styles.institutionSubtitle}>{hospital}</p>
+          </div>
+          <div className={styles.statsRow}>
+            <LevelBadge code={t('gamification.level')} level={String(stats.level)} />
+            <XpPill points={stats.xpTotal} />
+            <StreakPill days={stats.currentStreak} />
           </div>
         </div>
-
-        <div className={styles.statsRow}>
-          <LevelBadge code={t('gamification.level')} level={String(stats.level)} />
-          <XpPill points={stats.xpTotal} />
-          <StreakPill days={stats.currentStreak} />
-        </div>
-
-        {dashboard && (
-          <div className={styles.consistencyCard} aria-label="Consistencia semanal">
-            <div className={styles.consistencyTop}>
-              <span className={styles.sectionKicker}>Consistencia semanal</span>
-              <span className={`${styles.guardPassChip} ot-tnum`}>
-                Pase de guardia: {stats.guardPasses}/2
-              </span>
-            </div>
-
-            <div className={styles.weekGrid} role="list" aria-label="Días activos de la semana">
-              {dashboard.weekDays.map((day) => (
-                <div
-                  key={day.dateStr}
-                  role="listitem"
-                  aria-label={`${day.label}: ${day.active ? 'con actividad' : 'sin actividad'}`}
-                  className={`${styles.weekCell} ${day.active ? styles.weekCellActive : ''} ${
-                    day.isToday ? styles.weekCellToday : ''
-                  }`}
-                >
-                  <span className={styles.weekDayLabel}>{day.label}</span>
-                  <span className={styles.weekDayMark} aria-hidden="true">
-                    {day.active ? '✓' : '·'}
-                  </span>
-                </div>
-              ))}
-            </div>
-
-            <div className={styles.milestoneRow}>
-              <span className={`${styles.milestoneText} ot-tnum`}>
-                Siguiente nivel ({stats.nextLevelXp} XP) · Hito de racha: {stats.currentStreak}/
-                {nextStreakMilestone} d
-              </span>
-              <div className={styles.miniProgressTrack} aria-hidden="true">
-                <div
-                  className={styles.miniProgressFill}
-                  style={{ width: `${Math.max(streakMilestonePct, stats.levelProgressPct)}%` }}
-                />
-              </div>
-            </div>
-          </div>
-        )}
       </header>
 
       <section className={styles.contentBody}>
         {!hasActivity ? (
-          <EmptyState
-            icon="home"
-            title={t('emptyStates.inicioTitle')}
-            body={t('emptyStates.inicioBody')}
-            actionLabel="Explorar Ruta de Aprendizaje"
-            onAction={() => navigate('/aprender')}
-          />
+          <>
+            {dashboard && (
+              <div className={styles.consistencyCard} aria-label="Consistencia semanal">
+                <div className={styles.consistencyTop}>
+                  <span className={styles.sectionHeading}>Tu semana de estudio</span>
+                  <span className={`${styles.guardPassChip} ot-tnum`}>
+                    Pase de guardia: {stats.guardPasses}/2
+                  </span>
+                </div>
+                <div className={styles.weekGrid} role="list" aria-label="Días activos de la semana">
+                  {dashboard.weekDays.map((day) => (
+                    <div
+                      key={day.dateStr}
+                      role="listitem"
+                      aria-label={`${day.label}: ${day.active ? 'con actividad' : 'sin actividad'}`}
+                      className={styles.dayColumn}
+                    >
+                      <span className={styles.weekDayLabel}>{day.label}</span>
+                      <div
+                        className={`${styles.weekNode} ${day.active ? styles.weekNodeActive : ''} ${
+                          day.isToday ? styles.weekNodeToday : ''
+                        }`}
+                      >
+                        <span aria-hidden="true">{day.active ? '●' : '·'}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+            <EmptyState
+              icon="home"
+              title={t('emptyStates.inicioTitle')}
+              body={t('emptyStates.inicioBody')}
+              actionLabel="Explorar Ruta de Aprendizaje"
+              onAction={() => navigate('/aprender')}
+            />
+          </>
         ) : (
           <>
-            <div className={styles.actionGrid}>
-              <article className={styles.panelCard}>
-                <div className={styles.panelHead}>
-                  <span className={styles.sectionKicker}>Repaso espaciado</span>
-                  <StatusChip status={dashboard && dashboard.dueFlashcardsCount > 0 ? 'revision' : 'aprobado'}>
+            {/* Tarjeta Hero protagonista con anillo vivo del isotipo */}
+            <article className={styles.heroCard}>
+              <div className={styles.heroCopy}>
+                <div className={styles.heroMetaRow}>
+                  <span className={styles.heroKicker}>Sesión diaria recomendada</span>
+                  <StatusChip
+                    status={dashboard && dashboard.dueFlashcardsCount > 0 ? 'revision' : 'aprobado'}
+                  >
                     {dashboard && dashboard.dueFlashcardsCount > 0
                       ? `${dashboard.dueFlashcardsCount} pendientes`
                       : 'Al día'}
                   </StatusChip>
                 </div>
-                <h2 className={styles.panelTitle}>
+                <h2 className={styles.heroTitle}>
                   {dashboard && dashboard.dueFlashcardsCount > 0
                     ? `Tienes ${dashboard.dueFlashcardsCount} flashcards para hoy`
                     : 'Sesión de práctica clínica'}
                 </h2>
-                <p className={styles.panelBody}>
-                  Consolida dosis, criterios de estadificación y puntos clave de ensayos pivotales.
+                <p className={styles.heroBody}>
+                  Consolida dosis, criterios de estadificación y hallazgos clave de ensayos pivotales.
                 </p>
-                <div className={styles.panelFooter}>
-                  <Button variant="primary" onClick={() => navigate('/practicar?mode=flashcards')}>
-                    Ir a Practicar
-                  </Button>
-                </div>
-              </article>
+                <button
+                  type="button"
+                  className={styles.heroCta}
+                  onClick={() => navigate('/practicar?mode=flashcards')}
+                >
+                  <span>Ir a Practicar</span>
+                  <Icon name="chevronRight" size="sm" />
+                </button>
+              </div>
 
+              <div className={styles.heroRingBox} aria-hidden="true">
+                <svg className={styles.heroRingSvg} viewBox="0 0 88 88">
+                  <circle cx="44" cy="44" r={ringRadius} className={styles.heroRingTrack} />
+                  <circle
+                    cx="44"
+                    cy="44"
+                    r={ringRadius}
+                    className={styles.heroRingProgress}
+                    strokeDasharray={ringCircumference}
+                    strokeDashoffset={ringDashOffset}
+                    transform="rotate(-90 44 44)"
+                  />
+                  <circle cx="44" cy="44" r="7" className={styles.heroRingCore} />
+                </svg>
+                <span className={`${styles.heroRingCaption} ot-tnum`}>
+                  Nivel {stats.level} · {stats.levelProgressPct}%
+                </span>
+              </div>
+            </article>
+
+            {/* Consistencia semanal en nodos circulares sin recuadros */}
+            {dashboard && (
+              <section className={styles.consistencyCard} aria-label="Consistencia semanal">
+                <div className={styles.consistencyTop}>
+                  <span className={styles.sectionHeading}>Tu semana de estudio</span>
+                  <span className={`${styles.guardPassChip} ot-tnum`}>
+                    Pase de guardia: {stats.guardPasses}/2
+                  </span>
+                </div>
+
+                <div className={styles.weekGrid} role="list" aria-label="Días activos de la semana">
+                  {dashboard.weekDays.map((day) => (
+                    <div
+                      key={day.dateStr}
+                      role="listitem"
+                      aria-label={`${day.label}: ${day.active ? 'con actividad' : 'sin actividad'}`}
+                      className={styles.dayColumn}
+                    >
+                      <span className={styles.weekDayLabel}>{day.label}</span>
+                      <div
+                        className={`${styles.weekNode} ${day.active ? styles.weekNodeActive : ''} ${
+                          day.isToday ? styles.weekNodeToday : ''
+                        }`}
+                      >
+                        <span aria-hidden="true">{day.active ? '●' : '·'}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                <div className={styles.milestoneRow}>
+                  <span className={`${styles.milestoneText} ot-tnum`}>
+                    Siguiente nivel ({stats.nextLevelXp} XP) · Hito de racha: {stats.currentStreak}/
+                    {nextStreakMilestone} d
+                  </span>
+                  <div className={styles.miniProgressTrack} aria-hidden="true">
+                    <div
+                      className={styles.miniProgressFill}
+                      style={{ width: `${Math.max(streakMilestonePct, stats.levelProgressPct)}%` }}
+                    />
+                  </div>
+                </div>
+              </section>
+            )}
+
+            {/* Tarjetas tonales suaves sin bordes anidados */}
+            <div className={styles.actionGrid}>
               {dashboard?.continueScenario && (
                 <article className={styles.panelCard}>
                   <div className={styles.panelHead}>
@@ -211,41 +278,41 @@ export default function HomePage(): React.ReactElement {
                   </div>
                 </article>
               )}
-            </div>
 
-            {dashboard && dashboard.weaknesses.length > 0 && (
-              <section className={styles.panelCard} aria-labelledby="weaknesses-heading">
-                <div className={styles.panelHead}>
-                  <div>
-                    <span className={styles.sectionKicker}>Diagnóstico adaptativo</span>
-                    <h2 id="weaknesses-heading" className={styles.panelTitle}>
-                      Áreas prioritarias de refuerzo
-                    </h2>
+              {dashboard && dashboard.weaknesses.length > 0 && (
+                <section className={styles.panelCard} aria-labelledby="weaknesses-heading">
+                  <div className={styles.panelHead}>
+                    <div>
+                      <span className={styles.sectionKicker}>Diagnóstico adaptativo</span>
+                      <h2 id="weaknesses-heading" className={styles.panelTitle}>
+                        Áreas prioritarias de refuerzo
+                      </h2>
+                    </div>
                   </div>
-                </div>
-                <ul className={styles.weaknessList}>
-                  {dashboard.weaknesses.map((w) => (
-                    <li
-                      key={`${w.blockId}-${w.competency}`}
-                      className={styles.weaknessItem}
-                    >
-                      <div className={styles.weaknessMeta}>
-                        <span className={styles.weaknessBlock}>{w.blockName}</span>
-                        <span className={styles.weaknessComp}>
-                          {COMPETENCY_LABELS[w.competency] ?? w.competency} ·{' '}
-                          <span className="ot-tnum">
-                            {w.accuracyPct}% acierto ({w.correct}/{w.attempts})
+                  <ul className={styles.weaknessList}>
+                    {dashboard.weaknesses.map((w) => (
+                      <li
+                        key={`${w.blockId}-${w.competency}`}
+                        className={styles.weaknessItem}
+                      >
+                        <div className={styles.weaknessMeta}>
+                          <span className={styles.weaknessBlock}>{w.blockName}</span>
+                          <span className={styles.weaknessComp}>
+                            {COMPETENCY_LABELS[w.competency] ?? w.competency} ·{' '}
+                            <span className="ot-tnum">
+                              {w.accuracyPct}% ({w.correct}/{w.attempts})
+                            </span>
                           </span>
-                        </span>
-                      </div>
-                      <Button variant="secondary" onClick={() => navigate('/practicar')}>
-                        Reforzar
-                      </Button>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            )}
+                        </div>
+                        <Button variant="secondary" onClick={() => navigate('/practicar')}>
+                          Reforzar
+                        </Button>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              )}
+            </div>
 
             {dashboard && dashboard.debates.length > 0 && (
               <section className={styles.panelCard} aria-labelledby="debates-heading">
@@ -274,8 +341,8 @@ export default function HomePage(): React.ReactElement {
             )}
 
             {dashboard && dashboard.achievements.length > 0 && (
-              <section className={styles.panelCard} aria-labelledby="milestones-heading">
-                <div className={styles.panelHead}>
+              <section className={styles.medalsSection} aria-labelledby="milestones-heading">
+                <div className={styles.medalsHeader}>
                   <div>
                     <span className={styles.sectionKicker}>Bitácora de hitos</span>
                     <h2 id="milestones-heading" className={styles.panelTitle}>
@@ -287,13 +354,21 @@ export default function HomePage(): React.ReactElement {
                   </Button>
                 </div>
                 <div className={styles.achievementStrip}>
-                  {dashboard.achievements.slice(0, 4).map((ach) => (
+                  {dashboard.achievements.slice(0, 4).map((ach, idx) => (
                     <div
                       key={ach.code}
-                      className={`${styles.achievementChip} ${
+                      className={`${styles.achievementMedal} ${
                         ach.earned ? styles.achievementEarned : ''
                       }`}
                     >
+                      <div
+                        className={`${styles.medalDisc} ${
+                          ach.earned ? styles.medalDiscEarned : ''
+                        }`}
+                        aria-hidden="true"
+                      >
+                        <span className="ot-tnum">{ach.earned ? '✓' : `0${idx + 1}`}</span>
+                      </div>
                       <span className={styles.achievementName}>{ach.name}</span>
                       <span className={`${styles.achievementXp} ot-tnum`}>
                         {ach.earned ? 'Desbloqueado' : `+${ach.xp_reward} XP`}

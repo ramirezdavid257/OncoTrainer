@@ -1,24 +1,25 @@
 .pill {
   display: inline-flex;
   align-items: center;
-  gap: var(--space-1);
-  padding: var(--space-1) 10px;
-  border-radius: var(--radius-micro);
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
   font-size: 12px;
   font-weight: 600;
-  border: 1px solid var(--surface-border);
-  background-color: var(--surface-subtle);
+  border: none;
+  background-color: var(--accent-teal-tint);
   color: var(--ink-primary);
   font-family: var(--font-sans);
   box-sizing: border-box;
 }
 
 .code {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--brand);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--accent-teal);
 }
 
 .sep {
-  color: var(--surface-border);
+  color: var(--ink-muted);
 }

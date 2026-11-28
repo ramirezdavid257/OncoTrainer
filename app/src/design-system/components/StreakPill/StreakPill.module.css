@@ -2,22 +2,21 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: var(--space-1) 10px;
-  border-radius: var(--radius-micro);
+  padding: 6px 12px;
+  border-radius: var(--radius-pill);
   font-size: 12px;
   font-weight: 600;
-  border: 1px solid;
+  border: none;
   font-family: var(--font-sans);
   box-sizing: border-box;
 }
 
 .streak {
   background-color: var(--accent-amber-tint);
-  border-color: var(--accent-amber-edge);
-  color: var(--accent-amber);
+  color: var(--tier-2);
 }
 
 .text {
-  font-family: var(--font-mono);
+  font-family: var(--font-data);
   font-variant-numeric: tabular-nums;
 }

@@ -51,8 +51,8 @@
   width: 100%;
   max-width: 720px;
   margin: 0 auto;
-  padding: var(--space-2) var(--space-4);
-  border-bottom: 1px solid var(--surface-border);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: none;
   background-color: var(--surface-white);
 }
 
@@ -69,27 +69,26 @@
 }
 
 .mobileIconBtn {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--surface-white);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-card);
-  color: var(--ink-primary);
+  background-color: var(--surface-subtle);
+  border: none;
+  border-radius: var(--radius-pill);
+  color: var(--ink-secondary);
   cursor: pointer;
-  box-shadow: 0 2px 0 var(--surface-border-deep);
-  transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease;
+  transition: transform 0.08s ease, background-color 0.15s ease, color 0.15s ease;
 }
 
 .mobileIconBtn:hover {
-  border-color: var(--brand);
+  background-color: var(--accent-teal-tint);
+  color: var(--accent-teal);
 }
 
 .mobileIconBtn:active {
-  transform: translateY(2px);
-  box-shadow: none;
+  transform: scale(0.95);
 }
 
 .mobileIconBtn:focus-visible {
@@ -112,15 +111,14 @@
 }
 
 .brandTag {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  font-weight: 700;
-  background-color: var(--surface-card-subtle);
-  color: var(--brand);
-  padding: 2px 6px;
-  border-radius: var(--radius-micro);
-  border: 1px solid var(--surface-border);
-  letter-spacing: 0.05em;
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  background-color: var(--accent-teal-tint);
+  color: var(--accent-teal);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  border: none;
 }
 
 .brandSubtitle {
@@ -140,8 +138,8 @@
   flex-direction: column;
   position: relative;
   box-sizing: border-box;
-  border-left: 1px solid var(--surface-border);
-  border-right: 1px solid var(--surface-border);
+  border-left: none;
+  border-right: none;
 }
 
 .containerWide {
@@ -184,14 +182,13 @@
 
 @media (min-width: 768px) {
   .mobileTopBar {
-    padding: var(--space-3) var(--space-6);
-    border-left: 1px solid var(--surface-border);
-    border-right: 1px solid var(--surface-border);
+    padding: var(--space-4) var(--space-6) var(--space-2);
+    border-left: none;
+    border-right: none;
   }
 
   .main {
-    padding: var(--space-5) var(--space-6);
-    padding-bottom: 88px;
+    padding: var(--space-3) var(--space-6) 88px;
   }
 }
 

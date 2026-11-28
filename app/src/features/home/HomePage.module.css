@@ -2,39 +2,39 @@
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  padding: var(--space-4) 0;
-  border-bottom: 1px solid var(--surface-border);
-  margin-bottom: var(--space-4);
+  padding: var(--space-2) 0 var(--space-4);
 }
 
 .greetingTop {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+@media (min-width: 640px) {
+  .greetingTop {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+  }
 }
 
 .academicKicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 13px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--brand);
-  margin: 0 0 2px 0;
+  color: var(--accent-teal);
+  margin: 0 0 4px 0;
 }
 
 .greetingTitle {
   font-family: var(--font-sans);
-  font-size: 20px;
+  font-size: 26px;
   font-weight: 700;
+  letter-spacing: -0.025em;
   color: var(--ink-primary);
   margin: 0;
-}
-
-.institutionSubtitle {
-  font-size: 13px;
-  color: var(--ink-secondary);
-  margin: 2px 0 0 0;
+  line-height: 1.15;
 }
 
 .statsRow {
@@ -44,15 +44,151 @@
   flex-wrap: wrap;
 }
 
-.consistencyCard {
-  min-width: 0;
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-card);
-  background-color: var(--surface-card-subtle);
-  padding: var(--space-3);
+.contentBody {
   display: flex;
   flex-direction: column;
+  gap: var(--space-4);
+}
+
+/* Tarjeta Hero emocional inspirada en #05102E + #3F9091 */
+.heroCard {
+  border-radius: var(--radius-card);
+  background: linear-gradient(135deg, var(--hero-navy) 0%, var(--hero-navy-end) 100%);
+  color: var(--hero-ink);
+  padding: var(--space-6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.heroCopy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: var(--space-2);
+}
+
+.heroMetaRow {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+}
+
+.heroKicker {
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-teal-bright);
+}
+
+.heroTitle {
+  font-family: var(--font-sans);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--hero-ink);
+  margin: 0;
+  line-height: 1.25;
+}
+
+.heroBody {
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--hero-ink-muted);
+  margin: 0 0 var(--space-2) 0;
+  max-width: 440px;
+}
+
+.heroCta {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: none;
+  border-radius: var(--radius-control);
+  background-color: var(--accent-teal-bright);
+  color: var(--hero-navy);
+  padding: 12px 20px;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 0 var(--accent-teal-dark);
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease;
+}
+
+.heroCta:hover {
+  filter: brightness(1.05);
+}
+
+.heroCta:active {
+  transform: translateY(2px);
+  box-shadow: none;
+}
+
+.heroCta:focus-visible {
+  outline: 2px solid var(--hero-ink);
+  outline-offset: 3px;
+}
+
+.heroRingBox {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+@media (min-width: 520px) {
+  .heroRingBox {
+    display: flex;
+  }
+}
+
+.heroRingSvg {
+  width: 84px;
+  height: 84px;
+}
+
+.heroRingTrack {
+  fill: none;
+  stroke: var(--hero-ink);
+  stroke-opacity: 0.16;
+  stroke-width: 7px;
+}
+
+.heroRingProgress {
+  fill: none;
+  stroke: var(--accent-teal-bright);
+  stroke-width: 7px;
+  stroke-linecap: round;
+  transition: stroke-dashoffset 0.35s ease;
+}
+
+.heroRingCore {
+  fill: var(--accent-teal-bright);
+}
+
+.heroRingCaption {
+  font-family: var(--font-data);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--hero-ink-muted);
+}
+
+/* Consistencia semanal sin recuadros internos */
+.consistencyCard {
+  min-width: 0;
+  border: none;
+  border-radius: var(--radius-card);
+  background-color: var(--surface-subtle);
+  padding: var(--space-4) var(--space-4);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .consistencyTop {
@@ -63,102 +199,96 @@
   flex-wrap: wrap;
 }
 
-.sectionKicker {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-muted);
+.sectionHeading {
+  font-family: var(--font-sans);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
 }
 
 .guardPassChip {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-data);
+  font-size: 12px;
   font-weight: 600;
-  color: var(--ink-secondary);
-  border: 1px solid var(--surface-border);
-  background-color: var(--surface-white);
-  border-radius: var(--radius-micro);
-  padding: 2px 8px;
+  color: var(--accent-teal);
+  background-color: var(--accent-teal-tint);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 4px 10px;
 }
 
 .weekGrid {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: var(--space-1);
+  gap: var(--space-2);
 }
 
-.weekCell {
-  min-width: 0;
-  min-height: 46px;
+.dayColumn {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  padding: 6px 2px;
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-micro);
-  background-color: var(--surface-white);
-  color: var(--ink-muted);
-  gap: 3px;
-}
-
-.weekCellActive {
-  border-color: var(--tier-1);
-  background-color: var(--tier-1-bg);
-  color: var(--tier-1);
-}
-
-.weekCellToday {
-  border-width: 2px;
+  gap: 6px;
 }
 
 .weekDayLabel {
-  font-family: var(--font-mono);
-  font-size: 11px;
+  font-family: var(--font-sans);
+  font-size: 12px;
   font-weight: 600;
+  color: var(--ink-secondary);
 }
 
-.weekDayMark {
-  font-family: var(--font-mono);
-  font-size: 12px;
+.weekNode {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-white);
+  color: var(--ink-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
   font-weight: 700;
-  line-height: 1;
+  transition: transform 0.15s ease;
+}
+
+.weekNodeActive {
+  background-color: var(--hero-navy);
+  color: var(--accent-teal-bright);
+}
+
+.weekNodeToday {
+  box-shadow: 0 0 0 2px var(--accent-teal);
 }
 
 .milestoneRow {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 6px;
 }
 
 .milestoneText {
   font-size: 12px;
+  font-weight: 500;
   color: var(--ink-secondary);
 }
 
 .miniProgressTrack {
   width: 100%;
   height: 6px;
-  border-radius: var(--radius-micro);
+  border-radius: var(--radius-pill);
   background-color: var(--surface-white);
-  border: 1px solid var(--surface-border);
+  border: none;
   overflow: hidden;
 }
 
 .miniProgressFill {
   height: 100%;
-  background-color: var(--brand);
+  background-color: var(--accent-teal);
+  border-radius: var(--radius-pill);
   transition: width 0.25s ease;
 }
 
-.contentBody {
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-4);
-}
-
+/* Tarjetas secundarias tonales sin bordes duros */
 .actionGrid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -173,9 +303,9 @@
 
 .panelCard {
   min-width: 0;
-  border: 1px solid var(--surface-border);
+  border: none;
   border-radius: var(--radius-card);
-  background-color: var(--surface-white);
+  background-color: var(--surface-subtle);
   padding: var(--space-4);
   display: flex;
   flex-direction: column;
@@ -190,19 +320,20 @@
   flex-wrap: wrap;
 }
 
-.panelTitle {
+.sectionKicker {
   font-family: var(--font-sans);
-  font-size: 16px;
-  font-weight: 700;
-  color: var(--ink-primary);
-  margin: 2px 0 0 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent-teal);
 }
 
-.panelBody {
-  font-size: 13px;
-  line-height: 1.5;
-  color: var(--ink-secondary);
-  margin: 0;
+.panelTitle {
+  font-family: var(--font-sans);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: var(--ink-primary);
+  margin: 2px 0 0 0;
 }
 
 .panelFooter {
@@ -212,10 +343,13 @@
 }
 
 .numericMeta {
-  font-family: var(--font-mono);
+  font-family: var(--font-data);
   font-size: 12px;
   font-weight: 600;
   color: var(--ink-secondary);
+  background-color: var(--surface-white);
+  padding: 3px 8px;
+  border-radius: var(--radius-pill);
 }
 
 .weaknessList,
@@ -234,10 +368,10 @@
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-card);
-  background-color: var(--surface-card-subtle);
+  padding: var(--space-3);
+  border: none;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-white);
 }
 
 .weaknessMeta {
@@ -249,7 +383,7 @@
 
 .weaknessBlock,
 .debateTitle {
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
   color: var(--ink-primary);
   margin: 0;
@@ -262,10 +396,25 @@
   margin: 0;
 }
 
+/* Medallas circulares limpias sin rectángulos */
+.medalsSection {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  padding-top: var(--space-2);
+}
+
+.medalsHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+}
+
 .achievementStrip {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: var(--space-2);
+  gap: var(--space-3);
 }
 
 @media (min-width: 680px) {
@@ -274,29 +423,63 @@
   }
 }
 
-.achievementChip {
-  border: 1px solid var(--surface-border);
+.achievementMedal {
+  border: none;
   border-radius: var(--radius-card);
-  background-color: var(--surface-card-subtle);
-  padding: var(--space-2) var(--space-3);
+  background-color: var(--surface-subtle);
+  padding: var(--space-3);
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
 }
 
 .achievementEarned {
-  border-color: var(--tier-1);
-  background-color: var(--tier-1-bg);
+  background-color: var(--accent-teal-tint);
+}
+
+.medalDisc {
+  width: 42px;
+  height: 42px;
+  border-radius: var(--radius-pill);
+  background-color: var(--surface-white);
+  color: var(--accent-teal);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-data);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.medalDiscEarned {
+  background-color: var(--hero-navy);
+  color: var(--accent-teal-bright);
 }
 
 .achievementName {
   font-size: 12px;
   font-weight: 600;
   color: var(--ink-primary);
+  line-height: 1.3;
 }
 
 .achievementXp {
-  font-family: var(--font-mono);
+  font-family: var(--font-data);
   font-size: 11px;
+  font-weight: 600;
   color: var(--ink-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heroCta,
+  .heroRingProgress,
+  .weekNode,
+  .miniProgressFill {
+    transition: none;
+  }
+  .heroCta:active {
+    transform: none;
+  }
 }

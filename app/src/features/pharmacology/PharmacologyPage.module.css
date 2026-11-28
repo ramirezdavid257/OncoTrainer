@@ -20,23 +20,21 @@
 }
 
 .segmentBtn {
-  min-height: 42px;
+  min-height: 44px;
   padding: var(--space-2) var(--space-3);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-card);
-  background-color: var(--surface-white);
+  border: none;
+  border-radius: var(--radius-control);
+  background-color: var(--surface-subtle);
   color: var(--ink-secondary);
   font-family: var(--font-sans);
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  box-shadow: 0 2px 0 var(--surface-border-deep);
-  transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.08s ease;
 }
 
 .segmentBtn:active {
-  transform: translateY(2px);
-  box-shadow: none;
+  transform: scale(0.98);
 }
 
 .segmentBtn:focus-visible {
@@ -45,10 +43,8 @@
 }
 
 .segmentBtnActive {
-  border-color: var(--brand);
-  background-color: var(--brand-soft);
-  color: var(--brand);
-  box-shadow: 0 2px 0 var(--brand-dark);
+  background-color: var(--hero-navy);
+  color: var(--hero-ink);
 }
 
 .filterRow {
@@ -67,25 +63,24 @@
 .drugCard {
   text-align: left;
   width: 100%;
-  border: 1px solid var(--surface-border);
+  border: none;
   border-radius: var(--radius-card);
-  background-color: var(--surface-white);
-  padding: var(--space-3);
+  background-color: var(--surface-subtle);
+  padding: var(--space-4);
   display: flex;
   flex-direction: column;
   gap: var(--space-2);
   cursor: pointer;
-  box-shadow: 0 2px 0 var(--surface-border-deep);
-  transition: transform 0.08s ease, box-shadow 0.08s ease, border-color 0.15s ease;
+  transition: transform 0.1s ease, background-color 0.15s ease;
 }
 
 .drugCard:hover {
-  border-color: var(--brand);
+  background-color: var(--accent-teal-tint);
+  transform: translateY(-1px);
 }
 
 .drugCard:active {
-  transform: translateY(2px);
-  box-shadow: none;
+  transform: translateY(1px);
 }
 
 .drugCard:focus-visible {

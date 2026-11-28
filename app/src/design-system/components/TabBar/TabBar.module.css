@@ -41,21 +41,21 @@
 }
 
 .tabOn {
-  color: var(--brand);
+  color: var(--hero-navy);
 }
 
 .tabOn .tabName {
-  font-weight: 600;
+  font-weight: 700;
 }
 
 .tabOn::before {
   content: "";
   position: absolute;
   top: -8px;
-  width: 32px;
-  height: 2px;
-  background-color: var(--brand);
-  border-radius: var(--radius-micro);
+  width: 24px;
+  height: 3px;
+  background-color: var(--accent-teal-bright);
+  border-radius: var(--radius-pill);
 }
 
 /* En escritorio ancho (>= 1200px), se adapta a navegación vertical en barra lateral */

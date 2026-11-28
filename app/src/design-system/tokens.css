@@ -26,6 +26,15 @@
   --accent-amber-tint: #FFF8E1;
   --brand-line: #1F4E794D;
   --brand-edge: #1F4E7966;
+  --hero-navy: #05102E;
+  --hero-navy-end: #0F2659;
+  --hero-ink: #FFFFFF;
+  --hero-ink-muted: #C4D3E8;
+  --accent-teal: #2A7D7E;
+  --accent-teal-bright: #4DB3B4;
+  --accent-teal-dark: #267374;
+  --accent-teal-tint: #EBF5F5;
+  --surface-canvas: #F4F6F9;
   --tier-1-line: #2E7D324D;
   --tier-1-edge: #2E7D3266;
   --tier-2-line: #B26A004D;
@@ -60,6 +69,9 @@
   /* Radios */
   --radius-micro: 2px;
   --radius-bubble: 16px;
+  --radius-card: 18px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
   --radius-none: 0px;
 
   /* Sombras */
@@ -91,6 +103,15 @@
   --accent-amber: #FFA726;
   --accent-amber-dark: #B56E08;
   --accent-amber-tint: #3B2E1E;
+  --hero-navy: #0B1530;
+  --hero-navy-end: #162958;
+  --hero-ink: #F2F5FA;
+  --hero-ink-muted: #A9B8D0;
+  --accent-teal: #58B8B9;
+  --accent-teal-bright: #58B8B9;
+  --accent-teal-dark: #2D7778;
+  --accent-teal-tint: #20363A;
+  --surface-canvas: #161826;
   --brand-line: rgba(91, 158, 225, 0.3);
   --brand-edge: rgba(91, 158, 225, 0.45);
   --tier-1-line: rgba(102, 187, 106, 0.3);
@@ -137,6 +158,15 @@
     --accent-amber: #FFA726;
     --accent-amber-dark: #B56E08;
     --accent-amber-tint: #3B2E1E;
+    --hero-navy: #0B1530;
+    --hero-navy-end: #162958;
+    --hero-ink: #F2F5FA;
+    --hero-ink-muted: #A9B8D0;
+    --accent-teal: #58B8B9;
+    --accent-teal-bright: #58B8B9;
+    --accent-teal-dark: #2D7778;
+    --accent-teal-tint: #20363A;
+    --surface-canvas: #161826;
     --brand-line: rgba(91, 158, 225, 0.3);
     --brand-edge: rgba(91, 158, 225, 0.45);
     --tier-1-line: rgba(102, 187, 106, 0.3);

@@ -8,8 +8,8 @@
 }
 
 .profileCard {
-  border: 1px solid var(--surface-border);
-  background-color: var(--surface-card-subtle);
+  border: none;
+  background-color: var(--surface-subtle);
   border-radius: var(--radius-card);
   padding: var(--space-4);
   display: flex;
@@ -96,8 +96,8 @@
 
 /* Tarjeta de Preferencias y Secciones */
 .prefCard {
-  border: 1px solid var(--surface-border);
-  background-color: var(--surface-card-subtle);
+  border: none;
+  background-color: var(--surface-subtle);
   border-radius: var(--radius-card);
   padding: var(--space-4);
   display: flex;
@@ -106,13 +106,11 @@
 }
 
 .prefSectionTitle {
-  font-size: 13px;
+  font-size: 15px;
   font-weight: 700;
   color: var(--ink-primary);
   margin: 0;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-  font-family: var(--font-mono);
+  font-family: var(--font-sans);
 }
 
 .stackList {
@@ -159,8 +157,8 @@
 }
 
 .achievementCard {
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-card);
+  border: none;
+  border-radius: var(--radius-control);
   background-color: var(--surface-white);
   padding: var(--space-3);
   display: flex;
@@ -169,8 +167,7 @@
 }
 
 .achievementCardEarned {
-  border-color: var(--tier-1);
-  background-color: var(--tier-1-bg);
+  background-color: var(--accent-teal-tint);
 }
 
 .achievementHeader {
@@ -215,22 +212,21 @@
   display: flex;
   flex-direction: column;
   gap: 4px;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
   color: var(--ink-secondary);
 }
 
 .textInput {
   font-family: var(--font-sans);
-  font-size: 13px;
-  padding: 8px 10px;
-  border: 1px solid var(--surface-border);
-  border-radius: var(--radius-card);
+  font-size: 14px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-control);
   background-color: var(--surface-white);
   color: var(--ink-primary);
-  min-height: 40px;
+  min-height: 42px;
 }
 
 .textInput:focus-visible {

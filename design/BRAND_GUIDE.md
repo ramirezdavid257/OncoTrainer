@@ -94,6 +94,12 @@ Sistema de diseño de OncoTrainer: una app móvil para residentes y especialista
    - **Paleta sonora Web Audio ampliada:** además de acierto, error y volteo, incorpora clic táctil corto (~25ms), tono discreto de XP/hito y cierre de sesión, siempre gobernados por el conmutador global de sonido.
    - **Gamificación académica en `/inicio`:** tira semanal L–D de constancia, contador de Pase de Guardia, progreso hacia hitos reales del esquema y resumen de debilidades usando exclusivamente los colores institucionales (`brand`, `accent-amber`, `tier-1`), sin emojis ni estética infantil.
 
+6. **Identidad emocional de marca (`#05102E` + `#3F9091`) y superficies tonales sin recuadros (Aprobado Dr. David Ramírez):**
+   - **Logotipo oficial `<OncoLogo />`:** isotipo circular abierto con núcleo teal clínico (`accent-teal-bright`) y tipografía geométrica en trazo uniforme.
+   - **Separación por contraste tonal y aire, no por cajas repetitivas:** se eliminan bordes de 1px en contenedores externos y tarjetas secundarias; las superficies se distinguen mediante rellenos suaves (`surface-subtle`, `accent-teal-tint`) con radios fluidos (`radius-card` 18px, `radius-control` 12px, `radius-pill` 999px).
+   - **Foco Hero en `/inicio`:** una única tarjeta protagonista en azul marino profundo del logotipo (`hero-navy`) con CTA teal (`accent-teal-bright`) y anillo de progreso inspirado en el isotipo.
+   - **Tipografía humana:** títulos en `sans` (Inter) con tracking ajustado (`-0.025em`) y encabezados de sección en caso normal o título en `accent-teal`, reservando `mono` exclusivamente para códigos técnicos y métricas tabulares (`ot-tnum`).
+
 ## Componentes
 
 Todos los componentes viven en `window.OncoTrainerDS` y leen sus valores de los tokens. Las piezas centrales del producto son `AnswerOption` y `FeedbackPanel` para los casos, `TrialCard` para la evidencia, `AlgorithmNode` con `BranchLabel` y `AlgorithmConnector` para los algoritmos, `Flashcard` para el repaso y `TierBadge` en todo escenario. La gamificación usa `StreakPill`, `XpPill` y `LevelBadge`; la navegación, `TabBar`.
